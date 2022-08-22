@@ -1,5 +1,5 @@
 <template>
-  <el-container class="form-container">
+  <el-container class="designer-container">
     <el-aside width="250px">
       <el-card class="box-card" shadow="never">
         <el-tabs v-model="leftTabs" stretch>
@@ -40,9 +40,9 @@
         </el-card>
       </el-header>
       <el-main ref="formMain">
-        <el-card class="box-card form-widget-container" shadow="never">
+        <el-card class="box-card" shadow="never">
           <el-scrollbar class="container-scroll-bar" :style="{height: scrollerHeight}">
-            <div class="form-empty">从左侧拖拽或点击来添加字段</div>
+            <widget-form :layout-type="layoutType"></widget-form>
           </el-scrollbar>
         </el-card>
       </el-main>
@@ -86,7 +86,7 @@
 </script>
 
 <style lang="scss">
-.form-container {
+.designer-container {
   height: 100%;
   padding: 10px;
 
@@ -113,20 +113,16 @@
     padding: 10px;
   }
 
-  .form-widget-container {
-    position: relative;
-
-    .form-empty {
-      position: absolute;
-      text-align: center;
-      height: 20px !important;
-      min-height: 20px !important;
-      font-size: 20px;
-      top: 50%;
-      width: 100%;
-      margin-top: -10px;
-      color: #ccc;
-    }
+  .form-empty {
+    position: absolute;
+    text-align: center;
+    height: 20px !important;
+    min-height: 20px !important;
+    font-size: 20px;
+    top: 50%;
+    width: 100%;
+    margin-top: -10px;
+    color: #ccc;
   }
 
   .container-scroll-bar {
