@@ -1,6 +1,7 @@
 import path from 'path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
@@ -22,6 +23,7 @@ export default defineConfig({
     alias: {
       '~/': `${pathSrc}/`,
     },
+    extensions: ['.js', '.vue', '.json', '.ts']
   },
   css: {
     preprocessorOptions: {
@@ -43,6 +45,15 @@ export default defineConfig({
         }),
       ],
       dts: 'src/components.d.ts',
+    }),
+
+    createSvgIconsPlugin({
+      // 指定需要缓存的图标文件夹
+      iconDirs: [path.resolve(process.cwd(), 'src/icons/svg')],
+      symbolId: 'icon-[dir]-[name]',
+      svgoOptions: true,
+      inject: 'body-last',
+      customDomId: '__svg__icons__dom__',
     }),
 
     // https://github.com/antfu/unocss

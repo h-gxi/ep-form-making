@@ -15,6 +15,8 @@ import 'uno.css'
 // If you want to use ElMessage, import it.
 import "element-plus/theme-chalk/src/message.scss"
 
+import 'virtual:svg-icons-register'
+
 const app = createApp(App);
 // app.use(ElementPlus);
 app.mount("#app");

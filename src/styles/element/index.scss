@@ -1,21 +1,21 @@
 $--colors: (
   "primary": (
-    "base": green,
+    "base": #409eff,
   ),
   "success": (
-    "base": #21ba45,
+    "base": #67c23a,
   ),
   "warning": (
-    "base": #f2711c,
+    "base": #e6a23c,
   ),
   "danger": (
-    "base": #db2828,
+    "base": #f56c6c,
   ),
   "error": (
-    "base": #db2828,
+    "base": #f56c6c,
   ),
   "info": (
-    "base": #42b8dd,
+    "base": #909399,
   ),
 );
 
@@ -29,7 +29,7 @@ $--colors: (
 @forward "element-plus/theme-chalk/src/common/var.scss" with (
   // do not use same name, it will override.
   $colors: $--colors,
-  $button-padding-horizontal: ("default": 50px)
+  $button-padding-horizontal: ("default": 15px)
 );
 
 // if you want to import all
