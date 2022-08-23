@@ -1,16 +1,16 @@
 <template>
   <el-container class="designer-container">
     <el-aside width="250px">
-      <el-card class="box-card" shadow="never">
+      <el-card shadow="never">
         <el-tabs v-model="leftTabs" stretch>
           <el-tab-pane label="组件库" name="basic">组件库</el-tab-pane>
           <el-tab-pane label="自定义模板" name="custom">自定义模板</el-tab-pane>
         </el-tabs>
       </el-card>
     </el-aside>
-    <el-container class="main-container">
+    <el-container>
       <el-header height="52px">
-        <el-card class="box-card" shadow="never">
+        <el-card shadow="never">
           <el-row justify="space-between">
             <div class="left-toolbar">
               <el-button-group>
@@ -40,7 +40,7 @@
         </el-card>
       </el-header>
       <el-main ref="formMain">
-        <el-card class="box-card" shadow="never">
+        <el-card :class="[layoutType+'-layout']" shadow="never">
           <el-scrollbar class="container-scroll-bar" :style="{height: scrollerHeight}">
             <widget-form :layout-type="layoutType"></widget-form>
           </el-scrollbar>
@@ -48,7 +48,7 @@
       </el-main>
     </el-container>
     <el-aside>
-      <el-card class="box-card" shadow="never">
+      <el-card shadow="never">
         <el-tabs v-model="rightTabs" stretch>
           <el-tab-pane label="组件属性" name="field">组件属性</el-tab-pane>
           <el-tab-pane label="表单属性" name="form">表单属性</el-tab-pane>
@@ -90,7 +90,7 @@
   height: 100%;
   padding: 10px;
 
-  .box-card {
+  .ep-card {
     height: 100%;
 
     .ep-card__header, .ep-card__body {
@@ -125,7 +125,7 @@
     color: #ccc;
   }
 
-  .container-scroll-bar {
+  .el-scrollbar {
     :deep(.el-scrollbar__wrap), :deep(.el-scrollbar__view) {
       overflow-x: hidden;
     }

@@ -1,5 +1,5 @@
 <template>
-  <div class="widget-form-container" :class="[layoutType+'-layout']">
+  <div class="widget-form-container">
     <el-form>
 
     </el-form>
