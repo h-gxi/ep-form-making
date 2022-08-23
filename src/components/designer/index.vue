@@ -39,12 +39,8 @@
           </el-row>
         </el-card>
       </el-header>
-      <el-main ref="formMain">
-        <el-card :class="[layoutType+'-layout']" shadow="never">
-          <el-scrollbar class="container-scroll-bar" :style="{height: scrollerHeight}">
-            <widget-form :layout-type="layoutType"></widget-form>
-          </el-scrollbar>
-        </el-card>
+      <el-main>
+        <widget-form :layout-type="layoutType"></widget-form>
       </el-main>
     </el-container>
     <el-aside>
@@ -60,19 +56,6 @@
 
 <script setup lang="ts">
   import { ref, nextTick, onMounted } from 'vue'
-  import { addWindowResizeHandler } from "~/utils/util"
-  const formMain:any = ref(null)
-  const scrollerHeight = ref('0px')
-
-  onMounted(() => {
-    scrollerHeight.value = formMain.value.$el.offsetHeight - 40 + 'px'
-  })
-  
-  addWindowResizeHandler(() => {
-    nextTick(() => {
-      scrollerHeight.value = formMain.value.$el.offsetHeight - 40 + 'px'
-    })
-  })
 
   const leftTabs = ref('basic')
   const rightTabs = ref('field')
@@ -111,24 +94,6 @@
 
   .ep-main {
     padding: 10px;
-  }
-
-  .form-empty {
-    position: absolute;
-    text-align: center;
-    height: 20px !important;
-    min-height: 20px !important;
-    font-size: 20px;
-    top: 50%;
-    width: 100%;
-    margin-top: -10px;
-    color: #ccc;
-  }
-
-  .el-scrollbar {
-    :deep(.el-scrollbar__wrap), :deep(.el-scrollbar__view) {
-      overflow-x: hidden;
-    }
   }
 }
 </style>
