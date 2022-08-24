@@ -1,7 +1,7 @@
 <template>
   <div ref="formMain" class="widget-form-container">
     <el-card :class="[layoutType+'-layout']" shadow="never">
-      <el-scrollbar class="container-scroll-bar" :style="{height: scrollerHeight}">
+      <el-scrollbar :style="{height: scrollerHeight}">
         <el-form>
 
         </el-form>

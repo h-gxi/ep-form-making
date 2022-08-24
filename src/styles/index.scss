@@ -23,6 +23,13 @@ a {
   color: var(--ep-color-primary);
 }
 
+ol, ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
 code {
   border-radius: 2px;
   padding: 2px 4px;

@@ -1,12 +1,7 @@
 <template>
   <el-container class="designer-container">
     <el-aside width="250px">
-      <el-card shadow="never">
-        <el-tabs v-model="leftTabs" stretch>
-          <el-tab-pane label="组件库" name="basic">组件库</el-tab-pane>
-          <el-tab-pane label="自定义模板" name="custom">自定义模板</el-tab-pane>
-        </el-tabs>
-      </el-card>
+      <widget-panel></widget-panel>
     </el-aside>
     <el-container>
       <el-header height="52px">
@@ -57,7 +52,7 @@
 <script setup lang="ts">
   import { ref, nextTick, onMounted } from 'vue'
 
-  const leftTabs = ref('basic')
+  
   const rightTabs = ref('field')
 
   const layoutType = ref('PC')
