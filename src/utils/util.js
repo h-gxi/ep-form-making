@@ -1,9 +1,9 @@
-export const addWindowResizeHandler = function (handler) {
-  let oldHandler = window.onresize
-  if (typeof window.onresize != 'function') {
+export const addWindowResizeHandler = function(handler) {
+  const oldHandler = window.onresize
+  if (typeof window.onresize !== 'function') {
     window.onresize = handler
   } else {
-    window.onresize = function () {
+    window.onresize = function() {
       oldHandler()
       handler()
     }

@@ -1,5 +1,5 @@
 export const createDesigner = () => {
   return {
-    widgetList: [],
+    widgetList: []
   }
 }

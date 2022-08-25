@@ -82,7 +82,7 @@ export const basicFields = [
       isLabelWidth: false,
       hidden: false,
       dataBind: true,
-      precision: 0,
+      precision: 0
     },
     events: {
       onChange: '',
@@ -98,9 +98,9 @@ export const basicFields = [
       inline: false,
       defaultValue: '',
       optionItems: [
-        {label: 'radio 1', value: 1},
-        {label: 'radio 2', value: 2},
-        {label: 'radio 3', value: 3},
+        { label: 'radio 1', value: 1 },
+        { label: 'radio 2', value: 2 },
+        { label: 'radio 3', value: 3 }
       ],
       required: false,
       requiredMessage: '',
@@ -135,9 +135,9 @@ export const basicFields = [
       inline: false,
       defaultValue: [],
       optionItems: [
-        {label: 'check 1', value: 1},
-        {label: 'check 2', value: 2},
-        {label: 'check 3', value: 3},
+        { label: 'check 1', value: 1 },
+        { label: 'check 2', value: 2 },
+        { label: 'check 3', value: 3 }
       ],
       required: false,
       requiredMessage: '',
@@ -180,9 +180,9 @@ export const basicFields = [
       validator: '',
       width: '',
       optionItems: [
-        {label: 'select 1', value: 1},
-        {label: 'select 2', value: 2},
-        {label: 'select 3', value: 3},
+        { label: 'select 1', value: 1 },
+        { label: 'select 2', value: 2 },
+        { label: 'select 3', value: 3 }
       ],
       remote: false,
       remoteType: 'datasource',
@@ -283,9 +283,9 @@ export const basicFields = [
       disabled: false,
       clearable: false,
       optionItems: [
-        {label: 'select 1', value: 1, children: [{label: 'child 1', value: 11}]},
-        {label: 'select 2', value: 2},
-        {label: 'select 3', value: 3},
+        { label: 'select 1', value: 1, children: [{ label: 'child 1', value: 11 }] },
+        { label: 'select 2', value: 2 },
+        { label: 'select 3', value: 3 }
       ],
       remote: false,
       remoteType: 'datasource',
@@ -376,7 +376,7 @@ export const basicFields = [
       defaultValue: [],
       size: {
         width: 100,
-        height: 100,
+        height: 100
       },
       width: '',
       tokenFunc: 'funcGetToken',
@@ -410,7 +410,7 @@ export const basicFields = [
       onUploadError: '',
       onRemove: ''
     }
-  },
+  }
 ]
 
 export const layoutComponents = [
@@ -434,7 +434,7 @@ export const layoutComponents = [
           customClass: ''
         },
         list: []
-      },
+      }
     ],
     options: {
       gutter: 0,
@@ -454,5 +454,5 @@ export const layoutComponents = [
       hidden: false,
       contentPosition: 'left'
     }
-  },
+  }
 ]

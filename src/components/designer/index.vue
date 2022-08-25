@@ -1,7 +1,7 @@
 <template>
   <el-container class="designer-container">
     <el-aside width="250px">
-      <widget-panel></widget-panel>
+      <widget-panel />
     </el-aside>
     <el-container>
       <el-header height="52px">
@@ -25,17 +25,17 @@
                 生成JSON
               </el-button>
               <el-button type="primary" link size="default">
-                <svg-icon name="el-view"></svg-icon>预览
+                <svg-icon name="el-view" />预览
               </el-button>
               <el-button type="primary" link size="default">
-                <svg-icon name="el-delete"></svg-icon>清空
+                <svg-icon name="el-delete" />清空
               </el-button>
             </div>
           </el-row>
         </el-card>
       </el-header>
       <el-main>
-        <widget-form :layout-type="layoutType"></widget-form>
+        <widget-form :layout-type="layoutType" />
       </el-main>
     </el-container>
     <el-aside>
@@ -50,16 +50,15 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, nextTick, onMounted } from 'vue'
+import { ref } from 'vue'
 
-  
-  const rightTabs = ref('field')
+const rightTabs = ref('field')
 
-  const layoutType = ref('PC')
+const layoutType = ref('PC')
 
-  const changeLayoutType = (newType:string)=> {
-    layoutType.value = newType
-  }
+const changeLayoutType = (newType:string) => {
+  layoutType.value = newType
+}
 
 </script>
 

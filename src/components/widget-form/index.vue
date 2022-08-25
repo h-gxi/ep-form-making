@@ -2,9 +2,7 @@
   <div ref="formMain" class="widget-form-container">
     <el-card :class="[layoutType+'-layout']" shadow="never">
       <el-scrollbar :style="{height: scrollerHeight}">
-        <el-form>
-
-        </el-form>
+        <el-form />
         <div class="form-empty">从左侧拖拽或点击来添加字段</div>
       </el-scrollbar>
     </el-card>
@@ -12,31 +10,29 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, nextTick, onMounted } from 'vue'
-  import { addWindowResizeHandler } from "~/utils/util"
-  
+import { ref, nextTick, onMounted } from 'vue'
+import { addWindowResizeHandler } from '~/utils/util'
 
-  const props = defineProps({
-    layoutType: { 
-      type: String, 
-      required: true 
-    },
-  })
+const props = defineProps({
+  layoutType: {
+    type: String,
+    required: true
+  }
+})
 
-  const formMain:any = ref(null)
-  const scrollerHeight = ref('0px')
+const formMain:any = ref(null)
+const scrollerHeight = ref('0px')
 
-  onMounted(() => {
+onMounted(() => {
+  scrollerHeight.value = formMain.value.offsetHeight - 20 + 'px'
+})
+
+addWindowResizeHandler(() => {
+  nextTick(() => {
     scrollerHeight.value = formMain.value.offsetHeight - 20 + 'px'
   })
-  
-  addWindowResizeHandler(() => {
-    nextTick(() => {
-      scrollerHeight.value = formMain.value.offsetHeight - 20 + 'px'
-    })
-  })
+})
 
-  
 </script>
 
 <style lang="scss">

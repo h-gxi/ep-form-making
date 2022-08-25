@@ -6,13 +6,20 @@
           <el-tab-pane label="组件库" name="basic">
             <el-collapse v-model="activeNames">
               <el-collapse-item name="1" title="基础字段">
-                <draggable tag="ul" :list="basicFields" item-key="type" :group="{name: 'dragGroup', pull: 'clone', put: false}"
-                          :move="checkFieldMove"
-                          :clone="handleFieldWidgetClone" ghost-class="ghost" :sort="false">
+                <draggable
+                  tag="ul"
+                  :list="basicFields"
+                  item-key="type"
+                  :group="{name: 'dragGroup', pull: 'clone', put: false}"
+                  :move="checkFieldMove"
+                  :clone="handleFieldWidgetClone"
+                  ghost-class="ghost"
+                  :sort="false"
+                >
                   <template #item="{ element: el }">
                     <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
-                      <svg-icon :name="el.icon"></svg-icon>
-                      <span>{{el.name}}</span>
+                      <svg-icon :name="el.icon" />
+                      <span>{{ el.name }}</span>
                     </li>
                   </template>
                 </draggable>
@@ -21,17 +28,15 @@
                 <draggable tag="ul" :list="layoutComponents" item-key="type" :group="{name: 'dragGroup', pull: 'clone', put: false}">
                   <template #item="{ element: el }">
                     <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
-                      <svg-icon :name="el.icon"></svg-icon>
-                      <span>{{el.name}}</span>
+                      <svg-icon :name="el.icon" />
+                      <span>{{ el.name }}</span>
                     </li>
                   </template>
                 </draggable>
               </el-collapse-item>
             </el-collapse>
           </el-tab-pane>
-          <el-tab-pane label="自定义模板" name="custom">
-
-          </el-tab-pane>
+          <el-tab-pane label="自定义模板" name="custom" />
         </el-tabs>
       </el-scrollbar>
     </el-card>
@@ -39,40 +44,40 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, nextTick, onMounted } from 'vue'
-  import { addWindowResizeHandler } from '~/utils/util'
-  import draggable from 'vuedraggable'
-  import { basicFields, layoutComponents } from '~/config/widgetsConfig'
+import { ref, nextTick, onMounted } from 'vue'
+import { addWindowResizeHandler } from '~/utils/util'
+import draggable from 'vuedraggable'
+import { basicFields, layoutComponents } from '~/config/widgetsConfig'
 
-  const panelMain:any = ref(null)
-  const scrollerHeight = ref('0px')
+const panelMain:any = ref(null)
+const scrollerHeight = ref('0px')
 
-  const leftTabs = ref('basic')
-  const activeNames = ref(['1', '2', '3'])
+const leftTabs = ref('basic')
+const activeNames = ref(['1', '2', '3'])
 
-  onMounted(() => {
+onMounted(() => {
+  scrollerHeight.value = panelMain.value.offsetHeight - 20 + 'px'
+})
+
+addWindowResizeHandler(() => {
+  nextTick(() => {
     scrollerHeight.value = panelMain.value.offsetHeight - 20 + 'px'
   })
-  
-  addWindowResizeHandler(() => {
-    nextTick(() => {
-      scrollerHeight.value = panelMain.value.offsetHeight - 20 + 'px'
-    })
-  })
+})
 
-  const checkFieldMove = (evt: any) => {
-    console.log('checkFieldMove :>> ', evt);
-    return true
-  }
+const checkFieldMove = (evt: any) => {
+  console.log('checkFieldMove :>> ', evt)
+  return true
+}
 
-  const handleFieldWidgetClone = (origin: any) => {
-    console.log('handleFieldWidgetClone :>> ', origin);
-    return origin
-  }
+const handleFieldWidgetClone = (origin: any) => {
+  console.log('handleFieldWidgetClone :>> ', origin)
+  return origin
+}
 
-  const addContainer = (env: object) => {
-    console.log('env :>> ', env);
-  }
+const addContainer = (env: object) => {
+  console.log('env :>> ', env)
+}
 
 </script>
 
