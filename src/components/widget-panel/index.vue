@@ -10,7 +10,7 @@
                           :move="checkFieldMove"
                           :clone="handleFieldWidgetClone" ghost-class="ghost" :sort="false">
                   <template #item="{ element: el }">
-                    <li class="field-widget-item" :title="el.name" @dblclick="addContainerByDbClick(el)">
+                    <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
                       <svg-icon :name="el.icon"></svg-icon>
                       <span>{{el.name}}</span>
                     </li>
@@ -20,7 +20,7 @@
               <el-collapse-item name="2" title="布局字段">
                 <draggable tag="ul" :list="layoutComponents" item-key="type" :group="{name: 'dragGroup', pull: 'clone', put: false}">
                   <template #item="{ element: el }">
-                    <li class="field-widget-item" :title="el.name" @dblclick="addContainerByDbClick(el)">
+                    <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
                       <svg-icon :name="el.icon"></svg-icon>
                       <span>{{el.name}}</span>
                     </li>
@@ -65,9 +65,13 @@
     return true
   }
 
-  const handleFieldWidgetClone = (origin: any)=> {
+  const handleFieldWidgetClone = (origin: any) => {
     console.log('handleFieldWidgetClone :>> ', origin);
     return origin
+  }
+
+  const addContainer = (env: object) => {
+    console.log('env :>> ', env);
   }
 
 </script>
@@ -87,8 +91,13 @@
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-    background: #f1f2f3;
+    background: #F1F2F3;
     border: 1px solid #F4F6FC;
+
+    &:hover {
+      background: #F4F6FC;
+      outline: 1px solid var(--ep-color-primary);
+    }
   }
 
   .ep-collapse-item__content {
