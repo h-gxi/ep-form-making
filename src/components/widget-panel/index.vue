@@ -1,7 +1,7 @@
 <template>
-  <div ref="panelMain" class="widget-panel-container">
+  <div class="widget-panel-container">
     <el-card shadow="never">
-      <el-scrollbar :style="{height: scrollerHeight}">
+      <el-scrollbar :style="{height: panelHeight}">
         <el-tabs v-model="leftTabs" stretch>
           <el-tab-pane name="basic">
             <template #label>
@@ -53,26 +53,27 @@
 </template>
 
 <script setup lang="ts">
-import { ref, nextTick, onMounted } from 'vue'
-import { addWindowResizeHandler } from '~/utils/util'
+import { ref, computed } from 'vue'
 import draggable from 'vuedraggable'
 import { basicFields, layoutComponents } from '~/config/widgetsConfig'
 
-const panelMain:any = ref(null)
-const scrollerHeight = ref('0px')
+const props = defineProps({
+  layoutType: {
+    type: String,
+    required: true
+  },
+  scrollerHeight: {
+    type: Number,
+    default: 0
+  }
+})
+
+const panelHeight = computed(() => {
+  return props.scrollerHeight + 'px'
+})
 
 const leftTabs = ref('basic')
 const activeNames = ref(['1', '2', '3'])
-
-onMounted(() => {
-  scrollerHeight.value = panelMain.value.offsetHeight - 20 + 'px'
-})
-
-addWindowResizeHandler(() => {
-  nextTick(() => {
-    scrollerHeight.value = panelMain.value.offsetHeight - 20 + 'px'
-  })
-})
 
 const checkFieldMove = (evt: any) => {
   console.log('checkFieldMove :>> ', evt)

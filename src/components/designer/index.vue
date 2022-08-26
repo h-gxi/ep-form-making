@@ -1,7 +1,7 @@
 <template>
-  <el-container class="designer-container">
+  <el-container ref="designerMain" class="designer-container">
     <el-aside width="250px">
-      <widget-panel />
+      <widget-panel :layout-type="layoutType" :scroller-height="scrollerHeight-40" />
     </el-aside>
     <el-container>
       <el-header height="52px">
@@ -40,36 +40,35 @@
         </el-card>
       </el-header>
       <el-main>
-        <widget-form :layout-type="layoutType" />
+        <widget-form :layout-type="layoutType" :scroller-height="scrollerHeight-112" />
       </el-main>
     </el-container>
     <el-aside>
-      <el-card shadow="never">
-        <el-tabs v-model="rightTabs" stretch>
-          <el-tab-pane name="field">
-            <template #label>
-              <el-icon><i-ep-link /></el-icon>
-              <span>组件属性</span>
-            </template>
-            组件属性
-          </el-tab-pane>
-          <el-tab-pane name="form">
-            <template #label>
-              <el-icon><i-ep-setting /></el-icon>
-              <span>表单属性</span>
-            </template>
-            表单属性
-          </el-tab-pane>
-        </el-tabs>
-      </el-card>
+      <setting-panel :layout-type="layoutType" :scroller-height="scrollerHeight-40" />
     </el-aside>
   </el-container>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, nextTick, onMounted } from 'vue'
+import { addWindowResizeHandler } from '~/utils/util'
 
-const rightTabs = ref('field')
+const designerMain:any = ref(null)
+const scrollerHeight = ref(0)
+
+const setScrollerHeight = () => {
+  scrollerHeight.value = designerMain.value.$el.offsetHeight
+}
+
+onMounted(() => {
+  setScrollerHeight()
+})
+
+addWindowResizeHandler(() => {
+  nextTick(() => {
+    setScrollerHeight()
+  })
+})
 
 const layoutType = ref('PC')
 

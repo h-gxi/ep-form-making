@@ -34,6 +34,7 @@ declare module '@vue/runtime-core' {
     IEpView: typeof import('~icons/ep/view')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    SettingPanel: typeof import('./components/setting-panel/index.vue')['default']
     SvgIcon: typeof import('./components/svg-icon/index.vue')['default']
     WidgetForm: typeof import('./components/widget-form/index.vue')['default']
     WidgetPanel: typeof import('./components/widget-panel/index.vue')['default']
