@@ -10,25 +10,30 @@
             <div class="left-toolbar">
               <el-button-group>
                 <el-button :type="layoutType === 'PC' ? 'info': ''" @click="changeLayoutType('PC')">
-                  PC
+                  <el-icon><i-ep-monitor /></el-icon>
+                  <span>PC</span>
                 </el-button>
                 <el-button :type="layoutType === 'Pad' ? 'info': ''" @click="changeLayoutType('Pad')">
-                  Pad
+                  <el-icon><i-ep-cellphone /></el-icon>
+                  <span>Pad</span>
                 </el-button>
                 <el-button :type="layoutType === 'H5' ? 'info': ''" @click="changeLayoutType('H5')">
-                  H5
+                  <el-icon><i-ep-iphone /></el-icon>
+                  <span>H5</span>
                 </el-button>
               </el-button-group>
             </div>
             <div class="right-toolbar">
               <el-button type="primary" link size="default">
-                生成JSON
+                <span>生成JSON</span>
               </el-button>
               <el-button type="primary" link size="default">
-                <svg-icon name="el-view" />预览
+                <el-icon><i-ep-view /></el-icon>
+                <span>预览</span>
               </el-button>
               <el-button type="primary" link size="default">
-                <svg-icon name="el-delete" />清空
+                <el-icon><i-ep-delete /></el-icon>
+                <span>清空</span>
               </el-button>
             </div>
           </el-row>
@@ -41,8 +46,20 @@
     <el-aside>
       <el-card shadow="never">
         <el-tabs v-model="rightTabs" stretch>
-          <el-tab-pane label="组件属性" name="field">组件属性</el-tab-pane>
-          <el-tab-pane label="表单属性" name="form">表单属性</el-tab-pane>
+          <el-tab-pane name="field">
+            <template #label>
+              <el-icon><i-ep-link /></el-icon>
+              <span>组件属性</span>
+            </template>
+            组件属性
+          </el-tab-pane>
+          <el-tab-pane name="form">
+            <template #label>
+              <el-icon><i-ep-setting /></el-icon>
+              <span>表单属性</span>
+            </template>
+            表单属性
+          </el-tab-pane>
         </el-tabs>
       </el-card>
     </el-aside>

@@ -3,7 +3,11 @@
     <el-card shadow="never">
       <el-scrollbar :style="{height: scrollerHeight}">
         <el-tabs v-model="leftTabs" stretch>
-          <el-tab-pane label="组件库" name="basic">
+          <el-tab-pane name="basic">
+            <template #label>
+              <el-icon><i-ep-set-up /></el-icon>
+              <span>组件库</span>
+            </template>
             <el-collapse v-model="activeNames">
               <el-collapse-item name="1" title="基础字段">
                 <draggable
@@ -36,7 +40,12 @@
               </el-collapse-item>
             </el-collapse>
           </el-tab-pane>
-          <el-tab-pane label="自定义模板" name="custom" />
+          <el-tab-pane name="custom">
+            <template #label>
+              <el-icon><i-ep-guide /></el-icon>
+              <span>表单模板</span>
+            </template>
+          </el-tab-pane>
         </el-tabs>
       </el-scrollbar>
     </el-card>
