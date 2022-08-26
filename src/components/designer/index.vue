@@ -103,6 +103,10 @@ const changeLayoutType = (newType:string) => {
     padding: 8px 0;
   }
 
+  .ep-button [class*=ep-icon] + span {
+    margin-left: 0;
+  }
+
   .ep-main {
     padding: 10px;
   }
