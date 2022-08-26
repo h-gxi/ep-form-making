@@ -1,6 +1,6 @@
 <template>
   <div class="widget-form-container">
-    <el-card :class="[layoutType+'-layout']" shadow="never">
+    <el-card shadow="never" :style="cardStyle">
       <el-scrollbar :style="{height: panelHeight}">
         <el-form />
         <div class="form-empty">从左侧拖拽或点击来添加字段</div>
@@ -10,15 +10,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 
 const props = defineProps({
-  layoutType: {
-    type: String,
-    required: true
-  },
   scrollerHeight: {
     type: Number,
+    default: 0
+  },
+  maxWidth: {
+    type: [String, Number],
     default: 0
   }
 })
@@ -27,23 +27,18 @@ const panelHeight = computed(() => {
   return props.scrollerHeight + 'px'
 })
 
+const cardStyle = computed(() => {
+  if (props.maxWidth) {
+    return { maxWidth: props.maxWidth, borderRadius: '20px' }
+  }
+  return {}
+})
+
 </script>
 
 <style lang="scss">
 .widget-form-container {
   height: 100%;
-
-  .Pad-layout {
-    margin: auto;
-    max-width: 820px;
-    border-radius: 20px;
-  }
-
-  .H5-layout {
-    margin: auto;
-    max-width: 390px;
-    border-radius: 20px;
-  }
 
   .form-empty {
     position: absolute;

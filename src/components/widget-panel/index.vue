@@ -58,10 +58,6 @@ import draggable from 'vuedraggable'
 import { basicFields, layoutComponents } from '~/config/widgetsConfig'
 
 const props = defineProps({
-  layoutType: {
-    type: String,
-    required: true
-  },
   scrollerHeight: {
     type: Number,
     default: 0

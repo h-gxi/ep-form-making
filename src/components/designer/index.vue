@@ -1,7 +1,7 @@
 <template>
-  <el-container ref="designerMain" class="designer-container">
+  <el-container ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
     <el-aside width="250px">
-      <widget-panel :layout-type="layoutType" :scroller-height="scrollerHeight-40" />
+      <widget-panel :scroller-height="scrollerHeight-40" />
     </el-aside>
     <el-container>
       <el-header height="52px">
@@ -40,7 +40,7 @@
         </el-card>
       </el-header>
       <el-main>
-        <widget-form :layout-type="layoutType" :scroller-height="scrollerHeight-112" />
+        <widget-form :max-width="maxWidth" :scroller-height="scrollerHeight-112" />
       </el-main>
     </el-container>
     <el-aside>
@@ -50,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, nextTick, onMounted } from 'vue'
+import { ref, computed, nextTick, onMounted } from 'vue'
 import { addWindowResizeHandler } from '~/utils/util'
 
 const designerMain:any = ref(null)
@@ -76,6 +76,16 @@ const changeLayoutType = (newType:string) => {
   layoutType.value = newType
 }
 
+const maxWidth = computed(() => {
+  if (layoutType.value === 'Pad') {
+    return '820px'
+  }
+  if (layoutType.value === 'H5') {
+    return '390px'
+  }
+  return 0
+})
+
 </script>
 
 <style lang="scss">
@@ -84,6 +94,7 @@ const changeLayoutType = (newType:string) => {
   padding: 10px;
 
   .ep-card {
+    margin: auto;
     height: 100%;
 
     .ep-card__header, .ep-card__body {
