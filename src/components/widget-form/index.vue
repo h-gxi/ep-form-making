@@ -2,43 +2,138 @@
   <div class="widget-form-container">
     <el-card shadow="never" :style="cardStyle">
       <el-scrollbar :style="{height: panelHeight}">
-        <el-form />
-        <div class="form-empty">从左侧拖拽或点击来添加字段</div>
+        <el-form :style="{height: panelHeight}" :validate-on-rule-change="false" :label-position="labelPosition">
+          <draggable
+            class="form-widget-list"
+            tag="transition-group"
+            :component-data="{
+              tag: 'ul',
+              type: 'transition-group',
+              name: !dragging ? 'flip-list' : null
+            }"
+            :list="widgetList"
+            item-key="id"
+            group="people"
+            ghost-class="ghost"
+            :animation="300"
+            handle=".drag-handler"
+            :move="checkMove"
+            @start="dragging = true"
+            @end="dragging = false"
+            @add="onDragAdd"
+            @update="onDragUpdate"
+          >
+            <template #item="{ element: widget, index }">
+              <div class="transition-group-el">
+                <component
+                  :is="getWidgetName(widget)"
+                  :key="widget.id"
+                  :widget="widget"
+                  :index="index"
+                />
+              </div>
+            </template>
+          </draggable>
+        </el-form>
+        <div v-if="widgetList.length === 0" class="form-empty">从左侧拖拽或点击来添加字段</div>
       </el-scrollbar>
     </el-card>
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue'
+<script>
+import { reactive, toRefs, computed } from 'vue'
+import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
+import inputWidget from '../widget/input-widget.vue'
 
-const props = defineProps({
-  scrollerHeight: {
-    type: Number,
-    default: 0
+export default {
+  components: { draggable, inputWidget },
+  props: {
+    scrollerHeight: {
+      type: Number,
+      default: 0
+    },
+    maxWidth: {
+      type: [String, Number],
+      default: 0
+    },
+    formConfig: {
+      type: Object,
+      default: null
+    }
   },
-  maxWidth: {
-    type: [String, Number],
-    default: 0
+  setup(props) {
+    const panelHeight = computed(() => {
+      return props.scrollerHeight + 'px'
+    })
+
+    const cardStyle = computed(() => {
+      if (props.maxWidth) {
+        return { maxWidth: props.maxWidth, borderRadius: '20px' }
+      }
+      return {}
+    })
+
+    const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'left')
+
+    const state = reactive({
+      dragging: false,
+      widgetList: []
+    })
+
+    const getWidgetName = (widget) => widget.type + '-widget'
+
+    const checkMove = (evt) => {
+      console.log('checkMove :>> ', evt)
+      return true
+      // return checkWidgetMove(evt)
+    }
+
+    const onDragEnd = (evt) => {
+      console.log('onDragEnd :>> ', evt)
+    }
+
+    const onDragAdd = (evt) => {
+      console.log('onDragAdd :>> ', evt.newIndex)
+      console.log('onDragAdd :>> ', state.widgetList)
+
+      // emit('update:modelValue', widgetList)
+      // const newIndex = evt.newIndex
+      // if (widgetList[newIndex]) {
+      //   console.log('onDragAdd :>> ', widgetList)
+      //   // props.setSelected(props.widgetList[newIndex])
+      // }
+
+      // props.designer.emitHistoryChange()
+    }
+
+    const onDragUpdate = () => { /* 在VueDraggable内拖拽组件发生位置变化时会触发update，未发生组件位置变化不会触发！！ */
+      console.log('onDragUpdate')
+      // this.designer.emitHistoryChange()
+    }
+
+    return {
+      panelHeight,
+      cardStyle,
+      labelPosition,
+      getWidgetName,
+      checkMove,
+      onDragEnd,
+      onDragAdd,
+      onDragUpdate,
+      ...toRefs(state)
+    }
   }
-})
-
-const panelHeight = computed(() => {
-  return props.scrollerHeight + 'px'
-})
-
-const cardStyle = computed(() => {
-  if (props.maxWidth) {
-    return { maxWidth: props.maxWidth, borderRadius: '20px' }
-  }
-  return {}
-})
-
+}
 </script>
 
 <style lang="scss">
 .widget-form-container {
   height: 100%;
+
+  .form-widget-list {
+    height: 100%;
+  }
 
   .form-empty {
     position: absolute;
@@ -56,6 +151,14 @@ const cardStyle = computed(() => {
     :deep(.el-scrollbar__wrap), :deep(.el-scrollbar__view) {
       overflow-x: hidden;
     }
+  }
+
+  .flip-list-move {
+    transition: transform 0.5s;
+  }
+
+  .no-move {
+    transition: transform 0s;
   }
 }
 

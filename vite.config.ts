@@ -1,21 +1,25 @@
 import path from 'path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import vueJsx from '@vitejs/plugin-vue-jsx'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
-const pathSrc = path.resolve(__dirname, 'src')
-
 // https://vitejs.dev/config/
 export default defineConfig({
+  base: '',
   resolve: {
     alias: {
-      '~/': `${pathSrc}/`
+      '@': path.resolve(__dirname, 'src'),
+      '~/': `${path.resolve(__dirname, 'src')}/`
     },
     extensions: ['.js', '.vue', '.json', '.ts']
+  },
+  optimizeDeps: {
+    include: ['@/../lib/vuedraggable/dist/vuedraggable.umd.js']
   },
   css: {
     preprocessorOptions: {
@@ -24,8 +28,20 @@ export default defineConfig({
       }
     }
   },
+  build: {
+    commonjsOptions: {
+      exclude: [
+        'lib/vuedraggable/dist/vuedraggable.umd.js,' // 引号前的逗号不能删，不知何故？？
+        // 'vue/dist/*.js'
+      ],
+      include: []
+      // requireReturnsDefault: true
+    }
+  },
   plugins: [
     vue(),
+    // 添加jsx/tsx支持
+    vueJsx({}),
     Components({
       // allow auto load markdown components under `./src/components/`
       extensions: ['vue', 'md'],

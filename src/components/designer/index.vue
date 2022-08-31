@@ -49,11 +49,11 @@
   </el-container>
 </template>
 
-<script setup lang="ts">
-import { ref, computed, nextTick, onMounted } from 'vue'
+<script setup>
+import { ref, reactive, computed, nextTick, onMounted, toRefs } from 'vue'
 import { addWindowResizeHandler } from '~/utils/util'
 
-const designerMain:any = ref(null)
+const designerMain = ref(null)
 const scrollerHeight = ref(0)
 
 const setScrollerHeight = () => {
@@ -72,7 +72,8 @@ addWindowResizeHandler(() => {
 
 const layoutType = ref('PC')
 
-const changeLayoutType = (newType:string) => {
+/** 切换平台类型 */
+const changeLayoutType = (newType) => {
   layoutType.value = newType
 }
 

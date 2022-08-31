@@ -14,7 +14,7 @@
                   tag="ul"
                   :list="basicFields"
                   item-key="type"
-                  :group="{name: 'dragGroup', pull: 'clone', put: false}"
+                  :group="{name: 'people', pull: 'clone', put: false}"
                   :move="checkFieldMove"
                   :clone="handleFieldWidgetClone"
                   ghost-class="ghost"
@@ -52,15 +52,21 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref, computed } from 'vue'
-import draggable from 'vuedraggable'
+import _ from 'lodash'
+import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
+import { generateId } from '~/utils/util'
 import { basicFields, layoutComponents } from '~/config/widgetsConfig'
 
 const props = defineProps({
   scrollerHeight: {
     type: Number,
     default: 0
+  },
+  designer: {
+    type: Object,
+    default: null
   }
 })
 
@@ -71,18 +77,19 @@ const panelHeight = computed(() => {
 const leftTabs = ref('basic')
 const activeNames = ref(['1', '2', '3'])
 
-const checkFieldMove = (evt: any) => {
-  console.log('checkFieldMove :>> ', evt)
+const checkFieldMove = (evt) => {
   return true
 }
 
-const handleFieldWidgetClone = (origin: any) => {
-  console.log('handleFieldWidgetClone :>> ', origin)
-  return origin
+const handleFieldWidgetClone = (origin) => {
+  const newWidget = _.cloneDeep(origin)
+  newWidget.id = newWidget.type.replace(/-/g, '') + generateId()
+  console.log('id :>> ', newWidget.id)
+  return newWidget
 }
 
-const addContainer = (env: object) => {
-  console.log('env :>> ', env)
+const addContainer = (env) => {
+  console.log('addContainer :>> ', env)
 }
 
 </script>
