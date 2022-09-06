@@ -2,21 +2,18 @@
   <div class="widget-form-container">
     <el-card shadow="never" :style="cardStyle">
       <el-scrollbar :style="{height: panelHeight}">
-        <el-form :style="{height: panelHeight}" :validate-on-rule-change="false" :label-position="labelPosition">
+        <el-form
+          :style="{height: panelHeight}"
+          :validate-on-rule-change="false"
+          :label-position="labelPosition"
+        >
           <draggable
             class="form-widget-list"
             tag="transition-group"
-            :component-data="{
-              tag: 'ul',
-              type: 'transition-group',
-              name: !dragging ? 'flip-list' : null
-            }"
-            :list="list"
             item-key="id"
-            group="people"
-            ghost-class="ghost"
-            :animation="300"
-            handle=".drag-handler"
+            v-bind="dragOptions"
+            :component-data="componentData"
+            :list="list"
             :move="checkMove"
             @start="dragging = true"
             @end="dragging = false"
@@ -42,7 +39,7 @@
 </template>
 
 <script>
-import { ref, computed } from 'vue'
+import { reactive, toRefs, computed } from 'vue'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
 import inputWidget from '../widget/input-widget.vue'
 
@@ -57,10 +54,6 @@ export default {
       type: [String, Number],
       default: 0
     },
-    // modelValue: {
-    //   type: Object,
-    //   default: null
-    // },
     list: {
       type: Array,
       default: null
@@ -70,8 +63,7 @@ export default {
       default: null
     }
   },
-  // emits: ['update:modelValue'],
-  setup(props, { emit }) {
+  setup(props) {
     const panelHeight = computed(() => {
       return props.height + 'px'
     })
@@ -85,7 +77,20 @@ export default {
 
     const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'left')
 
-    const dragging = ref(false)
+    const drag = reactive({
+      dragging: false,
+      componentData: {
+        tag: 'ul',
+        type: 'transition-group',
+        name: computed(() => drag.dragging ? 'flip-list' : null)
+      },
+      dragOptions: {
+        animation: 300,
+        group: 'people',
+        ghostClass: 'ghost',
+        handle: '.drag-handler'
+      }
+    })
 
     const getWidgetName = (widget) => widget.type + '-widget'
 
@@ -123,7 +128,7 @@ export default {
       cardStyle,
       labelPosition,
       getWidgetName,
-      dragging,
+      ...toRefs(drag),
       checkMove,
       onDragEnd,
       onDragAdd,
