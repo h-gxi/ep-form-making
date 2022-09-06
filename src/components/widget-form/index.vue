@@ -39,12 +39,11 @@
 </template>
 
 <script>
-import { reactive, toRefs, computed } from 'vue'
+import { reactive, toRefs, computed, defineAsyncComponent } from 'vue'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
-import inputWidget from '../widget/input-widget.vue'
 
 export default {
-  components: { draggable, inputWidget },
+  components: { draggable },
   props: {
     height: {
       type: Number,
@@ -92,7 +91,9 @@ export default {
       }
     })
 
-    const getWidgetName = (widget) => widget.type + '-widget'
+    const getWidgetName = (widget) => {
+      return defineAsyncComponent(() => import(`../widget/${widget.type}-widget.vue`))
+    }
 
     const checkMove = (evt) => {
       console.log('checkMove :>> ', evt)

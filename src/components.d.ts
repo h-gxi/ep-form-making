@@ -6,6 +6,7 @@ import '@vue/runtime-core'
 declare module '@vue/runtime-core' {
   export interface GlobalComponents {
     Designer: typeof import('./components/designer/index.vue')['default']
+    draggable: typeof import('@/../lib/vuedraggable/dist/vuedraggable.umd.js')['draggable']
     ElAside: typeof import('element-plus/es')['ElAside']
     ElButton: typeof import('element-plus/es')['ElButton']
     ElButtonGroup: typeof import('element-plus/es')['ElButtonGroup']
@@ -32,8 +33,6 @@ declare module '@vue/runtime-core' {
     IEpSetUp: typeof import('~icons/ep/set-up')['default']
     IEpView: typeof import('~icons/ep/view')['default']
     InputWidget: typeof import('./components/widget/input-widget.vue')['default']
-    RouterLink: typeof import('vue-router')['RouterLink']
-    RouterView: typeof import('vue-router')['RouterView']
     SettingPanel: typeof import('./components/setting-panel/index.vue')['default']
     SvgIcon: typeof import('./components/svg-icon/index.vue')['default']
     WidgetForm: typeof import('./components/widget-form/index.vue')['default']

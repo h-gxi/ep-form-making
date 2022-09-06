@@ -6,7 +6,7 @@ import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import Components from 'unplugin-vue-components/vite'
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
+import { ElementPlusResolver, VantResolver } from 'unplugin-vue-components/resolvers'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -51,9 +51,14 @@ export default defineConfig({
         IconsResolver(),
         ElementPlusResolver({
           importStyle: 'sass'
-        })
+        }),
+        VantResolver()
       ],
-      dts: 'src/components.d.ts'
+      dts: 'src/components.d.ts',
+      types: [{
+        from: '@/../lib/vuedraggable/dist/vuedraggable.umd.js',
+        names: ['draggable']
+      }]
     }),
 
     createSvgIconsPlugin({
