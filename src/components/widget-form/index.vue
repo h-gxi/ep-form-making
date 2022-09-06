@@ -11,7 +11,7 @@
               type: 'transition-group',
               name: !dragging ? 'flip-list' : null
             }"
-            :list="widgetList"
+            :list="list"
             item-key="id"
             group="people"
             ghost-class="ghost"
@@ -35,21 +35,21 @@
             </template>
           </draggable>
         </el-form>
-        <div v-if="widgetList.length === 0" class="form-empty">从左侧拖拽或点击来添加字段</div>
+        <div v-if="list.length === 0" class="form-empty">从左侧拖拽或点击来添加字段</div>
       </el-scrollbar>
     </el-card>
   </div>
 </template>
 
 <script>
-import { reactive, toRefs, computed } from 'vue'
+import { ref, computed } from 'vue'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
 import inputWidget from '../widget/input-widget.vue'
 
 export default {
   components: { draggable, inputWidget },
   props: {
-    scrollerHeight: {
+    height: {
       type: Number,
       default: 0
     },
@@ -57,14 +57,23 @@ export default {
       type: [String, Number],
       default: 0
     },
+    // modelValue: {
+    //   type: Object,
+    //   default: null
+    // },
+    list: {
+      type: Array,
+      default: null
+    },
     formConfig: {
       type: Object,
       default: null
     }
   },
-  setup(props) {
+  // emits: ['update:modelValue'],
+  setup(props, { emit }) {
     const panelHeight = computed(() => {
-      return props.scrollerHeight + 'px'
+      return props.height + 'px'
     })
 
     const cardStyle = computed(() => {
@@ -76,10 +85,7 @@ export default {
 
     const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'left')
 
-    const state = reactive({
-      dragging: false,
-      widgetList: []
-    })
+    const dragging = ref(false)
 
     const getWidgetName = (widget) => widget.type + '-widget'
 
@@ -95,7 +101,7 @@ export default {
 
     const onDragAdd = (evt) => {
       console.log('onDragAdd :>> ', evt.newIndex)
-      console.log('onDragAdd :>> ', state.widgetList)
+      console.log('onDragAdd :>> ', props.list)
 
       // emit('update:modelValue', widgetList)
       // const newIndex = evt.newIndex
@@ -117,11 +123,11 @@ export default {
       cardStyle,
       labelPosition,
       getWidgetName,
+      dragging,
       checkMove,
       onDragEnd,
       onDragAdd,
-      onDragUpdate,
-      ...toRefs(state)
+      onDragUpdate
     }
   }
 }

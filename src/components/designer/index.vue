@@ -1,7 +1,7 @@
 <template>
   <el-container ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
     <el-aside width="250px">
-      <widget-panel :scroller-height="scrollerHeight-40" />
+      <widget-panel :height="panelHeight" />
     </el-aside>
     <el-container>
       <el-header height="52px">
@@ -40,39 +40,46 @@
         </el-card>
       </el-header>
       <el-main>
-        <widget-form :max-width="maxWidth" :scroller-height="scrollerHeight-112" />
+        <widget-form :list="state.widgetList" :max-width="maxWidth" :height="formHeight" />
       </el-main>
     </el-container>
     <el-aside>
-      <setting-panel :layout-type="layoutType" :scroller-height="scrollerHeight-40" />
+      <setting-panel :layout-type="layoutType" :height="panelHeight" />
     </el-aside>
   </el-container>
 </template>
 
 <script setup>
-import { ref, reactive, computed, nextTick, onMounted, toRefs } from 'vue'
+import { ref, reactive, computed, nextTick, onMounted } from 'vue'
 import { addWindowResizeHandler } from '~/utils/util'
 
 const designerMain = ref(null)
-const scrollerHeight = ref(0)
+const designerHeight = ref(0)
 
-const setScrollerHeight = () => {
-  scrollerHeight.value = designerMain.value.$el.offsetHeight
+const state = reactive({
+  widgetList: []
+})
+
+const setDesignerHeight = () => {
+  designerHeight.value = designerMain.value.$el.offsetHeight
 }
 
+const panelHeight = computed(() => designerHeight.value - 40)
+const formHeight = computed(() => designerHeight.value - 112)
+
 onMounted(() => {
-  setScrollerHeight()
+  setDesignerHeight()
 })
 
 addWindowResizeHandler(() => {
   nextTick(() => {
-    setScrollerHeight()
+    setDesignerHeight()
   })
 })
 
+/** 平台类型 */
 const layoutType = ref('PC')
 
-/** 切换平台类型 */
 const changeLayoutType = (newType) => {
   layoutType.value = newType
 }

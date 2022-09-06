@@ -31,14 +31,14 @@ const props = defineProps({
     type: String,
     required: true
   },
-  scrollerHeight: {
+  height: {
     type: Number,
     default: 0
   }
 })
 
 const panelHeight = computed(() => {
-  return props.scrollerHeight + 'px'
+  return props.height + 'px'
 })
 
 const rightTabs = ref('field')

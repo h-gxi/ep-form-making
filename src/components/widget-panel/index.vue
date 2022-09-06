@@ -60,7 +60,7 @@ import { generateId } from '~/utils/util'
 import { basicFields, layoutComponents } from '~/config/widgetsConfig'
 
 const props = defineProps({
-  scrollerHeight: {
+  height: {
     type: Number,
     default: 0
   },
@@ -71,7 +71,7 @@ const props = defineProps({
 })
 
 const panelHeight = computed(() => {
-  return props.scrollerHeight + 'px'
+  return props.height + 'px'
 })
 
 const leftTabs = ref('basic')
