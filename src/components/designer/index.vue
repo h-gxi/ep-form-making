@@ -40,7 +40,12 @@
         </el-card>
       </el-header>
       <el-main>
-        <widget-form :list="state.widgetList" :max-width="maxWidth" :height="formHeight" />
+        <widget-form
+          :list="state.widgetList"
+          :set-selected="setSelected"
+          :max-width="maxWidth"
+          :height="formHeight"
+        />
       </el-main>
     </el-container>
     <el-aside>
@@ -57,7 +62,10 @@ const designerMain = ref(null)
 const designerHeight = ref(0)
 
 const state = reactive({
-  widgetList: []
+  widgetList: [],
+  /** 选中组件 */
+  selectedId: null,
+  selectedWidget: null
 })
 
 const setDesignerHeight = () => {
@@ -93,6 +101,14 @@ const maxWidth = computed(() => {
   }
   return 0
 })
+
+const setSelected = (selected) => {
+  if (selected) {
+    state.selectedWidget = selected
+    state.selectedId = selected.id || null
+    console.log('state :>> ', state)
+  }
+}
 
 </script>
 

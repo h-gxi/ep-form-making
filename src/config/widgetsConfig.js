@@ -451,8 +451,9 @@ export const layoutComponents = [
     name: '分割线',
     icon: 'divider',
     options: {
-      hidden: false,
-      contentPosition: 'left'
+      direction: 'horizontal',
+      contentPosition: 'center',
+      hidden: false
     }
   }
 ]

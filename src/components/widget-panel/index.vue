@@ -84,6 +84,12 @@ const checkFieldMove = (evt) => {
 const handleFieldWidgetClone = (origin) => {
   const newWidget = _.cloneDeep(origin)
   newWidget.id = newWidget.type.replace(/-/g, '') + generateId()
+  if (origin.type === 'grid') {
+    console.log('grid :>> ')
+  } else {
+    newWidget.options.name = newWidget.id
+    newWidget.options.label = newWidget.options.label || newWidget.type.toLowerCase()
+  }
   console.log('id :>> ', newWidget.id)
   return newWidget
 }

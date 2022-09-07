@@ -60,6 +60,10 @@ export default {
     formConfig: {
       type: Object,
       default: null
+    },
+    setSelected: {
+      type: Function,
+      default: null
     }
   },
   setup(props) {
@@ -101,22 +105,10 @@ export default {
       // return checkWidgetMove(evt)
     }
 
-    const onDragEnd = (evt) => {
-      console.log('onDragEnd :>> ', evt)
-    }
-
+    /** 拖拽组件进入表单时触发 */
     const onDragAdd = (evt) => {
       console.log('onDragAdd :>> ', evt.newIndex)
-      console.log('onDragAdd :>> ', props.list)
-
-      // emit('update:modelValue', widgetList)
-      // const newIndex = evt.newIndex
-      // if (widgetList[newIndex]) {
-      //   console.log('onDragAdd :>> ', widgetList)
-      //   // props.setSelected(props.widgetList[newIndex])
-      // }
-
-      // props.designer.emitHistoryChange()
+      props.setSelected(props.list[evt.newIndex])
     }
 
     const onDragUpdate = () => { /* 在VueDraggable内拖拽组件发生位置变化时会触发update，未发生组件位置变化不会触发！！ */
@@ -131,7 +123,6 @@ export default {
       getWidgetName,
       ...toRefs(drag),
       checkMove,
-      onDragEnd,
       onDragAdd,
       onDragUpdate
     }
