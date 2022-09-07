@@ -15,9 +15,7 @@
                   :list="basicFields"
                   item-key="type"
                   :group="{name: 'people', pull: 'clone', put: false}"
-                  :move="checkFieldMove"
                   :clone="handleFieldWidgetClone"
-                  ghost-class="ghost"
                   :sort="false"
                 >
                   <template #item="{ element: el }">
@@ -77,10 +75,7 @@ const panelHeight = computed(() => {
 const leftTabs = ref('basic')
 const activeNames = ref(['1', '2', '3'])
 
-const checkFieldMove = (evt) => {
-  return true
-}
-
+/** 开始移动组件时触发，创建唯一ID */
 const handleFieldWidgetClone = (origin) => {
   const newWidget = _.cloneDeep(origin)
   newWidget.id = newWidget.type.replace(/-/g, '') + generateId()
@@ -127,6 +122,7 @@ const addContainer = (env) => {
   .ep-collapse-item__content {
     padding-bottom: 6px;
   }
+
 }
 
 </style>

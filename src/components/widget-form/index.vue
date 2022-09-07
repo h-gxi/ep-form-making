@@ -163,6 +163,18 @@ export default {
   .no-move {
     transition: transform 0s;
   }
+
+  .ghost{
+    content: '';
+    font-size: 0;
+    height: 3px;
+    box-sizing: border-box;
+    background: var(--ep-color-primary);
+    border: 2px solid var(--ep-color-primary);
+    outline-width: 0;
+    padding: 0;
+    overflow: hidden;
+  }
 }
 
 </style>

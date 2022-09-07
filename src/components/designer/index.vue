@@ -56,7 +56,7 @@
 
 <script setup>
 import { ref, reactive, computed, nextTick, onMounted } from 'vue'
-import { addWindowResizeHandler } from '~/utils/util'
+import { addWindowResizeHandler, getPanelHeight } from '~/utils/util'
 
 const designerMain = ref(null)
 const designerHeight = ref(0)
@@ -68,20 +68,16 @@ const state = reactive({
   selectedWidget: null
 })
 
-const setDesignerHeight = () => {
-  designerHeight.value = designerMain.value.$el.offsetHeight
-}
-
 const panelHeight = computed(() => designerHeight.value - 40)
 const formHeight = computed(() => designerHeight.value - 112)
 
 onMounted(() => {
-  setDesignerHeight()
+  designerHeight.value = getPanelHeight(designerMain.value.$el)
 })
 
 addWindowResizeHandler(() => {
   nextTick(() => {
-    setDesignerHeight()
+    designerHeight.value = getPanelHeight(designerMain.value.$el)
   })
 })
 
