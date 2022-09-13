@@ -5,6 +5,7 @@
       :rules="rules"
       :prop="prop"
       :class="{selected}"
+      @click.stop="setSelected && setSelected(index)"
     >
       <slot />
     </el-form-item>
@@ -12,6 +13,7 @@
 </template>
 
 <script>
+import { inject } from 'vue'
 export default {
   props: {
     /** 表单验证规则 */
@@ -33,10 +35,18 @@ export default {
     selected: {
       type: Boolean,
       default: false
+    },
+    index: {
+      type: Number,
+      default: 0
     }
   },
   setup() {
-    return {}
+    const setSelected = inject('setSelected', null)
+
+    return {
+      setSelected
+    }
   }
 }
 </script>

@@ -41,7 +41,7 @@
 </template>
 
 <script>
-import { reactive, toRefs, computed, defineAsyncComponent } from 'vue'
+import { provide, reactive, toRefs, computed, defineAsyncComponent } from 'vue'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
 
 export default {
@@ -125,6 +125,12 @@ export default {
       console.log('onDragUpdate')
       // this.designer.emitHistoryChange()
     }
+    const setSelected = (n) => {
+      emit('update:modelValue', props.list[n])
+      props.changeFunc && props.changeFunc('selected', props.list[n])
+    }
+
+    provide('setSelected', setSelected)
 
     return {
       panelHeight,

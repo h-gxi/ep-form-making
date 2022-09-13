@@ -83,7 +83,7 @@ const handleFieldWidgetClone = (origin) => {
     console.log('grid :>> ')
   } else {
     newWidget.options.name = newWidget.id
-    newWidget.options.label = newWidget.options.label || newWidget.type.toLowerCase()
+    newWidget.options.label = newWidget.options.label || newWidget.name || newWidget.type.toLowerCase()
   }
   console.log('id :>> ', newWidget.id)
   return newWidget

@@ -1,5 +1,5 @@
 <template>
-  <widget-form-item :label="item.options.label" :selected="selected">
+  <widget-form-item :label="item.options.label" :selected="selected" :index="index">
     <el-input
       ref="fieldEditor"
       type="text"

@@ -98,6 +98,7 @@ const maxWidth = computed(() => {
 })
 
 const onChangeWidgetList = (e, d) => {
+  console.log(e, d)
   console.log('state :>> ', state)
 }
 
