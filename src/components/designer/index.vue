@@ -41,10 +41,11 @@
       </el-header>
       <el-main>
         <widget-form
+          v-model="state.selected"
           :list="state.widgetList"
-          :set-selected="setSelected"
           :max-width="maxWidth"
           :height="formHeight"
+          :change-func="onChangeWidgetList"
         />
       </el-main>
     </el-container>
@@ -63,9 +64,7 @@ const designerHeight = ref(0)
 
 const state = reactive({
   widgetList: [],
-  /** 选中组件 */
-  selectedId: null,
-  selectedWidget: null
+  selected: {}
 })
 
 const panelHeight = computed(() => designerHeight.value - 40)
@@ -98,12 +97,8 @@ const maxWidth = computed(() => {
   return 0
 })
 
-const setSelected = (selected) => {
-  if (selected) {
-    state.selectedWidget = selected
-    state.selectedId = selected.id || null
-    console.log('state :>> ', state)
-  }
+const onChangeWidgetList = (e, d) => {
+  console.log('state :>> ', state)
 }
 
 </script>

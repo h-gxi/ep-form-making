@@ -16,8 +16,10 @@ declare module '@vue/runtime-core' {
     ElConfigProvider: typeof import('element-plus/es')['ElConfigProvider']
     ElContainer: typeof import('element-plus/es')['ElContainer']
     ElForm: typeof import('element-plus/es')['ElForm']
+    ElFormItem: typeof import('element-plus/es')['ElFormItem']
     ElHeader: typeof import('element-plus/es')['ElHeader']
     ElIcon: typeof import('element-plus/es')['ElIcon']
+    ElInput: typeof import('element-plus/es')['ElInput']
     ElMain: typeof import('element-plus/es')['ElMain']
     ElRow: typeof import('element-plus/es')['ElRow']
     ElScrollbar: typeof import('element-plus/es')['ElScrollbar']
@@ -33,9 +35,11 @@ declare module '@vue/runtime-core' {
     IEpSetUp: typeof import('~icons/ep/set-up')['default']
     IEpView: typeof import('~icons/ep/view')['default']
     InputWidget: typeof import('./components/widget/input-widget.vue')['default']
+    MInput: typeof import('./components/widget-form/field/m-input.vue')['default']
     SettingPanel: typeof import('./components/setting-panel/index.vue')['default']
     SvgIcon: typeof import('./components/svg-icon/index.vue')['default']
     WidgetForm: typeof import('./components/widget-form/index.vue')['default']
+    WidgetFormItem: typeof import('./components/widget-form-item/index.vue')['default']
     WidgetPanel: typeof import('./components/widget-panel/index.vue')['default']
   }
 }

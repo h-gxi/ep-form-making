@@ -19,8 +19,6 @@ export const basicFields = [
       placeholder: '',
       customClass: '',
       disabled: false,
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true,
       showPassword: false,
@@ -48,8 +46,6 @@ export const basicFields = [
       validator: '',
       placeholder: '',
       customClass: '',
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true,
       clearable: false
@@ -78,8 +74,6 @@ export const basicFields = [
       controls: true,
       controlsPosition: '',
       customClass: '',
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true,
       precision: 0
@@ -117,8 +111,6 @@ export const basicFields = [
       },
       remoteFunc: '',
       customClass: '',
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true,
       disabled: false
@@ -154,8 +146,6 @@ export const basicFields = [
       },
       remoteFunc: '',
       customClass: '',
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true,
       disabled: false
@@ -195,8 +185,6 @@ export const basicFields = [
       },
       remoteFunc: '',
       customClass: '',
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true
     },
@@ -228,8 +216,6 @@ export const basicFields = [
       validator: '',
       width: '',
       customClass: '',
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true
     },
@@ -261,8 +247,6 @@ export const basicFields = [
       validator: '',
       width: '',
       customClass: '',
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true
     },
@@ -298,8 +282,6 @@ export const basicFields = [
       },
       remoteFunc: '',
       customClass: '',
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true,
       required: false,
@@ -322,8 +304,6 @@ export const basicFields = [
     options: {
       defaultValue: 'This is a text',
       customClass: '',
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true,
       required: false
@@ -350,8 +330,6 @@ export const basicFields = [
       limit: 9,
       multiple: false,
       isQiniu: false,
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true,
       headers: [],
@@ -393,8 +371,6 @@ export const basicFields = [
       isEdit: true,
       action: 'https://tools-server.making.link/api/transfer',
       customClass: '',
-      labelWidth: 100,
-      isLabelWidth: false,
       hidden: false,
       dataBind: true,
       headers: [],

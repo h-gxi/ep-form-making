@@ -1,0 +1,52 @@
+<template>
+  <div class="widget-form-item-container">
+    <el-form-item
+      :label="label"
+      :rules="rules"
+      :prop="prop"
+      :class="{selected}"
+    >
+      <slot />
+    </el-form-item>
+  </div>
+</template>
+
+<script>
+export default {
+  props: {
+    /** 表单验证规则 */
+    rules: {
+      type: Array,
+      default: null
+    },
+    /** 规则键名 */
+    prop: {
+      type: [String, Array],
+      default: ''
+    },
+    /** 标签文本 */
+    label: {
+      type: String,
+      default: ''
+    },
+    /** 选中组件，显示边框 */
+    selected: {
+      type: Boolean,
+      default: false
+    }
+  },
+  setup() {
+    return {}
+  }
+}
+</script>
+
+<style lang="scss">
+.widget-form-item-container {
+  position: relative;
+
+  .ep-form-item.selected, .static-content-item.selected {
+    outline: 2px solid var(--ep-color-primary);
+  }
+}
+</style>

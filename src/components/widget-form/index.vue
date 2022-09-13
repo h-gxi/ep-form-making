@@ -6,6 +6,7 @@
           :style="{height: panelHeight}"
           :validate-on-rule-change="false"
           :label-position="labelPosition"
+          :label-width="labelWidth"
         >
           <draggable
             class="form-widget-list"
@@ -25,8 +26,9 @@
                 <component
                   :is="getWidgetName(widget)"
                   :key="widget.id"
-                  :widget="widget"
+                  :item="widget"
                   :index="index"
+                  :selected="modelValue.id===widget.id"
                 />
               </div>
             </template>
@@ -61,12 +63,17 @@ export default {
       type: Object,
       default: null
     },
-    setSelected: {
+    changeFunc: {
       type: Function,
+      default: null
+    },
+    modelValue: {
+      type: Object,
       default: null
     }
   },
-  setup(props) {
+  emits: ['update:modelValue'],
+  setup(props, { emit }) {
     const panelHeight = computed(() => {
       return props.height + 'px'
     })
@@ -78,12 +85,13 @@ export default {
       return {}
     })
 
-    const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'left')
+    const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'right')
+    const labelWidth = computed(() => props.formConfig && props.formConfig.labelWidth || '80px')
 
     const drag = reactive({
       dragging: false,
       componentData: {
-        tag: 'ul',
+        tag: 'div',
         type: 'transition-group',
         name: computed(() => drag.dragging ? 'flip-list' : null)
       },
@@ -96,7 +104,8 @@ export default {
     })
 
     const getWidgetName = (widget) => {
-      return defineAsyncComponent(() => import(`../widget/${widget.type}-widget.vue`))
+      // return defineAsyncComponent(() => import(`../widget/${widget.type}-widget.vue`))
+      return defineAsyncComponent(() => import(`./field/m-${widget.type}.vue`))
     }
 
     const checkMove = (evt) => {
@@ -108,7 +117,8 @@ export default {
     /** 拖拽组件进入表单时触发 */
     const onDragAdd = (evt) => {
       console.log('onDragAdd :>> ', evt.newIndex)
-      props.setSelected(props.list[evt.newIndex])
+      emit('update:modelValue', props.list[evt.newIndex])
+      props.changeFunc && props.changeFunc('push', props.list[evt.newIndex])
     }
 
     const onDragUpdate = () => { /* 在VueDraggable内拖拽组件发生位置变化时会触发update，未发生组件位置变化不会触发！！ */
@@ -120,6 +130,7 @@ export default {
       panelHeight,
       cardStyle,
       labelPosition,
+      labelWidth,
       getWidgetName,
       ...toRefs(drag),
       checkMove,
@@ -136,6 +147,7 @@ export default {
 
   .form-widget-list {
     height: 100%;
+    padding: 3px;
   }
 
   .form-empty {
