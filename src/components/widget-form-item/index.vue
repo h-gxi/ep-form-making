@@ -9,6 +9,9 @@
     >
       <slot />
     </el-form-item>
+    <div v-if="selected" class="drag-handler">
+      <el-icon><i-ep-rank /></el-icon>
+    </div>
   </div>
 </template>
 
@@ -54,6 +57,18 @@ export default {
 <style lang="scss">
 .widget-form-item-container {
   position: relative;
+
+  .drag-handler {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background: var(--ep-color-primary);
+    color: white;
+    height: 22px;
+    line-height: 22px;
+    z-index: 9;
+    cursor: move;
+  }
 
   .ep-form-item.selected, .static-content-item.selected {
     outline: 2px solid var(--ep-color-primary);

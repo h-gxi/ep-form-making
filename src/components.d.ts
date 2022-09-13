@@ -31,6 +31,7 @@ declare module '@vue/runtime-core' {
     IEpIphone: typeof import('~icons/ep/iphone')['default']
     IEpLink: typeof import('~icons/ep/link')['default']
     IEpMonitor: typeof import('~icons/ep/monitor')['default']
+    IEpRank: typeof import('~icons/ep/rank')['default']
     IEpSetting: typeof import('~icons/ep/setting')['default']
     IEpSetUp: typeof import('~icons/ep/set-up')['default']
     IEpView: typeof import('~icons/ep/view')['default']

@@ -29,7 +29,7 @@ export default {
       default: false
     }
   },
-  setup(props) {
+  setup() {
     const change = (val) => {
       console.log('val :>> ', val)
     }
