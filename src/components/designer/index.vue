@@ -97,8 +97,11 @@ const maxWidth = computed(() => {
   return 0
 })
 
-const onChangeWidgetList = (e, d) => {
-  console.log(e, d)
+const onChangeWidgetList = (type, index) => {
+  if (type === 'remove') {
+    state.widgetList.splice(index, 1)
+  }
+  console.log(type, index)
   console.log('state :>> ', state)
 }
 

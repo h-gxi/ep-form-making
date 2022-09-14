@@ -107,29 +107,35 @@ export default {
       return defineAsyncComponent(() => import(`./field/m-${widget.type}.vue`))
     }
 
+    /** 拖拽组件进入表单时触发 */
+    const onDragAdd = (evt) => {
+      emit('update:modelValue', props.list[evt.newIndex])
+      props.changeFunc && props.changeFunc('push', evt.newIndex)
+    }
+    /** 拖拽移动组件时触发 */
     const checkMove = (evt) => {
       console.log('checkMove :>> ', evt)
       return true
       // return checkWidgetMove(evt)
     }
-
-    /** 拖拽组件进入表单时触发 */
-    const onDragAdd = (evt) => {
-      console.log('onDragAdd :>> ', evt.newIndex)
-      emit('update:modelValue', props.list[evt.newIndex])
-      props.changeFunc && props.changeFunc('push', props.list[evt.newIndex])
-    }
-
-    const onDragUpdate = () => { /* 在VueDraggable内拖拽组件发生位置变化时会触发update，未发生组件位置变化不会触发！！ */
+    /** 拖拽移动组件有变化时触发 */
+    const onDragUpdate = () => {
       console.log('onDragUpdate')
-      // this.designer.emitHistoryChange()
     }
+
+    /** 选中组件时触发 */
     const setSelected = (n) => {
       emit('update:modelValue', props.list[n])
-      props.changeFunc && props.changeFunc('selected', props.list[n])
+      props.changeFunc && props.changeFunc('selected', n)
+    }
+    /** 移除组件时触发 */
+    const remove = (n) => {
+      props.changeFunc && props.changeFunc('remove', n)
+      emit('update:modelValue', props.list[props.list.length - 1])
     }
 
     provide('setSelected', setSelected)
+    provide('remove', remove)
 
     return {
       panelHeight,

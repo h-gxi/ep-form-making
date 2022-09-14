@@ -13,7 +13,7 @@
       <el-icon><i-ep-rank /></el-icon>
     </div>
     <div v-if="selected" class="drag-action">
-      <el-icon><i-ep-delete /></el-icon>
+      <el-icon><i-ep-delete @click.stop="remove && remove(index)" /></el-icon>
     </div>
   </div>
 </template>
@@ -50,8 +50,11 @@ export default {
   setup() {
     const setSelected = inject('setSelected', null)
 
+    const remove = inject('remove', null)
+
     return {
-      setSelected
+      setSelected,
+      remove
     }
   }
 }
@@ -83,7 +86,7 @@ export default {
     cursor: pointer;
   }
 
-  .ep-form-item.selected, .static-content-item.selected {
+  .ep-form-item.selected {
     outline: 2px solid var(--ep-color-primary);
   }
 }
