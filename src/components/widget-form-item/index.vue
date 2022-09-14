@@ -12,6 +12,9 @@
     <div v-if="selected" class="drag-handler">
       <el-icon><i-ep-rank /></el-icon>
     </div>
+    <div v-if="selected" class="drag-action">
+      <el-icon><i-ep-delete /></el-icon>
+    </div>
   </div>
 </template>
 
@@ -68,6 +71,16 @@ export default {
     line-height: 22px;
     z-index: 9;
     cursor: move;
+  }
+
+  .drag-action {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: var(--ep-color-primary);
+    color: white;
+    z-index: 9;
+    cursor: pointer;
   }
 
   .ep-form-item.selected, .static-content-item.selected {
