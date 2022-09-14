@@ -24,8 +24,7 @@
             <template #item="{ element: widget, index }">
               <div class="transition-group-el">
                 <component
-                  :is="getWidgetName(widget)"
-                  :key="widget.id"
+                  :is="`m-${widget.type}`"
                   :item="widget"
                   :index="index"
                   :selected="modelValue.id===widget.id"
@@ -41,11 +40,12 @@
 </template>
 
 <script>
-import { provide, reactive, toRefs, computed, defineAsyncComponent } from 'vue'
+import { provide, reactive, toRefs, computed, watch } from 'vue'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
+import fields from './field/index'
 
 export default {
-  components: { draggable },
+  components: { draggable, ...fields },
   props: {
     height: {
       type: Number,
@@ -103,9 +103,11 @@ export default {
       }
     })
 
-    const getWidgetName = (widget) => {
-      return defineAsyncComponent(() => import(`./field/m-${widget.type}.vue`))
+    const handleChange = val => {
+      console.log('val :>> ', val)
     }
+
+    watch(props.list, handleChange)
 
     /** 拖拽组件进入表单时触发 */
     const onDragAdd = (evt) => {
@@ -142,7 +144,6 @@ export default {
       cardStyle,
       labelPosition,
       labelWidth,
-      getWidgetName,
       ...toRefs(drag),
       checkMove,
       onDragAdd,

@@ -15,6 +15,7 @@
 
 <script>
 export default {
+  name: 'MInput',
   props: {
     item: {
       type: Object,

@@ -35,7 +35,6 @@ declare module '@vue/runtime-core' {
     IEpSetting: typeof import('~icons/ep/setting')['default']
     IEpSetUp: typeof import('~icons/ep/set-up')['default']
     IEpView: typeof import('~icons/ep/view')['default']
-    InputWidget: typeof import('./components/widget/input-widget.vue')['default']
     MInput: typeof import('./components/widget-form/field/m-input.vue')['default']
     SettingPanel: typeof import('./components/setting-panel/index.vue')['default']
     SvgIcon: typeof import('./components/svg-icon/index.vue')['default']
