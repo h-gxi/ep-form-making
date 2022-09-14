@@ -92,19 +92,18 @@ export default {
       dragging: false,
       componentData: {
         tag: 'div',
-        type: 'transition-group',
-        name: computed(() => drag.dragging ? 'flip-list' : null)
+        type: 'transition-group'
       },
       dragOptions: {
         animation: 300,
         group: 'people',
         ghostClass: 'ghost',
+        disabled: false,
         handle: '.drag-handler'
       }
     })
 
     const getWidgetName = (widget) => {
-      // return defineAsyncComponent(() => import(`../widget/${widget.type}-widget.vue`))
       return defineAsyncComponent(() => import(`./field/m-${widget.type}.vue`))
     }
 
@@ -172,14 +171,6 @@ export default {
     :deep(.el-scrollbar__wrap), :deep(.el-scrollbar__view) {
       overflow-x: hidden;
     }
-  }
-
-  .flip-list-move {
-    transition: transform 0.5s;
-  }
-
-  .no-move {
-    transition: transform 0s;
   }
 
   .ghost{
