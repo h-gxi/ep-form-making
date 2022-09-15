@@ -2,6 +2,7 @@
   <widget-form-item :designer="designer" :label="item.options.label" :selected="selected" :index="index">
     <el-input
       ref="fieldEditor"
+      v-model="fieldModel"
       type="textarea"
       :disabled="item.options && item.options.disabled"
       :readonly="designer || item.options && item.options.readonly"
@@ -11,12 +12,13 @@
       :rows="item.options && item.options.rows"
       :show-word-limit="item.options && item.options.showWordLimit"
       :autosize="item.options && item.options.autosize"
-      @change="change"
     />
   </widget-form-item>
 </template>
 
 <script>
+import { ref, watch } from 'vue'
+
 export default {
   name: 'MTextarea',
   props: {
@@ -35,17 +37,27 @@ export default {
     designer: {
       type: Boolean,
       default: false
+    },
+    modelValue: {
+      type: String,
+      default: ''
     }
   },
-  setup() {
-    const change = (val) => {
-      console.log('val :>> ', val)
+  emits: ['update:modelValue'],
+  setup(props, { emit }) {
+    const fieldModel = ref('')
+    fieldModel.value = props.item.options && props.item.options.defaultValue
+
+    /** 初始化绑定值 */
+    fieldModel.value = props.modelValue || fieldModel.value
+
+    const handleChange = val => {
+      emit('update:modelValue', val)
     }
-    return { change }
+
+    watch(fieldModel, handleChange)
+
+    return { fieldModel }
   }
 }
 </script>
-
-<style lang="scss">
-
-</style>

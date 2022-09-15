@@ -27,7 +27,7 @@
               <el-button type="primary" link size="default">
                 <span>生成JSON</span>
               </el-button>
-              <el-button type="primary" link size="default">
+              <el-button type="primary" link size="default" @click="preview">
                 <el-icon><i-ep-view /></el-icon>
                 <span>预览</span>
               </el-button>
@@ -41,6 +41,7 @@
       </el-header>
       <el-main>
         <widget-form
+          ref="designerRef"
           :selected="state.selected"
           :list="state.widgetList"
           :max-width="maxWidth"
@@ -58,6 +59,8 @@
 <script setup>
 import { ref, reactive, computed, nextTick, onMounted } from 'vue'
 import { addWindowResizeHandler, getPanelHeight } from '~/utils/util'
+
+const designerRef = ref(null)
 
 const designerMain = ref(null)
 const designerHeight = ref(0)
@@ -107,6 +110,17 @@ const onChangeWidgetList = (type, index) => {
   }
   console.log(type, index)
   console.log('state :>> ', state)
+}
+
+const preview = () => {
+  designerRef.value.getFormModel().then(formData => {
+    const formDataJson = JSON.stringify(formData, null, '  ')
+    const formDataRawJson = JSON.stringify(formData)
+    console.log('formDataJson :>> ', formDataJson)
+    console.log('formDataRawJson :>> ', formDataRawJson)
+  }).catch(error => {
+    console.log('error :>> ', error)
+  })
 }
 
 </script>

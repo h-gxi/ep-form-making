@@ -9,13 +9,12 @@
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
       :maxlength="item.options && item.options.maxlength"
-      @change="change"
     />
   </widget-form-item>
 </template>
 
 <script>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 
 export default {
   name: 'MInput',
@@ -35,20 +34,28 @@ export default {
     designer: {
       type: Boolean,
       default: false
+    },
+    modelValue: {
+      type: String,
+      default: ''
     }
   },
-  setup(props) {
+  emits: ['update:modelValue'],
+  setup(props, { emit }) {
     const fieldModel = ref('')
     fieldModel.value = props.item.options && props.item.options.defaultValue
 
-    const change = (val) => {
-      console.log('val :>> ', val)
+    /** 初始化绑定值 */
+    fieldModel.value = props.modelValue || fieldModel.value
+
+    const handleChange = val => {
+      emit('update:modelValue', val)
     }
-    return { fieldModel, change }
+
+    watch(fieldModel, handleChange)
+
+    return { fieldModel }
   }
 }
 </script>
 
-<style lang="scss">
-
-</style>

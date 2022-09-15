@@ -3,6 +3,8 @@
     <el-card shadow="never" :style="cardStyle">
       <el-scrollbar :style="{height: panelHeight}">
         <el-form
+          ref="widgetFormRef"
+          v-model="formModel"
           :style="{height: panelHeight}"
           :validate-on-rule-change="false"
           :label-position="labelPosition"
@@ -27,10 +29,11 @@
               <div class="transition-group-el">
                 <component
                   :is="`m-${widget.type}`"
+                  v-model="formModel[widget.options.name]"
                   :item="widget"
                   :index="index"
                   :selected="selected.id===widget.id"
-                  :designer="true"
+                  :designer="false"
                 />
               </div>
             </template>
@@ -43,7 +46,7 @@
 </template>
 
 <script>
-import { provide, reactive, toRefs, computed, watch } from 'vue'
+import { ref, reactive, toRefs, computed, provide, watch } from 'vue'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
 import fields from './field/index'
 
@@ -105,6 +108,24 @@ export default {
       }
     })
 
+    const widgetFormRef = ref(null)
+
+    /** 表单数据对象 */
+    const formModel = ref({})
+    /** 获取表单数据 */
+    const getFormModel = () => {
+      return new Promise((resolve, reject) => {
+        resolve(formModel.value)
+        // widgetFormRef.value.validate((valid) => {
+        //   if (valid) {
+        //     resolve(formModel.value)
+        //   } else {
+        //     reject('1111')
+        //   }
+        // })
+      })
+    }
+
     const handleChange = val => {
       console.log('val :>> ', val)
     }
@@ -142,6 +163,9 @@ export default {
       labelPosition,
       labelWidth,
       ...toRefs(drag),
+      widgetFormRef,
+      formModel,
+      getFormModel,
       checkMove,
       onDragAdd,
       onDragUpdate
