@@ -4,15 +4,15 @@
       :label="label"
       :rules="rules"
       :prop="prop"
-      :class="{selected}"
-      @click.stop="setSelected && setSelected(index)"
+      :class="{'selected': designer && selected}"
+      @click.stop="designer && setSelected && setSelected(index)"
     >
       <slot />
     </el-form-item>
-    <div v-if="selected" class="drag-handler">
+    <div v-if="designer && selected" class="drag-handler">
       <el-icon><i-ep-rank /></el-icon>
     </div>
-    <div v-if="selected" class="drag-action">
+    <div v-if="designer && selected" class="drag-action">
       <el-icon><i-ep-delete @click.stop="remove && remove(index)" /></el-icon>
     </div>
   </div>
@@ -42,9 +42,15 @@ export default {
       type: Boolean,
       default: false
     },
+    /** 组件索引 */
     index: {
       type: Number,
       default: 0
+    },
+    /** 设计器中展示 */
+    designer: {
+      type: Boolean,
+      default: false
     }
   },
   setup() {

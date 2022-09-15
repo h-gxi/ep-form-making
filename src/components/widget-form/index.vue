@@ -7,6 +7,8 @@
           :validate-on-rule-change="false"
           :label-position="labelPosition"
           :label-width="labelWidth"
+          size="default"
+          :disabled="false"
         >
           <draggable
             class="form-widget-list"
@@ -28,6 +30,7 @@
                   :item="widget"
                   :index="index"
                   :selected="selected.id===widget.id"
+                  :designer="true"
                 />
               </div>
             </template>

@@ -1,10 +1,11 @@
 <template>
-  <widget-form-item :label="item.options.label" :selected="selected" :index="index">
+  <widget-form-item :designer="designer" :label="item.options.label" :selected="selected" :index="index">
     <el-input
       ref="fieldEditor"
+      v-model="fieldModel"
       type="text"
       :disabled="item.options && item.options.disabled"
-      :readonly="item.options && item.options.readonly"
+      :readonly="designer || item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
       :maxlength="item.options && item.options.maxlength"
@@ -14,6 +15,8 @@
 </template>
 
 <script>
+import { ref } from 'vue'
+
 export default {
   name: 'MInput',
   props: {
@@ -28,13 +31,20 @@ export default {
     selected: {
       type: Boolean,
       default: false
+    },
+    designer: {
+      type: Boolean,
+      default: false
     }
   },
-  setup() {
+  setup(props) {
+    const fieldModel = ref('')
+    fieldModel.value = props.item.options && props.item.options.defaultValue
+
     const change = (val) => {
       console.log('val :>> ', val)
     }
-    return { change }
+    return { fieldModel, change }
   }
 }
 </script>
