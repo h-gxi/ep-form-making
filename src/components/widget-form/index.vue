@@ -27,7 +27,7 @@
                   :is="`m-${widget.type}`"
                   :item="widget"
                   :index="index"
-                  :selected="modelValue.id===widget.id"
+                  :selected="selected.id===widget.id"
                 />
               </div>
             </template>
@@ -67,13 +67,12 @@ export default {
       type: Function,
       default: null
     },
-    modelValue: {
+    selected: {
       type: Object,
       default: null
     }
   },
-  emits: ['update:modelValue'],
-  setup(props, { emit }) {
+  setup(props) {
     const panelHeight = computed(() => {
       return props.height + 'px'
     })
@@ -111,14 +110,11 @@ export default {
 
     /** 拖拽组件进入表单时触发 */
     const onDragAdd = (evt) => {
-      emit('update:modelValue', props.list[evt.newIndex])
       props.changeFunc && props.changeFunc('push', evt.newIndex)
     }
     /** 拖拽移动组件时触发 */
-    const checkMove = (evt) => {
-      console.log('checkMove :>> ', evt)
+    const checkMove = () => {
       return true
-      // return checkWidgetMove(evt)
     }
     /** 拖拽移动组件有变化时触发 */
     const onDragUpdate = () => {
@@ -127,13 +123,11 @@ export default {
 
     /** 选中组件时触发 */
     const setSelected = (n) => {
-      emit('update:modelValue', props.list[n])
       props.changeFunc && props.changeFunc('selected', n)
     }
     /** 移除组件时触发 */
     const remove = (n) => {
       props.changeFunc && props.changeFunc('remove', n)
-      emit('update:modelValue', props.list[props.list.length - 1])
     }
 
     provide('setSelected', setSelected)

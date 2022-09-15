@@ -41,7 +41,7 @@
       </el-header>
       <el-main>
         <widget-form
-          v-model="state.selected"
+          :selected="state.selected"
           :list="state.widgetList"
           :max-width="maxWidth"
           :height="formHeight"
@@ -98,8 +98,12 @@ const maxWidth = computed(() => {
 })
 
 const onChangeWidgetList = (type, index) => {
+  if (type === 'push' || type === 'selected') {
+    state.selected = state.widgetList[index]
+  }
   if (type === 'remove') {
     state.widgetList.splice(index, 1)
+    state.selected = state.widgetList[state.widgetList.length - 1]
   }
   console.log(type, index)
   console.log('state :>> ', state)
