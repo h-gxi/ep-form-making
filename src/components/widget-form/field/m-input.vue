@@ -22,31 +22,11 @@
 
 <script>
 import { ref, reactive, watch } from 'vue'
+import props from './props'
 
 export default {
   name: 'MInput',
-  props: {
-    item: {
-      type: Object,
-      default: null
-    },
-    index: {
-      type: Number,
-      default: 0
-    },
-    selected: {
-      type: Boolean,
-      default: false
-    },
-    designer: {
-      type: Boolean,
-      default: false
-    },
-    modelValue: {
-      type: String,
-      default: ''
-    }
-  },
+  props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const fieldModel = ref('')

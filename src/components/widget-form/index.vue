@@ -147,7 +147,9 @@ export default {
 
     /** 选中组件时触发 */
     const setSelected = (n) => {
-      props.changeFunc && props.changeFunc('selected', n)
+      if (props.list[n] !== props.selected) {
+        props.changeFunc && props.changeFunc('selected', n)
+      }
     }
     /** 移除组件时触发 */
     const remove = (n) => {
