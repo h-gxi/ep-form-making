@@ -4,9 +4,10 @@
       <el-scrollbar :style="{height: panelHeight}">
         <el-form
           ref="widgetFormRef"
-          v-model="formModel"
+          :model="formModel"
           :style="{height: panelHeight}"
           :validate-on-rule-change="false"
+          :hide-required-asterisk="false"
           :label-position="labelPosition"
           :label-width="labelWidth"
           size="default"
@@ -33,7 +34,7 @@
                   :item="widget"
                   :index="index"
                   :selected="selected.id===widget.id"
-                  :designer="false"
+                  :designer="true"
                 />
               </div>
             </template>
@@ -115,14 +116,13 @@ export default {
     /** 获取表单数据 */
     const getFormModel = () => {
       return new Promise((resolve, reject) => {
-        resolve(formModel.value)
-        // widgetFormRef.value.validate((valid) => {
-        //   if (valid) {
-        //     resolve(formModel.value)
-        //   } else {
-        //     reject('1111')
-        //   }
-        // })
+        widgetFormRef.value.validate((valid, fields) => {
+          if (valid) {
+            resolve(formModel.value)
+          } else {
+            reject(fields)
+          }
+        })
       })
     }
 

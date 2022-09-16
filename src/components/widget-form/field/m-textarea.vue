@@ -1,5 +1,12 @@
 <template>
-  <widget-form-item :designer="designer" :label="item.options.label" :selected="selected" :index="index">
+  <widget-form-item
+    :designer="designer"
+    :rules="rules"
+    :prop="item.options.name"
+    :label="item.options.label"
+    :selected="selected"
+    :index="index"
+  >
     <el-input
       ref="fieldEditor"
       v-model="fieldModel"
@@ -17,7 +24,7 @@
 </template>
 
 <script>
-import { ref, watch } from 'vue'
+import { ref, reactive, watch } from 'vue'
 
 export default {
   name: 'MTextarea',
@@ -51,13 +58,20 @@ export default {
     /** 初始化绑定值 */
     fieldModel.value = props.modelValue || fieldModel.value
 
+    /** 校验规则 */
+    const rules = reactive([{
+      required: props.item.options.required,
+      message: props.item.options.requiredMessage,
+      trigger: 'change'
+    }])
+
     const handleChange = val => {
       emit('update:modelValue', val)
     }
 
     watch(fieldModel, handleChange)
 
-    return { fieldModel }
+    return { fieldModel, rules }
   }
 }
 </script>

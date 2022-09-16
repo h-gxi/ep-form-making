@@ -13,7 +13,7 @@ export const basicFields = [
       readonly: false,
       clearable: false,
       required: false,
-      requiredMessage: ''
+      requiredMessage: '不能为空！'
     },
     events: {
       onChange: '',
