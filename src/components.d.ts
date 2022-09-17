@@ -37,7 +37,6 @@ declare module '@vue/runtime-core' {
     IEpSetUp: typeof import('~icons/ep/set-up')['default']
     IEpView: typeof import('~icons/ep/view')['default']
     MInput: typeof import('./components/widget-form/field/m-input.vue')['default']
-    'MInput copy': typeof import('./components/widget-form/field/m-input copy.vue')['default']
     MNumber: typeof import('./components/widget-form/field/m-number.vue')['default']
     MTextarea: typeof import('./components/widget-form/field/m-textarea.vue')['default']
     SettingPanel: typeof import('./components/setting-panel/index.vue')['default']
