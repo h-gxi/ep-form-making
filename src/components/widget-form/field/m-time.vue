@@ -17,6 +17,7 @@
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
       :format="item.options && item.options.format || 'HH:mm:ss'"
+      :value-format="item.options && item.options.valueFormat || 'HH:mm:ss'"
       :editable="item.options && item.options.editable"
     />
   </widget-form-item>

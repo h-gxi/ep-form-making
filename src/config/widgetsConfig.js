@@ -150,6 +150,7 @@ export const basicFields = [
       label: '',
       defaultValue: null,
       format: 'HH:mm:ss', // 时间格式
+      valueFormat: 'HH:mm:ss',
       placeholder: '',
       autowidth: false, // 拉伸宽度
       disabled: false,
@@ -170,25 +171,19 @@ export const basicFields = [
     name: '日期选择',
     icon: 'date-field',
     options: {
-      defaultValue: '',
-      readonly: false,
-      disabled: false,
-      editable: true,
-      clearable: true,
+      name: '',
+      label: '',
+      defaultValue: null,
+      format: 'YYYY-MM-DD', // 日期显示格式
+      valueFormat: 'YYYY-MM-DD', // 日期对象格式
       placeholder: '',
-      startPlaceholder: '',
-      endPlaceholder: '',
-      type: 'date',
-      format: 'yyyy-MM-dd',
-      timestamp: false,
+      autowidth: false, // 拉伸宽度
+      disabled: false,
+      readonly: false,
+      clearable: false,
+      editable: true, // 文本框可输入
       required: false,
-      requiredMessage: '',
-      validatorCheck: false,
-      validator: '',
-      width: '',
-      customClass: '',
-      hidden: false,
-      dataBind: true
+      requiredMessage: '不能为空！'
     },
     events: {
       onChange: '',
