@@ -196,35 +196,20 @@ export const basicFields = [
     name: '级联选择',
     icon: 'cascader-field',
     options: {
+      name: '',
+      label: '',
       defaultValue: [],
-      width: '',
-      placeholder: '',
-      disabled: false,
-      clearable: false,
       optionItems: [
         { label: 'select 1', value: 1, children: [{ label: 'child 1', value: 11 }] },
         { label: 'select 2', value: 2 },
         { label: 'select 3', value: 3 }
       ],
-      remote: false,
-      remoteType: 'datasource',
-      remoteOption: '',
-      remoteOptions: [],
-      props: {
-        value: 'value',
-        label: 'label',
-        children: 'children'
-      },
-      remoteFunc: '',
-      customClass: '',
-      hidden: false,
-      dataBind: true,
+      expandTrigger: 'hover', // 次级菜单的展开方式 click / hover
+      placeholder: '',
+      disabled: false,
+      clearable: false,
       required: false,
-      validatorCheck: false,
-      validator: '',
-      multiple: false,
-      filterable: false,
-      checkStrictly: false
+      requiredMessage: '不能为空！'
     },
     events: {
       onChange: '',
