@@ -21,7 +21,7 @@ export default {
   },
   /** 组件绑定值 */
   modelValue: {
-    type: [String, Number, Array],
+    type: [String, Number, Array, Date],
     default: ''
   }
 }

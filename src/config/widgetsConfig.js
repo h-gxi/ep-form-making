@@ -38,7 +38,7 @@ export const basicFields = [
       readonly: false,
       clearable: false,
       required: false,
-      requiredMessage: ''
+      requiredMessage: '不能为空！'
     },
     events: {
       onChange: '',
@@ -63,7 +63,7 @@ export const basicFields = [
       disabled: false,
       readonly: false,
       required: false,
-      requiredMessage: ''
+      requiredMessage: '不能为空！'
     },
     events: {
       onChange: '',
@@ -88,7 +88,7 @@ export const basicFields = [
       block: false,
       disabled: false,
       required: false,
-      requiredMessage: ''
+      requiredMessage: '不能为空！'
     },
     events: {
       onChange: ''
@@ -110,7 +110,7 @@ export const basicFields = [
       block: false,
       disabled: false,
       required: false,
-      requiredMessage: ''
+      requiredMessage: '不能为空！'
     },
     events: {
       onChange: ''
@@ -133,7 +133,7 @@ export const basicFields = [
       disabled: false,
       clearable: false,
       required: false,
-      requiredMessage: ''
+      requiredMessage: '不能为空！'
     },
     events: {
       onChange: '',
@@ -146,25 +146,17 @@ export const basicFields = [
     name: '时间选择',
     icon: 'time-field',
     options: {
-      defaultValue: '',
-      readonly: false,
-      disabled: false,
-      editable: true,
-      clearable: true,
+      name: '',
+      label: '',
+      defaultValue: null,
+      format: 'HH:mm:ss', // 时间格式
       placeholder: '',
-      startPlaceholder: '',
-      endPlaceholder: '',
-      isRange: false,
-      arrowControl: false,
-      format: 'HH:mm:ss',
+      disabled: false,
+      readonly: false,
+      clearable: false,
+      editable: true, // 文本框可输入
       required: false,
-      requiredMessage: '',
-      validatorCheck: false,
-      validator: '',
-      width: '',
-      customClass: '',
-      hidden: false,
-      dataBind: true
+      requiredMessage: '不能为空！'
     },
     events: {
       onChange: '',
