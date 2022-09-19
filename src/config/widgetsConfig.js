@@ -121,34 +121,19 @@ export const basicFields = [
     name: '选择器',
     icon: 'select-field',
     options: {
+      name: '',
+      label: '',
       defaultValue: '',
-      multiple: false,
-      disabled: false,
-      clearable: false,
-      placeholder: '',
-      required: false,
-      requiredMessage: '',
-      validatorCheck: false,
-      validator: '',
-      width: '',
       optionItems: [
         { label: 'select 1', value: 1 },
         { label: 'select 2', value: 2 },
         { label: 'select 3', value: 3 }
       ],
-      remote: false,
-      remoteType: 'datasource',
-      remoteOption: '',
-      filterable: false,
-      remoteOptions: [],
-      props: {
-        value: 'value',
-        label: 'label'
-      },
-      remoteFunc: '',
-      customClass: '',
-      hidden: false,
-      dataBind: true
+      placeholder: '',
+      disabled: false,
+      clearable: false,
+      required: false,
+      requiredMessage: ''
     },
     events: {
       onChange: '',
