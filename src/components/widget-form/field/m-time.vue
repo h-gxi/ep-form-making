@@ -10,9 +10,10 @@
     <el-time-picker
       ref="fieldEditor"
       v-model="fieldModel"
-      style="width: 100%; display: inline-flex;"
+      style="display: inline-flex;"
+      :style="{width: item.options.autowidth ? '100%': '220px'}"
       :disabled="item.options && item.options.disabled"
-      :readonly="designer || item.options && item.options.readonly"
+      :readonly="item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
       :format="item.options && item.options.format || 'HH:mm:ss'"

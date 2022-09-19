@@ -151,6 +151,7 @@ export const basicFields = [
       defaultValue: null,
       format: 'HH:mm:ss', // 时间格式
       placeholder: '',
+      autowidth: false, // 拉伸宽度
       disabled: false,
       readonly: false,
       clearable: false,
