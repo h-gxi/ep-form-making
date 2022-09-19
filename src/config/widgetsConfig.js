@@ -76,31 +76,19 @@ export const basicFields = [
     name: '单选框',
     icon: 'radio-field',
     options: {
+      name: '',
+      label: '',
+      defaultValue: 1,
       inline: false,
-      defaultValue: '',
+      border: false,
       optionItems: [
         { label: 'radio 1', value: 1 },
         { label: 'radio 2', value: 2 },
         { label: 'radio 3', value: 3 }
       ],
+      disabled: false,
       required: false,
-      requiredMessage: '',
-      validatorCheck: false,
-      validator: '',
-      width: '',
-      remote: false,
-      remoteType: 'datasource',
-      remoteOption: '',
-      remoteOptions: [],
-      props: {
-        value: 'value',
-        label: 'label'
-      },
-      remoteFunc: '',
-      customClass: '',
-      hidden: false,
-      dataBind: true,
-      disabled: false
+      requiredMessage: ''
     },
     events: {
       onChange: ''

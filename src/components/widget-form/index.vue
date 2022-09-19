@@ -91,7 +91,7 @@ export default {
       return {}
     })
 
-    const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'right')
+    const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'left')
     const labelWidth = computed(() => props.formConfig && props.formConfig.labelWidth || '100px')
 
     const drag = reactive({
