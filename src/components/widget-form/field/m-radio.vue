@@ -8,15 +8,17 @@
     :index="index"
   >
     <el-radio-group
+      ref="fieldEditor"
       v-model="fieldModel"
       :disabled="item.options && item.options.disabled"
-      :style="{alignItems: 'flex-start', flexDirection: item.options.inline ? 'row' : 'column'}"
+      :style="{display: item.options.block ? 'block':'inline-flex'}"
     >
       <el-radio
         v-for="(r, i) in item.options.optionItems"
         :key="i"
         :label="r.value"
-        :border="item.options.border"
+        :disabled="r.disabled"
+        :style="{display: item.options.block ? 'block':'inline-flex'}"
       >
         {{ r.label }}
       </el-radio>

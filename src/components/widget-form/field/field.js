@@ -1,7 +1,7 @@
 import { ref, reactive, watch } from 'vue'
 
 const init = (props, emit) => {
-  const fieldModel = ref('')
+  const fieldModel = ref(null)
   fieldModel.value = props.item.options && props.item.options.defaultValue
 
   /** 初始化绑定值 */

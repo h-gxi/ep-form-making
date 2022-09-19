@@ -79,13 +79,13 @@ export const basicFields = [
       name: '',
       label: '',
       defaultValue: 1,
-      inline: false,
-      border: false,
       optionItems: [
         { label: 'radio 1', value: 1 },
         { label: 'radio 2', value: 2 },
-        { label: 'radio 3', value: 3 }
+        { label: 'radio 3', value: 3 },
+        { label: 'radio 4', value: 4 }
       ],
+      block: false,
       disabled: false,
       required: false,
       requiredMessage: ''
@@ -99,31 +99,18 @@ export const basicFields = [
     name: '复选框',
     icon: 'checkbox-field',
     options: {
-      inline: false,
+      name: '',
+      label: '',
       defaultValue: [],
       optionItems: [
         { label: 'check 1', value: 1 },
         { label: 'check 2', value: 2 },
         { label: 'check 3', value: 3 }
       ],
+      block: false,
+      disabled: false,
       required: false,
-      requiredMessage: '',
-      validatorCheck: false,
-      validator: '',
-      width: '',
-      remote: false,
-      remoteType: 'datasource',
-      remoteOption: '',
-      remoteOptions: [],
-      props: {
-        value: 'value',
-        label: 'label'
-      },
-      remoteFunc: '',
-      customClass: '',
-      hidden: false,
-      dataBind: true,
-      disabled: false
+      requiredMessage: ''
     },
     events: {
       onChange: ''
