@@ -275,6 +275,7 @@ export const basicFields = [
       limit: 9, // 最大数量
       fileMaxSize: 5, // 文件大小MB
       fileTypes: ['jpg', 'jpeg', 'png'],
+      uploadTip: '上传照片的大小不能超过5MB', // 提示
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'
