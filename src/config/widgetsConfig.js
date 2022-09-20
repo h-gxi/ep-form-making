@@ -221,7 +221,7 @@ export const basicFields = [
     type: 'text',
     name: '描述文字',
     icon: 'text-field',
-    notFormItem: true,
+    notFormItem: true, // 非表单项
     options: {
       defaultValue: 'This is a text',
       size: '', // 文字大小
@@ -230,9 +230,6 @@ export const basicFields = [
       right: '', // 右边距
       top: '', // 上边距
       bottom: '18px' // 下边距
-    },
-    events: {
-      onChange: ''
     }
   },
   {
@@ -240,26 +237,21 @@ export const basicFields = [
     name: '文件上传',
     icon: 'fileupload',
     options: {
+      name: '',
+      label: '',
       defaultValue: [],
-      width: '',
-      tokenFunc: 'funcGetToken',
-      token: '',
-      tokenType: 'datasource',
-      domain: 'https://tcdn.form.making.link/',
+      tokenFunc: 'funcGetToken', // 凭证接口
+      action: 'http://localhost:8080/api/fileupload', // 上传接口
+      remove: '', // 删除接口
+      autowidth: false, // 拉伸宽度
+      drag: true, // 拖拽上传，仅PC端
+      limit: 9, // 最大数量
+      fileMaxSize: 5, // 文件大小MB
+      fileTypes: ['doc', 'docx', 'xls', 'xlsx'],
+      uploadTip: '上传文件的大小不能超过5MB', // 提示
       disabled: false,
-      tip: '',
-      action: 'https://tools-server.making.link/api/transfer',
-      customClass: '',
-      limit: 9,
-      multiple: false,
-      isQiniu: false,
-      hidden: false,
-      dataBind: true,
-      headers: [],
       required: false,
-      validatorCheck: false,
-      validator: '',
-      withCredentials: false
+      requiredMessage: '不能为空！'
     },
     events: {
       onChange: '',
@@ -274,33 +266,18 @@ export const basicFields = [
     name: '照片上传',
     icon: 'imgupload',
     options: {
+      name: '',
+      label: '',
       defaultValue: [],
-      size: {
-        width: 100,
-        height: 100
-      },
-      width: '',
-      tokenFunc: 'funcGetToken',
-      token: '',
-      tokenType: 'datasource',
-      domain: 'https://tcdn.form.making.link/',
+      tokenFunc: 'funcGetToken', // 凭证接口
+      action: 'http://localhost:8080/api/imgupload', // 上传接口
+      remove: '', // 删除接口
+      limit: 9, // 最大数量
+      fileMaxSize: 5, // 文件大小MB
+      fileTypes: ['jpg', 'jpeg', 'png'],
       disabled: false,
-      readonly: false,
-      limit: 8,
-      multiple: false,
-      isQiniu: false,
-      isDelete: true,
-      min: 0,
-      isEdit: true,
-      action: 'https://tools-server.making.link/api/transfer',
-      customClass: '',
-      hidden: false,
-      dataBind: true,
-      headers: [],
       required: false,
-      validatorCheck: false,
-      validator: '',
-      withCredentials: false
+      requiredMessage: '不能为空！'
     },
     events: {
       onChange: '',

@@ -46,3 +46,14 @@ code {
   fill: currentColor;
   overflow: hidden;
 }
+
+.ep-upload-dragger .ep-upload__text em {
+  color: var(--ep-color-primary);
+  font-style: normal;
+}
+.ep-upload-dragger .ep-icon--upload {
+  font-size: 67px;
+  color: var(--ep-text-color-placeholder);
+  margin-bottom: 16px;
+  line-height: 50px;
+}
