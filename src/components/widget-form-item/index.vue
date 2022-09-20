@@ -1,6 +1,14 @@
 <template>
   <div class="widget-form-item-container">
+    <div
+      v-if="type==='text'"
+      :class="{'selected': designer && selected}"
+      @click.stop="designer && setSelected && setSelected(index)"
+    >
+      <slot />
+    </div>
     <el-form-item
+      v-else
       :label="label"
       :rules="rules"
       :prop="prop"
@@ -22,6 +30,11 @@
 import { inject } from 'vue'
 export default {
   props: {
+    /** 组件类型 */
+    type: {
+      type: String,
+      default: ''
+    },
     /** 表单验证规则 */
     rules: {
       type: Array,

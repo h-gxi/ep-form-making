@@ -221,12 +221,15 @@ export const basicFields = [
     type: 'text',
     name: '描述文字',
     icon: 'text-field',
+    notFormItem: true,
     options: {
       defaultValue: 'This is a text',
-      customClass: '',
-      hidden: false,
-      dataBind: true,
-      required: false
+      size: '', // 文字大小
+      color: '', // 文字颜色
+      left: '', // 左边距
+      right: '', // 右边距
+      top: '', // 上边距
+      bottom: '18px' // 下边距
     },
     events: {
       onChange: ''

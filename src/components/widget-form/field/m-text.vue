@@ -1,0 +1,36 @@
+<template>
+  <widget-form-item
+    :designer="designer"
+    :type="item.type"
+    :selected="selected"
+    :index="index"
+  >
+    <div
+      :style="{
+        size: item.options.size,
+        color: item.options.color,
+        marginLeft: item.options.left,
+        marginRight: item.options.right,
+        marginTop: item.options.top,
+        marginBottom: item.options.bottom,
+      }"
+    >
+      {{ fieldModel }}
+    </div>
+  </widget-form-item>
+</template>
+
+<script>
+import props from './props'
+import field from './field'
+
+export default {
+  name: 'MText',
+  props,
+  emits: ['update:modelValue'],
+  setup(props, { emit }) {
+    return field(props, emit)
+  }
+}
+</script>
+

@@ -2,9 +2,18 @@ import { ref, reactive, watch } from 'vue'
 
 const init = (props, emit) => {
   const fieldModel = ref(null)
-  fieldModel.value = props.item.options && props.item.options.defaultValue
+
+  /** 更新绑定值 */
+  const handleChange = val => {
+    /** notFormItem非表单项字段不提交后台 */
+    if (!props.item.notFormItem) {
+      emit('update:modelValue', val)
+    }
+  }
+  watch(fieldModel, handleChange)
 
   /** 初始化绑定值 */
+  fieldModel.value = props.item.options && props.item.options.defaultValue
   fieldModel.value = props.modelValue || fieldModel.value
 
   /** 校验规则 */
@@ -13,12 +22,6 @@ const init = (props, emit) => {
     message: props.item.options.requiredMessage,
     trigger: 'change'
   }])
-
-  /** 更新绑定值 */
-  const handleChange = val => {
-    emit('update:modelValue', val)
-  }
-  watch(fieldModel, handleChange)
 
   return {
     fieldModel,
