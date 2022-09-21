@@ -21,7 +21,7 @@
         将文件拖到此处，或 <em>点击上传</em>
       </div>
       <template #tip>
-        <div v-if="item.options.uploadTip" class="el-upload__tip">
+        <div v-if="item.options.uploadTip" class="ep-upload__tip">
           {{ item.options.uploadTip }}
         </div>
       </template>

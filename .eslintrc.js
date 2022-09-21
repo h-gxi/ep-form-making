@@ -36,7 +36,7 @@ module.exports = {
     // 禁用key属性on<template v-for>
     'vue/no-v-for-template-key': 0,
     // 不允许v-model在自定义组件中添加参数
-    'vue/no-v-model-argument': 2,
+    'vue/no-v-model-argument': 0,
     // .sync在v-bind指令上强制使用有效的修饰符
     'vue/valid-v-bind-sync': 2,
     // 强制每行的最大属性数
