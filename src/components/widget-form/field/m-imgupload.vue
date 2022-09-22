@@ -34,7 +34,15 @@
             type="circle"
             :stroke-width="6"
             :percentage="Number(file.percentage)"
-          />
+            :status="file.progress||''"
+          >
+            <template #default="{ percentage }">
+              <div>{{ file.progress === 'warning' ? '0' : percentage }}%</div>
+              <div v-if="file.progress === 'success'">上传完成</div>
+              <div v-else-if="file.progress === 'warning'">上传失败！</div>
+              <div v-else>上传中...</div>
+            </template>
+          </el-progress>
         </div>
 
         <span class="ep-upload-list__item-actions">
@@ -67,6 +75,7 @@
 <script>
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import axios from 'axios'
 import props from './props'
 import field from './field'
 
@@ -79,7 +88,10 @@ export default {
     const dialogVisible = ref(false)
 
     /** 上传文件列表 */
-    const fileList = ref([])
+    const fileList = ref([{
+      name: 'food1.jpeg',
+      url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+    }])
 
     /** 移除图片 */
     const handleRemove = (file) => {
@@ -107,21 +119,18 @@ export default {
         return false
       }
     }
-    /** 文件上传时的钩子 */
-    const handleOnProgress = (evt, uploadFile, uploadFiles) => {
-      console.log('UploadProgressEvent :>> ', evt)
-      console.log('UploadFile :>> ', uploadFile)
-      console.log('UploadFiles :>> ', uploadFiles)
-    }
     /** 文件上传成功时的钩子 */
     const handleOnSuccess = (response, uploadFile, uploadFiles) => {
       console.log('handleOnSuccess :>> ', response)
       console.log('uploadFile :>> ', uploadFile)
       console.log('uploadFiles :>> ', uploadFiles)
-      // fileList.value = uploadFiles
     }
     /** 文件上传失败时的钩子 */
-    const handleOnError = () => {
+    const handleOnError = (error, uploadFile, uploadFiles) => {
+      console.log('handleOnError :>> ', error)
+      console.log('uploadFile :>> ', uploadFile)
+      console.log('uploadFiles :>> ', uploadFiles)
+      console.log('fileList :>> ', fileList)
       ElMessage.error('上传失败！')
     }
     /** 当超出限制时，执行的钩子函数 */
@@ -134,20 +143,27 @@ export default {
       const file = fileList.value.find(m => m.uid === options.file.uid)
       console.log('file :>> ', file)
       file.status = 'uploading'
-      file.percentage = 100
-      options.onSuccess('ok')
-      // const formdata = new FormData()
-      // formdata.append('file', data.file)
-      // const config = {
-      //   onUploadProgress: progressEvent => {
-      //     // progressEvent.loaded:已上传文件大小
-      //     // progressEvent.total:被上传文件的总大小
-      //     this.progressPercent = Number((progressEvent.loaded / progressEvent.total * 100).toFixed(2))
-      //   }
-      // }
-      // this.$axios.post(this.actionURL, formdata, config).then(res => {
-      //   if (res.data.code === 1) {}
-      // })
+      const config = {
+        'Content-Type': 'multipart/form-data',
+        timeout: 999999,
+        onUploadProgress: progressEvent => {
+          file.percentage = Number((progressEvent.loaded / progressEvent.total * 100).toFixed(2))
+        }
+      }
+
+      const formdata = new FormData()
+      formdata.append('uid', options.file.uid)
+      formdata.append('file', options.file)
+
+      axios.post(options.action, formdata, config)
+        .then(function(response) {
+          file.progress = 'success'
+          setTimeout(() => { options.onSuccess(response) }, 1000)
+        })
+        .catch(function(error) {
+          file.progress = 'warning'
+          setTimeout(() => { options.onError(error) }, 1000)
+        })
     }
 
     return {
@@ -157,7 +173,6 @@ export default {
       handleRemove,
       handlePictureCardPreview,
       handleBeforeUpload,
-      handleOnProgress,
       handleOnSuccess,
       handleOnError,
       handleOnExceed,

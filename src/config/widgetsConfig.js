@@ -270,7 +270,7 @@ export const basicFields = [
       label: '',
       defaultValue: [],
       tokenFunc: 'funcGetToken', // 凭证接口
-      action: 'https://run.mocky.io/v3/9d059bf9-4660-45f2-925d-ce80ad6c4d15', // 上传接口
+      action: 'https://www.mocky.io/v2/5185415ba171ea3a00704eed', // 上传接口
       remove: '', // 删除接口
       limit: 9, // 最大数量
       fileMaxSize: 5, // 文件大小MB
