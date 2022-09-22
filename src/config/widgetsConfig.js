@@ -231,7 +231,11 @@ export const basicFields = [
       top: '', // 上边距
       bottom: '18px' // 下边距
     }
-  },
+  }
+
+]
+
+export const complexFields = [
   {
     type: 'fileupload',
     name: '文件上传',
@@ -281,51 +285,6 @@ export const basicFields = [
     events: {
       onSuccess: '',
       onRemove: ''
-    }
-  }
-]
-
-export const layoutComponents = [
-  {
-    type: 'grid',
-    name: '栅格布局',
-    icon: 'grid',
-    columns: [
-      {
-        type: 'col',
-        options: {
-          span: 24,
-          offset: 0,
-          push: 0,
-          pull: 0,
-          xs: 24,
-          sm: 24,
-          md: 24,
-          lg: 24,
-          xl: 24,
-          customClass: ''
-        },
-        list: []
-      }
-    ],
-    options: {
-      gutter: 0,
-      justify: 'start',
-      align: 'top',
-      customClass: '',
-      hidden: false,
-      flex: true,
-      responsive: true
-    }
-  },
-  {
-    type: 'divider',
-    name: '分割线',
-    icon: 'divider',
-    options: {
-      direction: 'horizontal',
-      contentPosition: 'center',
-      hidden: false
     }
   }
 ]
