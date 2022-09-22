@@ -254,10 +254,7 @@ export const basicFields = [
       requiredMessage: '不能为空！'
     },
     events: {
-      onChange: '',
-      onSelect: '',
-      onUploadSuccess: '',
-      onUploadError: '',
+      onSuccess: '',
       onRemove: ''
     }
   },
@@ -271,7 +268,8 @@ export const basicFields = [
       defaultValue: [],
       tokenFunc: 'funcGetToken', // 凭证接口
       action: 'https://www.mocky.io/v2/5185415ba171ea3a00704eed', // 上传接口
-      remove: '', // 删除接口
+      remove: '/api/imgupload/remove', // 删除接口
+      base64: true, // 使用base64压缩图片上传
       limit: 9, // 最大数量
       fileMaxSize: 5, // 文件大小MB
       fileTypes: ['jpg', 'jpeg', 'png'],
@@ -281,10 +279,7 @@ export const basicFields = [
       requiredMessage: '不能为空！'
     },
     events: {
-      onChange: '',
-      onSelect: '',
-      onUploadSuccess: '',
-      onUploadError: '',
+      onSuccess: '',
       onRemove: ''
     }
   }

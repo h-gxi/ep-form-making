@@ -90,11 +90,14 @@ export default {
     /** 上传文件列表 */
     const fileList = ref([{
       name: 'food1.jpeg',
+      uid: 1663834651944,
       url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
     }])
 
     /** 移除图片 */
     const handleRemove = (file) => {
+      fileList.value.splice(fileList.value.indexOf(file), 1)
+      // 调用api删除后台数据
       console.log(file)
     }
     /** 预览图片 */
