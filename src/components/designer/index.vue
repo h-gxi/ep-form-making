@@ -31,7 +31,7 @@
                 <el-icon><i-ep-view /></el-icon>
                 <span>预览</span>
               </el-button>
-              <el-button type="primary" link size="default">
+              <el-button type="primary" link size="default" @click="clear">
                 <el-icon><i-ep-delete /></el-icon>
                 <span>清空</span>
               </el-button>
@@ -121,6 +121,11 @@ const preview = () => {
   }).catch(error => {
     console.log('error :>> ', error)
   })
+}
+
+const clear = () => {
+  state.widgetList.splice(0)
+  state.selected = {}
 }
 
 </script>
