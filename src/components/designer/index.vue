@@ -44,7 +44,8 @@
           ref="designerRef"
           :selected="state.selected"
           :list="state.widgetList"
-          :max-width="maxWidth"
+          :form-config="state.formConfig"
+          :layout-type="layoutType"
           :height="formHeight"
           :change-func="onChangeWidgetList"
         />
@@ -59,6 +60,7 @@
 <script setup>
 import { ref, reactive, computed, nextTick, onMounted } from 'vue'
 import { addWindowResizeHandler, getPanelHeight } from '~/utils/util'
+import { defaultFormConfig } from '~/config/formConfig'
 
 const designerRef = ref(null)
 
@@ -67,6 +69,7 @@ const designerHeight = ref(0)
 
 const state = reactive({
   widgetList: [],
+  formConfig: { ...defaultFormConfig },
   selected: {}
 })
 
@@ -89,16 +92,6 @@ const layoutType = ref('PC')
 const changeLayoutType = (newType) => {
   layoutType.value = newType
 }
-
-const maxWidth = computed(() => {
-  if (layoutType.value === 'Pad') {
-    return '820px'
-  }
-  if (layoutType.value === 'H5') {
-    return '390px'
-  }
-  return 0
-})
 
 const onChangeWidgetList = (type, index) => {
   if (type === 'push' || type === 'selected') {

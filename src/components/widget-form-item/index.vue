@@ -17,6 +17,7 @@
     >
       <slot />
     </el-form-item>
+
     <div v-if="designer && selected" class="drag-handler">
       <el-icon><i-ep-rank /></el-icon>
     </div>

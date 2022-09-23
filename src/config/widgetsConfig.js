@@ -6,6 +6,7 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
+      width: 50,
       defaultValue: '',
       maxlength: '',
       placeholder: '',
@@ -28,6 +29,7 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
+      width: 100,
       defaultValue: '',
       maxlength: '',
       rows: 3,
@@ -53,6 +55,7 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
+      width: 100,
       defaultValue: 0,
       min: 0,
       max: 9,
@@ -78,6 +81,7 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
+      width: 100,
       defaultValue: 1,
       optionItems: [
         { label: 'radio 1', value: 1 },
@@ -87,6 +91,7 @@ export const basicFields = [
       ],
       block: false,
       disabled: false,
+      readonly: false,
       required: false,
       requiredMessage: '不能为空！'
     },
@@ -101,6 +106,7 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
+      width: 100,
       defaultValue: [],
       optionItems: [
         { label: 'check 1', value: 1 },
@@ -109,6 +115,7 @@ export const basicFields = [
       ],
       block: false,
       disabled: false,
+      readonly: false,
       required: false,
       requiredMessage: '不能为空！'
     },
@@ -123,6 +130,7 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
+      width: 100,
       defaultValue: '',
       optionItems: [
         { label: 'select 1', value: 1 },
@@ -131,6 +139,7 @@ export const basicFields = [
       ],
       placeholder: '',
       disabled: false,
+      readonly: false,
       clearable: false,
       required: false,
       requiredMessage: '不能为空！'
@@ -148,6 +157,7 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
+      width: 100,
       defaultValue: null,
       format: 'HH:mm:ss', // 时间格式
       valueFormat: 'HH:mm:ss',
@@ -173,6 +183,7 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
+      width: 100,
       defaultValue: null,
       format: 'YYYY-MM-DD', // 日期显示格式
       valueFormat: 'YYYY-MM-DD', // 日期对象格式
@@ -198,6 +209,7 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
+      width: 100,
       defaultValue: [],
       optionItems: [
         { label: 'select 1', value: 1, children: [{ label: 'child 1', value: 11 }] },
@@ -207,6 +219,7 @@ export const basicFields = [
       expandTrigger: 'hover', // 次级菜单的展开方式 click / hover
       placeholder: '',
       disabled: false,
+      readonly: false,
       clearable: false,
       required: false,
       requiredMessage: '不能为空！'
@@ -223,6 +236,7 @@ export const basicFields = [
     icon: 'text-field',
     notFormItem: true, // 非表单项
     options: {
+      width: 100,
       defaultValue: 'This is a text',
       size: '', // 文字大小
       color: '', // 文字颜色
@@ -243,6 +257,7 @@ export const complexFields = [
     options: {
       name: '',
       label: '',
+      width: 100,
       defaultValue: [],
       tokenFunc: 'funcGetToken', // 凭证接口
       action: '/api/fileupload', // 上传接口
@@ -254,6 +269,7 @@ export const complexFields = [
       fileTypes: ['doc', 'docx', 'xls', 'xlsx'],
       uploadTip: '上传文件的大小不能超过5MB', // 提示
       disabled: false,
+      readonly: false,
       required: false,
       requiredMessage: '不能为空！'
     },
@@ -269,6 +285,7 @@ export const complexFields = [
     options: {
       name: '',
       label: '',
+      width: 100,
       defaultValue: [],
       tokenFunc: 'funcGetToken', // 凭证接口
       action: 'https://www.mocky.io/v2/5185415ba171ea3a00704eed', // 上传接口
@@ -279,6 +296,7 @@ export const complexFields = [
       fileTypes: ['jpg', 'jpeg', 'png'],
       uploadTip: '上传照片的大小不能超过5MB', // 提示
       disabled: false,
+      readonly: false,
       required: false,
       requiredMessage: '不能为空！'
     },

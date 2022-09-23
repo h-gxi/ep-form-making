@@ -10,11 +10,11 @@
           :hide-required-asterisk="false"
           :label-position="labelPosition"
           :label-width="labelWidth"
-          size="default"
-          :disabled="false"
+          :size="size"
         >
           <draggable
             class="form-widget-list"
+            :class="[{flex}]"
             tag="transition-group"
             item-key="id"
             v-bind="dragOptions"
@@ -27,10 +27,11 @@
             @update="onDragUpdate"
           >
             <template #item="{ element: widget, index }">
-              <div class="transition-group-el">
+              <div :style="itemStype(widget.options.width)">
                 <component
                   :is="`m-${widget.type}`"
                   v-model="formModel[widget.options.name]"
+                  :layout-type="layoutType"
                   :item="widget"
                   :index="index"
                   :selected="selected.id===widget.id"
@@ -54,26 +55,32 @@ import fields from './field/index'
 export default {
   components: { draggable, ...fields },
   props: {
+    /** 平台类型 PC/Pad/H5 */
+    layoutType: {
+      type: String,
+      required: true
+    },
+    /** 容器滚动条高度 */
     height: {
       type: Number,
       default: 0
     },
-    maxWidth: {
-      type: [String, Number],
-      default: 0
-    },
+    /** Json表单 */
     list: {
       type: Array,
       default: null
     },
+    /** 表单配置 */
     formConfig: {
       type: Object,
       default: null
     },
+    /** 设计表单变更时触发钩子 */
     changeFunc: {
       type: Function,
       default: null
     },
+    /** 设计表单当前选中项 */
     selected: {
       type: Object,
       default: null
@@ -85,14 +92,26 @@ export default {
     })
 
     const cardStyle = computed(() => {
-      if (props.maxWidth) {
-        return { maxWidth: props.maxWidth, borderRadius: '20px' }
+      if (props.layoutType === 'Pad') {
+        return { maxWidth: '820px', borderRadius: '20px' }
+      }
+      if (props.layoutType === 'H5') {
+        return { maxWidth: '390px', borderRadius: '20px' }
       }
       return {}
     })
 
+    const itemStype = (width) => {
+      if (props.layoutType === 'H5') {
+        return { width: '100%' }
+      }
+      return { width: width + '%' }
+    }
+
     const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'left')
     const labelWidth = computed(() => props.formConfig && props.formConfig.labelWidth || '100px')
+    const size = computed(() => props.formConfig && props.formConfig.size || 'default')
+    const flex = computed(() => props.formConfig && props.formConfig.flex || false)
 
     const drag = reactive({
       dragging: false,
@@ -162,8 +181,11 @@ export default {
     return {
       panelHeight,
       cardStyle,
+      itemStype,
       labelPosition,
       labelWidth,
+      size,
+      flex,
       ...toRefs(drag),
       widgetFormRef,
       formModel,
@@ -183,6 +205,17 @@ export default {
   .form-widget-list {
     height: 100%;
     padding: 3px;
+
+    &.flex {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: flex-start;
+    }
+    /** 拖动组件时ghost占满 */
+    li {
+      flex: 1;
+    }
   }
 
   .form-empty {

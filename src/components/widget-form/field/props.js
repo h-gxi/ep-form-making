@@ -1,4 +1,9 @@
 export default {
+  /** 平台类型 PC/Pad/H5 */
+  layoutType: {
+    type: String,
+    required: true
+  },
   /** 组件配置项 */
   item: {
     type: Object,
