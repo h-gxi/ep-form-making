@@ -5,14 +5,14 @@
         <el-tabs v-model="rightTabs" stretch>
           <el-tab-pane name="field">
             <template #label>
-              <el-icon><i-ep-link /></el-icon>
+              <el-icon class="m-icon"><i-ep-link /></el-icon>
               <span>组件属性</span>
             </template>
             组件属性
           </el-tab-pane>
           <el-tab-pane name="form">
             <template #label>
-              <el-icon><i-ep-setting /></el-icon>
+              <el-icon class="m-icon"><i-ep-setting /></el-icon>
               <span>表单属性</span>
             </template>
             表单属性

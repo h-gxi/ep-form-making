@@ -10,15 +10,15 @@
             <div class="left-toolbar">
               <el-button-group>
                 <el-button :type="layoutType === 'PC' ? 'info': ''" @click="changeLayoutType('PC')">
-                  <el-icon><i-ep-monitor /></el-icon>
+                  <el-icon class="m-icon"><i-ep-monitor /></el-icon>
                   <span>PC</span>
                 </el-button>
                 <el-button :type="layoutType === 'Pad' ? 'info': ''" @click="changeLayoutType('Pad')">
-                  <el-icon><i-ep-cellphone /></el-icon>
+                  <el-icon class="m-icon"><i-ep-cellphone /></el-icon>
                   <span>Pad</span>
                 </el-button>
                 <el-button :type="layoutType === 'H5' ? 'info': ''" @click="changeLayoutType('H5')">
-                  <el-icon><i-ep-iphone /></el-icon>
+                  <el-icon class="m-icon"><i-ep-iphone /></el-icon>
                   <span>H5</span>
                 </el-button>
               </el-button-group>
@@ -28,11 +28,11 @@
                 <span>生成JSON</span>
               </el-button>
               <el-button type="primary" link size="default" @click="preview">
-                <el-icon><i-ep-view /></el-icon>
+                <el-icon class="m-icon"><i-ep-view /></el-icon>
                 <span>预览</span>
               </el-button>
               <el-button type="primary" link size="default" @click="clear">
-                <el-icon><i-ep-delete /></el-icon>
+                <el-icon class="m-icon"><i-ep-delete /></el-icon>
                 <span>清空</span>
               </el-button>
             </div>

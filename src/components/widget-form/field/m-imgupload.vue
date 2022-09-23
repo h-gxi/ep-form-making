@@ -22,7 +22,7 @@
       :http-request="handleHttpRequest"
       :auto-upload="true"
     >
-      <el-icon><i-ep-plus /></el-icon>
+      <el-icon class="m-icon"><i-ep-plus /></el-icon>
       <template #file="{ file }">
         <img class="ep-upload-list__item-thumbnail" :src="file.url" alt="">
         <div
@@ -50,13 +50,13 @@
             class="ep-upload-list__item-preview"
             @click="handlePictureCardPreview(file)"
           >
-            <el-icon><i-ep-zoom-in /></el-icon>
+            <el-icon class="m-icon"><i-ep-zoom-in /></el-icon>
           </span>
           <span
             class="ep-upload-list__item-delete"
             @click="handleRemove(file)"
           >
-            <el-icon><i-ep-delete /></el-icon>
+            <el-icon class="m-icon"><i-ep-delete /></el-icon>
           </span>
         </span>
       </template>

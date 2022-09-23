@@ -19,10 +19,10 @@
     </el-form-item>
 
     <div v-if="designer && selected" class="drag-handler">
-      <el-icon><i-ep-rank /></el-icon>
+      <el-icon class="m-icon"><i-ep-rank /></el-icon>
     </div>
     <div v-if="designer && selected" class="drag-action">
-      <el-icon><i-ep-delete @click.stop="remove && remove(index)" /></el-icon>
+      <el-icon class="m-icon"><i-ep-delete @click.stop="remove && remove(index)" /></el-icon>
     </div>
   </div>
 </template>
