@@ -104,7 +104,7 @@ const onChangeWidgetList = (type, index) => {
   }
   if (type === 'remove') {
     state.widgetList.splice(index, 1)
-    state.selected = state.widgetList[state.widgetList.length - 1]
+    state.selected = state.widgetList[state.widgetList.length - 1] || {}
   }
   console.log(type, index)
   console.log('state :>> ', state)

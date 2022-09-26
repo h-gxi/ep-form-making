@@ -89,7 +89,7 @@
 </template>
 
 <script>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 
 export default {
   props: {
@@ -119,10 +119,18 @@ export default {
       return props.height + 'px'
     })
 
-    const rightTabs = ref('field')
+    const rightTabs = ref('form')
 
-    const fieldConfig = computed(() => props.selected.options)
+    const fieldConfig = computed(() => props.selected.options || {})
     const settingConfig = ref(props.formConfig)
+
+    watch(fieldConfig, (e) => {
+      if (e.name) {
+        rightTabs.value = 'field'
+      } else {
+        rightTabs.value = 'form'
+      }
+    })
 
     return {
       panelHeight,
