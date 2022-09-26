@@ -52,7 +52,12 @@
       </el-main>
     </el-container>
     <el-aside>
-      <setting-panel :layout-type="layoutType" :height="panelHeight" />
+      <setting-panel
+        :form-config="state.formConfig"
+        :selected="state.selected"
+        :layout-type="layoutType"
+        :height="panelHeight"
+      />
     </el-aside>
   </el-container>
 </template>
