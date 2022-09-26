@@ -6,7 +6,7 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 50,
+      width: 100,
       defaultValue: '',
       maxlength: '',
       placeholder: '',

@@ -11,11 +11,17 @@
             <el-form
               v-if="fieldConfig"
               :model="fieldConfig"
+              style="padding: 10px;"
               label-width="80px"
               label-position="right"
             >
-              <el-form-item label="组件宽度">
-                <el-slider v-model="fieldConfig.width" style="padding: 0 5%;" :step="2" :marks="{50: ''}" />
+              <el-form-item v-if="settingConfig.flex" label="组件宽度">
+                <el-slider
+                  v-model="fieldConfig.width"
+                  :style="{padding: '0 5px'}"
+                  :step="2"
+                  :marks="{50: ''}"
+                />
               </el-form-item>
             </el-form>
           </el-tab-pane>
@@ -24,9 +30,14 @@
               <el-icon class="m-icon"><i-ep-setting /></el-icon>
               <span>表单属性</span>
             </template>
-            <el-form :model="settingConfig" label-width="80px" label-position="right">
-              <el-form-item label="组件大小">
-                <el-radio-group v-model="settingConfig.size" label="组件大小">
+            <el-form
+              :model="settingConfig"
+              style="padding: 10px;"
+              label-width="80px"
+              label-position="right"
+            >
+              <el-form-item label="组件尺寸">
+                <el-radio-group v-model="settingConfig.size" label="组件尺寸">
                   <el-radio-button label="large">large</el-radio-button>
                   <el-radio-button label="default">default</el-radio-button>
                   <el-radio-button label="small">small</el-radio-button>
@@ -35,15 +46,39 @@
               <el-form-item label="标签宽度">
                 <el-input-number v-model="settingConfig.labelWidth" :min="50" :max="150" />
               </el-form-item>
-              <el-form-item label="标签对齐">
-                <el-radio-group v-model="settingConfig.labelPosition" label="组件大小">
+              <el-form-item label="对齐方式">
+                <el-radio-group v-model="settingConfig.labelPosition" label="对齐方式">
                   <el-radio-button label="left">左对齐</el-radio-button>
                   <el-radio-button label="right">右对齐</el-radio-button>
                   <el-radio-button label="top">顶部对齐</el-radio-button>
                 </el-radio-group>
               </el-form-item>
+              <el-divider />
               <el-form-item label="flex布局">
-                <el-switch v-model="settingConfig.flex" />
+                <el-tooltip
+                  class="box-item"
+                  effect="light"
+                  content="H5表单中不生效"
+                  placement="right"
+                >
+                  <el-switch v-model="settingConfig.flex" />
+                </el-tooltip>
+              </el-form-item>
+              <el-form-item label="左间距">
+                <el-input-number
+                  v-model="settingConfig.paddingLeft"
+                  :disabled="!settingConfig.flex"
+                  :min="0"
+                  :max="20"
+                />
+              </el-form-item>
+              <el-form-item label="右间距">
+                <el-input-number
+                  v-model="settingConfig.paddingRight"
+                  :disabled="!settingConfig.flex"
+                  :min="0"
+                  :max="20"
+                />
               </el-form-item>
             </el-form>
           </el-tab-pane>

@@ -102,10 +102,14 @@ export default {
     })
 
     const itemStype = (width) => {
-      if (props.layoutType === 'H5') {
+      if (props.layoutType === 'H5' || !props.formConfig.flex) {
         return { width: '100%' }
       }
-      return { width: width + '%' }
+      return {
+        width: width + '%',
+        paddingLeft: props.formConfig.paddingLeft + 'px',
+        paddingRight: props.formConfig.paddingRight + 'px'
+      }
     }
 
     const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'left')
