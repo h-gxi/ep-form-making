@@ -8,9 +8,14 @@
               <el-icon class="m-icon"><i-ep-link /></el-icon>
               <span>组件属性</span>
             </template>
-            <el-form v-if="fieldConfig" :model="fieldConfig" label-width="80px" label-position="right">
+            <el-form
+              v-if="fieldConfig"
+              :model="fieldConfig"
+              label-width="80px"
+              label-position="right"
+            >
               <el-form-item label="组件宽度">
-                <el-slider v-model="fieldConfig.width" />
+                <el-slider v-model="fieldConfig.width" style="padding: 0 5%;" :step="2" :marks="{50: ''}" />
               </el-form-item>
             </el-form>
           </el-tab-pane>
@@ -26,6 +31,19 @@
                   <el-radio-button label="default">default</el-radio-button>
                   <el-radio-button label="small">small</el-radio-button>
                 </el-radio-group>
+              </el-form-item>
+              <el-form-item label="标签宽度">
+                <el-input-number v-model="settingConfig.labelWidth" :min="50" :max="150" />
+              </el-form-item>
+              <el-form-item label="标签对齐">
+                <el-radio-group v-model="settingConfig.labelPosition" label="组件大小">
+                  <el-radio-button label="left">左对齐</el-radio-button>
+                  <el-radio-button label="right">右对齐</el-radio-button>
+                  <el-radio-button label="top">顶部对齐</el-radio-button>
+                </el-radio-group>
+              </el-form-item>
+              <el-form-item label="flex布局">
+                <el-switch v-model="settingConfig.flex" />
               </el-form-item>
             </el-form>
           </el-tab-pane>
