@@ -82,6 +82,12 @@
                   controls-position="right"
                 />
               </el-form-item>
+              <el-form-item v-if="selected.type==='number'" label="按钮位置">
+                <el-radio-group v-model="fieldConfig.controlsPosition">
+                  <el-radio-button label="">default</el-radio-button>
+                  <el-radio-button label="right">right</el-radio-button>
+                </el-radio-group>
+              </el-form-item>
               <el-form-item v-if="selected.type==='textarea'" label="显示字数">
                 <el-switch v-model="fieldConfig.showWordLimit" />
               </el-form-item>
