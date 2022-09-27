@@ -27,6 +27,12 @@
                   :marks="{50: ''}"
                 />
               </el-form-item>
+              <el-form-item label="标签名称">
+                <el-input v-model="fieldConfig.label" />
+              </el-form-item>
+              <el-form-item label="默认值">
+                <el-input v-model="fieldConfig.defaultValue" />
+              </el-form-item>
             </el-form>
           </el-tab-pane>
           <el-tab-pane name="form">
