@@ -41,22 +41,33 @@
                   <template #append>个字符</template>
                 </el-input>
               </el-form-item>
+              <el-form-item v-if="selected.type==='textarea'" label="行数高度">
+                <el-input-number
+                  v-model="fieldConfig.rows"
+                  :min="2"
+                  :max="9"
+                  controls-position="right"
+                />
+              </el-form-item>
               <el-form-item v-if="selected.type==='textarea'" label="显示字数">
                 <el-switch v-model="fieldConfig.showWordLimit" />
               </el-form-item>
-
-              <el-form-item label="必填字段">
-                <el-switch v-model="fieldConfig.required" />
-              </el-form-item>
-              <el-form-item label="校验提示">
-                <el-input v-model="fieldConfig.requiredMessage" :disabled="!fieldConfig.required" />
+              <el-form-item v-if="fieldConfig.clearable!==undefined" label="一键清空">
+                <el-switch v-model="fieldConfig.clearable" />
               </el-form-item>
 
-              <el-form-item label="只读">
+              <el-form-item v-if="fieldConfig.readonly!==undefined" label="只读">
                 <el-switch v-model="fieldConfig.readonly" />
               </el-form-item>
-              <el-form-item label="禁用">
+              <el-form-item v-if="fieldConfig.disabled!==undefined" label="禁用">
                 <el-switch v-model="fieldConfig.disabled" />
+              </el-form-item>
+
+              <el-form-item v-if="fieldConfig.required!==undefined" label="必填字段">
+                <el-switch v-model="fieldConfig.required" />
+              </el-form-item>
+              <el-form-item v-if="fieldConfig.required!==undefined" label="校验提示">
+                <el-input v-model="fieldConfig.requiredMessage" :disabled="!fieldConfig.required" />
               </el-form-item>
             </el-form>
           </el-tab-pane>
