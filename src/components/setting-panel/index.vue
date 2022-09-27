@@ -33,6 +33,31 @@
               <el-form-item label="默认值">
                 <el-input v-model="fieldConfig.defaultValue" />
               </el-form-item>
+              <el-form-item v-if="fieldConfig.placeholder!==undefined" label="占位提示">
+                <el-input v-model="fieldConfig.placeholder" />
+              </el-form-item>
+              <el-form-item v-if="fieldConfig.maxlength!==undefined" label="长度限制">
+                <el-input v-model="fieldConfig.maxlength" placeholder="最大字符长度">
+                  <template #append>个字符</template>
+                </el-input>
+              </el-form-item>
+              <el-form-item v-if="selected.type==='textarea'" label="显示字数">
+                <el-switch v-model="fieldConfig.showWordLimit" />
+              </el-form-item>
+
+              <el-form-item label="必填字段">
+                <el-switch v-model="fieldConfig.required" />
+              </el-form-item>
+              <el-form-item label="校验提示">
+                <el-input v-model="fieldConfig.requiredMessage" :disabled="!fieldConfig.required" />
+              </el-form-item>
+
+              <el-form-item label="只读">
+                <el-switch v-model="fieldConfig.readonly" />
+              </el-form-item>
+              <el-form-item label="禁用">
+                <el-switch v-model="fieldConfig.disabled" />
+              </el-form-item>
             </el-form>
           </el-tab-pane>
           <el-tab-pane name="form">
