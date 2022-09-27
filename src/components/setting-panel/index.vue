@@ -49,6 +49,39 @@
                   controls-position="right"
                 />
               </el-form-item>
+              <el-form-item v-if="selected.type==='number'" label="精度">
+                <el-input-number
+                  v-model="fieldConfig.precision"
+                  :min="0"
+                  :max="9"
+                  controls-position="right"
+                />
+              </el-form-item>
+              <el-form-item v-if="selected.type==='number'" label="步长">
+                <el-input-number
+                  v-model="fieldConfig.step"
+                  :min="0"
+                  :max="999999999"
+                  :precision="fieldConfig.precision"
+                  controls-position="right"
+                />
+              </el-form-item>
+              <el-form-item v-if="selected.type==='number'" label="最小值">
+                <el-input-number
+                  v-model="fieldConfig.min"
+                  :min="0"
+                  :max="fieldConfig.max"
+                  controls-position="right"
+                />
+              </el-form-item>
+              <el-form-item v-if="selected.type==='number'" label="最大值">
+                <el-input-number
+                  v-model="fieldConfig.max"
+                  :min="fieldConfig.min"
+                  :max="999999999"
+                  controls-position="right"
+                />
+              </el-form-item>
               <el-form-item v-if="selected.type==='textarea'" label="显示字数">
                 <el-switch v-model="fieldConfig.showWordLimit" />
               </el-form-item>

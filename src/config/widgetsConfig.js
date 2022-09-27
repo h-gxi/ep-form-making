@@ -62,7 +62,6 @@ export const basicFields = [
       step: 1,
       precision: 0,
       controlsPosition: '',
-      placeholder: '',
       disabled: false,
       readonly: false,
       required: false,
