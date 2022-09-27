@@ -9,18 +9,14 @@
               <span>组件属性</span>
             </template>
             <el-form
-              v-if="fieldConfig"
+              v-if="selected.id"
               :model="fieldConfig"
               style="padding: 10px;"
               label-width="80px"
               label-position="right"
               @change="handleChange"
             >
-              <el-form-item
-                label="组件名称"
-                prop="name"
-                :rules="nameRule"
-              >
+              <el-form-item label="组件名称" prop="name" :rules="nameRule">
                 <el-input v-model="fieldConfig.name" />
               </el-form-item>
               <el-form-item v-if="settingConfig.flex" label="组件宽度">
@@ -130,11 +126,7 @@ export default {
 
     const rightTabs = ref('form')
 
-    const fieldConfig = computed(() => {
-      const options = props.selected.options || {}
-      console.log('options :>> ', options)
-      return options
-    })
+    const fieldConfig = computed(() => props.selected.options || {})
     const settingConfig = ref(props.formConfig)
 
     const nameRule = [{ required: true, message: '组件名称必须唯一名称！' }]
