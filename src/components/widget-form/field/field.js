@@ -16,8 +16,7 @@ const init = (props, emit) => {
   watch(fieldModel, handleChange)
 
   /** 更新默认值 */
-  watch(defaultValue, (val) => {
-    console.log(val)
+  watch(defaultValue, () => {
     fieldModel.value = props.modelValue.value || defaultValue.value
   })
 
