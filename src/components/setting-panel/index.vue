@@ -14,7 +14,15 @@
               style="padding: 10px;"
               label-width="80px"
               label-position="right"
+              @change="handleChange"
             >
+              <el-form-item
+                label="组件名称"
+                prop="name"
+                :rules="nameRule"
+              >
+                <el-input v-model="fieldConfig.name" />
+              </el-form-item>
               <el-form-item v-if="settingConfig.flex" label="组件宽度">
                 <el-slider
                   v-model="fieldConfig.width"
@@ -90,6 +98,7 @@
 
 <script>
 import { ref, computed, watch } from 'vue'
+import { ElMessage } from 'element-plus'
 
 export default {
   props: {
@@ -121,8 +130,21 @@ export default {
 
     const rightTabs = ref('form')
 
-    const fieldConfig = computed(() => props.selected.options || {})
+    const fieldConfig = computed(() => {
+      const options = props.selected.options || {}
+      console.log('options :>> ', options)
+      return options
+    })
     const settingConfig = ref(props.formConfig)
+
+    const nameRule = [{ required: true, message: '组件名称必须唯一名称！' }]
+
+    const handleChange = () => {
+      if (!fieldConfig.value.name) {
+        fieldConfig.value.name = props.selected.id
+        ElMessage.error('组件名称不能为空.')
+      }
+    }
 
     watch(fieldConfig, (e) => {
       if (e.name) {
@@ -136,7 +158,9 @@ export default {
       panelHeight,
       rightTabs,
       fieldConfig,
-      settingConfig
+      settingConfig,
+      nameRule,
+      handleChange
     }
   }
 }

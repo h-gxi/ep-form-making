@@ -48,7 +48,7 @@
 </template>
 
 <script>
-import { ref, reactive, toRefs, computed, provide, watch } from 'vue'
+import { ref, reactive, toRefs, computed, provide } from 'vue'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
 import fields from './field/index'
 
@@ -148,12 +148,6 @@ export default {
         })
       })
     }
-
-    const handleChange = val => {
-      console.log('val :>> ', val)
-    }
-
-    watch(props.list, handleChange)
 
     /** 拖拽组件进入表单时触发 */
     const onDragAdd = (evt) => {
