@@ -41,6 +41,10 @@ import { computed } from 'vue'
 export default {
   components: { draggable },
   props: {
+    type: {
+      type: String,
+      default: ''
+    },
     optionItems: {
       type: Array,
       default: null
@@ -49,7 +53,8 @@ export default {
   setup(props) {
     const options = computed(() => props.optionItems || [])
     const addOption = () => {
-      options.value.push({ label: `radio ${options.value.length + 1}`, value: options.value.length + 1 })
+      const label = `${props.type} ${options.value.length + 1}`
+      options.value.push({ label, value: options.value.length + 1 })
     }
     const deleteOption = (e, i) => {
       options.value.splice(i, 1)

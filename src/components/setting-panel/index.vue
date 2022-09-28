@@ -85,6 +85,7 @@
 
               <option-items
                 v-if="fieldConfig.optionItems!==undefined"
+                :type="selected.type"
                 :option-items="fieldConfig.optionItems"
               />
 
@@ -105,8 +106,8 @@
                 </el-radio-group>
               </el-form-item>
 
-              <el-form-item v-if="selected.type==='radio'" label="按钮样式">
-                <el-switch v-model="fieldConfig.radioButton" />
+              <el-form-item v-if="fieldConfig.styleButton!==undefined" label="按钮样式">
+                <el-switch v-model="fieldConfig.styleButton" />
               </el-form-item>
 
               <el-form-item v-if="fieldConfig.clearable!==undefined" label="一键清空">

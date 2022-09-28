@@ -85,11 +85,10 @@ export const basicFields = [
       optionItems: [
         { label: 'radio 1', value: 1 },
         { label: 'radio 2', value: 2 },
-        { label: 'radio 3', value: 3 },
-        { label: 'radio 4', value: 4 }
+        { label: 'radio 3', value: 3 }
       ],
       display: 'inline-flex',
-      radioButton: false,
+      styleButton: false,
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'
@@ -108,13 +107,13 @@ export const basicFields = [
       width: 100,
       defaultValue: [],
       optionItems: [
-        { label: 'check 1', value: 1 },
-        { label: 'check 2', value: 2 },
-        { label: 'check 3', value: 3 }
+        { label: 'checkbox 1', value: 1 },
+        { label: 'checkbox 2', value: 2 },
+        { label: 'checkbox 3', value: 3 }
       ],
-      block: false,
+      display: 'inline-flex',
+      styleButton: false,
       disabled: false,
-      readonly: false,
       required: false,
       requiredMessage: '不能为空！'
     },

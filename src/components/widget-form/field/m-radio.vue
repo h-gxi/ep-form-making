@@ -13,7 +13,7 @@
       :disabled="item.options && item.options.disabled"
       :style="{display: item.options.display}"
     >
-      <template v-if="item.options.radioButton">
+      <template v-if="item.options.styleButton">
         <el-radio-button
           v-for="(r, i) in item.options.optionItems"
           :key="i"
