@@ -129,7 +129,7 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: '',
+      // defaultValue: 1,
       optionItems: [
         { label: 'select 1', value: 1 },
         { label: 'select 2', value: 2 },
@@ -137,7 +137,6 @@ export const basicFields = [
       ],
       placeholder: '',
       disabled: false,
-      readonly: false,
       clearable: false,
       required: false,
       requiredMessage: '不能为空！'

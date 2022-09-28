@@ -31,7 +31,15 @@
                 <el-input v-model="fieldConfig.label" />
               </el-form-item>
               <el-form-item v-if="fieldConfig.defaultValue!==undefined" label="默认值">
-                <el-input v-model="fieldConfig.defaultValue" />
+                <el-input-number
+                  v-if="selected.type==='number'"
+                  v-model="fieldConfig.defaultValue"
+                  :min="fieldConfig.min"
+                  :max="fieldConfig.max"
+                  :precision="fieldConfig.precision"
+                  controls-position="right"
+                />
+                <el-input v-else v-model="fieldConfig.defaultValue" />
               </el-form-item>
               <el-form-item v-if="fieldConfig.placeholder!==undefined" label="占位提示">
                 <el-input v-model="fieldConfig.placeholder" />
