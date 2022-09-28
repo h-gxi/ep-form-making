@@ -91,6 +91,18 @@
               <el-form-item v-if="selected.type==='textarea'" label="显示字数">
                 <el-switch v-model="fieldConfig.showWordLimit" />
               </el-form-item>
+
+              <el-form-item v-if="selected.type==='radio'" label="布局样式">
+                <el-radio-group v-model="fieldConfig.display">
+                  <el-radio-button label="inline-flex">行内</el-radio-button>
+                  <el-radio-button label="block">块级</el-radio-button>
+                </el-radio-group>
+              </el-form-item>
+
+              <el-form-item v-if="selected.type==='radio'" label="按钮样式">
+                <el-switch v-model="fieldConfig.radioButton" />
+              </el-form-item>
+
               <el-form-item v-if="fieldConfig.clearable!==undefined" label="一键清空">
                 <el-switch v-model="fieldConfig.clearable" />
               </el-form-item>
@@ -219,6 +231,7 @@ export default {
       }
     }
 
+    /** 自动切换属性面板 */
     watch(fieldConfig, (e) => {
       if (e.name) {
         rightTabs.value = 'field'

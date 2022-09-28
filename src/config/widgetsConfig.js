@@ -88,9 +88,9 @@ export const basicFields = [
         { label: 'radio 3', value: 3 },
         { label: 'radio 4', value: 4 }
       ],
-      block: false,
+      display: 'inline-flex',
+      radioButton: false,
       disabled: false,
-      readonly: false,
       required: false,
       requiredMessage: '不能为空！'
     },

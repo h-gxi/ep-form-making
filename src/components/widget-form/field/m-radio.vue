@@ -11,17 +11,30 @@
       ref="fieldEditor"
       v-model="fieldModel"
       :disabled="item.options && item.options.disabled"
-      :style="{display: item.options.block ? 'block':'inline-flex'}"
+      :style="{display: item.options.display}"
     >
-      <el-radio
-        v-for="(r, i) in item.options.optionItems"
-        :key="i"
-        :label="r.value"
-        :disabled="r.disabled"
-        :style="{display: item.options.block ? 'block':'inline-flex'}"
-      >
-        {{ r.label }}
-      </el-radio>
+      <template v-if="item.options.radioButton">
+        <el-radio-button
+          v-for="(r, i) in item.options.optionItems"
+          :key="i"
+          :label="r.value"
+          :disabled="r.disabled"
+          :style="{display: item.options.display}"
+        >
+          {{ r.label }}
+        </el-radio-button>
+      </template>
+      <template v-else>
+        <el-radio
+          v-for="(r, i) in item.options.optionItems"
+          :key="i"
+          :label="r.value"
+          :disabled="r.disabled"
+          :style="{display: item.options.display}"
+        >
+          {{ r.label }}
+        </el-radio>
+      </template>
     </el-radio-group>
   </widget-form-item>
 </template>
