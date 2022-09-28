@@ -14,15 +14,28 @@
       style="flex-wrap: wrap; align-items: center;"
       :style="{display: item.options.display}"
     >
-      <el-checkbox
-        v-for="(r, i) in item.options.optionItems"
-        :key="i"
-        :label="r.value"
-        :disabled="r.disabled"
-        :style="{display: item.options.display}"
-      >
-        {{ r.label }}
-      </el-checkbox>
+      <template v-if="item.options.styleButton">
+        <el-checkbox-button
+          v-for="(r, i) in item.options.optionItems"
+          :key="i"
+          :label="r.value"
+          :disabled="r.disabled"
+          :style="{display: item.options.display}"
+        >
+          {{ r.label }}
+        </el-checkbox-button>
+      </template>
+      <template v-else>
+        <el-checkbox
+          v-for="(r, i) in item.options.optionItems"
+          :key="i"
+          :label="r.value"
+          :disabled="r.disabled"
+          :style="{display: item.options.display}"
+        >
+          {{ r.label }}
+        </el-checkbox>
+      </template>
     </el-checkbox-group>
   </widget-form-item>
 </template>

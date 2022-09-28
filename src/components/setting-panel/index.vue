@@ -27,10 +27,10 @@
                   :marks="{50: ''}"
                 />
               </el-form-item>
-              <el-form-item label="标签名称">
+              <el-form-item v-if="fieldConfig.label!==undefined" label="标签名称">
                 <el-input v-model="fieldConfig.label" />
               </el-form-item>
-              <el-form-item label="默认值">
+              <el-form-item v-if="fieldConfig.defaultValue!==undefined" label="默认值">
                 <el-input v-model="fieldConfig.defaultValue" />
               </el-form-item>
               <el-form-item v-if="fieldConfig.placeholder!==undefined" label="占位提示">
