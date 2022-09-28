@@ -82,6 +82,12 @@
                   controls-position="right"
                 />
               </el-form-item>
+
+              <option-items
+                v-if="fieldConfig.optionItems!==undefined"
+                :option-items="fieldConfig.optionItems"
+              />
+
               <el-form-item v-if="selected.type==='number'" label="按钮位置">
                 <el-radio-group v-model="fieldConfig.controlsPosition">
                   <el-radio-button label="">default</el-radio-button>
@@ -255,5 +261,11 @@ export default {
 <style lang="scss">
 .setting-panel-container {
   height: 100%;
+
+  .drag-option {
+    color: #777;
+    font-size:22px;
+    cursor: move;
+  }
 }
 </style>
