@@ -207,16 +207,15 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: [],
+      // defaultValue: [],
       optionItems: [
         { label: 'select 1', value: 1, children: [{ label: 'child 1', value: 11 }] },
         { label: 'select 2', value: 2 },
         { label: 'select 3', value: 3 }
       ],
-      expandTrigger: 'hover', // 次级菜单的展开方式 click / hover
+      expandTrigger: 'hover', // 展开方式 click / hover
       placeholder: '',
       disabled: false,
-      readonly: false,
       clearable: false,
       required: false,
       requiredMessage: '不能为空！'

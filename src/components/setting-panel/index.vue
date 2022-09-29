@@ -127,6 +127,32 @@
                 </el-radio-group>
               </el-form-item>
 
+              <el-form-item v-if="selected.type==='cascader'" label="展开方式">
+                <el-radio-group v-model="fieldConfig.expandTrigger">
+                  <el-radio-button label="click">click</el-radio-button>
+                  <el-radio-button label="hover">hover</el-radio-button>
+                </el-radio-group>
+              </el-form-item>
+
+              <el-form-item v-if="selected.type==='text'" label="文字大小">
+                <el-input v-model="fieldConfig.size" placeholder="14px" />
+              </el-form-item>
+              <el-form-item v-if="selected.type==='text'" label="文字颜色">
+                <el-input v-model="fieldConfig.color" placeholder="#303133" />
+              </el-form-item>
+              <el-form-item v-if="selected.type==='text'" label="左边距">
+                <el-input v-model="fieldConfig.left" placeholder="5px" />
+              </el-form-item>
+              <el-form-item v-if="selected.type==='text'" label="右边距">
+                <el-input v-model="fieldConfig.right" placeholder="5px" />
+              </el-form-item>
+              <el-form-item v-if="selected.type==='text'" label="上边距">
+                <el-input v-model="fieldConfig.top" placeholder="5px" />
+              </el-form-item>
+              <el-form-item v-if="selected.type==='text'" label="下边距">
+                <el-input v-model="fieldConfig.bottom" placeholder="18px" />
+              </el-form-item>
+
               <el-form-item v-if="fieldConfig.styleButton!==undefined" label="按钮样式">
                 <el-switch v-model="fieldConfig.styleButton" />
               </el-form-item>
