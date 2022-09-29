@@ -148,6 +148,10 @@ export default {
         })
       })
     }
+    /** 清空表单数据 */
+    const clearFormModel = () => {
+      formModel.value = {}
+    }
 
     /** 拖拽组件进入表单时触发 */
     const onDragAdd = (evt) => {
@@ -188,6 +192,7 @@ export default {
       widgetFormRef,
       formModel,
       getFormModel,
+      clearFormModel,
       checkMove,
       onDragAdd,
       onDragUpdate

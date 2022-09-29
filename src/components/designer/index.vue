@@ -110,6 +110,7 @@ const onChangeWidgetList = (type, index) => {
   console.log('state :>> ', state)
 }
 
+/** 预览 */
 const preview = () => {
   designerRef.value.getFormModel().then(formData => {
     const formDataJson = JSON.stringify(formData, null, '  ')
@@ -121,9 +122,11 @@ const preview = () => {
   })
 }
 
+/** 清空 */
 const clear = () => {
   state.widgetList.splice(0)
   state.selected = {}
+  designerRef.value.clearFormModel()
 }
 
 </script>
