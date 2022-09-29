@@ -78,7 +78,7 @@ export default {
   emits: ['update:optionItems'],
   setup(props, { emit }) {
     const options = computed(() => props.optionItems || [])
-    const optionsJSON = ref(JSON.stringify(props.optionItems || []))
+    const optionsJSON = ref(JSON.stringify(props.optionItems || [], null, '  '))
 
     const addOption = () => {
       const label = `${props.type} ${options.value.length + 1}`
@@ -90,7 +90,7 @@ export default {
     const dialogOption = ref(false)
 
     const handleClose = () => {
-      optionsJSON.value = JSON.stringify(props.optionItems || [])
+      optionsJSON.value = JSON.stringify(props.optionItems || [], null, '  ')
       dialogOption.value = false
     }
 
