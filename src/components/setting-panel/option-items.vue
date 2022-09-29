@@ -44,14 +44,14 @@
     v-model="dialogOption"
     title="导入选项"
     :before-close="handleClose"
+    :close-on-click-modal="false"
+    :close-on-press-escape="false"
+    destroy-on-close
   >
-    <span>111</span>
+    <code-editor v-model="optionsJSON" mode="json" />
     <template #footer>
       <span class="dialog-footer">
-        <el-button
-          type="primary"
-          @click="dialogOption = false"
-        >保存</el-button>
+        <el-button type="primary" @click="handleSave">保存</el-button>
       </span>
     </template>
   </el-dialog>
@@ -75,8 +75,11 @@ export default {
       default: null
     }
   },
-  setup(props) {
+  emits: ['update:optionItems'],
+  setup(props, { emit }) {
     const options = computed(() => props.optionItems || [])
+    const optionsJSON = ref(JSON.stringify(props.optionItems || []))
+
     const addOption = () => {
       const label = `${props.type} ${options.value.length + 1}`
       options.value.push({ label, value: options.value.length + 1 })
@@ -85,11 +88,26 @@ export default {
       options.value.splice(i, 1)
     }
     const dialogOption = ref(false)
+
     const handleClose = () => {
+      optionsJSON.value = JSON.stringify(props.optionItems || [])
       dialogOption.value = false
     }
 
-    return { options, addOption, deleteOption, dialogOption, handleClose }
+    const handleSave = () => {
+      dialogOption.value = false
+      emit('update:optionItems', JSON.parse(optionsJSON.value))
+    }
+
+    return {
+      options,
+      optionsJSON,
+      addOption,
+      deleteOption,
+      dialogOption,
+      handleClose,
+      handleSave
+    }
   }
 }
 </script>
