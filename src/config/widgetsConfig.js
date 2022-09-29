@@ -265,7 +265,6 @@ export const complexFields = [
       fileTypes: ['doc', 'docx', 'xls', 'xlsx'],
       uploadTip: '上传文件的大小不能超过5MB', // 提示
       disabled: false,
-      readonly: false,
       required: false,
       requiredMessage: '不能为空！'
     },
@@ -292,7 +291,6 @@ export const complexFields = [
       fileTypes: ['jpg', 'jpeg', 'png'],
       uploadTip: '上传照片的大小不能超过5MB', // 提示
       disabled: false,
-      readonly: false,
       required: false,
       requiredMessage: '不能为空！'
     },
