@@ -254,7 +254,7 @@ export const complexFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: [],
+      // defaultValue: [],
       tokenFunc: 'funcGetToken', // 凭证接口
       action: '/api/fileupload', // 上传接口
       remove: '', // 删除接口
@@ -282,7 +282,7 @@ export const complexFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: [],
+      // defaultValue: [],
       tokenFunc: 'funcGetToken', // 凭证接口
       action: 'https://www.mocky.io/v2/5185415ba171ea3a00704eed', // 上传接口
       remove: '/api/imgupload/remove', // 删除接口
