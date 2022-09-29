@@ -39,6 +39,19 @@
                   :precision="fieldConfig.precision"
                   controls-position="right"
                 />
+                <el-time-picker
+                  v-else-if="selected.type==='time'"
+                  v-model="fieldConfig.defaultValue"
+                  :format="fieldConfig.format || 'HH:mm:ss'"
+                  :value-format="fieldConfig.valueFormat || 'HH:mm:ss'"
+                />
+                <el-date-picker
+                  v-else-if="selected.type==='date'"
+                  v-model="fieldConfig.defaultValue"
+                  type="date"
+                  :format="fieldConfig.format || 'YYYY-MM-DD'"
+                  :value-format="fieldConfig.valueFormat || 'YYYY-MM-DD'"
+                />
                 <el-input v-else v-model="fieldConfig.defaultValue" />
               </el-form-item>
               <el-form-item v-if="fieldConfig.placeholder!==undefined" label="占位提示">
@@ -116,6 +129,13 @@
 
               <el-form-item v-if="fieldConfig.styleButton!==undefined" label="按钮样式">
                 <el-switch v-model="fieldConfig.styleButton" />
+              </el-form-item>
+              <el-form-item v-if="fieldConfig.autowidth!==undefined" label="拉伸宽度">
+                <el-switch v-model="fieldConfig.autowidth" />
+              </el-form-item>
+
+              <el-form-item v-if="fieldConfig.editable!==undefined" label="允许输入">
+                <el-switch v-model="fieldConfig.editable" />
               </el-form-item>
 
               <el-form-item v-if="fieldConfig.clearable!==undefined" label="一键清空">
