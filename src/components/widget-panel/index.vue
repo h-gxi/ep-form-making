@@ -45,7 +45,7 @@
               </el-collapse-item>
             </el-collapse>
           </el-tab-pane>
-          <el-tab-pane name="custom">
+          <el-tab-pane v-if="customShow" name="custom">
             <template #label>
               <el-icon class="m-icon"><i-ep-guide /></el-icon>
               <span>表单模板</span>
@@ -77,6 +77,11 @@ const props = defineProps({
   hideFields: {
     type: Array,
     default: null
+  },
+  /** 显示表单模板 */
+  customShow: {
+    type: Boolean,
+    default: true
   }
 })
 

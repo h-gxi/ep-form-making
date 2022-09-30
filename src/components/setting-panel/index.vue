@@ -17,7 +17,7 @@
               @change="handleChange"
             >
               <el-form-item label="组件名称" prop="name" :rules="nameRule">
-                <el-input v-model="fieldConfig.name" />
+                <el-input v-model="fieldConfig.name" :readonly="nameReadonly" />
               </el-form-item>
               <el-form-item v-if="settingConfig.flex" label="组件宽度">
                 <el-slider
@@ -271,6 +271,11 @@ export default {
     selected: {
       type: Object,
       default: null
+    },
+    /** 是否禁止修改组件名称 */
+    nameReadonly: {
+      type: Boolean,
+      default: false
     }
   },
   setup(props) {

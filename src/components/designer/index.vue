@@ -1,7 +1,7 @@
 <template>
   <el-container ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
     <el-aside width="250px">
-      <widget-panel :height="panelHeight" :hide-fields="hideFields" />
+      <widget-panel :height="panelHeight" :hide-fields="hideFields" :custom-show="globalConfig.customShow" />
     </el-aside>
     <el-container>
       <el-header height="52px">
@@ -24,14 +24,32 @@
               </el-button-group>
             </div>
             <div class="right-toolbar">
-              <el-button type="primary" link size="default" @click="exportJson">
-                <span>生成JSON</span>
+              <el-button
+                v-if="globalConfig.exportJsonButtonShow"
+                type="primary"
+                link
+                size="default"
+                @click="exportJson"
+              >
+                <span>导出JSON</span>
               </el-button>
-              <el-button type="primary" link size="default" @click="preview">
+              <el-button
+                v-if="globalConfig.previewButtonShow"
+                type="primary"
+                link
+                size="default"
+                @click="preview"
+              >
                 <el-icon class="m-icon"><i-ep-view /></el-icon>
                 <span>预览</span>
               </el-button>
-              <el-button type="primary" link size="default" @click="clear">
+              <el-button
+                v-if="globalConfig.clearButtonShow"
+                type="primary"
+                link
+                size="default"
+                @click="clear"
+              >
                 <el-icon class="m-icon"><i-ep-delete /></el-icon>
                 <span>清空</span>
               </el-button>
@@ -57,6 +75,7 @@
         :selected="state.selected"
         :layout-type="layoutType"
         :height="panelHeight"
+        :name-readonly="globalConfig.nameReadonly"
       />
     </el-aside>
   </el-container>
@@ -78,17 +97,32 @@
 </template>
 
 <script setup>
+import _ from 'lodash'
 import { ref, reactive, computed, nextTick, onMounted } from 'vue'
 import { addWindowResizeHandler, getPanelHeight } from '~/utils/util'
 import { defaultFormConfig } from '~/config/formConfig'
 
 const props = defineProps({
+  options: {
+    type: Object,
+    default: null
+  },
   /** 隐藏组件列表 */
   hideFields: {
     type: Array,
     default: () => []
   }
 })
+
+const globalConfig = _.cloneDeep({
+  customShow: true, // 显示表单模板
+  nameReadonly: false, // 禁止修改组件名称
+  clearButtonShow: true, // 显示清空按钮
+  previewButtonShow: true, // 显示预览按钮
+  exportJsonButtonShow: true // 显示导出JSON按钮
+}, props.options)
+
+console.log('globalConfig :>> ', globalConfig)
 
 const designerRef = ref(null)
 
