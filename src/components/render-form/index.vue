@@ -28,7 +28,6 @@
 </template>
 
 <script>
-import _ from 'lodash'
 import { ref, computed } from 'vue'
 import fields from '../widget-form/field/index'
 
@@ -44,6 +43,11 @@ export default {
     jsonObject: {
       type: Object,
       required: true
+    },
+    /** 表单数据 */
+    formData: {
+      type: Object,
+      default: null
     }
   },
   setup(props) {
@@ -68,7 +72,8 @@ export default {
     const widgetFormRef = ref(null)
 
     /** 表单数据对象 */
-    const formModel = ref({})
+    const formModel = ref(props.formData || {})
+
     /** 获取表单数据 */
     const getFormModel = () => {
       return new Promise((resolve, reject) => {

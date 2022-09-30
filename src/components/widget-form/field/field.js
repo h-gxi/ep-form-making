@@ -5,6 +5,7 @@ const init = (props, emit) => {
 
   /** 默认值 */
   const defaultValue = computed(() => props.item.options && props.item.options.defaultValue)
+  const modelValue = computed(() => props.modelValue)
 
   /** 更新绑定值 */
   const handleChange = val => {
@@ -16,12 +17,17 @@ const init = (props, emit) => {
   watch(fieldModel, handleChange)
 
   /** 更新默认值 */
-  watch(defaultValue, () => {
-    fieldModel.value = props.modelValue.value || defaultValue.value
+  watch(defaultValue, (val) => {
+    fieldModel.value = val
+  })
+
+  /** 更新绑定值 */
+  watch(modelValue, (val) => {
+    fieldModel.value = val
   })
 
   /** 初始化绑定值 */
-  fieldModel.value = props.modelValue.value || defaultValue.value
+  fieldModel.value = modelValue.value || defaultValue.value
 
   /** 校验规则 */
   const rules = reactive([{
