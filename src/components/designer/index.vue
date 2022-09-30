@@ -38,7 +38,7 @@
                 type="primary"
                 link
                 size="default"
-                @click="preview"
+                @click="dialogPreview = true"
               >
                 <el-icon class="m-icon"><i-ep-view /></el-icon>
                 <span>预览</span>
@@ -91,6 +91,21 @@
       <span class="dialog-footer">
         <el-button type="primary" @click="handleCopyJSON">复制JSON</el-button>
         <el-button type="primary" @click="dialogJSON=false">关闭</el-button>
+      </span>
+    </template>
+  </el-dialog>
+  <el-dialog
+    v-model="dialogPreview"
+    title="预览"
+    :close-on-click-modal="false"
+    :close-on-press-escape="false"
+    destroy-on-close
+  >
+    1111
+    <template #footer>
+      <span class="dialog-footer">
+        <el-button @click="resetPreview">重置</el-button>
+        <el-button type="primary" @click="submitPreview">提交</el-button>
       </span>
     </template>
   </el-dialog>
@@ -183,7 +198,10 @@ const handleCopyJSON = () => {
 }
 
 /** 预览 */
-const preview = () => {
+const dialogPreview = ref(false)
+
+/** 预览提交 */
+const submitPreview = () => {
   designerRef.value.getFormModel().then(formData => {
     const formDataJson = JSON.stringify(formData, null, '  ')
     const formDataRawJson = JSON.stringify(formData)
@@ -192,6 +210,11 @@ const preview = () => {
   }).catch(error => {
     console.log('error :>> ', error)
   })
+}
+
+/** 预览重置 */
+const resetPreview = () => {
+  designerRef.value.clearFormModel()
 }
 
 /** 清空 */
