@@ -59,7 +59,6 @@
       </el-header>
       <el-main>
         <widget-form
-          ref="designerRef"
           :selected="state.selected"
           :list="state.widgetList"
           :form-config="state.formConfig"
@@ -96,14 +95,15 @@
   </el-dialog>
   <el-dialog
     v-model="dialogPreview"
-    title="预览"
+    :title="dialogTitle"
     :close-on-click-modal="false"
     :close-on-press-escape="false"
     destroy-on-close
   >
-    1111
+    <render-form ref="previewRef" :json-object="state" :h5="isH5" />
     <template #footer>
       <span class="dialog-footer">
+        <el-switch v-model="isH5" inactive-text="H5" style="margin-right: 20px;" />
         <el-button @click="resetPreview">重置</el-button>
         <el-button type="primary" @click="submitPreview">提交</el-button>
       </span>
@@ -139,8 +139,6 @@ const globalConfig = _.cloneDeep({
 
 console.log('globalConfig :>> ', globalConfig)
 
-const designerRef = ref(null)
-
 const designerMain = ref(null)
 const designerHeight = ref(0)
 
@@ -149,6 +147,7 @@ const state = reactive({
   formConfig: { ...defaultFormConfig },
   selected: {}
 })
+const { widgetList, formConfig } = state
 
 const panelHeight = computed(() => designerHeight.value - 40)
 const formHeight = computed(() => designerHeight.value - 112)
@@ -187,7 +186,6 @@ const dialogJSON = ref(false)
 const jsonContent = ref('')
 const jsonRawContent = ref('')
 const exportJson = () => {
-  const { widgetList, formConfig } = state
   jsonContent.value = JSON.stringify({ widgetList, formConfig }, null, '  ')
   jsonRawContent.value = JSON.stringify({ widgetList, formConfig })
   dialogJSON.value = true
@@ -198,11 +196,14 @@ const handleCopyJSON = () => {
 }
 
 /** 预览 */
+const previewRef = ref(null)
 const dialogPreview = ref(false)
+const isH5 = ref(false)
+const dialogTitle = computed(() => isH5.value ? '预览 (H5 Vant3 UI组件)' : '预览 (PC Element Plus UI组件)')
 
 /** 预览提交 */
 const submitPreview = () => {
-  designerRef.value.getFormModel().then(formData => {
+  previewRef.value.getFormModel().then(formData => {
     const formDataJson = JSON.stringify(formData, null, '  ')
     const formDataRawJson = JSON.stringify(formData)
     console.log('formDataJson :>> ', formDataJson)
@@ -214,14 +215,13 @@ const submitPreview = () => {
 
 /** 预览重置 */
 const resetPreview = () => {
-  designerRef.value.clearFormModel()
+  previewRef.value.clearFormModel()
 }
 
 /** 清空 */
 const clear = () => {
   state.widgetList.splice(0)
   state.selected = {}
-  designerRef.value.clearFormModel()
 }
 
 </script>

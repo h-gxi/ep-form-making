@@ -1,8 +1,8 @@
 export default {
-  /** 平台类型 PC/Pad/H5 */
-  layoutType: {
-    type: String,
-    required: true
+  /** 是否渲染H5 UI组件 */
+  h5: {
+    type: Boolean,
+    default: false
   },
   /** 组件配置项 */
   item: {

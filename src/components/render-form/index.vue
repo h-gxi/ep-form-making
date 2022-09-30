@@ -1,0 +1,122 @@
+<template>
+  <div class="render-form-container">
+    <el-form
+      ref="widgetFormRef"
+      class="form-widget-list"
+      :class="[{flex}]"
+      :model="formModel"
+      :validate-on-rule-change="false"
+      :hide-required-asterisk="false"
+      :label-position="labelPosition"
+      :label-width="labelWidth"
+      :size="size"
+    >
+      <div
+        v-for="(widget,index) in jsonObject.widgetList"
+        :key="index"
+        :style="itemStype(widget.options.width)"
+      >
+        <component
+          :is="`m-${widget.type}`"
+          v-model="formModel[widget.options.name]"
+          :item="widget"
+          :index="index"
+        />
+      </div>
+    </el-form>
+  </div>
+</template>
+
+<script>
+import _ from 'lodash'
+import { ref, computed } from 'vue'
+import fields from '../widget-form/field/index'
+
+export default {
+  components: { ...fields },
+  props: {
+    /** 是否渲染H5 UI组件 */
+    h5: {
+      type: Boolean,
+      default: false
+    },
+    /** Json表单配置 */
+    jsonObject: {
+      type: Object,
+      required: true
+    }
+  },
+  setup(props) {
+    console.log('jsonObject :>> ', props.jsonObject)
+
+    const itemStype = (width) => {
+      if (props.h5 || !props.jsonObject.formConfig.flex) {
+        return { width: '100%' }
+      }
+      return {
+        width: width + '%',
+        paddingLeft: props.jsonObject.formConfig.paddingLeft + 'px',
+        paddingRight: props.jsonObject.formConfig.paddingRight + 'px'
+      }
+    }
+
+    const labelPosition = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition || 'left')
+    const labelWidth = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.labelWidth || '100px')
+    const size = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.size || 'default')
+    const flex = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.flex || false)
+
+    const widgetFormRef = ref(null)
+
+    /** 表单数据对象 */
+    const formModel = ref({})
+    /** 获取表单数据 */
+    const getFormModel = () => {
+      return new Promise((resolve, reject) => {
+        widgetFormRef.value.validate((valid, fields) => {
+          if (valid) {
+            resolve(formModel.value)
+          } else {
+            reject(fields)
+          }
+        })
+      })
+    }
+    /** 清空表单数据 */
+    const clearFormModel = () => {
+      // formModel.value = {}
+      widgetFormRef.value.resetFields()
+    }
+
+    return {
+      itemStype,
+      labelPosition,
+      labelWidth,
+      size,
+      flex,
+      widgetFormRef,
+      formModel,
+      getFormModel,
+      clearFormModel
+    }
+  }
+}
+</script>
+
+<style lang="scss">
+.render-form-container {
+  height: 100%;
+
+  .form-widget-list {
+    height: 100%;
+    padding: 3px;
+
+    &.flex {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: flex-start;
+    }
+  }
+}
+
+</style>
