@@ -12,7 +12,7 @@
               <el-collapse-item name="1" title="基础字段">
                 <draggable
                   tag="ul"
-                  :list="basicFields"
+                  :list="basicFieldsFilter"
                   item-key="type"
                   :group="{name: 'people', pull: 'clone', put: false}"
                   :clone="handleFieldWidgetClone"
@@ -26,10 +26,10 @@
                   </template>
                 </draggable>
               </el-collapse-item>
-              <el-collapse-item name="2" title="高级字段">
+              <el-collapse-item v-if="complexFieldsFilter.length>0" name="2" title="高级字段">
                 <draggable
                   tag="ul"
-                  :list="complexFields"
+                  :list="complexFieldsFilter"
                   item-key="type"
                   :group="{name: 'people', pull: 'clone', put: false}"
                   :clone="handleFieldWidgetClone"
@@ -72,6 +72,11 @@ const props = defineProps({
   designer: {
     type: Object,
     default: null
+  },
+  /** 隐藏组件列表 */
+  hideFields: {
+    type: Array,
+    default: null
   }
 })
 
@@ -81,6 +86,19 @@ const panelHeight = computed(() => {
 
 const leftTabs = ref('basic')
 const activeNames = ref(['1', '2', '3'])
+
+const basicFieldsFilter = basicFields.filter(m => {
+  if (props.hideFields) {
+    return !props.hideFields.includes(m.type)
+  }
+  return true
+})
+const complexFieldsFilter = complexFields.filter(m => {
+  if (props.hideFields) {
+    return !props.hideFields.includes(m.type)
+  }
+  return true
+})
 
 /** 开始移动组件时触发，创建唯一ID */
 const handleFieldWidgetClone = (origin) => {

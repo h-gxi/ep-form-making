@@ -1,7 +1,7 @@
 <template>
   <el-container ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
     <el-aside width="250px">
-      <widget-panel :height="panelHeight" />
+      <widget-panel :height="panelHeight" :hide-fields="hideFields" />
     </el-aside>
     <el-container>
       <el-header height="52px">
@@ -81,6 +81,14 @@
 import { ref, reactive, computed, nextTick, onMounted } from 'vue'
 import { addWindowResizeHandler, getPanelHeight } from '~/utils/util'
 import { defaultFormConfig } from '~/config/formConfig'
+
+const props = defineProps({
+  /** 隐藏组件列表 */
+  hideFields: {
+    type: Array,
+    default: () => []
+  }
+})
 
 const designerRef = ref(null)
 
