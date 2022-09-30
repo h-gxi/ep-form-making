@@ -3,7 +3,6 @@
     <el-card shadow="never" :style="cardStyle">
       <el-scrollbar :style="{height: panelHeight}">
         <el-form
-          ref="widgetFormRef"
           :model="formModel"
           :style="{height: panelHeight}"
           :validate-on-rule-change="false"
@@ -131,26 +130,8 @@ export default {
       }
     })
 
-    const widgetFormRef = ref(null)
-
     /** 表单数据对象 */
     const formModel = ref({})
-    /** 获取表单数据 */
-    const getFormModel = () => {
-      return new Promise((resolve, reject) => {
-        widgetFormRef.value.validate((valid, fields) => {
-          if (valid) {
-            resolve(formModel.value)
-          } else {
-            reject(fields)
-          }
-        })
-      })
-    }
-    /** 清空表单数据 */
-    const clearFormModel = () => {
-      formModel.value = {}
-    }
 
     /** 拖拽组件进入表单时触发 */
     const onDragAdd = (evt) => {
@@ -188,10 +169,7 @@ export default {
       size,
       flex,
       ...toRefs(drag),
-      widgetFormRef,
       formModel,
-      getFormModel,
-      clearFormModel,
       checkMove,
       onDragAdd,
       onDragUpdate
