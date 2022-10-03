@@ -1,114 +1,116 @@
 <template>
-  <el-container ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
-    <el-aside width="250px">
-      <widget-panel :height="panelHeight" :hide-fields="hideFields" :custom-show="globalConfig.customShow" />
-    </el-aside>
-    <el-container>
-      <el-header height="52px">
-        <el-card shadow="never">
-          <el-row justify="space-between">
-            <div class="left-toolbar">
-              <el-button-group>
-                <el-button :type="layoutType === 'PC' ? 'info': ''" @click="changeLayoutType('PC')">
-                  <el-icon class="m-icon"><i-ep-monitor /></el-icon>
-                  <span>PC</span>
+  <el-config-provider namespace="ep">
+    <el-container ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
+      <el-aside width="250px">
+        <widget-panel :height="panelHeight" :hide-fields="hideFields" :custom-show="globalConfig.customShow" />
+      </el-aside>
+      <el-container>
+        <el-header height="52px">
+          <el-card shadow="never">
+            <el-row justify="space-between">
+              <div class="left-toolbar">
+                <el-button-group>
+                  <el-button :type="layoutType === 'PC' ? 'info': ''" @click="changeLayoutType('PC')">
+                    <el-icon class="m-icon"><i-ep-monitor /></el-icon>
+                    <span>PC</span>
+                  </el-button>
+                  <el-button :type="layoutType === 'Pad' ? 'info': ''" @click="changeLayoutType('Pad')">
+                    <el-icon class="m-icon"><i-ep-cellphone /></el-icon>
+                    <span>Pad</span>
+                  </el-button>
+                  <el-button :type="layoutType === 'H5' ? 'info': ''" @click="changeLayoutType('H5')">
+                    <el-icon class="m-icon"><i-ep-iphone /></el-icon>
+                    <span>H5</span>
+                  </el-button>
+                </el-button-group>
+              </div>
+              <div class="right-toolbar">
+                <el-button
+                  v-if="globalConfig.exportJsonButtonShow"
+                  type="primary"
+                  link
+                  size="default"
+                  @click="exportJson"
+                >
+                  <span>导出JSON</span>
                 </el-button>
-                <el-button :type="layoutType === 'Pad' ? 'info': ''" @click="changeLayoutType('Pad')">
-                  <el-icon class="m-icon"><i-ep-cellphone /></el-icon>
-                  <span>Pad</span>
+                <el-button
+                  v-if="globalConfig.previewButtonShow"
+                  type="primary"
+                  link
+                  size="default"
+                  @click="dialogPreview = true"
+                >
+                  <el-icon class="m-icon"><i-ep-view /></el-icon>
+                  <span>预览</span>
                 </el-button>
-                <el-button :type="layoutType === 'H5' ? 'info': ''" @click="changeLayoutType('H5')">
-                  <el-icon class="m-icon"><i-ep-iphone /></el-icon>
-                  <span>H5</span>
+                <el-button
+                  v-if="globalConfig.clearButtonShow"
+                  type="primary"
+                  link
+                  size="default"
+                  @click="clear"
+                >
+                  <el-icon class="m-icon"><i-ep-delete /></el-icon>
+                  <span>清空</span>
                 </el-button>
-              </el-button-group>
-            </div>
-            <div class="right-toolbar">
-              <el-button
-                v-if="globalConfig.exportJsonButtonShow"
-                type="primary"
-                link
-                size="default"
-                @click="exportJson"
-              >
-                <span>导出JSON</span>
-              </el-button>
-              <el-button
-                v-if="globalConfig.previewButtonShow"
-                type="primary"
-                link
-                size="default"
-                @click="dialogPreview = true"
-              >
-                <el-icon class="m-icon"><i-ep-view /></el-icon>
-                <span>预览</span>
-              </el-button>
-              <el-button
-                v-if="globalConfig.clearButtonShow"
-                type="primary"
-                link
-                size="default"
-                @click="clear"
-              >
-                <el-icon class="m-icon"><i-ep-delete /></el-icon>
-                <span>清空</span>
-              </el-button>
-            </div>
-          </el-row>
-        </el-card>
-      </el-header>
-      <el-main>
-        <widget-form
-          :selected="state.selected"
-          :list="state.widgetList"
+              </div>
+            </el-row>
+          </el-card>
+        </el-header>
+        <el-main>
+          <widget-form
+            :selected="state.selected"
+            :list="state.widgetList"
+            :form-config="state.formConfig"
+            :layout-type="layoutType"
+            :height="formHeight"
+            :change-func="onChangeWidgetList"
+          />
+        </el-main>
+      </el-container>
+      <el-aside width="350px">
+        <setting-panel
           :form-config="state.formConfig"
+          :selected="state.selected"
           :layout-type="layoutType"
-          :height="formHeight"
-          :change-func="onChangeWidgetList"
+          :height="panelHeight"
+          :name-readonly="globalConfig.nameReadonly"
         />
-      </el-main>
+      </el-aside>
     </el-container>
-    <el-aside width="350px">
-      <setting-panel
-        :form-config="state.formConfig"
-        :selected="state.selected"
-        :layout-type="layoutType"
-        :height="panelHeight"
-        :name-readonly="globalConfig.nameReadonly"
-      />
-    </el-aside>
-  </el-container>
-  <el-dialog
-    v-model="dialogJSON"
-    title="导出JSON"
-    :close-on-click-modal="false"
-    :close-on-press-escape="false"
-    destroy-on-close
-  >
-    <code-editor v-model="jsonContent" mode="json" />
-    <template #footer>
-      <span class="dialog-footer">
-        <el-button type="primary" @click="handleCopyJSON">复制JSON</el-button>
-        <el-button type="primary" @click="dialogJSON=false">关闭</el-button>
-      </span>
-    </template>
-  </el-dialog>
-  <el-dialog
-    v-model="dialogPreview"
-    :title="dialogTitle"
-    :close-on-click-modal="false"
-    :close-on-press-escape="false"
-    destroy-on-close
-  >
-    <render-form ref="previewRef" :json-object="state" :h5="isH5" />
-    <template #footer>
-      <span class="dialog-footer">
-        <el-switch v-model="isH5" inactive-text="H5" style="margin-right: 20px;" />
-        <el-button @click="resetPreview">重置</el-button>
-        <el-button type="primary" @click="submitPreview">提交</el-button>
-      </span>
-    </template>
-  </el-dialog>
+    <el-dialog
+      v-model="dialogJSON"
+      title="导出JSON"
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+      destroy-on-close
+    >
+      <code-editor v-model="jsonContent" mode="json" />
+      <template #footer>
+        <span class="dialog-footer">
+          <el-button type="primary" @click="handleCopyJSON">复制JSON</el-button>
+          <el-button type="primary" @click="dialogJSON=false">关闭</el-button>
+        </span>
+      </template>
+    </el-dialog>
+    <el-dialog
+      v-model="dialogPreview"
+      :title="dialogTitle"
+      :close-on-click-modal="false"
+      :close-on-press-escape="false"
+      destroy-on-close
+    >
+      <render-form ref="previewRef" :json-object="state" :h5="isH5" />
+      <template #footer>
+        <span class="dialog-footer">
+          <el-switch v-model="isH5" inactive-text="H5" style="margin-right: 20px;" />
+          <el-button @click="resetPreview">重置</el-button>
+          <el-button type="primary" @click="submitPreview">提交</el-button>
+        </span>
+      </template>
+    </el-dialog>
+  </el-config-provider>
 </template>
 
 <script setup>
@@ -230,6 +232,8 @@ const clear = () => {
 .designer-container {
   height: 100%;
   padding: 10px;
+  color: var(--ep-text-color-primary);
+  background-color: #f2f3f5;
 
   .ep-card {
     margin: auto;
