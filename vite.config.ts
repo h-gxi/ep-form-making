@@ -32,11 +32,24 @@ export default defineConfig({
     commonjsOptions: {
       exclude: [
         'lib/vuedraggable/dist/vuedraggable.umd.js,' // 引号前的逗号不能删，不知何故？？
-        // 'vue/dist/*.js'
       ],
       include: []
       // requireReturnsDefault: true
-    }
+    },
+    outDir: 'app',
+    assetsDir: 'assets',
+    assetsInlineLimit: 4096,
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: { // 代码拆分
+          'element-plus': ['element-plus'],
+          vant: ['vant']
+        }
+      }
+    },
+    brotliSize: false,
+    chunkSizeWarningLimit: 600
   },
   plugins: [
     vue(),
