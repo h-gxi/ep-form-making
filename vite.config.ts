@@ -13,10 +13,11 @@ export default defineConfig({
   base: '',
   resolve: {
     alias: {
+      // '~': path.resolve(__dirname, './'),
+      // '@': path.resolve(__dirname, 'src')
       '@': path.resolve(__dirname, 'src'),
       '~/': `${path.resolve(__dirname, 'src')}/`
-    },
-    extensions: ['.js', '.vue', '.json', '.ts']
+    }
   },
   optimizeDeps: {
     include: ['@/../lib/vuedraggable/dist/vuedraggable.umd.js']

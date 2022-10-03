@@ -1,6 +1,26 @@
 <template>
   <div class="render-form-container">
+    <van-form
+      v-if="h5"
+      ref="widgetFormRef"
+      @submit="onSubmit"
+    >
+      <van-cell-group
+        v-for="(widget,index) in jsonObject.widgetList"
+        :key="index"
+        :style="itemStype(widget.options.width)"
+        inset
+      >
+        <component
+          :is="`m-${widget.type}`"
+          v-model="formModel[widget.options.name]"
+          :item="widget"
+          :index="index"
+        />
+      </van-cell-group>
+    </van-form>
     <el-form
+      v-else
       ref="widgetFormRef"
       class="form-widget-list"
       :class="[{flex}]"
