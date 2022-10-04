@@ -3,6 +3,8 @@
     <van-form
       v-if="h5"
       ref="widgetFormRef"
+      :label-width="labelWidth"
+      :label-align="labelPosition"
     >
       <van-cell-group inset>
         <template
@@ -84,7 +86,13 @@ export default {
       }
     }
 
-    const labelPosition = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition || 'left')
+    const labelPosition = computed(() => {
+      const positon = props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition || 'left'
+      if (props.h5 && positon === 'top') {
+        return 'left' // h5表单中顶部对齐方式替换成左对齐
+      }
+      return positon
+    })
     const labelWidth = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.labelWidth || '100px')
     const size = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.size || 'default')
     const flex = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.flex || false)

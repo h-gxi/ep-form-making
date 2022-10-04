@@ -208,7 +208,14 @@
                 <el-radio-group v-model="settingConfig.labelPosition" label="对齐方式">
                   <el-radio-button label="left">左对齐</el-radio-button>
                   <el-radio-button label="right">右对齐</el-radio-button>
-                  <el-radio-button label="top">顶部对齐</el-radio-button>
+                  <el-tooltip
+                    class="box-item"
+                    effect="light"
+                    content="H5表单中默认左对齐方式"
+                    placement="bottom-end"
+                  >
+                    <el-radio-button label="top">顶部对齐</el-radio-button>
+                  </el-tooltip>
                 </el-radio-group>
               </el-form-item>
               <el-divider />

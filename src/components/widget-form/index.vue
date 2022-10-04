@@ -110,7 +110,13 @@ export default {
       }
     }
 
-    const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'left')
+    const labelPosition = computed(() => {
+      const positon = props.formConfig && props.formConfig.labelPosition || 'left'
+      if (props.layoutType === 'H5' && positon === 'top') {
+        return 'left' // h5表单中顶部对齐方式替换成左对齐
+      }
+      return positon
+    })
     const labelWidth = computed(() => props.formConfig && props.formConfig.labelWidth || '100px')
     const size = computed(() => props.formConfig && props.formConfig.size || 'default')
     const flex = computed(() => props.formConfig && props.formConfig.flex || false)

@@ -18,10 +18,17 @@
                     <el-icon class="m-icon"><i-ep-cellphone /></el-icon>
                     <span>Pad</span>
                   </el-button>
-                  <el-button :type="layoutType === 'H5' ? 'info': ''" @click="changeLayoutType('H5')">
-                    <el-icon class="m-icon"><i-ep-iphone /></el-icon>
-                    <span>H5</span>
-                  </el-button>
+                  <el-tooltip
+                    class="box-item"
+                    effect="light"
+                    content="H5移动端UI组件预览中查看"
+                    placement="bottom-start"
+                  >
+                    <el-button :type="layoutType === 'H5' ? 'info': ''" @click="changeLayoutType('H5')">
+                      <el-icon class="m-icon"><i-ep-iphone /></el-icon>
+                      <span>H5</span>
+                    </el-button>
+                  </el-tooltip>
                 </el-button-group>
               </div>
               <div class="right-toolbar">
