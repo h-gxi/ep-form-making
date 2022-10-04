@@ -3,20 +3,20 @@
     <van-form
       v-if="h5"
       ref="widgetFormRef"
-      @submit="onSubmit"
     >
-      <van-cell-group
-        v-for="(widget,index) in jsonObject.widgetList"
-        :key="index"
-        :style="itemStype(widget.options.width)"
-        inset
-      >
-        <component
-          :is="`m-${widget.type}`"
-          v-model="formModel[widget.options.name]"
-          :item="widget"
-          :index="index"
-        />
+      <van-cell-group inset>
+        <template
+          v-for="(widget,index) in jsonObject.widgetList"
+          :key="index"
+        >
+          <component
+            :is="`m-${widget.type}`"
+            v-model="formModel[widget.options.name]"
+            :item="widget"
+            :index="index"
+            :h5="h5"
+          />
+        </template>
       </van-cell-group>
     </van-form>
     <el-form
@@ -74,7 +74,7 @@ export default {
     console.log('jsonObject :>> ', props.jsonObject)
 
     const itemStype = (width) => {
-      if (props.h5 || !props.jsonObject.formConfig.flex) {
+      if (!props.jsonObject.formConfig.flex) {
         return { width: '100%' }
       }
       return {
@@ -97,19 +97,21 @@ export default {
     /** 获取表单数据 */
     const getFormModel = () => {
       return new Promise((resolve, reject) => {
-        widgetFormRef.value.validate((valid, fields) => {
-          if (valid) {
-            resolve(formModel.value)
-          } else {
-            reject(fields)
-          }
+        widgetFormRef.value.validate().then(() => {
+          resolve(formModel.value)
+        }).catch((error) => {
+          reject(error)
         })
       })
     }
     /** 清空表单数据 */
     const clearFormModel = () => {
-      // formModel.value = {}
-      widgetFormRef.value.resetFields()
+      if (props.h5) {
+        formModel.value = {} // vant不会重置绑定数据
+        widgetFormRef.value.resetValidation()
+      } else {
+        widgetFormRef.value.resetFields()
+      }
     }
 
     return {
