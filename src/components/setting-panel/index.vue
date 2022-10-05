@@ -113,9 +113,27 @@
               <el-form-item v-if="selected.type==='number'" label="按钮位置">
                 <el-radio-group v-model="fieldConfig.controlsPosition">
                   <el-radio-button label="">default</el-radio-button>
-                  <el-radio-button label="right">right</el-radio-button>
+                  <el-tooltip
+                    class="box-item"
+                    effect="light"
+                    content="H5表单中不生效"
+                    placement="bottom-start"
+                  >
+                    <el-radio-button label="right">right</el-radio-button>
+                  </el-tooltip>
                 </el-radio-group>
               </el-form-item>
+              <el-form-item v-if="selected.type==='number'" label="圆角风格">
+                <el-tooltip
+                  class="box-item"
+                  effect="light"
+                  content="仅H5表单中生效"
+                  placement="right"
+                >
+                  <el-switch v-model="fieldConfig.themeRound" />
+                </el-tooltip>
+              </el-form-item>
+
               <el-form-item v-if="selected.type==='textarea'" label="显示字数">
                 <el-switch v-model="fieldConfig.showWordLimit" />
               </el-form-item>

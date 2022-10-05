@@ -59,10 +59,11 @@ export const basicFields = [
       min: 0,
       max: 9,
       step: 1,
-      precision: 0,
-      controlsPosition: '',
+      precision: 0, // 精度
+      controlsPosition: '', // 按钮位置
+      themeRound: false, // h5圆角风格
       disabled: false,
-      readonly: false,
+      readonly: false, // h5不支持，disable-plus、disable-minus、disable-input代替
       required: false,
       requiredMessage: '不能为空！'
     },

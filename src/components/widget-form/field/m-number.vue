@@ -1,5 +1,30 @@
 <template>
+  <van-field
+    v-if="h5"
+    :name="item.options && item.options.name"
+    :label="item.options && item.options.label"
+    :rules="rules"
+    autocomplete="off"
+  >
+    <template #input>
+      <van-stepper
+        v-model="fieldModel"
+        :disabled="item.options && item.options.disabled"
+        :disable-plus="designer || item.options && item.options.readonly"
+        :disable-minus="designer || item.options && item.options.readonly"
+        :disable-input="designer || item.options && item.options.readonly || item.options.themeRound"
+        :placeholder="item.options && item.options.placeholder"
+        :min="item.options && item.options.min"
+        :max="item.options && item.options.max"
+        :step="item.options && item.options.step"
+        :decimal-length="item.options && item.options.precision"
+        :integer="item.options && item.options.precision===0"
+        :theme="item.options && item.options.themeRound ? 'round':''"
+      />
+    </template>
+  </van-field>
   <widget-form-item
+    v-else
     :designer="designer"
     :rules="rules"
     :prop="item.options.name"
