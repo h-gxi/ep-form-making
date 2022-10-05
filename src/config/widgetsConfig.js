@@ -38,7 +38,6 @@ export const basicFields = [
       placeholder: '请输入多行内容',
       disabled: false,
       readonly: false,
-      clearable: false,
       required: false,
       requiredMessage: '不能为空！'
     },
