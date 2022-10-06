@@ -60,7 +60,7 @@ export const basicFields = [
       max: 9,
       step: 1,
       precision: 0, // 精度
-      controlsPosition: '', // 按钮位置
+      controlsPosition: '', // pc按钮位置
       themeRound: false, // h5圆角风格
       disabled: false,
       readonly: false, // h5不支持，disable-plus、disable-minus、disable-input代替
@@ -87,8 +87,9 @@ export const basicFields = [
         { label: 'radio 2', value: 2 },
         { label: 'radio 3', value: 3 }
       ],
-      display: 'inline-flex',
-      styleButton: false,
+      display: 'inline-flex', // pc布局样式
+      horizontal: false, // h5 水平排列
+      styleButton: false, // pc按钮样式
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'

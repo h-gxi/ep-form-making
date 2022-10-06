@@ -113,23 +113,13 @@
               <el-form-item v-if="selected.type==='number'" label="按钮位置">
                 <el-radio-group v-model="fieldConfig.controlsPosition">
                   <el-radio-button label="">default</el-radio-button>
-                  <el-tooltip
-                    class="box-item"
-                    effect="light"
-                    content="H5表单中不生效"
-                    placement="bottom-start"
-                  >
+                  <el-tooltip effect="light" content="H5表单中不生效" placement="bottom-start">
                     <el-radio-button label="right">right</el-radio-button>
                   </el-tooltip>
                 </el-radio-group>
               </el-form-item>
               <el-form-item v-if="selected.type==='number'" label="圆角风格">
-                <el-tooltip
-                  class="box-item"
-                  effect="light"
-                  content="仅H5表单中生效"
-                  placement="right"
-                >
+                <el-tooltip effect="light" content="仅H5表单中生效" placement="right">
                   <el-switch v-model="fieldConfig.themeRound" />
                 </el-tooltip>
               </el-form-item>
@@ -143,6 +133,12 @@
                   <el-radio-button label="inline-flex">行内</el-radio-button>
                   <el-radio-button label="block">块级</el-radio-button>
                 </el-radio-group>
+              </el-form-item>
+
+              <el-form-item v-if="selected.type==='radio'" label="水平排列">
+                <el-tooltip effect="light" content="仅H5表单中生效" placement="right">
+                  <el-switch v-model="fieldConfig.horizontal" />
+                </el-tooltip>
               </el-form-item>
 
               <el-form-item v-if="selected.type==='cascader'" label="展开方式">
@@ -172,7 +168,9 @@
               </el-form-item>
 
               <el-form-item v-if="fieldConfig.styleButton!==undefined" label="按钮样式">
-                <el-switch v-model="fieldConfig.styleButton" />
+                <el-tooltip effect="light" content="H5表单中不生效" placement="right">
+                  <el-switch v-model="fieldConfig.styleButton" />
+                </el-tooltip>
               </el-form-item>
               <el-form-item v-if="fieldConfig.autowidth!==undefined" label="拉伸宽度">
                 <el-switch v-model="fieldConfig.autowidth" />
@@ -226,24 +224,14 @@
                 <el-radio-group v-model="settingConfig.labelPosition" label="对齐方式">
                   <el-radio-button label="left">左对齐</el-radio-button>
                   <el-radio-button label="right">右对齐</el-radio-button>
-                  <el-tooltip
-                    class="box-item"
-                    effect="light"
-                    content="H5表单中默认左对齐方式"
-                    placement="bottom-end"
-                  >
+                  <el-tooltip effect="light" content="H5表单中默认左对齐方式" placement="bottom-end">
                     <el-radio-button label="top">顶部对齐</el-radio-button>
                   </el-tooltip>
                 </el-radio-group>
               </el-form-item>
               <el-divider />
               <el-form-item label="flex布局">
-                <el-tooltip
-                  class="box-item"
-                  effect="light"
-                  content="H5表单中不生效"
-                  placement="right"
-                >
+                <el-tooltip effect="light" content="H5表单中不生效" placement="right">
                   <el-switch v-model="settingConfig.flex" />
                 </el-tooltip>
               </el-form-item>
