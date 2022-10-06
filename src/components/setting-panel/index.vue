@@ -12,7 +12,7 @@
               v-if="selected.id"
               :model="fieldConfig"
               style="padding: 10px;"
-              label-width="80px"
+              label-width="90px"
               label-position="right"
               @change="handleChange"
             >
@@ -207,7 +207,7 @@
             <el-form
               :model="settingConfig"
               style="padding: 10px;"
-              label-width="80px"
+              label-width="90px"
               label-position="right"
             >
               <el-form-item label="组件尺寸">
@@ -222,10 +222,10 @@
               </el-form-item>
               <el-form-item label="对齐方式">
                 <el-radio-group v-model="settingConfig.labelPosition" label="对齐方式">
-                  <el-radio-button label="left">左对齐</el-radio-button>
-                  <el-radio-button label="right">右对齐</el-radio-button>
-                  <el-tooltip effect="light" content="H5表单中默认左对齐方式" placement="bottom-end">
-                    <el-radio-button label="top">顶部对齐</el-radio-button>
+                  <el-radio-button label="left">left</el-radio-button>
+                  <el-radio-button label="right">right</el-radio-button>
+                  <el-tooltip effect="light" content="H5表单中对应左对齐方式" placement="bottom-end">
+                    <el-radio-button label="top">top</el-radio-button>
                   </el-tooltip>
                 </el-radio-group>
               </el-form-item>
