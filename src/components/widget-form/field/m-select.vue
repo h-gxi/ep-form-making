@@ -48,7 +48,7 @@
 </template>
 
 <script>
-import { ref } from 'vue'
+import { ref, computed, watch } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -63,13 +63,19 @@ export default {
       text: 'label',
       children: 'children'
     }
-    /** 初始化 */
+    /** h5初始化 */
     if (props.item.options.optionItems) {
       const item = props.item.options.optionItems.find(p => p.value === props.modelValue)
       if (item) {
         valueTxt.value = item.label || ''
       }
     }
+    const modelValue = computed(() => props.modelValue)
+    watch(modelValue, (val) => {
+      if (!val) {
+        valueTxt.value = ''
+      }
+    })
     const onConfirm = (currentValue) => {
       emit('update:modelValue', currentValue.value)
       valueTxt.value = currentValue.label
