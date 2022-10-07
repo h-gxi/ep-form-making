@@ -135,7 +135,7 @@
                 </el-radio-group>
               </el-form-item>
 
-              <el-form-item v-if="selected.type==='radio'" label="水平排列">
+              <el-form-item v-if="fieldConfig.horizontal!==undefined" label="水平排列">
                 <el-tooltip effect="light" content="仅H5表单中生效" placement="right">
                   <el-switch v-model="fieldConfig.horizontal" />
                 </el-tooltip>

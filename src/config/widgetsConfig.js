@@ -112,8 +112,9 @@ export const basicFields = [
         { label: 'checkbox 2', value: 2 },
         { label: 'checkbox 3', value: 3 }
       ],
-      display: 'inline-flex',
-      styleButton: false,
+      display: 'inline-flex', // pc布局样式
+      horizontal: false, // h5 水平排列
+      styleButton: false, // pc按钮样式
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'
