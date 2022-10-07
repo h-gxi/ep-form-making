@@ -128,17 +128,8 @@
                 <el-switch v-model="fieldConfig.showWordLimit" />
               </el-form-item>
 
-              <el-form-item v-if="selected.type==='radio'" label="布局样式">
-                <el-radio-group v-model="fieldConfig.display">
-                  <el-radio-button label="inline-flex">行内</el-radio-button>
-                  <el-radio-button label="block">块级</el-radio-button>
-                </el-radio-group>
-              </el-form-item>
-
               <el-form-item v-if="fieldConfig.horizontal!==undefined" label="水平排列">
-                <el-tooltip effect="light" content="仅H5表单中生效" placement="right">
-                  <el-switch v-model="fieldConfig.horizontal" />
-                </el-tooltip>
+                <el-switch v-model="fieldConfig.horizontal" />
               </el-form-item>
 
               <el-form-item v-if="selected.type==='cascader'" label="展开方式">

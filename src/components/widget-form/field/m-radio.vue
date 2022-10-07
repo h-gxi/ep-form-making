@@ -37,7 +37,6 @@
       ref="fieldEditor"
       v-model="fieldModel"
       :disabled="item.options && item.options.disabled"
-      :style="{display: item.options.display}"
     >
       <template v-if="item.options.styleButton">
         <el-radio-button
@@ -45,7 +44,7 @@
           :key="i"
           :label="r.value"
           :disabled="r.disabled"
-          :style="{display: item.options.display}"
+          :style="{width: item.options.horizontal ? 'auto':'100%'}"
         >
           {{ r.label }}
         </el-radio-button>
@@ -56,7 +55,7 @@
           :key="i"
           :label="r.value"
           :disabled="r.disabled"
-          :style="{display: item.options.display}"
+          :style="{width: item.options.horizontal ? 'auto':'100%'}"
         >
           {{ r.label }}
         </el-radio>
