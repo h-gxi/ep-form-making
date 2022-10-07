@@ -1,5 +1,19 @@
 <template>
+  <van-field
+    v-if="h5"
+    v-model="valueTxt"
+    is-link
+    readonly
+    :name="item.options && item.options.name"
+    :label="item.options && item.options.label"
+    :disabled="item.options && item.options.disabled"
+    :placeholder="item.options && item.options.placeholder"
+    :clearable="item.options && item.options.clearable"
+    :rules="rules"
+    @click="showPicker = true"
+  />
   <widget-form-item
+    v-else
     :designer="designer"
     :rules="rules"
     :prop="item.options.name"
@@ -23,9 +37,18 @@
       />
     </el-select>
   </widget-form-item>
+  <van-popup v-model:show="showPicker" position="bottom">
+    <van-picker
+      :columns="item.options.optionItems"
+      :columns-field-names="customFieldName"
+      @confirm="onConfirm"
+      @cancel="showPicker = false"
+    />
+  </van-popup>
 </template>
 
 <script>
+import { ref } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -34,7 +57,32 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    return field(props, emit)
+    const showPicker = ref(false)
+    const valueTxt = ref('')
+    const customFieldName = {
+      text: 'label',
+      children: 'children'
+    }
+    /** 初始化 */
+    if (props.item.options.optionItems) {
+      const item = props.item.options.optionItems.find(p => p.value === props.modelValue)
+      if (item) {
+        valueTxt.value = item.label || ''
+      }
+    }
+    const onConfirm = (currentValue) => {
+      emit('update:modelValue', currentValue.value)
+      valueTxt.value = currentValue.label
+      showPicker.value = false
+    }
+
+    return {
+      showPicker,
+      valueTxt,
+      customFieldName,
+      onConfirm,
+      ...field(props, emit)
+    }
   }
 }
 </script>
