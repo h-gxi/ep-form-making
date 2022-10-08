@@ -1,5 +1,19 @@
 <template>
+  <van-field
+    v-if="h5"
+    v-model="fieldModel"
+    is-link
+    readonly
+    :name="item.options && item.options.name"
+    :label="item.options && item.options.label"
+    :disabled="item.options && item.options.disabled"
+    :placeholder="item.options && item.options.placeholder"
+    :clearable="item.options && item.options.clearable"
+    :rules="rules"
+    @click="showPicker = true"
+  />
   <widget-form-item
+    v-else
     :designer="designer"
     :rules="rules"
     :prop="item.options.name"
@@ -21,9 +35,19 @@
       :editable="item.options && item.options.editable"
     />
   </widget-form-item>
+  <van-popup v-model:show="showPicker" position="bottom">
+    <van-datetime-picker
+      v-model="fieldModel"
+      type="time"
+      title="选择时间"
+      @confirm="showPicker = false"
+      @cancel="showPicker = false"
+    />
+  </van-popup>
 </template>
 
 <script>
+import { ref } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -32,7 +56,11 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    return field(props, emit)
+    const showPicker = ref(false)
+    return {
+      showPicker,
+      ...field(props, emit)
+    }
   }
 }
 </script>
