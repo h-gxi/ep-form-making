@@ -164,15 +164,21 @@
                 </el-tooltip>
               </el-form-item>
               <el-form-item v-if="fieldConfig.autowidth!==undefined" label="拉伸宽度">
-                <el-switch v-model="fieldConfig.autowidth" />
+                <el-tooltip effect="light" content="H5表单中自动拉伸" placement="right">
+                  <el-switch v-model="fieldConfig.autowidth" />
+                </el-tooltip>
               </el-form-item>
 
               <el-form-item v-if="fieldConfig.editable!==undefined" label="允许输入">
-                <el-switch v-model="fieldConfig.editable" />
+                <el-tooltip effect="light" content="H5表单中不生效" placement="right">
+                  <el-switch v-model="fieldConfig.editable" />
+                </el-tooltip>
               </el-form-item>
 
               <el-form-item v-if="fieldConfig.clearable!==undefined" label="一键清空">
-                <el-switch v-model="fieldConfig.clearable" />
+                <el-tooltip effect="light" content="H5表单中不生效" placement="right">
+                  <el-switch v-model="fieldConfig.clearable" />
+                </el-tooltip>
               </el-form-item>
 
               <el-form-item v-if="fieldConfig.readonly!==undefined" label="只读">
