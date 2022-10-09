@@ -10,7 +10,7 @@
     :placeholder="item.options && item.options.placeholder"
     :clearable="item.options && item.options.clearable"
     :rules="rules"
-    @click="showPicker = true"
+    @click="onShowPicker"
   />
   <widget-form-item
     v-else
@@ -57,8 +57,15 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const showPicker = ref(false)
+    const onShowPicker = () => {
+      if (!props.item.options.readonly &&
+      !props.item.options.disabled) {
+        showPicker.value = true
+      }
+    }
     return {
       showPicker,
+      onShowPicker,
       ...field(props, emit)
     }
   }
