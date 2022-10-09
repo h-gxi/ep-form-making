@@ -216,6 +216,7 @@ export const basicFields = [
       expandTrigger: 'hover', // 展开方式 click / hover
       placeholder: '',
       disabled: false,
+      readonly: false,
       clearable: false,
       required: false,
       requiredMessage: '不能为空！'

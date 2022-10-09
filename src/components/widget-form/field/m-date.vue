@@ -8,7 +8,6 @@
     :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
     :placeholder="item.options && item.options.placeholder"
-    :clearable="item.options && item.options.clearable"
     :rules="rules"
     @click="onShowPicker"
   />

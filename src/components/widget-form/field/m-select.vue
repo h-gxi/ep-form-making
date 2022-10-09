@@ -10,7 +10,7 @@
     :placeholder="item.options && item.options.placeholder"
     :clearable="item.options && item.options.clearable"
     :rules="rules"
-    @click="showPicker = true"
+    @click="onShowPicker"
   />
   <widget-form-item
     v-else
@@ -82,11 +82,19 @@ export default {
       showPicker.value = false
     }
 
+    const onShowPicker = () => {
+      if (!props.item.options.readonly &&
+      !props.item.options.disabled) {
+        showPicker.value = true
+      }
+    }
+
     return {
       showPicker,
       valueTxt,
       customFieldName,
       onConfirm,
+      onShowPicker,
       ...field(props, emit)
     }
   }
