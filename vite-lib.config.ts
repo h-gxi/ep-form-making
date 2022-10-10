@@ -30,6 +30,7 @@ export default defineConfig({
     }
   },
   build: {
+    outDir: 'publish/dist',
     lib: {
       entry: path.resolve(__dirname, 'install.js'),
       formats: ['es'],
