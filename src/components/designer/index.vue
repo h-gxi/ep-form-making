@@ -123,8 +123,8 @@
 <script setup>
 import _ from 'lodash'
 import { ref, reactive, computed, nextTick, onMounted } from 'vue'
-import { addWindowResizeHandler, getPanelHeight } from '~/utils/util'
-import { defaultFormConfig } from '~/config/formConfig'
+import { addWindowResizeHandler, getPanelHeight } from '@/utils/util'
+import { defaultFormConfig } from '@/config/formConfig'
 
 const props = defineProps({
   options: {

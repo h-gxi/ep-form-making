@@ -13,10 +13,8 @@ export default defineConfig({
   base: '',
   resolve: {
     alias: {
-      // '~': path.resolve(__dirname, './'),
-      // '@': path.resolve(__dirname, 'src')
-      '@': path.resolve(__dirname, 'src'),
-      '~/': `${path.resolve(__dirname, 'src')}/`
+      '~': path.resolve(__dirname, './'),
+      '@': path.resolve(__dirname, 'src')
     }
   },
   optimizeDeps: {
@@ -25,7 +23,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@use "~/styles/element/index.scss" as *;`
+        additionalData: `@use "@/styles/element/index.scss" as *;`
       }
     }
   },

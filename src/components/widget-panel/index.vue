@@ -61,8 +61,8 @@
 import { ref, computed } from 'vue'
 import _ from 'lodash'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
-import { generateId } from '~/utils/util'
-import { basicFields, complexFields } from '~/config/widgetsConfig'
+import { generateId } from '@/utils/util'
+import { basicFields, complexFields } from '@/config/widgetsConfig'
 
 const props = defineProps({
   height: {
