@@ -120,119 +120,144 @@
   </el-config-provider>
 </template>
 
-<script setup>
+<script>
 import _ from 'lodash'
 import { ref, reactive, computed, nextTick, onMounted } from 'vue'
 import { addWindowResizeHandler, getPanelHeight } from '@/utils/util'
 import { defaultFormConfig } from '@/config/formConfig'
 
-const props = defineProps({
-  options: {
-    type: Object,
-    default: null
+export default {
+  props: {
+    options: {
+      type: Object,
+      default: null
+    },
+    /** 隐藏组件列表 */
+    hideFields: {
+      type: Array,
+      default: () => []
+    }
   },
-  /** 隐藏组件列表 */
-  hideFields: {
-    type: Array,
-    default: () => []
+  setup(props) {
+    const globalConfig = _.cloneDeep({
+      customShow: true, // 显示表单模板
+      nameReadonly: false, // 禁止修改组件名称
+      clearButtonShow: true, // 显示清空按钮
+      previewButtonShow: true, // 显示预览按钮
+      exportJsonButtonShow: true // 显示导出JSON按钮
+    }, props.options)
+    console.log('globalConfig :>> ', globalConfig)
+
+    const designerMain = ref(null)
+    const designerHeight = ref(0)
+
+    const state = reactive({
+      widgetList: [],
+      formConfig: { ...defaultFormConfig },
+      selected: {}
+    })
+    const { widgetList, formConfig } = state
+
+    const panelHeight = computed(() => designerHeight.value - 40)
+    const formHeight = computed(() => designerHeight.value - 112)
+
+    onMounted(() => {
+      designerHeight.value = getPanelHeight(designerMain.value.$el)
+    })
+
+    addWindowResizeHandler(() => {
+      nextTick(() => {
+        designerHeight.value = getPanelHeight(designerMain.value.$el)
+      })
+    })
+
+    /** 平台类型 */
+    const layoutType = ref('PC')
+
+    const changeLayoutType = (newType) => {
+      layoutType.value = newType
+    }
+
+    const onChangeWidgetList = (type, index) => {
+      if (type === 'push' || type === 'selected') {
+        state.selected = state.widgetList[index]
+      }
+      if (type === 'remove') {
+        state.widgetList.splice(index, 1)
+        state.selected = state.widgetList[state.widgetList.length - 1] || {}
+      }
+      console.log(type, index)
+      console.log('state :>> ', state)
+    }
+
+    /** 导出JSON */
+    const dialogJSON = ref(false)
+    const jsonContent = ref('')
+    const jsonRawContent = ref('')
+    const exportJson = () => {
+      jsonContent.value = JSON.stringify({ widgetList, formConfig }, null, '  ')
+      jsonRawContent.value = JSON.stringify({ widgetList, formConfig })
+      dialogJSON.value = true
+    }
+    /** 复制JSON */
+    const handleCopyJSON = () => {
+      console.log(jsonRawContent.value)
+    }
+
+    /** 预览 */
+    const previewRef = ref(null)
+    const dialogPreview = ref(false)
+    const isH5 = ref(false)
+    const dialogTitle = computed(() => isH5.value ? '预览 (H5 Vant3 UI组件)' : '预览 (PC Element Plus UI组件)')
+
+    /** 预览提交 */
+    const submitPreview = () => {
+      previewRef.value.getFormModel().then(formData => {
+        const formDataJson = JSON.stringify(formData, null, '  ')
+        const formDataRawJson = JSON.stringify(formData)
+        console.log('formDataJson :>> ', formDataJson)
+        console.log('formDataRawJson :>> ', formDataRawJson)
+      }).catch(error => {
+        console.log('error :>> ', error)
+      })
+    }
+
+    /** 预览重置 */
+    const resetPreview = () => {
+      previewRef.value.clearFormModel()
+    }
+
+    /** 清空 */
+    const clear = () => {
+      state.widgetList.splice(0)
+      state.selected = {}
+    }
+
+    return {
+      globalConfig,
+      designerMain,
+      designerHeight,
+      state,
+      panelHeight,
+      formHeight,
+      layoutType,
+      changeLayoutType,
+      onChangeWidgetList,
+      dialogJSON,
+      jsonContent,
+      jsonRawContent,
+      exportJson,
+      handleCopyJSON,
+      previewRef,
+      dialogPreview,
+      isH5,
+      dialogTitle,
+      submitPreview,
+      resetPreview,
+      clear
+    }
   }
-})
-
-const globalConfig = _.cloneDeep({
-  customShow: true, // 显示表单模板
-  nameReadonly: false, // 禁止修改组件名称
-  clearButtonShow: true, // 显示清空按钮
-  previewButtonShow: true, // 显示预览按钮
-  exportJsonButtonShow: true // 显示导出JSON按钮
-}, props.options)
-
-console.log('globalConfig :>> ', globalConfig)
-
-const designerMain = ref(null)
-const designerHeight = ref(0)
-
-const state = reactive({
-  widgetList: [],
-  formConfig: { ...defaultFormConfig },
-  selected: {}
-})
-const { widgetList, formConfig } = state
-
-const panelHeight = computed(() => designerHeight.value - 40)
-const formHeight = computed(() => designerHeight.value - 112)
-
-onMounted(() => {
-  designerHeight.value = getPanelHeight(designerMain.value.$el)
-})
-
-addWindowResizeHandler(() => {
-  nextTick(() => {
-    designerHeight.value = getPanelHeight(designerMain.value.$el)
-  })
-})
-
-/** 平台类型 */
-const layoutType = ref('PC')
-
-const changeLayoutType = (newType) => {
-  layoutType.value = newType
 }
-
-const onChangeWidgetList = (type, index) => {
-  if (type === 'push' || type === 'selected') {
-    state.selected = state.widgetList[index]
-  }
-  if (type === 'remove') {
-    state.widgetList.splice(index, 1)
-    state.selected = state.widgetList[state.widgetList.length - 1] || {}
-  }
-  console.log(type, index)
-  console.log('state :>> ', state)
-}
-
-/** 导出JSON */
-const dialogJSON = ref(false)
-const jsonContent = ref('')
-const jsonRawContent = ref('')
-const exportJson = () => {
-  jsonContent.value = JSON.stringify({ widgetList, formConfig }, null, '  ')
-  jsonRawContent.value = JSON.stringify({ widgetList, formConfig })
-  dialogJSON.value = true
-}
-/** 复制JSON */
-const handleCopyJSON = () => {
-  console.log(jsonRawContent.value)
-}
-
-/** 预览 */
-const previewRef = ref(null)
-const dialogPreview = ref(false)
-const isH5 = ref(false)
-const dialogTitle = computed(() => isH5.value ? '预览 (H5 Vant3 UI组件)' : '预览 (PC Element Plus UI组件)')
-
-/** 预览提交 */
-const submitPreview = () => {
-  previewRef.value.getFormModel().then(formData => {
-    const formDataJson = JSON.stringify(formData, null, '  ')
-    const formDataRawJson = JSON.stringify(formData)
-    console.log('formDataJson :>> ', formDataJson)
-    console.log('formDataRawJson :>> ', formDataRawJson)
-  }).catch(error => {
-    console.log('error :>> ', error)
-  })
-}
-
-/** 预览重置 */
-const resetPreview = () => {
-  previewRef.value.clearFormModel()
-}
-
-/** 清空 */
-const clear = () => {
-  state.widgetList.splice(0)
-  state.selected = {}
-}
-
 </script>
 
 <style lang="scss">

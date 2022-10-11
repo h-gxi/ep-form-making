@@ -57,72 +57,87 @@
   </div>
 </template>
 
-<script setup>
+<script>
 import { ref, computed } from 'vue'
 import _ from 'lodash'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
 import { generateId } from '@/utils/util'
 import { basicFields, complexFields } from '@/config/widgetsConfig'
 
-const props = defineProps({
-  height: {
-    type: Number,
-    default: 0
+export default {
+  components: {
+    draggable
   },
-  designer: {
-    type: Object,
-    default: null
+  props: {
+    height: {
+      type: Number,
+      default: 0
+    },
+    designer: {
+      type: Object,
+      default: null
+    },
+    /** 隐藏组件列表 */
+    hideFields: {
+      type: Array,
+      default: null
+    },
+    /** 显示表单模板 */
+    customShow: {
+      type: Boolean,
+      default: true
+    }
   },
-  /** 隐藏组件列表 */
-  hideFields: {
-    type: Array,
-    default: null
-  },
-  /** 显示表单模板 */
-  customShow: {
-    type: Boolean,
-    default: true
-  }
-})
+  setup(props) {
+    const leftTabs = ref('basic')
+    const activeNames = ref(['1', '2', '3'])
 
-const panelHeight = computed(() => {
-  return props.height + 'px'
-})
+    const panelHeight = computed(() => {
+      return props.height + 'px'
+    })
 
-const leftTabs = ref('basic')
-const activeNames = ref(['1', '2', '3'])
+    const basicFieldsFilter = basicFields.filter(m => {
+      if (props.hideFields) {
+        return !props.hideFields.includes(m.type)
+      }
+      return true
+    })
+    const complexFieldsFilter = complexFields.filter(m => {
+      if (props.hideFields) {
+        return !props.hideFields.includes(m.type)
+      }
+      return true
+    })
 
-const basicFieldsFilter = basicFields.filter(m => {
-  if (props.hideFields) {
-    return !props.hideFields.includes(m.type)
-  }
-  return true
-})
-const complexFieldsFilter = complexFields.filter(m => {
-  if (props.hideFields) {
-    return !props.hideFields.includes(m.type)
-  }
-  return true
-})
+    /** 开始移动组件时触发，创建唯一ID */
+    const handleFieldWidgetClone = (origin) => {
+      const newWidget = _.cloneDeep(origin)
+      newWidget.id = newWidget.type.replace(/-/g, '') + generateId()
+      if (origin.type === 'grid') {
+        console.log('grid :>> ')
+      } else {
+        newWidget.options.name = newWidget.id
+        newWidget.options.label = newWidget.options.label || newWidget.name || newWidget.type.toLowerCase()
+      }
+      console.log('id :>> ', newWidget.id)
+      return newWidget
+    }
 
-/** 开始移动组件时触发，创建唯一ID */
-const handleFieldWidgetClone = (origin) => {
-  const newWidget = _.cloneDeep(origin)
-  newWidget.id = newWidget.type.replace(/-/g, '') + generateId()
-  if (origin.type === 'grid') {
-    console.log('grid :>> ')
-  } else {
-    newWidget.options.name = newWidget.id
-    newWidget.options.label = newWidget.options.label || newWidget.name || newWidget.type.toLowerCase()
+    const addContainer = (env) => {
+      console.log('addContainer :>> ', env)
+    }
+
+    return {
+      leftTabs,
+      activeNames,
+      panelHeight,
+      basicFieldsFilter,
+      complexFieldsFilter,
+      handleFieldWidgetClone,
+      addContainer
+    }
   }
-  console.log('id :>> ', newWidget.id)
-  return newWidget
 }
-
-const addContainer = (env) => {
-  console.log('addContainer :>> ', env)
-}
-
 </script>
 
 <style lang="scss">
@@ -154,5 +169,4 @@ const addContainer = (env) => {
   }
 
 }
-
 </style>

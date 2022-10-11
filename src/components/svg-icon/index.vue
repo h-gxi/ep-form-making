@@ -4,26 +4,32 @@
   </svg>
 </template>
 
-<script setup lang="ts">
-import { computed, ref } from 'vue'
+<script>
+import { computed } from 'vue'
 
-const props = defineProps({
-  prefix: {
-    type: String,
-    default: 'icon'
+export default {
+  props: {
+    prefix: {
+      type: String,
+      default: 'icon'
+    },
+    name: {
+      type: String,
+      required: true
+    },
+    color: {
+      type: String,
+      default: '#333'
+    }
   },
-  name: {
-    type: String,
-    required: true
-  },
-  color: {
-    type: String,
-    default: '#333'
+  setup(props) {
+    const symbolId = computed(() => `#${props.prefix}-${props.name}`)
+
+    return {
+      symbolId
+    }
   }
-})
-
-const symbolId = computed(() => `#${props.prefix}-${props.name}`)
-
+}
 </script>
 
 <style lang="scss" scoped>

@@ -65,12 +65,7 @@ export default defineConfig({
           importStyle: 'sass'
         }),
         VantResolver()
-      ],
-      dts: 'src/components.d.ts',
-      types: [{
-        from: '@/../lib/vuedraggable/dist/vuedraggable.umd.js',
-        names: ['draggable']
-      }]
+      ]
     }),
 
     createSvgIconsPlugin({
