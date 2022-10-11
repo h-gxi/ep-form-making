@@ -10,7 +10,7 @@
 npm install ep-form-making --save
 
 import epFormMaking from 'ep-form-making'
-import 'ep-form-making/dist/style.css'
+import 'ep-form-making/lib/style.css'
 Vue.use(epFormMaking)
 ```
 
