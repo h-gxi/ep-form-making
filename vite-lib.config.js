@@ -31,7 +31,7 @@ export default defineConfig({
     }
   },
   build: {
-    outDir: 'publish/dist',
+    outDir: 'publish/lib',
     lib: { // 不知道为什么es构建模式导出不成功？
       entry: path.resolve(__dirname, 'install.js'),
       name: 'EpFormMaking',
