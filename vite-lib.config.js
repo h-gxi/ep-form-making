@@ -13,6 +13,7 @@ import visualizer from 'rollup-plugin-visualizer'
 // https://vitejs.dev/config/
 export default defineConfig({
   base: '',
+  publicDir: false,
   resolve: {
     alias: {
       '~': path.resolve(__dirname, './'),
@@ -31,21 +32,23 @@ export default defineConfig({
   },
   build: {
     outDir: 'publish/dist',
-    lib: {
+    lib: { // 不知道为什么es构建模式导出不成功？
       entry: path.resolve(__dirname, 'install.js'),
-      formats: ['es'],
+      name: 'EpFormMaking',
       fileName: 'index'
     },
     rollupOptions: {
-      external: [
-        'axios',
-        'vue',
-        'element-plus',
-        'vant',
-        'lodash',
-        'moment',
-        'sortablejs'
-      ]
+      external: ['vue', 'element-plus', 'vant', 'axios', 'lodash', 'moment'],
+      output: {
+        globals: {
+          vue: 'Vue',
+          moment: 'moment',
+          axios: 'axios',
+          lodash: '_',
+          'element-plus': 'ElementPlus'
+        },
+        assetFileNames: `style.css`
+      }
     }
   },
   plugins: [

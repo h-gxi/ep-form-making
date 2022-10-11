@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "author": "一如既往 <h_gxi@foxmail.com>",
   "license": "MIT",
-  "main": "dist/index.es.js",
+  "main": "dist/index.umd.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -11,7 +11,7 @@ npm install ep-form-making --save
 
 import epFormMaking from 'ep-form-making'
 import 'ep-form-making/dist/style.css'
-Vue.use(epFormMaking)  //use 第二个参数注册组件name，默认值'EpFormMaking'
+Vue.use(epFormMaking)
 ```
 
 表单设计器组件:
