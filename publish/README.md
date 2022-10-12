@@ -59,25 +59,21 @@ formData: {}
 /** 是否渲染H5 UI组件 */
 h5: 默认false
 
-/** 获取表单数据 */
-const getFormModel = () => {
-  return new Promise((resolve, reject) => {
-    widgetFormRef.value.validate().then(() => {
-      resolve(formModel.value)
-    }).catch((error) => {
-      reject(error)
-    })
+const previewRef = ref(null)
+
+/** 表单提交 */
+const onSubmit = () => {
+  previewRef.value.getFormModel().then(formData => {
+    const formDataJson = JSON.stringify(formData)
+    console.log('formDataJson :>> ', formDataJson)
+  }).catch(error => {
+    console.log('error :>> ', error)
   })
 }
 
-/** 清空表单数据 */
-const clearFormModel = () => {
-  if (props.h5) {
-    formModel.value = {} // vant不会重置绑定数据
-    widgetFormRef.value.resetValidation()
-  } else {
-    widgetFormRef.value.resetFields()
-  }
+/** 表单重置 */
+const onReset = () => {
+  previewRef.value.clearFormModel()
 }
 ```
 
