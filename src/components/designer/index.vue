@@ -145,13 +145,14 @@ export default {
   },
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const globalConfig = _.cloneDeep({
+    const globalConfig = {
       customShow: true, // 显示表单模板
       nameReadonly: false, // 禁止修改组件名称
       clearButtonShow: true, // 显示清空按钮
       previewButtonShow: true, // 显示预览按钮
       exportJsonButtonShow: true // 显示导出JSON按钮
-    }, props.options)
+    }
+    _.merge(globalConfig, props.options)
     console.log('globalConfig :>> ', globalConfig)
 
     const designerMain = ref(null)

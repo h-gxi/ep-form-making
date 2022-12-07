@@ -58566,13 +58566,14 @@ const _sfc_main = {
   },
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
-    const globalConfig2 = _.cloneDeep({
+    const globalConfig2 = {
       customShow: true,
       nameReadonly: false,
       clearButtonShow: true,
       previewButtonShow: true,
       exportJsonButtonShow: true
-    }, props2.options);
+    };
+    _.merge(globalConfig2, props2.options);
     console.log("globalConfig :>> ", globalConfig2);
     const designerMain = ref(null);
     const designerHeight = ref(0);
