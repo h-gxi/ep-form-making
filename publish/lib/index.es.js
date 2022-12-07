@@ -58558,9 +58558,14 @@ const _sfc_main = {
     hideFields: {
       type: Array,
       default: () => []
+    },
+    modelValue: {
+      type: Object,
+      default: null
     }
   },
-  setup(props2) {
+  emits: ["update:modelValue"],
+  setup(props2, { emit }) {
     const globalConfig2 = _.cloneDeep({
       customShow: true,
       nameReadonly: false,
@@ -58576,7 +58581,15 @@ const _sfc_main = {
       formConfig: { ...defaultFormConfig },
       selected: {}
     });
+    if (props2.modelValue) {
+      _.merge(state, props2.modelValue);
+    }
     const { widgetList, formConfig } = state;
+    watch(state, () => {
+      if (props2.modelValue) {
+        emit("update:modelValue", { widgetList, formConfig });
+      }
+    });
     const panelHeight = computed$1(() => designerHeight.value - 40);
     const formHeight = computed$1(() => designerHeight.value - 112);
     onMounted(() => {

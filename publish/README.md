@@ -40,6 +40,10 @@ options: {
 
 /** 隐藏组件 */
 hideFields: ['fileupload', 'imgupload']
+
+/** 配置双向绑定 */
+modelValue: {}
+
 ```
 
 render-form组件:

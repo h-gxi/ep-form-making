@@ -122,7 +122,7 @@
 
 <script>
 import _ from 'lodash'
-import { ref, reactive, computed, nextTick, onMounted } from 'vue'
+import { ref, reactive, computed, nextTick, onMounted, watch } from 'vue'
 import { addWindowResizeHandler, getPanelHeight } from '@/utils/util'
 import { defaultFormConfig } from '@/config/formConfig'
 
@@ -136,9 +136,15 @@ export default {
     hideFields: {
       type: Array,
       default: () => []
+    },
+    /** 配置双向绑定 */
+    modelValue: {
+      type: Object,
+      default: null
     }
   },
-  setup(props) {
+  emits: ['update:modelValue'],
+  setup(props, { emit }) {
     const globalConfig = _.cloneDeep({
       customShow: true, // 显示表单模板
       nameReadonly: false, // 禁止修改组件名称
@@ -156,7 +162,20 @@ export default {
       formConfig: { ...defaultFormConfig },
       selected: {}
     })
+
+    // init
+    if (props.modelValue) {
+      _.merge(state, props.modelValue)
+    }
+
     const { widgetList, formConfig } = state
+
+    /** 更新绑定值 */
+    watch(state, () => {
+      if (props.modelValue) {
+        emit('update:modelValue', { widgetList, formConfig })
+      }
+    })
 
     const panelHeight = computed(() => designerHeight.value - 40)
     const formHeight = computed(() => designerHeight.value - 112)
