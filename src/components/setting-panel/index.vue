@@ -290,7 +290,7 @@ export default {
     },
     /** 已使用流程条件项ids，不能更改必填字段状态 */
     usedConditionIds: {
-      type: Function,
+      type: Array,
       default: null
     }
   },
