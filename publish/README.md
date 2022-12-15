@@ -44,6 +44,25 @@ hideFields: ['fileupload', 'imgupload']
 /** 配置双向绑定 */
 modelValue: {}
 
+/** 容器高度，可由外部指定维护 */
+height: {
+  type: Number,
+  default: null
+}
+
+/** 是否显示容器 */
+show: {
+  type: Boolean,
+  default: true
+}
+
+/** 已使用流程条件项ids
+  * 配合流程设计器使用，已作为流程判断条件不能删除 */
+usedConditionIds: {
+  type: Array,
+  default: null
+}
+
 ```
 
 render-form组件:

@@ -2569,7 +2569,7 @@ const castArray = (arr) => {
   return Array.isArray(arr) ? arr : [arr];
 };
 const isKorean = (text) => /([(\uAC00-\uD7AF)|(\u3130-\u318F)])+/gi.test(text);
-const generateId$1 = () => Math.floor(Math.random() * 1e4);
+const generateId = () => Math.floor(Math.random() * 1e4);
 const mutable = (val) => val;
 const DEFAULT_EXCLUDE_KEYS = ["class", "style"];
 const LISTENER_PREFIX = /^on[A-Z]/;
@@ -3466,7 +3466,7 @@ const useEscapeKeydown = (handler) => {
   });
 };
 let cachedContainer;
-const POPPER_CONTAINER_ID = `el-popper-container-${generateId$1()}`;
+const POPPER_CONTAINER_ID = `el-popper-container-${generateId()}`;
 const POPPER_CONTAINER_SELECTOR = `#${POPPER_CONTAINER_ID}`;
 const createContainer = () => {
   const container2 = document.createElement("div");
@@ -11031,7 +11031,7 @@ const _sfc_main$Z = defineComponent({
     const instance = getCurrentInstance();
     const ns2 = useNamespace("cascader-menu");
     const { t: t2 } = useLocale();
-    const id = generateId$1();
+    const id = generateId();
     let activeNode = null;
     let hoverTimer = null;
     const panel = inject(CASCADER_PANEL_INJECTION_KEY);
@@ -12679,7 +12679,7 @@ const collapseItemProps = buildProps({
   },
   name: {
     type: definePropType([String, Number]),
-    default: () => generateId$1()
+    default: () => generateId()
   },
   disabled: Boolean
 });
@@ -12698,7 +12698,7 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
     const ns2 = useNamespace("collapse");
     const focusing = ref(false);
     const isClick = ref(false);
-    const id = ref(generateId$1());
+    const id = ref(generateId());
     const isActive = computed$1(() => collapse2 == null ? void 0 : collapse2.activeNames.value.includes(props2.name));
     const handleFocus = () => {
       setTimeout(() => {
@@ -56892,6 +56892,10 @@ const _sfc_main$4 = {
     nameReadonly: {
       type: Boolean,
       default: false
+    },
+    usedConditionIds: {
+      type: Function,
+      default: null
     }
   },
   setup(props2) {
@@ -56915,13 +56919,20 @@ const _sfc_main$4 = {
         rightTabs.value = "form";
       }
     });
+    const isDisabled = computed$1(() => {
+      if (props2.usedConditionIds && props2.usedConditionIds.includes(props2.selected.id)) {
+        return true;
+      }
+      return false;
+    });
     return {
       panelHeight,
       rightTabs,
       fieldConfig,
       settingConfig,
       nameRule,
-      handleChange
+      handleChange,
+      isDisabled
     };
   }
 };
@@ -56932,13 +56943,17 @@ const _hoisted_4$4 = /* @__PURE__ */ createTextVNode("default");
 const _hoisted_5$3 = /* @__PURE__ */ createTextVNode("right");
 const _hoisted_6$2 = /* @__PURE__ */ createTextVNode("click");
 const _hoisted_7$1 = /* @__PURE__ */ createTextVNode("hover");
-const _hoisted_8$1 = /* @__PURE__ */ createElementVNode("span", null, "\u8868\u5355\u5C5E\u6027", -1);
-const _hoisted_9$1 = /* @__PURE__ */ createTextVNode("large");
-const _hoisted_10$1 = /* @__PURE__ */ createTextVNode("default");
-const _hoisted_11$1 = /* @__PURE__ */ createTextVNode("small");
-const _hoisted_12$1 = /* @__PURE__ */ createTextVNode("left");
-const _hoisted_13$1 = /* @__PURE__ */ createTextVNode("right");
-const _hoisted_14$1 = /* @__PURE__ */ createTextVNode("top");
+const _hoisted_8$1 = {
+  key: 0,
+  class: "label-switch"
+};
+const _hoisted_9$1 = /* @__PURE__ */ createElementVNode("span", null, "\u8868\u5355\u5C5E\u6027", -1);
+const _hoisted_10$1 = /* @__PURE__ */ createTextVNode("large");
+const _hoisted_11$1 = /* @__PURE__ */ createTextVNode("default");
+const _hoisted_12$1 = /* @__PURE__ */ createTextVNode("small");
+const _hoisted_13$1 = /* @__PURE__ */ createTextVNode("left");
+const _hoisted_14$1 = /* @__PURE__ */ createTextVNode("right");
+const _hoisted_15 = /* @__PURE__ */ createTextVNode("top");
 function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_i_ep_link = __unplugin_components_0$2;
   const _component_el_icon = ElIcon;
@@ -57482,8 +57497,10 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
                               modelValue: $setup.fieldConfig.required,
-                              "onUpdate:modelValue": _cache[31] || (_cache[31] = ($event) => $setup.fieldConfig.required = $event)
-                            }, null, 8, ["modelValue"])
+                              "onUpdate:modelValue": _cache[31] || (_cache[31] = ($event) => $setup.fieldConfig.required = $event),
+                              disabled: $setup.isDisabled
+                            }, null, 8, ["modelValue", "disabled"]),
+                            $setup.isDisabled ? (openBlock(), createElementBlock("span", _hoisted_8$1, "(\u52FE\u9009\u540E\u53EF\u4F5C\u4E3A\u6D41\u7A0B\u6761\u4EF6)")) : createCommentVNode("", true)
                           ]),
                           _: 1
                         })) : createCommentVNode("", true),
@@ -57514,7 +57531,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                       ]),
                       _: 1
                     }),
-                    _hoisted_8$1
+                    _hoisted_9$1
                   ]),
                   default: withCtx(() => [
                     createVNode(_component_el_form, {
@@ -57534,19 +57551,19 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "large" }, {
                                   default: withCtx(() => [
-                                    _hoisted_9$1
+                                    _hoisted_10$1
                                   ]),
                                   _: 1
                                 }),
                                 createVNode(_component_el_radio_button, { label: "default" }, {
                                   default: withCtx(() => [
-                                    _hoisted_10$1
+                                    _hoisted_11$1
                                   ]),
                                   _: 1
                                 }),
                                 createVNode(_component_el_radio_button, { label: "small" }, {
                                   default: withCtx(() => [
-                                    _hoisted_11$1
+                                    _hoisted_12$1
                                   ]),
                                   _: 1
                                 })
@@ -57577,13 +57594,13 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "left" }, {
                                   default: withCtx(() => [
-                                    _hoisted_12$1
+                                    _hoisted_13$1
                                   ]),
                                   _: 1
                                 }),
                                 createVNode(_component_el_radio_button, { label: "right" }, {
                                   default: withCtx(() => [
-                                    _hoisted_13$1
+                                    _hoisted_14$1
                                   ]),
                                   _: 1
                                 }),
@@ -57595,7 +57612,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                                   default: withCtx(() => [
                                     createVNode(_component_el_radio_button, { label: "top" }, {
                                       default: withCtx(() => [
-                                        _hoisted_14$1
+                                        _hoisted_15
                                       ]),
                                       _: 1
                                     })
@@ -58020,23 +58037,6 @@ function render(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$2, _hoisted_6$1);
 }
 var __unplugin_components_0$1 = { name: "ep-set-up", render };
-const addWindowResizeHandler = function(handler) {
-  const oldHandler = window.onresize;
-  if (typeof window.onresize !== "function") {
-    window.onresize = handler;
-  } else {
-    window.onresize = function() {
-      oldHandler();
-      handler();
-    };
-  }
-};
-const getPanelHeight = (el) => {
-  return el.offsetHeight;
-};
-const generateId = function() {
-  return Math.floor(Math.random() * 1e5 + Math.random() * 2e4 + Math.random() * 5e3);
-};
 const basicFields = [
   {
     type: "input",
@@ -58374,9 +58374,12 @@ const _sfc_main$1 = {
       }
       return true;
     });
+    const generateId2 = () => {
+      return Math.floor(Math.random() * 1e5 + Math.random() * 2e4 + Math.random() * 5e3);
+    };
     const handleFieldWidgetClone = (origin) => {
       const newWidget = _.cloneDeep(origin);
-      newWidget.id = newWidget.type.replace(/-/g, "") + generateId();
+      newWidget.id = newWidget.type.replace(/-/g, "") + generateId2();
       if (origin.type === "grid") {
         console.log("grid :>> ");
       } else {
@@ -58562,6 +58565,18 @@ const _sfc_main = {
     modelValue: {
       type: Object,
       default: null
+    },
+    height: {
+      type: Number,
+      default: null
+    },
+    show: {
+      type: Boolean,
+      default: true
+    },
+    usedConditionIds: {
+      type: Array,
+      default: null
     }
   },
   emits: ["update:modelValue"],
@@ -58593,13 +58608,31 @@ const _sfc_main = {
     });
     const panelHeight = computed$1(() => designerHeight.value - 40);
     const formHeight = computed$1(() => designerHeight.value - 112);
-    onMounted(() => {
-      designerHeight.value = getPanelHeight(designerMain.value.$el);
+    const setDesignerHeight = () => {
+      if (designerMain.value && designerMain.value.$el) {
+        designerHeight.value = designerMain.value.$el.offsetHeight;
+      }
+    };
+    const isShow = computed$1(() => props2.show);
+    watch(isShow, (val) => {
+      if (val) {
+        nextTick(() => {
+          setDesignerHeight();
+        });
+      }
     });
-    addWindowResizeHandler(() => {
-      nextTick(() => {
-        designerHeight.value = getPanelHeight(designerMain.value.$el);
-      });
+    onMounted(() => {
+      if (props2.height) {
+        designerHeight.value = props2.height;
+      } else {
+        setDesignerHeight();
+      }
+      window.onresize = () => {
+        setDesignerHeight();
+      };
+    });
+    onUnmounted(() => {
+      window.onresize = null;
     });
     const layoutType = ref("PC");
     const changeLayoutType = (newType) => {
@@ -58610,10 +58643,14 @@ const _sfc_main = {
         state.selected = state.widgetList[index2];
       }
       if (type4 === "remove") {
+        const field = state.widgetList[index2];
+        if (props2.usedConditionIds && props2.usedConditionIds.includes(field.id)) {
+          ElMessage.error("\u8BE5\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
+          return false;
+        }
         state.widgetList.splice(index2, 1);
         state.selected = state.widgetList[state.widgetList.length - 1] || {};
       }
-      console.log(type4, index2);
       console.log("state :>> ", state);
     };
     const dialogJSON = ref(false);
@@ -58645,6 +58682,12 @@ const _sfc_main = {
       previewRef.value.clearFormModel();
     };
     const clear = () => {
+      if (props2.usedConditionIds && state.widgetList.length > 0) {
+        if (props2.usedConditionIds.some((id) => state.widgetList.includes(id))) {
+          ElMessage.error("\u5C1A\u6709\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
+          return false;
+        }
+      }
       state.widgetList.splice(0);
       state.selected = {};
     };
@@ -58713,7 +58756,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_config_provider = ElConfigProvider;
   return openBlock(), createBlock(_component_el_config_provider, { namespace: "ep" }, {
     default: withCtx(() => [
-      createVNode(_component_el_container, {
+      withDirectives(createVNode(_component_el_container, {
         ref: "designerMain",
         class: normalizeClass(["designer-container", [$setup.layoutType + "-layout"]])
       }, {
@@ -58880,14 +58923,17 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
                 selected: $setup.state.selected,
                 "layout-type": $setup.layoutType,
                 height: $setup.panelHeight,
-                "name-readonly": $setup.globalConfig.nameReadonly
-              }, null, 8, ["form-config", "selected", "layout-type", "height", "name-readonly"])
+                "name-readonly": $setup.globalConfig.nameReadonly,
+                "used-condition-ids": $props.usedConditionIds
+              }, null, 8, ["form-config", "selected", "layout-type", "height", "name-readonly", "used-condition-ids"])
             ]),
             _: 1
           })
         ]),
         _: 1
-      }, 8, ["class"]),
+      }, 8, ["class"]), [
+        [vShow, $props.show]
+      ]),
       createVNode(_component_el_dialog, {
         modelValue: $setup.dialogJSON,
         "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => $setup.dialogJSON = $event),
