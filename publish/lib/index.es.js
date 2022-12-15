@@ -56894,7 +56894,7 @@ const _sfc_main$4 = {
       default: false
     },
     usedConditionIds: {
-      type: Function,
+      type: Array,
       default: null
     }
   },
