@@ -1,6 +1,6 @@
 <template>
   <el-config-provider namespace="ep">
-    <el-container ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
+    <el-container v-show="show" ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
       <el-aside width="250px">
         <widget-panel :height="panelHeight" :hide-fields="hideFields" :custom-show="globalConfig.customShow" />
       </el-aside>
@@ -122,12 +122,12 @@
 
 <script>
 import _ from 'lodash'
-import { ref, reactive, computed, nextTick, onMounted, watch } from 'vue'
-import { addWindowResizeHandler, getPanelHeight } from '@/utils/util'
+import { ref, reactive, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { defaultFormConfig } from '@/config/formConfig'
 
 export default {
   props: {
+    /** 显示开关项 */
     options: {
       type: Object,
       default: null
@@ -141,6 +141,16 @@ export default {
     modelValue: {
       type: Object,
       default: null
+    },
+    /** 容器高度，可由外部指定维护 */
+    height: {
+      type: Number,
+      default: null
+    },
+    /** 是否显示容器 */
+    show: {
+      type: Boolean,
+      default: true
     }
   },
   emits: ['update:modelValue'],
@@ -181,14 +191,34 @@ export default {
     const panelHeight = computed(() => designerHeight.value - 40)
     const formHeight = computed(() => designerHeight.value - 112)
 
-    onMounted(() => {
-      designerHeight.value = getPanelHeight(designerMain.value.$el)
+    const setDesignerHeight = () => {
+      if (designerMain.value && designerMain.value.$el) {
+        designerHeight.value = designerMain.value.$el.offsetHeight
+      }
+    }
+
+    const isShow = computed(() => props.show)
+
+    watch(isShow, (val) => {
+      if (val) {
+        nextTick(() => { setDesignerHeight() })
+      }
     })
 
-    addWindowResizeHandler(() => {
-      nextTick(() => {
-        designerHeight.value = getPanelHeight(designerMain.value.$el)
-      })
+    onMounted(() => {
+      if (props.height) {
+        designerHeight.value = props.height
+      } else {
+        setDesignerHeight()
+      }
+
+      window.onresize = () => {
+        setDesignerHeight()
+      }
+    })
+
+    onUnmounted(() => {
+      window.onresize = null
     })
 
     /** 平台类型 */

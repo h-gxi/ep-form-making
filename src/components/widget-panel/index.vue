@@ -61,7 +61,6 @@
 import { ref, computed } from 'vue'
 import _ from 'lodash'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
-import { generateId } from '@/utils/util'
 import { basicFields, complexFields } from '@/config/widgetsConfig'
 
 export default {
@@ -108,6 +107,10 @@ export default {
       }
       return true
     })
+
+    const generateId = () => {
+      return Math.floor(Math.random() * 100000 + Math.random() * 20000 + Math.random() * 5000)
+    }
 
     /** 开始移动组件时触发，创建唯一ID */
     const handleFieldWidgetClone = (origin) => {
