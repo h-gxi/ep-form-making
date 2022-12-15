@@ -189,7 +189,8 @@
               </el-form-item>
 
               <el-form-item v-if="fieldConfig.required!==undefined" label="必填字段">
-                <el-switch v-model="fieldConfig.required" />
+                <el-switch v-model="fieldConfig.required" :disabled="isDisabled" />
+                <span v-if="isDisabled" class="label-switch">(勾选后可作为流程条件)</span>
               </el-form-item>
               <el-form-item v-if="fieldConfig.required!==undefined" label="校验提示">
                 <el-input v-model="fieldConfig.requiredMessage" :disabled="!fieldConfig.required" />
@@ -286,6 +287,11 @@ export default {
     nameReadonly: {
       type: Boolean,
       default: false
+    },
+    /** 已使用流程条件项ids，不能更改必填字段状态 */
+    usedConditionIds: {
+      type: Function,
+      default: null
     }
   },
   setup(props) {
@@ -316,13 +322,22 @@ export default {
       }
     })
 
+    /** 禁用已使用流程条件项开关 */
+    const isDisabled = computed(() => {
+      if (props.usedConditionIds && props.usedConditionIds.includes(props.selected.id)) {
+        return true
+      }
+      return false
+    })
+
     return {
       panelHeight,
       rightTabs,
       fieldConfig,
       settingConfig,
       nameRule,
-      handleChange
+      handleChange,
+      isDisabled
     }
   }
 }
@@ -336,6 +351,12 @@ export default {
     color: #777;
     font-size:22px;
     cursor: move;
+  }
+
+  .label-switch {
+    font-size: 12px;
+    color: #999;
+    margin-left: 10px;
   }
 }
 </style>

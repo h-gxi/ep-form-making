@@ -83,6 +83,7 @@
           :layout-type="layoutType"
           :height="panelHeight"
           :name-readonly="globalConfig.nameReadonly"
+          :used-condition-ids="usedConditionIds"
         />
       </el-aside>
     </el-container>
@@ -124,6 +125,7 @@
 import _ from 'lodash'
 import { ref, reactive, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { defaultFormConfig } from '@/config/formConfig'
+import { ElMessage } from 'element-plus'
 
 export default {
   props: {
@@ -151,6 +153,12 @@ export default {
     show: {
       type: Boolean,
       default: true
+    },
+    /** 已使用流程条件项ids
+     * 配合流程设计器使用，已作为流程判断条件不能删除 */
+    usedConditionIds: {
+      type: Array,
+      default: null
     }
   },
   emits: ['update:modelValue'],
@@ -233,10 +241,14 @@ export default {
         state.selected = state.widgetList[index]
       }
       if (type === 'remove') {
+        const field = state.widgetList[index]
+        if (props.usedConditionIds && props.usedConditionIds.includes(field.id)) {
+          ElMessage.error('该组件已作为流程判断条件，无法删除.')
+          return false
+        }
         state.widgetList.splice(index, 1)
         state.selected = state.widgetList[state.widgetList.length - 1] || {}
       }
-      console.log(type, index)
       console.log('state :>> ', state)
     }
 
@@ -279,6 +291,12 @@ export default {
 
     /** 清空 */
     const clear = () => {
+      if (props.usedConditionIds && state.widgetList.length > 0) {
+        if (props.usedConditionIds.some((id) => state.widgetList.includes(id))) {
+          ElMessage.error('尚有组件已作为流程判断条件，无法删除.')
+          return false
+        }
+      }
       state.widgetList.splice(0)
       state.selected = {}
     }
