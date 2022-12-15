@@ -58683,7 +58683,7 @@ const _sfc_main = {
     };
     const clear = () => {
       if (props2.usedConditionIds && state.widgetList.length > 0) {
-        if (props2.usedConditionIds.some((id) => state.widgetList.includes(id))) {
+        if (props2.usedConditionIds.some((id) => state.widgetList.find((m) => m.id === id))) {
           ElMessage.error("\u5C1A\u6709\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
           return false;
         }
