@@ -292,7 +292,7 @@ export default {
     /** 清空 */
     const clear = () => {
       if (props.usedConditionIds && state.widgetList.length > 0) {
-        if (props.usedConditionIds.some((id) => state.widgetList.includes(id))) {
+        if (props.usedConditionIds.some((id) => state.widgetList.find(m => m.id === id))) {
           ElMessage.error('尚有组件已作为流程判断条件，无法删除.')
           return false
         }
