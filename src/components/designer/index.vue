@@ -108,10 +108,12 @@
       :width="isH5 ? '375px':'50%'"
       :close-on-click-modal="false"
       :close-on-press-escape="false"
-      :custom-class="isH5 ? 'isH5':''"
+      :custom-class="isH5 ? 'dialog-H5':'dialog-PC'"
       destroy-on-close
     >
-      <render-form ref="previewRef" :json-object="state" :h5="isH5" />
+      <el-scrollbar>
+        <render-form ref="previewRef" :json-object="state" :h5="isH5" />
+      </el-scrollbar>
       <template #footer>
         <span class="dialog-footer">
           <el-switch v-model="isH5" inactive-text="H5" style="margin-right: 20px;" />
@@ -367,7 +369,7 @@ export default {
 
 }
 
-.isH5 {
+.dialog-H5 {
   height: 650px;
   display: flex;
   flex-direction: column;
@@ -376,6 +378,18 @@ export default {
     flex: 1;
     padding-left: 0;
     padding-right: 0;
+    overflow: hidden;
+  }
+}
+
+.dialog-PC {
+  height: 650px;
+  display: flex;
+  flex-direction: column;
+
+  .ep-dialog__body {
+    flex: 1;
+    overflow: hidden;
   }
 }
 </style>
