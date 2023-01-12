@@ -31,13 +31,19 @@
                 <el-input v-model="fieldConfig.label" />
               </el-form-item>
               <el-form-item v-if="selected.type==='date'" label="时间类型">
-                <el-select v-model="fieldConfig.type" style="flex:1">
+                <el-select v-model="fieldConfig.type">
                   <el-option label="日期(date)" value="date" />
                   <el-option label="日期时间(datetime)" value="datetime" />
                 </el-select>
               </el-form-item>
               <el-form-item v-if="fieldConfig.format!==undefined" label="时间格式">
                 <el-input v-model="fieldConfig.format" placeholder="请输入时间格式" />
+              </el-form-item>
+              <el-form-item v-if="selected.type==='input'" label="输入类型">
+                <el-select v-model="fieldConfig.type" @change="inputTypeChange">
+                  <el-option label="文本(text)" value="text" />
+                  <el-option label="数字(number)" value="number" />
+                </el-select>
               </el-form-item>
               <el-form-item v-if="fieldConfig.defaultValue!==undefined" label="默认值">
                 <el-input-number
@@ -73,6 +79,12 @@
                   :type="fieldConfig.type || 'datetime'"
                   :format="format"
                   :value-format="format"
+                />
+                <el-input
+                  v-else-if="selected.type==='input'"
+                  v-model="fieldConfig.defaultValue"
+                  :type="fieldConfig.type"
+                  :maxlength="fieldConfig.maxlength"
                 />
                 <el-input v-else v-model="fieldConfig.defaultValue" />
               </el-form-item>
@@ -365,6 +377,14 @@ export default {
       return false
     })
 
+    /** input文本框类型切换，解决文字切换数字时默认值类型报错问题 */
+    const inputTypeChange = (val) => {
+      if (val === 'number') {
+        console.log('val :>> ', val)
+        fieldConfig.value.defaultValue = 0
+      }
+    }
+
     return {
       panelHeight,
       rightTabs,
@@ -372,8 +392,9 @@ export default {
       settingConfig,
       nameRule,
       format,
+      isDisabled,
       handleChange,
-      isDisabled
+      inputTypeChange
     }
   }
 }

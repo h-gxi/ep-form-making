@@ -7,7 +7,8 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: '',
+      defaultValue: null,
+      type: 'text', // number 只允许输入数字
       maxlength: '',
       placeholder: '请输入内容',
       append: '',
