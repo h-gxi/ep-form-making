@@ -157,7 +157,6 @@ export const basicFields = [
       width: 100,
       defaultValue: null,
       format: 'HH:mm:ss', // 时间格式
-      valueFormat: 'HH:mm:ss',
       placeholder: '',
       autowidth: false, // 拉伸宽度
       disabled: false,
@@ -182,8 +181,8 @@ export const basicFields = [
       label: '',
       width: 100,
       defaultValue: null,
-      format: 'YYYY-MM-DD', // 日期显示格式
-      valueFormat: 'YYYY-MM-DD', // 日期对象格式
+      type: 'datetime', // 时间类型
+      format: 'YYYY-MM-DD HH:mm:ss', // 时间格式
       placeholder: '',
       autowidth: false, // 拉伸宽度
       disabled: false,

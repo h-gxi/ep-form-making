@@ -23,22 +23,22 @@
     <el-date-picker
       ref="fieldEditor"
       v-model="fieldModel"
-      type="date"
+      :type="type"
       style="display: inline-flex;"
       :style="{width: item.options.autowidth ? '100%': '220px'}"
       :disabled="item.options && item.options.disabled"
       :readonly="item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
-      :format="item.options && item.options.format || 'YYYY-MM-DD'"
-      :value-format="item.options && item.options.valueFormat || 'YYYY-MM-DD'"
+      :format="format"
+      :value-format="format"
       :editable="item.options && item.options.editable"
     />
   </widget-form-item>
   <van-popup v-model:show="showPicker" position="bottom">
     <van-datetime-picker
       v-model="currentDate"
-      type="date"
+      :type="type"
       title="选择日期"
       @confirm="onConfirm"
       @cancel="showPicker = false"
@@ -47,7 +47,7 @@
 </template>
 
 <script>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import props from './props'
 import field from './field'
 import moment from 'moment'
@@ -60,6 +60,18 @@ export default {
     const showPicker = ref(false)
     const currentDate = ref(new Date())
 
+    const type = computed(() => props.item.options.type || 'datetime')
+
+    const format = computed(() => {
+      if (props.item.options.format) {
+        return props.item.options.format
+      }
+      if (props.item.options.type === 'datetime') {
+        return 'YYYY-MM-DD HH:mm:ss'
+      }
+      return 'YYYY-MM-DD'
+    })
+
     const onShowPicker = () => {
       if (!props.item.options.readonly &&
       !props.item.options.disabled) {
@@ -67,12 +79,14 @@ export default {
       }
     }
     const onConfirm = (val) => {
-      emit('update:modelValue', moment(val).format('YYYY-MM-DD'))
+      emit('update:modelValue', moment(val).format(format.value))
       showPicker.value = false
     }
     return {
       showPicker,
       currentDate,
+      type,
+      format,
       onShowPicker,
       onConfirm,
       ...field(props, emit)

@@ -30,6 +30,15 @@
               <el-form-item v-if="fieldConfig.label!==undefined" label="标签名称">
                 <el-input v-model="fieldConfig.label" />
               </el-form-item>
+              <el-form-item v-if="selected.type==='date'" label="时间类型">
+                <el-select v-model="fieldConfig.type" style="flex:1">
+                  <el-option label="日期(date)" value="date" />
+                  <el-option label="日期时间(datetime)" value="datetime" />
+                </el-select>
+              </el-form-item>
+              <el-form-item v-if="fieldConfig.format!==undefined" label="时间格式">
+                <el-input v-model="fieldConfig.format" placeholder="请输入时间格式" />
+              </el-form-item>
               <el-form-item v-if="fieldConfig.defaultValue!==undefined" label="默认值">
                 <el-input-number
                   v-if="selected.type==='number'"
@@ -43,14 +52,14 @@
                   v-else-if="selected.type==='time'"
                   v-model="fieldConfig.defaultValue"
                   :format="fieldConfig.format || 'HH:mm:ss'"
-                  :value-format="fieldConfig.valueFormat || 'HH:mm:ss'"
+                  :value-format="fieldConfig.format || 'HH:mm:ss'"
                 />
                 <el-date-picker
                   v-else-if="selected.type==='date'"
                   v-model="fieldConfig.defaultValue"
-                  type="date"
-                  :format="fieldConfig.format || 'YYYY-MM-DD'"
-                  :value-format="fieldConfig.valueFormat || 'YYYY-MM-DD'"
+                  :type="fieldConfig.type || 'datetime'"
+                  :format="format"
+                  :value-format="format"
                 />
                 <el-input v-else v-model="fieldConfig.defaultValue" />
               </el-form-item>
@@ -181,12 +190,12 @@
                 </el-tooltip>
               </el-form-item>
 
-              <el-form-item v-if="fieldConfig.readonly!==undefined" label="只读">
+              <!-- <el-form-item v-if="fieldConfig.readonly!==undefined" label="只读">
                 <el-switch v-model="fieldConfig.readonly" />
               </el-form-item>
               <el-form-item v-if="fieldConfig.disabled!==undefined" label="禁用">
                 <el-switch v-model="fieldConfig.disabled" />
-              </el-form-item>
+              </el-form-item> -->
 
               <el-form-item v-if="fieldConfig.required!==undefined" label="必填字段">
                 <el-switch v-model="fieldConfig.required" :disabled="isDisabled" />
@@ -306,6 +315,16 @@ export default {
 
     const nameRule = [{ required: true, message: '组件名称必须唯一名称！' }]
 
+    const format = computed(() => {
+      if (props.selected.options.format) {
+        return props.selected.options.format
+      }
+      if (props.selected.options.type === 'datetime') {
+        return 'YYYY-MM-DD HH:mm:ss'
+      }
+      return 'YYYY-MM-DD'
+    })
+
     const handleChange = () => {
       if (!fieldConfig.value.name) {
         fieldConfig.value.name = props.selected.id
@@ -336,6 +355,7 @@ export default {
       fieldConfig,
       settingConfig,
       nameRule,
+      format,
       handleChange,
       isDisabled
     }

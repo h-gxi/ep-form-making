@@ -30,8 +30,8 @@
       :readonly="item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
-      :format="item.options && item.options.format || 'HH:mm:ss'"
-      :value-format="item.options && item.options.valueFormat || 'HH:mm:ss'"
+      :format="format"
+      :value-format="format"
       :editable="item.options && item.options.editable"
     />
   </widget-form-item>
@@ -47,7 +47,7 @@
 </template>
 
 <script>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -57,14 +57,24 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const showPicker = ref(false)
+
+    const format = computed(() => {
+      if (props.item.options.format) {
+        return props.item.options.format
+      }
+      return 'HH:mm:ss'
+    })
+
     const onShowPicker = () => {
       if (!props.item.options.readonly &&
       !props.item.options.disabled) {
         showPicker.value = true
       }
     }
+
     return {
       showPicker,
+      format,
       onShowPicker,
       ...field(props, emit)
     }
