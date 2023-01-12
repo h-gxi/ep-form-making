@@ -48,6 +48,19 @@
                   :precision="fieldConfig.precision"
                   controls-position="right"
                 />
+                <el-select
+                  v-else-if="selected.type==='select'"
+                  v-model="fieldConfig.defaultValue"
+                  value-key="value"
+                  placeholder="请选择默认值"
+                >
+                  <el-option
+                    v-for="(r, i) in fieldConfig.optionItems"
+                    :key="i"
+                    :label="r.label"
+                    :value="r.value"
+                  />
+                </el-select>
                 <el-time-picker
                   v-else-if="selected.type==='time'"
                   v-model="fieldConfig.defaultValue"

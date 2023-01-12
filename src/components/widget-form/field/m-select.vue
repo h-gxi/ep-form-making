@@ -24,6 +24,7 @@
     <el-select
       ref="fieldEditor"
       v-model="fieldModel"
+      value-key="value"
       style="flex:1"
       :disabled="item.options && item.options.disabled"
       :placeholder="item.options && item.options.placeholder"

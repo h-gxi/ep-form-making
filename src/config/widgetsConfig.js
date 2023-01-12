@@ -130,11 +130,11 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      // defaultValue: 1,
+      defaultValue: '1',
       optionItems: [
-        { label: 'select 1', value: 1 },
-        { label: 'select 2', value: 2 },
-        { label: 'select 3', value: 3 }
+        { label: 'select 1', value: '1' },
+        { label: 'select 2', value: '2' },
+        { label: 'select 3', value: '3' }
       ],
       placeholder: '',
       disabled: false,
