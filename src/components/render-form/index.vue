@@ -5,6 +5,7 @@
       ref="widgetFormRef"
       :label-width="labelWidth"
       :label-align="labelPosition"
+      :input-align="inputPosition"
     >
       <van-cell-group inset>
         <template
@@ -94,6 +95,13 @@ export default {
       }
       return positon
     })
+
+    const inputPosition = computed(() => {
+      if (props.h5) {
+        return props.jsonObject.formConfig && props.jsonObject.formConfig.inputPosition || 'right'
+      }
+      return 'left'
+    })
     const labelWidth = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.labelWidth || '100px')
     const size = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.size || 'default')
     const flex = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.flex || false)
@@ -126,6 +134,7 @@ export default {
     return {
       itemStype,
       labelPosition,
+      inputPosition,
       labelWidth,
       size,
       flex,

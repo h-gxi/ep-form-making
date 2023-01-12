@@ -66,6 +66,9 @@
               <el-form-item v-if="fieldConfig.placeholder!==undefined" label="占位提示">
                 <el-input v-model="fieldConfig.placeholder" />
               </el-form-item>
+              <el-form-item v-if="fieldConfig.append!==undefined" label="后置内容">
+                <el-input v-model="fieldConfig.append" placeholder="请输入后置显示文字" />
+              </el-form-item>
               <el-form-item v-if="fieldConfig.maxlength!==undefined" label="长度限制">
                 <el-input v-model="fieldConfig.maxlength" placeholder="最大字符长度">
                   <template #append>个字符</template>

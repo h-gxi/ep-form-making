@@ -10,6 +10,7 @@ export const basicFields = [
       defaultValue: '',
       maxlength: '',
       placeholder: '请输入内容',
+      append: '',
       disabled: false,
       readonly: false,
       clearable: false,

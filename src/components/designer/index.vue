@@ -105,8 +105,10 @@
     <el-dialog
       v-model="dialogPreview"
       :title="dialogTitle"
+      :width="isH5 ? '375px':'50%'"
       :close-on-click-modal="false"
       :close-on-press-escape="false"
+      :custom-class="isH5 ? 'isH5':''"
       destroy-on-close
     >
       <render-form ref="previewRef" :json-object="state" :h5="isH5" />
@@ -361,6 +363,19 @@ export default {
 
   .ep-main {
     padding: 10px;
+  }
+
+}
+
+.isH5 {
+  height: 650px;
+  display: flex;
+  flex-direction: column;
+
+  .ep-dialog__body {
+    flex: 1;
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 </style>

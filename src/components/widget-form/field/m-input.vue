@@ -12,7 +12,11 @@
     :maxlength="item.options && item.options.maxlength || null"
     :rules="rules"
     autocomplete="off"
-  />
+  >
+    <template v-if="append" #button>
+      {{ append }}
+    </template>
+  </van-field>
   <widget-form-item
     v-else
     :designer="designer"
@@ -31,11 +35,14 @@
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
       :maxlength="item.options && item.options.maxlength"
-    />
+    >
+      <template v-if="append" #append>{{ append }}</template>
+    </el-input>
   </widget-form-item>
 </template>
 
 <script>
+import { ref, computed } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -44,7 +51,17 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    return field(props, emit)
+    const append = computed(() => {
+      if (props.item.options.append) {
+        return props.item.options.append
+      }
+      return ''
+    })
+
+    return {
+      append,
+      ...field(props, emit)
+    }
   }
 }
 </script>
