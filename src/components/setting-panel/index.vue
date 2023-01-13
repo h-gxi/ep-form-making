@@ -70,6 +70,7 @@
                 <el-radio-group
                   v-else-if="selected.type==='radio'"
                   v-model="fieldConfig.defaultValue"
+                  class="radioGroup"
                 >
                   <el-radio
                     v-for="(r, i) in fieldConfig.optionItems"
@@ -458,7 +459,7 @@ export default {
     margin-left: 10px;
   }
 
-  .ep-radio-group {
+  .radioGroup {
     display: inline-flex;
     font-size: 0;
     flex-direction: column;
