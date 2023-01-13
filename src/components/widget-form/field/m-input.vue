@@ -12,6 +12,7 @@
     :maxlength="item.options && item.options.maxlength || null"
     :rules="rules"
     autocomplete="off"
+    @blur="limitInput(fieldModel)"
   >
     <template v-if="append" #button>
       {{ append }}
@@ -28,6 +29,7 @@
   >
     <el-input
       ref="fieldEditor"
+      :key="item.options.type"
       v-model="fieldModel"
       :type="item.options && item.options.type"
       :disabled="item.options && item.options.disabled"
@@ -35,6 +37,9 @@
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
       :maxlength="item.options && item.options.maxlength"
+      :min="item.options && item.options.min"
+      :max="item.options && item.options.max"
+      @blur="limitInput(fieldModel)"
     >
       <template v-if="append" #append>{{ append }}</template>
     </el-input>
@@ -58,8 +63,23 @@ export default {
       return ''
     })
 
+    /** 当number类型时限制输入大小范围 */
+    const limitInput = (val) => {
+      if (props.item.options.type === 'number') {
+        const limitMin = props.item.options.min || 0
+        const limitMax = props.item.options.max || 9
+        if (val > limitMax) {
+          emit('update:modelValue', String(limitMax))
+        }
+        if (val < limitMin) {
+          emit('update:modelValue', String(limitMin))
+        }
+      }
+    }
+
     return {
       append,
+      limitInput,
       ...field(props, emit)
     }
   }

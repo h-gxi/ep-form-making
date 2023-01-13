@@ -7,9 +7,11 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: null,
+      defaultValue: '',
       type: 'text', // number 只允许输入数字
-      maxlength: '',
+      min: 0, // number类型限制
+      max: 9,
+      maxlength: '', // 仅text类型时限制
       placeholder: '请输入内容',
       append: '',
       disabled: false,

@@ -80,10 +80,16 @@
                   :format="format"
                   :value-format="format"
                 />
+                <el-input-number
+                  v-else-if="selected.type==='input' && fieldConfig.type==='number'"
+                  v-model="inputNumberValue"
+                  :min="fieldConfig.min"
+                  :max="fieldConfig.max"
+                />
                 <el-input
-                  v-else-if="selected.type==='input'"
+                  v-else-if="selected.type==='input' && fieldConfig.type==='text'"
                   v-model="fieldConfig.defaultValue"
-                  :type="fieldConfig.type"
+                  type="text"
                   :maxlength="fieldConfig.maxlength"
                 />
                 <el-input v-else v-model="fieldConfig.defaultValue" />
@@ -94,7 +100,7 @@
               <el-form-item v-if="fieldConfig.append!==undefined" label="后置内容">
                 <el-input v-model="fieldConfig.append" placeholder="请输入后置显示文字" />
               </el-form-item>
-              <el-form-item v-if="fieldConfig.maxlength!==undefined" label="长度限制">
+              <el-form-item v-if="fieldConfig.maxlength!==undefined && fieldConfig.type!=='number'" label="长度限制">
                 <el-input v-model="fieldConfig.maxlength" placeholder="最大字符长度">
                   <template #append>个字符</template>
                 </el-input>
@@ -124,7 +130,7 @@
                   controls-position="right"
                 />
               </el-form-item>
-              <el-form-item v-if="selected.type==='number'" label="最小值">
+              <el-form-item v-if="selected.type==='number' || fieldConfig.type==='number'" label="最小值">
                 <el-input-number
                   v-model="fieldConfig.min"
                   :min="0"
@@ -132,7 +138,7 @@
                   controls-position="right"
                 />
               </el-form-item>
-              <el-form-item v-if="selected.type==='number'" label="最大值">
+              <el-form-item v-if="selected.type==='number' || fieldConfig.type==='number'" label="最大值">
                 <el-input-number
                   v-model="fieldConfig.max"
                   :min="fieldConfig.min"
@@ -377,13 +383,24 @@ export default {
       return false
     })
 
-    /** input文本框类型切换，解决文字切换数字时默认值类型报错问题 */
+    /** input文本框类型切换 */
     const inputTypeChange = (val) => {
       if (val === 'number') {
-        console.log('val :>> ', val)
-        fieldConfig.value.defaultValue = 0
+        fieldConfig.value.defaultValue = '0'
+      } else {
+        fieldConfig.value.defaultValue = ''
       }
     }
+
+    /** input number类型时值转String类型 */
+    const inputNumberValue = computed({
+      get() {
+        return Number(fieldConfig.value.defaultValue)
+      },
+      set(val) {
+        fieldConfig.value.defaultValue = String(val)
+      }
+    })
 
     return {
       panelHeight,
@@ -393,6 +410,7 @@ export default {
       nameRule,
       format,
       isDisabled,
+      inputNumberValue,
       handleChange,
       inputTypeChange
     }
