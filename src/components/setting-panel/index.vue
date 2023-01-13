@@ -67,6 +67,19 @@
                     :value="r.value"
                   />
                 </el-select>
+                <el-radio-group
+                  v-else-if="selected.type==='radio'"
+                  v-model="fieldConfig.defaultValue"
+                >
+                  <el-radio
+                    v-for="(r, i) in fieldConfig.optionItems"
+                    :key="i"
+                    :label="r.value"
+                    :disabled="r.disabled"
+                  >
+                    {{ r.label }}
+                  </el-radio>
+                </el-radio-group>
                 <el-time-picker
                   v-else-if="selected.type==='time'"
                   v-model="fieldConfig.defaultValue"
@@ -443,6 +456,13 @@ export default {
     font-size: 12px;
     color: #999;
     margin-left: 10px;
+  }
+
+  .ep-radio-group {
+    display: inline-flex;
+    font-size: 0;
+    flex-direction: column;
+    align-items: normal;
   }
 }
 </style>
