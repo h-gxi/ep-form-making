@@ -85,11 +85,11 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: 1,
+      defaultValue: '1',
       optionItems: [
-        { label: 'radio 1', value: 1 },
-        { label: 'radio 2', value: 2 },
-        { label: 'radio 3', value: 3 }
+        { label: 'radio 1', value: '1' },
+        { label: 'radio 2', value: '2' },
+        { label: 'radio 3', value: '3' }
       ],
       horizontal: false, // 水平排列
       styleButton: false, // pc按钮样式
@@ -111,9 +111,9 @@ export const basicFields = [
       width: 100,
       // defaultValue: [],
       optionItems: [
-        { label: 'checkbox 1', value: 1 },
-        { label: 'checkbox 2', value: 2 },
-        { label: 'checkbox 3', value: 3 }
+        { label: 'checkbox 1', value: '1' },
+        { label: 'checkbox 2', value: '2' },
+        { label: 'checkbox 3', value: '3' }
       ],
       horizontal: false, // 水平排列
       styleButton: false, // pc按钮样式

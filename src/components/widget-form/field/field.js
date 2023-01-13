@@ -1,33 +1,28 @@
 import { ref, reactive, computed, watch } from 'vue'
 
 const init = (props, emit) => {
-  const fieldModel = ref(null)
-
   /** 默认值 */
-  const defaultValue = computed(() => props.item.options && props.item.options.defaultValue)
-  const modelValue = computed(() => props.modelValue)
+  const defaultValue = computed(() => props.item.options.defaultValue)
 
-  /** 更新绑定值 */
-  const handleChange = val => {
-    /** notFormItem非表单项字段不提交后台 */
-    if (!props.item.notFormItem) {
-      emit('update:modelValue', val)
+  /** 字段值 */
+  const fieldModel = computed({
+    get() {
+      return props.modelValue || defaultValue.value
+    },
+    set(val) {
+      /** notFormItem非表单项字段不提交后台
+       * designer 设计器中禁止修改
+       */
+      if (!props.designer && !props.item.notFormItem) {
+        emit('update:modelValue', val)
+      }
     }
-  }
-  watch(fieldModel, handleChange)
+  })
 
-  /** 更新默认值 */
+  /** 更新默认值，初始化默认值 */
   watch(defaultValue, (val) => {
     fieldModel.value = val
-  })
-
-  /** 更新绑定值 */
-  watch(modelValue, (val) => {
-    fieldModel.value = val
-  })
-
-  /** 初始化绑定值 */
-  fieldModel.value = modelValue.value || defaultValue.value
+  }, { immediate: true })
 
   /** 校验规则 */
   const rules = reactive([{
