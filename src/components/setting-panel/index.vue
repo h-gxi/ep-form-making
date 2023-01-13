@@ -55,7 +55,7 @@
                   controls-position="right"
                 />
                 <el-select
-                  v-else-if="selected.type==='select'"
+                  v-else-if="selected.type==='select' && fieldConfig.source!=='dynamic'"
                   v-model="fieldConfig.defaultValue"
                   value-key="value"
                   placeholder="请选择默认值"
@@ -147,11 +147,22 @@
                 />
               </el-form-item>
 
+              <el-form-item v-if="fieldConfig.source!==undefined" label="数据来源">
+                <el-radio-group v-model="fieldConfig.source">
+                  <el-radio-button label="dynamic">动态数据</el-radio-button>
+                  <el-radio-button label="static">静态数据</el-radio-button>
+                </el-radio-group>
+              </el-form-item>
+
               <option-items
-                v-if="fieldConfig.optionItems!==undefined"
+                v-if="fieldConfig.optionItems!==undefined && fieldConfig.source!=='dynamic'"
                 :type="selected.type"
                 :option-items="fieldConfig.optionItems"
               />
+
+              <el-form-item v-if="fieldConfig.source==='dynamic'" label="接口地址">
+                <el-input v-model="fieldConfig.action" placeholder="获取数据api接口" />
+              </el-form-item>
 
               <el-form-item v-if="selected.type==='number'" label="按钮位置">
                 <el-radio-group v-model="fieldConfig.controlsPosition">

@@ -139,6 +139,8 @@ export const basicFields = [
         { label: 'select 2', value: '2' },
         { label: 'select 3', value: '3' }
       ],
+      source: 'static', // 数据来源：static静态数据 dynamic动态数据
+      action: '', // 动态数据api接口地址
       placeholder: '',
       disabled: false,
       clearable: false,

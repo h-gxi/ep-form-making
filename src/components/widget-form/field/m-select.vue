@@ -31,7 +31,7 @@
       :clearable="item.options && item.options.clearable"
     >
       <el-option
-        v-for="(r, i) in item.options.optionItems"
+        v-for="(r, i) in optionItems"
         :key="i"
         :label="r.label"
         :value="r.value"
@@ -40,7 +40,7 @@
   </widget-form-item>
   <van-popup v-model:show="showPicker" position="bottom">
     <van-picker
-      :columns="item.options.optionItems"
+      :columns="optionItems"
       :columns-field-names="customFieldName"
       @confirm="onConfirm"
       @cancel="showPicker = false"
@@ -52,6 +52,7 @@
 import { ref, computed, watch } from 'vue'
 import props from './props'
 import field from './field'
+import axios from 'axios'
 
 export default {
   name: 'MSelect',
@@ -64,29 +65,75 @@ export default {
       text: 'label',
       children: 'children'
     }
-    /** h5初始化 */
-    if (props.item.options.optionItems) {
-      const item = props.item.options.optionItems.find(p => p.value === props.modelValue)
-      if (item) {
-        valueTxt.value = item.label || ''
-      }
-    }
-    const modelValue = computed(() => props.modelValue)
-    watch(modelValue, (val) => {
-      if (!val) {
+
+    /** init */
+    const { fieldModel, rules } = field(props, emit)
+
+    const options = computed(() => props.item.options)
+
+    /** h5内容显示 */
+    watch(() => props.modelValue, (val) => {
+      if (val) {
+        const item = options.value.optionItems.find(p => p.value === val)
+        if (item) {
+          valueTxt.value = item.label || ''
+        }
+      } else {
         valueTxt.value = ''
       }
+    }, { immediate: true })
+
+    /** 切换动态数据设置默认值空 */
+    watch(() => options.value.source, (val) => {
+      if (val === 'dynamic') {
+        fieldModel.value = null
+        options.value.defaultValue = null
+      } else {
+        options.value.defaultValue = '1'
+      }
     })
+
     const onConfirm = (currentValue) => {
-      emit('update:modelValue', currentValue.value)
-      valueTxt.value = currentValue.label
+      if (currentValue) {
+        fieldModel.value = currentValue.value
+        valueTxt.value = currentValue.label
+      }
       showPicker.value = false
     }
 
     const onShowPicker = () => {
-      if (!props.item.options.readonly &&
-      !props.item.options.disabled) {
+      if (!options.value.readonly &&
+      !options.value.disabled) {
         showPicker.value = true
+      }
+    }
+
+    const items = ref([])
+
+    const optionItems = computed(() => {
+      if (options.value.source === 'static') {
+        return options.value.optionItems
+      }
+      return items.value
+    })
+
+    /** 动态数据调用 */
+    if (options.value.source === 'dynamic') {
+      if (options.value.action) {
+        axios.get(options.value.action)
+          .then(function(res) {
+            console.log('res :>> ', res)
+            items.value = res
+            const first = items.value[0] || { value: '' }
+            fieldModel.value = first.value
+          })
+          .catch(function(error) {
+            items.value = []
+            fieldModel.value = null
+            console.log('error :>> ', error)
+          })
+      } else {
+        fieldModel.value = null
       }
     }
 
@@ -96,7 +143,9 @@ export default {
       customFieldName,
       onConfirm,
       onShowPicker,
-      ...field(props, emit)
+      optionItems,
+      fieldModel,
+      rules
     }
   }
 }
