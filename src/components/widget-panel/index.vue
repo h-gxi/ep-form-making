@@ -50,6 +50,23 @@
               <el-icon class="m-icon"><i-ep-guide /></el-icon>
               <span>表单模板</span>
             </template>
+
+            <template v-for="(ft, idx) in formTemplates" :key="idx">
+              <el-card :bord-style="{ padding: '0' }" shadow="hover" class="ft-card">
+                <el-popover placement="right" trigger="hover" width="600px">
+                  <template #reference>
+                    <img :src="ft.img" style="width: 200px">
+                  </template>
+                  <img :src="ft.img" style="width: 570px">
+                </el-popover>
+                <div class="bottom clear-fix">
+                  <span class="ft-title">#{{ idx+1 }} {{ ft.title }}</span>
+                  <el-button type="text" class="right-button" @click="loadFormTemplate(ft.json)">
+                    点击使用模板
+                  </el-button>
+                </div>
+              </el-card>
+            </template>
           </el-tab-pane>
         </el-tabs>
       </el-scrollbar>
@@ -60,8 +77,10 @@
 <script>
 import { ref, computed } from 'vue'
 import _ from 'lodash'
+import axios from 'axios'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
 import { basicFields, complexFields } from '@/config/widgetsConfig'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 export default {
   components: {
@@ -85,9 +104,20 @@ export default {
     customShow: {
       type: Boolean,
       default: true
+    },
+    /** 表单模板数据 */
+    formTemplates: {
+      type: Array,
+      default: () => []
+    },
+    /** 载入表单模板后事件 */
+    change: {
+      type: Function,
+      default: null
     }
   },
-  setup(props) {
+  emits: ['change'],
+  setup(props, { emit }) {
     const leftTabs = ref('basic')
     const activeNames = ref(['1', '2', '3'])
 
@@ -130,6 +160,40 @@ export default {
       console.log('addContainer :>> ', env)
     }
 
+    /** 使用模板 */
+    const loadFormTemplate = (jsonUrl) => {
+      console.log('jsonUrl :>> ', jsonUrl)
+      ElMessageBox.confirm(
+        '是否载入当前模板？加载后会覆盖设计器中表单组件.',
+        '提示',
+        {
+          confirmButtonText: '确认',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }
+      ).then(() => {
+        axios.get(jsonUrl).then(res => {
+          if (typeof res.data === 'string') {
+            emit('change', JSON.parse(res.data))
+          } else {
+            emit('change', res.data)
+          }
+
+          ElMessage({
+            message: '表单模板加载成功.',
+            type: 'success'
+          })
+        }).catch(() => {
+          ElMessage({
+            message: '表单模板加载失败.',
+            type: 'error'
+          })
+        })
+      }).catch(error => {
+        console.error(error)
+      })
+    }
+
     return {
       leftTabs,
       activeNames,
@@ -137,7 +201,8 @@ export default {
       basicFieldsFilter,
       complexFieldsFilter,
       handleFieldWidgetClone,
-      addContainer
+      addContainer,
+      loadFormTemplate
     }
   }
 }

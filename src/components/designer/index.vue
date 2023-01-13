@@ -2,7 +2,13 @@
   <el-config-provider namespace="ep" :locale="locale">
     <el-container v-show="show" ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
       <el-aside width="250px">
-        <widget-panel :height="panelHeight" :hide-fields="hideFields" :custom-show="globalConfig.customShow" />
+        <widget-panel
+          :height="panelHeight"
+          :hide-fields="hideFields"
+          :custom-show="globalConfig.customShow"
+          :form-templates="formTemplates"
+          @change="changeFormTemplates"
+        />
       </el-aside>
       <el-container>
         <el-header height="52px">
@@ -170,6 +176,15 @@ export default {
     language: {
       type: String,
       default: 'zh-cn'
+    },
+    /** 表单模板数据 */
+    formTemplates: {
+      type: Array,
+      default: () => [{
+        title: '请假表单',
+        img: new URL('../../assets/leave.jpg', import.meta.url).href,
+        json: new URL('../../assets/leave.json', import.meta.url).href
+      }]
     }
   },
   emits: ['update:modelValue'],
@@ -314,6 +329,14 @@ export default {
       state.selected = {}
     }
 
+    /** 载入模板后触发事件 */
+    const changeFormTemplates = (data) => {
+      console.log('data :>> ', data)
+      state.widgetList = data.widgetList
+      state.formConfig = data.formConfig
+      state.selected = {}
+    }
+
     return {
       globalConfig,
       designerMain,
@@ -336,7 +359,8 @@ export default {
       dialogTitle,
       submitPreview,
       resetPreview,
-      clear
+      clear,
+      changeFormTemplates
     }
   }
 }
