@@ -1,5 +1,5 @@
 <template>
-  <el-config-provider namespace="ep">
+  <el-config-provider namespace="ep" :locale="locale">
     <el-container v-show="show" ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
       <el-aside width="250px">
         <widget-panel :height="panelHeight" :hide-fields="hideFields" :custom-show="globalConfig.customShow" />
@@ -130,6 +130,8 @@ import _ from 'lodash'
 import { ref, reactive, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { defaultFormConfig } from '@/config/formConfig'
 import { ElMessage } from 'element-plus'
+import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+import en from 'element-plus/dist/locale/en.mjs'
 
 export default {
   props: {
@@ -163,6 +165,11 @@ export default {
     usedConditionIds: {
       type: Array,
       default: null
+    },
+    /** 多语言 */
+    language: {
+      type: String,
+      default: 'zh-cn'
     }
   },
   emits: ['update:modelValue'],
@@ -185,6 +192,8 @@ export default {
       formConfig: { ...defaultFormConfig },
       selected: {}
     })
+
+    const locale = computed(() => (props.language === 'zh-cn' ? zhCn : en))
 
     // init
     if (props.modelValue) {
@@ -310,6 +319,7 @@ export default {
       designerMain,
       designerHeight,
       state,
+      locale,
       panelHeight,
       formHeight,
       layoutType,
