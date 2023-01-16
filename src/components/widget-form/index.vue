@@ -20,6 +20,7 @@
             :component-data="componentData"
             :list="list"
             :move="checkMove"
+            :disabled="useTemplate"
             @start="dragging = true"
             @end="dragging = false"
             @add="onDragAdd"
@@ -120,6 +121,7 @@ export default {
     const labelWidth = computed(() => props.formConfig && props.formConfig.labelWidth || '100px')
     const size = computed(() => props.formConfig && props.formConfig.size || 'default')
     const flex = computed(() => props.formConfig && props.formConfig.flex || false)
+    const useTemplate = computed(() => props.formConfig && props.formConfig.useTemplate || 0)
 
     const drag = reactive({
       dragging: false,
@@ -174,6 +176,7 @@ export default {
       labelWidth,
       size,
       flex,
+      useTemplate,
       ...toRefs(drag),
       formModel,
       checkMove,

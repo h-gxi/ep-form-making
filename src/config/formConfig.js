@@ -6,5 +6,6 @@ export const defaultFormConfig = {
   flex: true, // flex布局
   paddingLeft: 8, // 左间距
   paddingRight: 8, // 又间距
-  useTemplate: 0 // 1使用导入模板，不允许更改表单组件
+  useTemplate: 0, // 1使用导入模板，不允许更改表单组件
+  editable: 1 // 是否可编辑组件
 }

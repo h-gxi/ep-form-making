@@ -11,13 +11,16 @@
             <el-form
               v-if="selected.id"
               :model="fieldConfig"
+              :rules="rules"
               style="padding: 10px;"
               label-width="90px"
               label-position="right"
               @change="handleChange"
             >
-              <el-form-item label="组件名称" prop="name" :rules="nameRule">
-                <el-input v-model="fieldConfig.name" :readonly="nameReadonly" />
+              <el-form-item label="组件名称" prop="name">
+                <el-tooltip effect="light" :content="nameTipMsg" placement="bottom">
+                  <el-input v-model="fieldConfig.name" :disabled="isNameReadonly" />
+                </el-tooltip>
               </el-form-item>
               <el-form-item v-if="settingConfig.flex" label="组件宽度">
                 <el-slider
@@ -372,7 +375,9 @@ export default {
     const fieldConfig = computed(() => props.selected.options || {})
     const settingConfig = ref(props.formConfig)
 
-    const nameRule = [{ required: true, message: '组件名称必须唯一名称！' }]
+    const rules = {
+      name: [{ required: true, message: '组件名称不能为空！' }]
+    }
 
     const format = computed(() => {
       if (props.selected.options.format) {
@@ -382,6 +387,28 @@ export default {
         return 'YYYY-MM-DD HH:mm:ss'
       }
       return 'YYYY-MM-DD'
+    })
+
+    const isNameReadonly = computed(() => {
+      if (props.nameReadonly) {
+        return true
+      }
+      const { useTemplate } = props.formConfig
+      if (useTemplate) {
+        return true
+      }
+      return false
+    })
+
+    const nameTipMsg = computed(() => {
+      if (props.nameReadonly) {
+        return '已禁止修改组件名称！'
+      }
+      const { useTemplate } = props.formConfig
+      if (useTemplate) {
+        return '模板禁止修改组件名称！'
+      }
+      return '组件名称必须唯一名称！'
     })
 
     const handleChange = () => {
@@ -432,10 +459,12 @@ export default {
       rightTabs,
       fieldConfig,
       settingConfig,
-      nameRule,
+      rules,
       format,
       isDisabled,
       inputNumberValue,
+      isNameReadonly,
+      nameTipMsg,
       handleChange,
       inputTypeChange
     }
