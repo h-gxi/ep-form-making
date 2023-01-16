@@ -21,7 +21,7 @@
     :index="index"
   >
     <el-date-picker
-      ref="fieldEditor"
+      ref="fieldRef"
       v-model="fieldModel"
       :type="type"
       style="display: inline-flex;"
@@ -33,10 +33,14 @@
       :format="format"
       :value-format="format"
       :editable="item.options && item.options.editable"
+      @focus="handleFocusEvent"
+      @blur="handleBlurEvent"
+      @change="handleChangeEvent"
     />
   </widget-form-item>
   <van-popup v-model:show="showPicker" position="bottom">
     <van-datetime-picker
+      ref="fieldRef"
       v-model="currentDate"
       :type="type"
       title="选择日期"
@@ -47,9 +51,10 @@
 </template>
 
 <script>
-import { computed, ref } from 'vue'
+import { computed, ref, inject } from 'vue'
 import props from './props'
 import field from './field'
+import event from './event'
 import moment from 'moment'
 
 export default {
@@ -57,8 +62,10 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
+    const fieldRef = ref(null)
     const showPicker = ref(false)
     const currentDate = ref(new Date())
+    const getFormModel = inject('getFormModel', null)
 
     const type = computed(() => props.item.options.type || 'datetime')
 
@@ -83,13 +90,15 @@ export default {
       showPicker.value = false
     }
     return {
+      fieldRef,
       showPicker,
       currentDate,
       type,
       format,
       onShowPicker,
       onConfirm,
-      ...field(props, emit)
+      ...field(props, emit),
+      ...event(props.item.events, getFormModel)
     }
   }
 }

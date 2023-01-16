@@ -51,7 +51,7 @@
 </template>
 
 <script>
-import { ref, computed } from 'vue'
+import { ref, computed, provide } from 'vue'
 import fields from '../widget-form/field/index'
 
 export default {
@@ -130,6 +130,8 @@ export default {
         widgetFormRef.value.resetFields()
       }
     }
+
+    provide('getFormModel', getFormModel)
 
     return {
       itemStype,
