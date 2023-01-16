@@ -12,6 +12,7 @@
               v-if="selected.id"
               :model="fieldConfig"
               :rules="rules"
+              :disabled="isFormReadonly"
               style="padding: 10px;"
               label-width="90px"
               label-position="right"
@@ -389,6 +390,14 @@ export default {
       return 'YYYY-MM-DD'
     })
 
+    const isFormReadonly = computed(() => {
+      const { editable } = props.formConfig
+      if (editable) {
+        return true
+      }
+      return false
+    })
+
     const isNameReadonly = computed(() => {
       if (props.nameReadonly) {
         return true
@@ -463,6 +472,7 @@ export default {
       format,
       isDisabled,
       inputNumberValue,
+      isFormReadonly,
       isNameReadonly,
       nameTipMsg,
       handleChange,
