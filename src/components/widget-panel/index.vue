@@ -61,7 +61,7 @@
                 </el-popover>
                 <div class="bottom clear-fix">
                   <span class="ft-title">#{{ idx+1 }} {{ ft.title }}</span>
-                  <el-button type="text" class="right-button" @click="loadFormTemplate(ft.json)">
+                  <el-button type="primary" link class="right-button" @click="loadFormTemplate(ft.json)">
                     点击使用模板
                   </el-button>
                 </div>

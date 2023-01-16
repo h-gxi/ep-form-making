@@ -5,5 +5,6 @@ export const defaultFormConfig = {
   inputPosition: 'right', // 移动端输入框对齐方式 left center right
   flex: true, // flex布局
   paddingLeft: 8, // 左间距
-  paddingRight: 8 // 又间距
+  paddingRight: 8, // 又间距
+  useTemplate: 0 // 1使用导入模板，不允许更改表单组件
 }
