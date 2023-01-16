@@ -267,6 +267,31 @@
               <el-form-item v-if="fieldConfig.required!==undefined" label="校验提示">
                 <el-input v-model="fieldConfig.requiredMessage" :disabled="!fieldConfig.required" />
               </el-form-item>
+
+              <template v-if="fieldEvents!==undefined">
+                <el-divider>事件属性</el-divider>
+                <event-editor
+                  v-if="fieldEvents.onChange!==undefined"
+                  v-model="fieldEvents.onChange"
+                  :name="fieldConfig.name"
+                  event-name="onChange"
+                  :event-params="['value','oldValue', 'formData']"
+                />
+                <event-editor
+                  v-if="fieldEvents.onFocus!==undefined"
+                  v-model="fieldEvents.onFocus"
+                  :name="fieldConfig.name"
+                  event-name="onFocus"
+                  :event-params="['event']"
+                />
+                <event-editor
+                  v-if="fieldEvents.onBlur!==undefined"
+                  v-model="fieldEvents.onBlur"
+                  :name="fieldConfig.name"
+                  event-name="onBlur"
+                  :event-params="['event']"
+                />
+              </template>
             </el-form>
           </el-tab-pane>
           <el-tab-pane name="form">
@@ -374,6 +399,7 @@ export default {
     const rightTabs = ref('form')
 
     const fieldConfig = computed(() => props.selected.options || {})
+    const fieldEvents = computed(() => props.selected.events)
     const settingConfig = ref(props.formConfig)
 
     const rules = {
@@ -467,6 +493,7 @@ export default {
       panelHeight,
       rightTabs,
       fieldConfig,
+      fieldEvents,
       settingConfig,
       rules,
       format,

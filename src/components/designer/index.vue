@@ -215,11 +215,10 @@ export default {
       _.merge(state, props.modelValue)
     }
 
-    const { widgetList, formConfig } = state
-
     /** 更新绑定值 */
     watch(state, () => {
       if (props.modelValue) {
+        const { widgetList, formConfig } = state
         emit('update:modelValue', { widgetList, formConfig })
       }
     })
@@ -285,6 +284,7 @@ export default {
     const jsonContent = ref('')
     const jsonRawContent = ref('')
     const exportJson = () => {
+      const { widgetList, formConfig } = state
       jsonContent.value = JSON.stringify({ widgetList, formConfig }, null, '  ')
       jsonRawContent.value = JSON.stringify({ widgetList, formConfig })
       dialogJSON.value = true
@@ -327,6 +327,8 @@ export default {
       }
       state.widgetList.splice(0)
       state.selected = {}
+      // 恢复全局设置
+      state.formConfig = { ...defaultFormConfig }
     }
 
     /** 载入模板后触发事件 */
