@@ -35,7 +35,6 @@
       :editable="item.options && item.options.editable"
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
-      @change="handleChangeEvent"
     />
   </widget-form-item>
   <van-popup v-model:show="showPicker" position="bottom">
@@ -48,7 +47,6 @@
       @cancel="showPicker = false"
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
-      @change="handleChangeEvent"
     />
   </van-popup>
 </template>

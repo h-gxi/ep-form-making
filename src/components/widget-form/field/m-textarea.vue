@@ -17,7 +17,6 @@
     autocomplete="off"
     @focus="handleFocusEvent"
     @blur="handleBlurEvent"
-    @change="handleChangeEvent"
   />
   <widget-form-item
     v-else
@@ -41,7 +40,6 @@
       :autosize="item.options && item.options.autosize"
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
-      @change="handleChangeEvent"
     />
   </widget-form-item>
 </template>

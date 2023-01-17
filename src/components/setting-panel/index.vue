@@ -275,7 +275,7 @@
                   v-model="fieldEvents.onChange"
                   :name="fieldConfig.name"
                   event-name="onChange"
-                  :event-params="['value','oldValue', 'formData']"
+                  :event-params="['value', 'formData']"
                 />
                 <event-editor
                   v-if="fieldEvents.onFocus!==undefined"
@@ -296,7 +296,7 @@
                   v-model="fieldEvents.onValidate"
                   :name="fieldConfig.name"
                   event-name="onValidate"
-                  :event-params="['rule', 'value', 'callback', 'formData']"
+                  :event-params="['value', 'formData', 'callback']"
                 />
               </template>
             </el-form>

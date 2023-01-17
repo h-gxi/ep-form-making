@@ -10,6 +10,8 @@
     :placeholder="item.options && item.options.placeholder"
     :rules="rules"
     @click="onShowPicker"
+    @focus="handleFocusEvent"
+    @blur="handleBlurEvent"
   />
   <widget-form-item
     v-else
@@ -35,7 +37,6 @@
       :editable="item.options && item.options.editable"
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
-      @change="handleChangeEvent"
     />
   </widget-form-item>
   <van-popup v-model:show="showPicker" position="bottom">
@@ -46,9 +47,6 @@
       title="选择日期"
       @confirm="onConfirm"
       @cancel="showPicker = false"
-      @focus="handleFocusEvent"
-      @blur="handleBlurEvent"
-      @change="handleChangeEvent"
     />
   </van-popup>
 </template>

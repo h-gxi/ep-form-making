@@ -46,7 +46,6 @@
       :controls-position="item.options && item.options.controlsPosition"
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
-      @change="handleChangeEvent"
     />
   </widget-form-item>
 </template>

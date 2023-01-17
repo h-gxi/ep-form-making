@@ -14,7 +14,6 @@
     @click="onShowPicker"
     @focus="handleFocusEvent"
     @blur="handleBlurEvent"
-    @change="handleChangeEvent"
   />
   <widget-form-item
     v-else
@@ -35,7 +34,6 @@
       :clearable="item.options && item.options.clearable"
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
-      @change="handleChangeEvent"
     >
       <el-option
         v-for="(r, i) in optionItems"

@@ -15,7 +15,6 @@
     autocomplete="off"
     @focus="handleFocusEvent"
     @blur="limitInput(fieldModel) && handleBlurEvent"
-    @change="handleChangeEvent"
   >
     <template v-if="append" #button>
       {{ append }}
@@ -44,7 +43,6 @@
       :max="item.options && item.options.max"
       @focus="handleFocusEvent"
       @blur="limitInput(fieldModel) && handleBlurEvent"
-      @change="handleChangeEvent"
     >
       <template v-if="append" #append>{{ append }}</template>
     </el-input>

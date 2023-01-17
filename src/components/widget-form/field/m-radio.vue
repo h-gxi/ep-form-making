@@ -12,7 +12,6 @@
         v-model="fieldModel"
         :disabled="item.options && item.options.disabled"
         :direction="item.options && item.options.horizontal? 'horizontal':'vertical'"
-        @change="handleChangeEvent"
       >
         <van-radio
           v-for="(r, i) in item.options.optionItems"
@@ -39,7 +38,6 @@
       :ref="fieldRef"
       v-model="fieldModel"
       :disabled="item.options && item.options.disabled"
-      @change="handleChangeEvent"
     >
       <template v-if="item.options.styleButton">
         <el-radio-button

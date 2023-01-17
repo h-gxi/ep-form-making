@@ -38,7 +38,6 @@
       :ref="fieldRef"
       v-model="fieldModel"
       :disabled="item.options && item.options.disabled"
-      @change="handleChangeEvent"
     >
       <template v-if="item.options.styleButton">
         <el-checkbox-button

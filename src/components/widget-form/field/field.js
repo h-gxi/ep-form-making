@@ -38,20 +38,48 @@ const init = (props, emit) => {
   const { onChange, onFocus, onBlur, onValidate } = events.value
 
   if (onValidate) {
-    const customFn = (rule, value, callback) => {
-      const validateFn = new Function('rule', 'value', 'callback', 'formData', onValidate)
-      return validateFn(rule, value, callback, props.formData)
+    if (props.h5) {
+      const customFn = (value) => {
+        const validateFn = new Function('value', 'formData', 'callback', onValidate)
+        let errorMsg = true
+        const callback = (msg) => {
+          if (msg) {
+            errorMsg = msg
+          }
+        }
+        validateFn(value, props.formData, callback)
+
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            resolve(errorMsg)
+          }, 500)
+        })
+      }
+      rules.push({
+        validator: customFn
+      })
+    } else {
+      const customFn = (rule, value, callback) => {
+        const validateFn = new Function('value', 'formData', 'callback', onValidate)
+        const _callback = (msg) => {
+          if (msg) {
+            callback(new Error(msg))
+          }
+          callback()
+        }
+        return validateFn(value, props.formData, _callback)
+      }
+      rules.push({
+        validator: customFn,
+        trigger: ['blur', 'change']
+      })
     }
-    rules.push({
-      validator: customFn,
-      trigger: ['blur', 'change']
-    })
   }
 
-  const handleChangeEvent = (val, oldVal) => {
+  const handleChangeEvent = (val) => {
     if (onChange) {
-      const changeFn = new Function('value', 'oldValue', 'formData', onChange)
-      changeFn(val, oldVal, props.formData)
+      const changeFn = new Function('value', 'formData', onChange)
+      changeFn(val, props.formData)
     }
   }
   const handleBlurEvent = (event) => {
@@ -67,6 +95,11 @@ const init = (props, emit) => {
     }
   }
 
+  /** 手动处理change事件, 为了兼容H5端  */
+  watch(() => props.modelValue, (val) => {
+    handleChangeEvent(val)
+  })
+
   /**
    * 设计器中取消表单验证
    */
@@ -77,7 +110,6 @@ const init = (props, emit) => {
   return {
     fieldModel,
     rules,
-    handleChangeEvent,
     handleBlurEvent,
     handleFocusEvent
   }
