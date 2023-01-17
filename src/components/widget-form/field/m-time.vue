@@ -57,7 +57,6 @@
 import { ref, computed, inject } from 'vue'
 import props from './props'
 import field from './field'
-import event from './event'
 
 export default {
   name: 'MTime',
@@ -87,8 +86,7 @@ export default {
       showPicker,
       format,
       onShowPicker,
-      ...field(props, emit),
-      ...event(props.item.events, getFormModel)
+      ...field(props, emit, getFormModel)
     }
   }
 }

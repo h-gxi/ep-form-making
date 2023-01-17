@@ -57,7 +57,6 @@
 import { computed, ref, inject } from 'vue'
 import props from './props'
 import field from './field'
-import event from './event'
 import moment from 'moment'
 
 export default {
@@ -100,8 +99,7 @@ export default {
       format,
       onShowPicker,
       onConfirm,
-      ...field(props, emit),
-      ...event(props.item.events, getFormModel)
+      ...field(props, emit, getFormModel)
     }
   }
 }

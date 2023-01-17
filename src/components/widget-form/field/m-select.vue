@@ -59,7 +59,6 @@
 import { ref, computed, watch, inject } from 'vue'
 import props from './props'
 import field from './field'
-import event from './event'
 import axios from 'axios'
 
 export default {
@@ -76,9 +75,6 @@ export default {
       text: 'label',
       children: 'children'
     }
-
-    /** init */
-    const { fieldModel, rules } = field(props, emit)
 
     const options = computed(() => props.item.options)
 
@@ -97,7 +93,7 @@ export default {
     /** 切换动态数据设置默认值空 */
     watch(() => options.value.source, (val) => {
       if (val === 'dynamic') {
-        fieldModel.value = null
+        emit('update:modelValue', null)
         options.value.defaultValue = null
       } else {
         options.value.defaultValue = '1'
@@ -106,7 +102,7 @@ export default {
 
     const onConfirm = (currentValue) => {
       if (currentValue) {
-        fieldModel.value = currentValue.value
+        emit('update:modelValue', currentValue.value)
         valueTxt.value = currentValue.label
       }
       showPicker.value = false
@@ -136,15 +132,15 @@ export default {
             console.log('res :>> ', res)
             items.value = res
             const first = items.value[0] || { value: '' }
-            fieldModel.value = first.value
+            emit('update:modelValue', first.value)
           })
           .catch(function(error) {
             items.value = []
-            fieldModel.value = null
+            emit('update:modelValue', null)
             console.log('error :>> ', error)
           })
       } else {
-        fieldModel.value = null
+        emit('update:modelValue', null)
       }
     }
 
@@ -156,9 +152,7 @@ export default {
       onConfirm,
       onShowPicker,
       optionItems,
-      fieldModel,
-      rules,
-      ...event(props.item.events, getFormModel)
+      ...field(props, emit, getFormModel)
     }
   }
 }

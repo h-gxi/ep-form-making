@@ -55,7 +55,6 @@
 import { computed, ref, inject } from 'vue'
 import props from './props'
 import field from './field'
-import event from './event'
 
 export default {
   name: 'MNumber',
@@ -67,8 +66,7 @@ export default {
 
     return {
       fieldRef,
-      ...field(props, emit),
-      ...event(props.item.events, getFormModel)
+      ...field(props, emit, getFormModel)
     }
   }
 }

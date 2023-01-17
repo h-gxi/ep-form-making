@@ -52,7 +52,6 @@
 import { ref, computed, watch, inject } from 'vue'
 import props from './props'
 import field from './field'
-import event from './event'
 
 export default {
   name: 'MCascader',
@@ -100,8 +99,7 @@ export default {
       fieldNames,
       onFinish,
       onShowPicker,
-      ...field(props, emit),
-      ...event(props.item.events, getFormModel)
+      ...field(props, emit, getFormModel)
     }
   }
 }

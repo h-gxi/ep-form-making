@@ -1,6 +1,6 @@
 import { ref, reactive, computed, watch } from 'vue'
 
-const init = (props, emit) => {
+const init = (props, emit, getFormModel) => {
   /** 默认值 */
   const defaultValue = computed(() => props.item.options.defaultValue)
 
@@ -31,9 +31,50 @@ const init = (props, emit) => {
     trigger: 'change'
   }])
 
+  /**
+   * 表单组件事件处理
+   */
+  const events = computed(() => props.item.events)
+  const { onChange, onFocus, onBlur, onValidate } = events.value
+
+  if (onValidate) {
+    const customFn = (rule, value, callback) => {
+      const validateFn = new Function('rule', 'value', 'callback', onValidate)
+      return validateFn(rule, value, callback)
+    }
+    rules.push({
+      validator: customFn,
+      trigger: ['blur', 'change']
+    })
+  }
+
+  const handleChangeEvent = (val, oldVal) => {
+    if (onChange) {
+      getFormModel().then(data => {
+        const changeFn = new Function('value', 'oldValue', 'formData', onChange)
+        changeFn(val, oldVal, data)
+      }).catch(() => {})
+    }
+  }
+  const handleBlurEvent = (event) => {
+    if (onFocus) {
+      const blurFn = new Function('event', onFocus)
+      blurFn(event)
+    }
+  }
+  const handleFocusEvent = (event) => {
+    if (onBlur) {
+      const focusFn = new Function('event', onBlur)
+      focusFn(event)
+    }
+  }
+
   return {
     fieldModel,
-    rules
+    rules,
+    handleChangeEvent,
+    handleBlurEvent,
+    handleFocusEvent
   }
 }
 

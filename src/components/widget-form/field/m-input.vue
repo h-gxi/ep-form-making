@@ -55,7 +55,6 @@
 import { ref, computed, inject } from 'vue'
 import props from './props'
 import field from './field'
-import event from './event'
 
 export default {
   name: 'MInput',
@@ -88,15 +87,12 @@ export default {
       }
       return true
     }
-    const { fieldModel, rules } = field(props, emit)
 
     return {
       fieldRef,
       append,
       limitInput,
-      fieldModel,
-      rules,
-      ...event(props.item.events, getFormModel, rules)
+      ...field(props, emit, getFormModel)
     }
   }
 }
