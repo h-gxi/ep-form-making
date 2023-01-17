@@ -8,9 +8,11 @@
   >
     <template #input>
       <van-radio-group
+        :ref="fieldRef"
         v-model="fieldModel"
         :disabled="item.options && item.options.disabled"
         :direction="item.options && item.options.horizontal? 'horizontal':'vertical'"
+        @change="handleChangeEvent"
       >
         <van-radio
           v-for="(r, i) in item.options.optionItems"
@@ -34,9 +36,10 @@
     :index="index"
   >
     <el-radio-group
-      ref="fieldEditor"
+      :ref="fieldRef"
       v-model="fieldModel"
       :disabled="item.options && item.options.disabled"
+      @change="handleChangeEvent"
     >
       <template v-if="item.options.styleButton">
         <el-radio-button
@@ -65,15 +68,24 @@
 </template>
 
 <script>
+import { computed, ref, inject } from 'vue'
 import props from './props'
 import field from './field'
+import event from './event'
 
 export default {
   name: 'MRadio',
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    return field(props, emit)
+    const fieldRef = ref(null)
+    const getFormModel = inject('getFormModel', null)
+
+    return {
+      fieldRef,
+      ...field(props, emit),
+      ...event(props.item.events, getFormModel)
+    }
   }
 }
 </script>

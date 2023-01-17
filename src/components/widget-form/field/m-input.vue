@@ -1,6 +1,7 @@
 <template>
   <van-field
     v-if="h5"
+    :ref="fieldRef"
     v-model="fieldModel"
     :type="item.options && item.options.type"
     :name="item.options && item.options.name"
@@ -28,7 +29,7 @@
     :index="index"
   >
     <el-input
-      ref="fieldEditor"
+      :ref="fieldRef"
       :key="item.options.type"
       v-model="fieldModel"
       :type="item.options && item.options.type"
@@ -39,7 +40,9 @@
       :maxlength="item.options && item.options.maxlength"
       :min="item.options && item.options.min"
       :max="item.options && item.options.max"
-      @blur="limitInput(fieldModel)"
+      @focus="handleFocusEvent"
+      @blur="limitInput(fieldModel) && handleBlurEvent"
+      @change="handleChangeEvent"
     >
       <template v-if="append" #append>{{ append }}</template>
     </el-input>
@@ -47,15 +50,19 @@
 </template>
 
 <script>
-import { ref, computed } from 'vue'
+import { ref, computed, inject } from 'vue'
 import props from './props'
 import field from './field'
+import event from './event'
 
 export default {
   name: 'MInput',
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
+    const fieldRef = ref(null)
+    const getFormModel = inject('getFormModel', null)
+
     const append = computed(() => {
       if (props.item.options.append) {
         return props.item.options.append
@@ -70,17 +77,22 @@ export default {
         const limitMax = props.item.options.max || 9
         if (val > limitMax) {
           emit('update:modelValue', String(limitMax))
+          return false
         }
         if (val < limitMin) {
           emit('update:modelValue', String(limitMin))
+          return false
         }
       }
+      return true
     }
 
     return {
+      fieldRef,
       append,
       limitInput,
-      ...field(props, emit)
+      ...field(props, emit),
+      ...event(props.item.events, getFormModel)
     }
   }
 }

@@ -8,7 +8,7 @@
     :index="index"
   >
     <el-upload
-      ref="fieldEditor"
+      :ref="fieldRef"
       v-model:file-list="fileList"
       list-type="picture-card"
       :style="{width: item.options.autowidth ? '100%': ''}"
@@ -73,7 +73,7 @@
 </template>
 
 <script>
-import { ref } from 'vue'
+import { computed, ref, inject } from 'vue'
 import { ElMessage } from 'element-plus'
 import axios from 'axios'
 import props from './props'
@@ -84,6 +84,7 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
+    const fieldRef = ref(null)
     const dialogImageUrl = ref('')
     const dialogVisible = ref(false)
 
@@ -170,6 +171,7 @@ export default {
     }
 
     return {
+      fieldRef,
       dialogImageUrl,
       dialogVisible,
       fileList,

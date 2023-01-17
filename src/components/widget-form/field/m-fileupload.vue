@@ -8,7 +8,7 @@
     :index="index"
   >
     <el-upload
-      ref="fieldEditor"
+      :ref="fieldRef"
       :style="{width: item.options.autowidth ? '100%': ''}"
       :show-file-list="true"
       :action="item.options && item.options.action"
@@ -30,6 +30,7 @@
 </template>
 
 <script>
+import { computed, ref, inject } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -38,7 +39,12 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    return field(props, emit)
+    const fieldRef = ref(null)
+
+    return {
+      fieldRef,
+      ...field(props, emit)
+    }
   }
 }
 </script>

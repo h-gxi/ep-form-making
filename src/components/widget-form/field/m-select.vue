@@ -1,6 +1,7 @@
 <template>
   <van-field
     v-if="h5"
+    :ref="fieldRef"
     v-model="valueTxt"
     is-link
     readonly
@@ -11,6 +12,9 @@
     :clearable="item.options && item.options.clearable"
     :rules="rules"
     @click="onShowPicker"
+    @focus="handleFocusEvent"
+    @blur="handleBlurEvent"
+    @change="handleChangeEvent"
   />
   <widget-form-item
     v-else
@@ -22,13 +26,16 @@
     :index="index"
   >
     <el-select
-      ref="fieldEditor"
+      :ref="fieldRef"
       v-model="fieldModel"
       value-key="value"
       style="flex:1"
       :disabled="item.options && item.options.disabled"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
+      @focus="handleFocusEvent"
+      @blur="handleBlurEvent"
+      @change="handleChangeEvent"
     >
       <el-option
         v-for="(r, i) in optionItems"
@@ -49,9 +56,10 @@
 </template>
 
 <script>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, inject } from 'vue'
 import props from './props'
 import field from './field'
+import event from './event'
 import axios from 'axios'
 
 export default {
@@ -59,8 +67,11 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
+    const fieldRef = ref(null)
     const showPicker = ref(false)
     const valueTxt = ref('')
+    const getFormModel = inject('getFormModel', null)
+
     const customFieldName = {
       text: 'label',
       children: 'children'
@@ -138,6 +149,7 @@ export default {
     }
 
     return {
+      fieldRef,
       showPicker,
       valueTxt,
       customFieldName,
@@ -145,7 +157,8 @@ export default {
       onShowPicker,
       optionItems,
       fieldModel,
-      rules
+      rules,
+      ...event(props.item.events, getFormModel)
     }
   }
 }

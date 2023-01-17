@@ -8,6 +8,7 @@
   >
     <template #input>
       <van-checkbox-group
+        :ref="fieldRef"
         v-model="fieldModel"
         :disabled="item.options && item.options.disabled"
         :direction="item.options && item.options.horizontal? 'horizontal':'vertical'"
@@ -34,9 +35,10 @@
     :index="index"
   >
     <el-checkbox-group
-      ref="fieldEditor"
+      :ref="fieldRef"
       v-model="fieldModel"
       :disabled="item.options && item.options.disabled"
+      @change="handleChangeEvent"
     >
       <template v-if="item.options.styleButton">
         <el-checkbox-button
@@ -65,15 +67,24 @@
 </template>
 
 <script>
+import { computed, ref, inject } from 'vue'
 import props from './props'
 import field from './field'
+import event from './event'
 
 export default {
   name: 'MCheckbox',
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    return field(props, emit)
+    const fieldRef = ref(null)
+    const getFormModel = inject('getFormModel', null)
+
+    return {
+      fieldRef,
+      ...field(props, emit),
+      ...event(props.item.events, getFormModel)
+    }
   }
 }
 </script>

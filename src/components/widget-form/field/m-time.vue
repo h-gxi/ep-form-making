@@ -22,7 +22,7 @@
     :index="index"
   >
     <el-time-picker
-      ref="fieldEditor"
+      :ref="fieldRef"
       v-model="fieldModel"
       style="display: inline-flex;"
       :style="{width: item.options.autowidth ? '100%': '220px'}"
@@ -33,30 +33,40 @@
       :format="format"
       :value-format="format"
       :editable="item.options && item.options.editable"
+      @focus="handleFocusEvent"
+      @blur="handleBlurEvent"
+      @change="handleChangeEvent"
     />
   </widget-form-item>
   <van-popup v-model:show="showPicker" position="bottom">
     <van-datetime-picker
+      :ref="fieldRef"
       v-model="fieldModel"
       type="time"
       title="选择时间"
       @confirm="showPicker = false"
       @cancel="showPicker = false"
+      @focus="handleFocusEvent"
+      @blur="handleBlurEvent"
+      @change="handleChangeEvent"
     />
   </van-popup>
 </template>
 
 <script>
-import { ref, computed } from 'vue'
+import { ref, computed, inject } from 'vue'
 import props from './props'
 import field from './field'
+import event from './event'
 
 export default {
   name: 'MTime',
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
+    const fieldRef = ref(null)
     const showPicker = ref(false)
+    const getFormModel = inject('getFormModel', null)
 
     const format = computed(() => {
       if (props.item.options.format) {
@@ -73,10 +83,12 @@ export default {
     }
 
     return {
+      fieldRef,
       showPicker,
       format,
       onShowPicker,
-      ...field(props, emit)
+      ...field(props, emit),
+      ...event(props.item.events, getFormModel)
     }
   }
 }

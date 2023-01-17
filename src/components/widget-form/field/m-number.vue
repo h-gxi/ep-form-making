@@ -8,6 +8,7 @@
   >
     <template #input>
       <van-stepper
+        :ref="fieldRef"
         v-model="fieldModel"
         :disabled="item.options && item.options.disabled"
         :disable-plus="designer || item.options && item.options.readonly"
@@ -33,7 +34,7 @@
     :index="index"
   >
     <el-input-number
-      ref="fieldEditor"
+      :ref="fieldRef"
       v-model="fieldModel"
       :disabled="item.options && item.options.disabled"
       :readonly="designer || item.options && item.options.readonly"
@@ -43,20 +44,32 @@
       :step="item.options && item.options.step"
       :precision="item.options && item.options.precision"
       :controls-position="item.options && item.options.controlsPosition"
+      @focus="handleFocusEvent"
+      @blur="handleBlurEvent"
+      @change="handleChangeEvent"
     />
   </widget-form-item>
 </template>
 
 <script>
+import { computed, ref, inject } from 'vue'
 import props from './props'
 import field from './field'
+import event from './event'
 
 export default {
   name: 'MNumber',
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    return field(props, emit)
+    const fieldRef = ref(null)
+    const getFormModel = inject('getFormModel', null)
+
+    return {
+      fieldRef,
+      ...field(props, emit),
+      ...event(props.item.events, getFormModel)
+    }
   }
 }
 </script>

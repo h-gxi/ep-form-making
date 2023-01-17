@@ -22,7 +22,7 @@
     :index="index"
   >
     <el-cascader
-      ref="fieldEditor"
+      :ref="fieldRef"
       v-model="fieldModel"
       style="flex:1"
       :options="item.options.optionItems"
@@ -30,10 +30,14 @@
       :disabled="item.options && item.options.disabled"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
+      @focus="handleFocusEvent"
+      @blur="handleBlurEvent"
+      @change="handleChangeEvent"
     />
   </widget-form-item>
   <van-popup v-model:show="showPicker" position="bottom">
     <van-cascader
+      :ref="fieldRef"
       v-model="cascaderValue"
       title="请选择所在地区"
       :options="item.options.optionItems"
@@ -45,18 +49,21 @@
 </template>
 
 <script>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, inject } from 'vue'
 import props from './props'
 import field from './field'
+import event from './event'
 
 export default {
   name: 'MCascader',
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
+    const fieldRef = ref(null)
     const showPicker = ref(false)
     const valueTxt = ref('')
     const cascaderValue = ref('')
+    const getFormModel = inject('getFormModel', null)
 
     const fieldNames = {
       text: 'label',
@@ -86,13 +93,15 @@ export default {
     }
 
     return {
+      fieldRef,
       showPicker,
       valueTxt,
       cascaderValue,
       fieldNames,
       onFinish,
       onShowPicker,
-      ...field(props, emit)
+      ...field(props, emit),
+      ...event(props.item.events, getFormModel)
     }
   }
 }

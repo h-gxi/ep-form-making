@@ -1,11 +1,12 @@
-
+/**
+ * 表单组件事件处理
+ */
 export default (events, getFormModel) => {
   const { onChange, onFocus, onBlur } = events
 
   const handleChangeEvent = async(val, oldVal) => {
     if (onChange) {
       const data = await getFormModel()
-      console.log('data :>> ', data)
       const changeFn = new Function('value', 'oldValue', 'formData', onChange)
       changeFn(val, oldVal, data)
     }
