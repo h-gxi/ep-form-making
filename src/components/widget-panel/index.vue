@@ -236,5 +236,9 @@ export default {
     padding-bottom: 6px;
   }
 
+  .right-button {
+    margin-left: 5px;
+  }
+
 }
 </style>
