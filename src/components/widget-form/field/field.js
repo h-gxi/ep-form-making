@@ -25,7 +25,7 @@ const init = (props, emit) => {
   }, { immediate: true })
 
   /** 校验规则 */
-  const rules = reactive([{
+  let rules = reactive([{
     required: props.item.options.required,
     message: props.item.options.requiredMessage,
     trigger: 'change'
@@ -65,6 +65,13 @@ const init = (props, emit) => {
       const focusFn = new Function('event', onBlur)
       focusFn(event)
     }
+  }
+
+  /**
+   * 设计器中取消表单验证
+   */
+  if (props.designer) {
+    rules = reactive([])
   }
 
   return {
