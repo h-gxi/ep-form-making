@@ -13,7 +13,9 @@
     :maxlength="item.options && item.options.maxlength || null"
     :rules="rules"
     autocomplete="off"
-    @blur="limitInput(fieldModel)"
+    @focus="handleFocusEvent"
+    @blur="limitInput(fieldModel) && handleBlurEvent"
+    @change="handleChangeEvent"
   >
     <template v-if="append" #button>
       {{ append }}

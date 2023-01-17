@@ -23,7 +23,8 @@ export const basicFields = [
     events: {
       onChange: '',
       onFocus: '',
-      onBlur: ''
+      onBlur: '',
+      onValidate: ''
     }
   },
   {
@@ -74,7 +75,8 @@ export const basicFields = [
     events: {
       onChange: '',
       onFocus: '',
-      onBlur: ''
+      onBlur: '',
+      onValidate: ''
     }
   },
   {
@@ -175,7 +177,8 @@ export const basicFields = [
     events: {
       onChange: '',
       onFocus: '',
-      onBlur: ''
+      onBlur: '',
+      onValidate: ''
     }
   },
   {
@@ -201,7 +204,8 @@ export const basicFields = [
     events: {
       onChange: '',
       onFocus: '',
-      onBlur: ''
+      onBlur: '',
+      onValidate: ''
     }
   },
   {
