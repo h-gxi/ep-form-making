@@ -56,7 +56,7 @@
 </template>
 
 <script>
-import { ref, computed, watch, inject } from 'vue'
+import { ref, computed, watch } from 'vue'
 import props from './props'
 import field from './field'
 import axios from 'axios'
@@ -69,7 +69,6 @@ export default {
     const fieldRef = ref(null)
     const showPicker = ref(false)
     const valueTxt = ref('')
-    const getFormModel = inject('getFormModel', null)
 
     const customFieldName = {
       text: 'label',
@@ -152,7 +151,7 @@ export default {
       onConfirm,
       onShowPicker,
       optionItems,
-      ...field(props, emit, getFormModel)
+      ...field(props, emit)
     }
   }
 }

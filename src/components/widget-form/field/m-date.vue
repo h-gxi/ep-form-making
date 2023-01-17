@@ -54,7 +54,7 @@
 </template>
 
 <script>
-import { computed, ref, inject } from 'vue'
+import { computed, ref } from 'vue'
 import props from './props'
 import field from './field'
 import moment from 'moment'
@@ -67,7 +67,6 @@ export default {
     const fieldRef = ref(null)
     const showPicker = ref(false)
     const currentDate = ref(new Date())
-    const getFormModel = inject('getFormModel', null)
 
     const type = computed(() => props.item.options.type || 'datetime')
 
@@ -99,7 +98,7 @@ export default {
       format,
       onShowPicker,
       onConfirm,
-      ...field(props, emit, getFormModel)
+      ...field(props, emit)
     }
   }
 }

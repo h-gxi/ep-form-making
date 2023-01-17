@@ -296,7 +296,7 @@
                   v-model="fieldEvents.onValidate"
                   :name="fieldConfig.name"
                   event-name="onValidate"
-                  :event-params="['rule', 'value', 'callback']"
+                  :event-params="['rule', 'value', 'callback', 'formData']"
                 />
               </template>
             </el-form>

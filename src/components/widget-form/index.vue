@@ -31,6 +31,7 @@
                 <component
                   :is="`m-${widget.type}`"
                   v-model="formModel[widget.options.name]"
+                  :form-data="formModel"
                   :item="widget"
                   :index="index"
                   :selected="selected.id===widget.id"

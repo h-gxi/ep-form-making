@@ -28,5 +28,10 @@ export default {
   modelValue: {
     type: [String, Number, Array, Date],
     default: ''
+  },
+  /** 表单数据，表单组件中使用 */
+  formData: {
+    type: Object,
+    default: null
   }
 }

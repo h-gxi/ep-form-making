@@ -42,6 +42,7 @@
         <component
           :is="`m-${widget.type}`"
           v-model="formModel[widget.options.name]"
+          :form-data="formModel"
           :item="widget"
           :index="index"
         />
@@ -130,8 +131,6 @@ export default {
         widgetFormRef.value.resetFields()
       }
     }
-
-    provide('getFormModel', getFormModel)
 
     return {
       itemStype,

@@ -52,7 +52,7 @@
 </template>
 
 <script>
-import { ref, computed, inject } from 'vue'
+import { ref, computed } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -62,7 +62,6 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const fieldRef = ref(null)
-    const getFormModel = inject('getFormModel', null)
 
     const append = computed(() => {
       if (props.item.options.append) {
@@ -92,7 +91,7 @@ export default {
       fieldRef,
       append,
       limitInput,
-      ...field(props, emit, getFormModel)
+      ...field(props, emit)
     }
   }
 }

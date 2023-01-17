@@ -49,7 +49,7 @@
 </template>
 
 <script>
-import { ref, computed, watch, inject } from 'vue'
+import { ref, computed, watch } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -62,7 +62,6 @@ export default {
     const showPicker = ref(false)
     const valueTxt = ref('')
     const cascaderValue = ref('')
-    const getFormModel = inject('getFormModel', null)
 
     const fieldNames = {
       text: 'label',
@@ -99,7 +98,7 @@ export default {
       fieldNames,
       onFinish,
       onShowPicker,
-      ...field(props, emit, getFormModel)
+      ...field(props, emit)
     }
   }
 }

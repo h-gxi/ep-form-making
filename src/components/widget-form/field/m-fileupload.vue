@@ -30,7 +30,7 @@
 </template>
 
 <script>
-import { computed, ref, inject } from 'vue'
+import { computed, ref } from 'vue'
 import props from './props'
 import field from './field'
 

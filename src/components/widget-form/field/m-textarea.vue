@@ -47,7 +47,7 @@
 </template>
 
 <script>
-import { ref, computed, inject } from 'vue'
+import { ref, computed } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -57,11 +57,10 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const fieldRef = ref(null)
-    const getFormModel = inject('getFormModel', null)
 
     return {
       fieldRef,
-      ...field(props, emit, getFormModel)
+      ...field(props, emit)
     }
   }
 }

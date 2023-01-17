@@ -1,6 +1,6 @@
 import { ref, reactive, computed, watch } from 'vue'
 
-const init = (props, emit, getFormModel) => {
+const init = (props, emit) => {
   /** 默认值 */
   const defaultValue = computed(() => props.item.options.defaultValue)
 
@@ -39,8 +39,8 @@ const init = (props, emit, getFormModel) => {
 
   if (onValidate) {
     const customFn = (rule, value, callback) => {
-      const validateFn = new Function('rule', 'value', 'callback', onValidate)
-      return validateFn(rule, value, callback)
+      const validateFn = new Function('rule', 'value', 'callback', 'formData', onValidate)
+      return validateFn(rule, value, callback, props.formData)
     }
     rules.push({
       validator: customFn,
@@ -50,10 +50,8 @@ const init = (props, emit, getFormModel) => {
 
   const handleChangeEvent = (val, oldVal) => {
     if (onChange) {
-      getFormModel().then(data => {
-        const changeFn = new Function('value', 'oldValue', 'formData', onChange)
-        changeFn(val, oldVal, data)
-      }).catch(() => {})
+      const changeFn = new Function('value', 'oldValue', 'formData', onChange)
+      changeFn(val, oldVal, props.formData)
     }
   }
   const handleBlurEvent = (event) => {
