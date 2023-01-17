@@ -291,6 +291,13 @@
                   event-name="onBlur"
                   :event-params="['event']"
                 />
+                <event-editor
+                  v-if="fieldEvents.onValidate!==undefined"
+                  v-model="fieldEvents.onValidate"
+                  :name="fieldConfig.name"
+                  event-name="onValidate"
+                  :event-params="['rule', 'value', 'callback']"
+                />
               </template>
             </el-form>
           </el-tab-pane>

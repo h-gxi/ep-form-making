@@ -88,13 +88,15 @@ export default {
       }
       return true
     }
+    const { fieldModel, rules } = field(props, emit)
 
     return {
       fieldRef,
       append,
       limitInput,
-      ...field(props, emit),
-      ...event(props.item.events, getFormModel)
+      fieldModel,
+      rules,
+      ...event(props.item.events, getFormModel, rules)
     }
   }
 }
