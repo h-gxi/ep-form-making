@@ -9,7 +9,7 @@
   >
     <el-upload
       :ref="fieldRef"
-      :style="{width: item.options.autowidth ? '100%': ''}"
+      :style="{width: autowidth ? '100%': ''}"
       :show-file-list="true"
       :action="item.options && item.options.action"
       :disabled="item.options && item.options.disabled"
@@ -41,8 +41,16 @@ export default {
   setup(props, { emit }) {
     const fieldRef = ref(null)
 
+    const autowidth = computed(() => {
+      if (props.item.options.autowidth === undefined) {
+        return true // 默认自动拉伸
+      }
+      return props.item.options.autowidth
+    })
+
     return {
       fieldRef,
+      autowidth,
       ...field(props, emit)
     }
   }

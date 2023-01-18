@@ -25,7 +25,7 @@
       :ref="fieldRef"
       v-model="fieldModel"
       style="display: inline-flex;"
-      :style="{width: item.options.autowidth ? '100%': '220px'}"
+      :style="{width: autowidth ? '100%': '220px'}"
       :disabled="item.options && item.options.disabled"
       :readonly="item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
@@ -64,6 +64,13 @@ export default {
     const fieldRef = ref(null)
     const showPicker = ref(false)
 
+    const autowidth = computed(() => {
+      if (props.item.options.autowidth === undefined) {
+        return true // 默认自动拉伸
+      }
+      return props.item.options.autowidth
+    })
+
     const format = computed(() => {
       if (props.item.options.format) {
         return props.item.options.format
@@ -81,6 +88,7 @@ export default {
     return {
       fieldRef,
       showPicker,
+      autowidth,
       format,
       onShowPicker,
       ...field(props, emit)

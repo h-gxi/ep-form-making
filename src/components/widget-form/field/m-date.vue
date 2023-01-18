@@ -27,7 +27,7 @@
       v-model="fieldModel"
       :type="type"
       style="display: inline-flex;"
-      :style="{width: item.options.autowidth ? '100%': '220px'}"
+      :style="{width: autowidth ? '100%': '220px'}"
       :disabled="item.options && item.options.disabled"
       :readonly="item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
@@ -67,6 +67,12 @@ export default {
     const currentDate = ref(new Date())
 
     const type = computed(() => props.item.options.type || 'datetime')
+    const autowidth = computed(() => {
+      if (props.item.options.autowidth === undefined) {
+        return true // 默认自动拉伸
+      }
+      return props.item.options.autowidth
+    })
 
     const format = computed(() => {
       if (props.item.options.format) {
@@ -93,6 +99,7 @@ export default {
       showPicker,
       currentDate,
       type,
+      autowidth,
       format,
       onShowPicker,
       onConfirm,

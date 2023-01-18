@@ -166,7 +166,7 @@ export const basicFields = [
       defaultValue: null,
       format: 'HH:mm:ss', // 时间格式
       placeholder: '',
-      autowidth: false, // 拉伸宽度
+      autowidth: true, // 拉伸宽度
       disabled: false,
       readonly: false,
       clearable: false,
@@ -193,7 +193,7 @@ export const basicFields = [
       type: 'datetime', // 时间类型
       format: 'YYYY-MM-DD HH:mm:ss', // 时间格式
       placeholder: '',
-      autowidth: false, // 拉伸宽度
+      autowidth: true, // 拉伸宽度
       disabled: false,
       readonly: false,
       clearable: false,
@@ -268,7 +268,7 @@ export const complexFields = [
       tokenFunc: 'funcGetToken', // 凭证接口
       action: '/api/fileupload', // 上传接口
       remove: '', // 删除接口
-      autowidth: false, // 拉伸宽度
+      autowidth: true, // 拉伸宽度
       drag: true, // 拖拽上传，仅PC端
       limit: 9, // 最大数量
       fileMaxSize: 5, // 文件大小MB

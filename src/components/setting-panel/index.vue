@@ -196,7 +196,7 @@
                 </el-tooltip>
               </el-form-item>
 
-              <el-form-item v-if="selected.type==='textarea'" label="显示字数">
+              <el-form-item v-if="fieldConfig.showWordLimit!==undefined" label="显示字数">
                 <el-switch v-model="fieldConfig.showWordLimit" />
               </el-form-item>
 
@@ -253,12 +253,12 @@
                 </el-tooltip>
               </el-form-item>
 
-              <!-- <el-form-item v-if="fieldConfig.readonly!==undefined" label="只读">
+              <el-form-item v-if="fieldConfig.readonly!==undefined" label="只读">
                 <el-switch v-model="fieldConfig.readonly" />
               </el-form-item>
               <el-form-item v-if="fieldConfig.disabled!==undefined" label="禁用">
                 <el-switch v-model="fieldConfig.disabled" />
-              </el-form-item> -->
+              </el-form-item>
 
               <el-form-item v-if="fieldConfig.required!==undefined" label="必填字段">
                 <el-switch v-model="fieldConfig.required" :disabled="isDisabled" />
