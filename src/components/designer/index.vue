@@ -6,7 +6,7 @@
           :height="panelHeight"
           :hide-fields="hideFields"
           :custom-show="globalConfig.customShow"
-          :form-templates="formTemplates"
+          :form-templates="getFormTemplates"
           @change="changeFormTemplates"
         />
       </el-aside>
@@ -180,11 +180,7 @@ export default {
     /** 表单模板数据 */
     formTemplates: {
       type: Array,
-      default: () => [{
-        title: '请假表单',
-        img: new URL('../../assets/leave.jpg', import.meta.url).href,
-        json: new URL('../../assets/leave.json', import.meta.url).href
-      }]
+      default: null
     }
   },
   emits: ['update:modelValue'],
@@ -238,22 +234,6 @@ export default {
       if (val) {
         nextTick(() => { setDesignerHeight() })
       }
-    })
-
-    onMounted(() => {
-      if (props.height) {
-        designerHeight.value = props.height
-      } else {
-        setDesignerHeight()
-      }
-
-      window.onresize = () => {
-        setDesignerHeight()
-      }
-    })
-
-    onUnmounted(() => {
-      window.onresize = null
     })
 
     /** 平台类型 */
@@ -335,6 +315,19 @@ export default {
       state.formConfig = { ...defaultFormConfig }
     }
 
+    /** 模板数据 */
+    const templateJson = ref([])
+    const getFormTemplates = computed(() => {
+      if (!props.formTemplates) {
+        return [{
+          title: '请假表单',
+          img: new URL('../../assets/leave.jpg', import.meta.url).href,
+          json: templateJson.value
+        }]
+      }
+      return props.formTemplates
+    })
+
     /** 载入模板后触发事件 */
     const changeFormTemplates = (data) => {
       console.log('data :>> ', data)
@@ -342,6 +335,27 @@ export default {
       state.formConfig = data.formConfig
       state.selected = {}
     }
+
+    onMounted(async() => {
+      if (props.height) {
+        designerHeight.value = props.height
+      } else {
+        setDesignerHeight()
+      }
+
+      window.onresize = () => {
+        setDesignerHeight()
+      }
+
+      // 初始化模板数据
+      const response = await fetch(new URL('../../assets/leave.json', import.meta.url).href)
+      const json = await response.json()
+      templateJson.value = json
+    })
+
+    onUnmounted(() => {
+      window.onresize = null
+    })
 
     return {
       globalConfig,
@@ -366,6 +380,7 @@ export default {
       submitPreview,
       resetPreview,
       clear,
+      getFormTemplates,
       changeFormTemplates
     }
   }

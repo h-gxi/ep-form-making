@@ -161,8 +161,8 @@ export default {
     }
 
     /** 使用模板 */
-    const loadFormTemplate = (jsonUrl) => {
-      console.log('jsonUrl :>> ', jsonUrl)
+    const loadFormTemplate = (json) => {
+      console.log('json :>> ', json)
       ElMessageBox.confirm(
         '是否载入当前模板？加载后会覆盖设计器中表单组件.',
         '提示',
@@ -172,25 +172,22 @@ export default {
           type: 'warning'
         }
       ).then(() => {
-        axios.get(jsonUrl).then(res => {
-          if (typeof res.data === 'string') {
-            emit('change', JSON.parse(res.data))
-          } else {
-            emit('change', res.data)
-          }
+        if (typeof json === 'string') {
+          emit('change', JSON.parse(json))
+        } else {
+          emit('change', json)
+        }
 
-          ElMessage({
-            message: '表单模板加载成功.',
-            type: 'success'
-          })
-        }).catch(() => {
-          ElMessage({
-            message: '表单模板加载失败.',
-            type: 'error'
-          })
+        ElMessage({
+          message: '表单模板加载成功.',
+          type: 'success'
         })
       }).catch(error => {
         console.error(error)
+        ElMessage({
+          message: '表单模板加载失败.',
+          type: 'error'
+        })
       })
     }
 
