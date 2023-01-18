@@ -261,7 +261,7 @@
               </el-form-item>
 
               <el-form-item v-if="fieldConfig.required!==undefined" label="必填字段">
-                <el-switch v-model="fieldConfig.required" :disabled="isDisabled" />
+                <el-switch v-model="fieldConfig.required" :disabled="isUseTemplate || isDisabled" />
                 <span v-if="isDisabled" class="label-switch">(勾选后可作为流程条件)</span>
               </el-form-item>
               <el-form-item v-if="fieldConfig.required!==undefined" label="校验提示">
