@@ -268,6 +268,10 @@ export default {
         state.selected = state.widgetList[index]
       }
       if (type === 'remove') {
+        if (state.formConfig.useTemplate) {
+          ElMessage.error('使用模板时组件不能删除.')
+          return false
+        }
         const field = state.widgetList[index]
         if (props.usedConditionIds && props.usedConditionIds.includes(field.id)) {
           ElMessage.error('该组件已作为流程判断条件，无法删除.')
