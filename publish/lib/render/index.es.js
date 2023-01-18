@@ -25392,33 +25392,100 @@ var props = {
   modelValue: {
     type: [String, Number, Array, Date],
     default: ""
+  },
+  formData: {
+    type: Object,
+    default: null
   }
 };
 const init = (props2, emit) => {
-  const fieldModel = ref(null);
-  const defaultValue = computed$1(() => props2.item.options && props2.item.options.defaultValue);
-  const modelValue = computed$1(() => props2.modelValue);
-  const handleChange = (val) => {
-    if (!props2.item.notFormItem) {
-      emit("update:modelValue", val);
+  const defaultValue = computed$1(() => props2.item.options.defaultValue);
+  const fieldModel = computed$1({
+    get() {
+      return props2.modelValue || defaultValue.value;
+    },
+    set(val) {
+      if (!props2.designer && !props2.item.notFormItem) {
+        emit("update:modelValue", val);
+      }
     }
-  };
-  watch(fieldModel, handleChange);
+  });
   watch(defaultValue, (val) => {
     fieldModel.value = val;
-  });
-  watch(modelValue, (val) => {
-    fieldModel.value = val;
-  });
-  fieldModel.value = modelValue.value || defaultValue.value;
-  const rules2 = reactive([{
+  }, { immediate: true });
+  let rules2 = reactive([{
     required: props2.item.options.required,
     message: props2.item.options.requiredMessage,
     trigger: "change"
   }]);
+  const events = computed$1(() => props2.item.events);
+  const { onChange, onFocus, onBlur, onValidate } = events.value;
+  if (onValidate) {
+    if (props2.h5) {
+      const customFn = (value) => {
+        const validateFn = new Function("value", "formData", "callback", onValidate);
+        let errorMsg = true;
+        const callback = (msg) => {
+          if (msg) {
+            errorMsg = msg;
+          }
+        };
+        validateFn(value, props2.formData, callback);
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            resolve(errorMsg);
+          }, 500);
+        });
+      };
+      rules2.push({
+        validator: customFn
+      });
+    } else {
+      const customFn = (rule, value, callback) => {
+        const validateFn = new Function("value", "formData", "callback", onValidate);
+        const _callback = (msg) => {
+          if (msg) {
+            callback(new Error(msg));
+          }
+          callback();
+        };
+        return validateFn(value, props2.formData, _callback);
+      };
+      rules2.push({
+        validator: customFn,
+        trigger: ["blur", "change"]
+      });
+    }
+  }
+  const handleChangeEvent = (val) => {
+    if (onChange) {
+      const changeFn = new Function("value", "formData", onChange);
+      changeFn(val, props2.formData);
+    }
+  };
+  const handleBlurEvent = (event) => {
+    if (onFocus) {
+      const blurFn = new Function("event", onFocus);
+      blurFn(event);
+    }
+  };
+  const handleFocusEvent = (event) => {
+    if (onBlur) {
+      const focusFn = new Function("event", onBlur);
+      focusFn(event);
+    }
+  };
+  watch(() => props2.modelValue, (val) => {
+    handleChangeEvent(val);
+  });
+  if (props2.designer) {
+    rules2 = reactive([]);
+  }
   return {
     fieldModel,
-    rules: rules2
+    rules: rules2,
+    handleBlurEvent,
+    handleFocusEvent
   };
 };
 const _sfc_main$c = {
@@ -25426,6 +25493,7 @@ const _sfc_main$c = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
+    const fieldRef = ref(null);
     const showPicker = ref(false);
     const valueTxt = ref("");
     const cascaderValue = ref("");
@@ -25451,6 +25519,7 @@ const _sfc_main$c = {
       }
     };
     return {
+      fieldRef,
       showPicker,
       valueTxt,
       cascaderValue,
@@ -25492,7 +25561,7 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_el_cascader, {
-          ref: "fieldEditor",
+          ref: $setup.fieldRef,
           modelValue: _ctx.fieldModel,
           "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
           style: { "flex": "1" },
@@ -25500,8 +25569,10 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
           props: { expandTrigger: _ctx.item.options.expandTrigger },
           disabled: _ctx.item.options && _ctx.item.options.disabled,
           placeholder: _ctx.item.options && _ctx.item.options.placeholder,
-          clearable: _ctx.item.options && _ctx.item.options.clearable
-        }, null, 8, ["modelValue", "options", "props", "disabled", "placeholder", "clearable"])
+          clearable: _ctx.item.options && _ctx.item.options.clearable,
+          onFocus: _ctx.handleFocusEvent,
+          onBlur: _ctx.handleBlurEvent
+        }, null, 8, ["modelValue", "options", "props", "disabled", "placeholder", "clearable", "onFocus", "onBlur"])
       ]),
       _: 1
     }, 8, ["designer", "rules", "prop", "label", "selected", "index"])),
@@ -25512,6 +25583,7 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_van_cascader, {
+          ref: $setup.fieldRef,
           modelValue: $setup.cascaderValue,
           "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $setup.cascaderValue = $event),
           title: "\u8BF7\u9009\u62E9\u6240\u5728\u5730\u533A",
@@ -25539,7 +25611,11 @@ const _sfc_main$b = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
-    return init(props2, emit);
+    const fieldRef = ref(null);
+    return {
+      fieldRef,
+      ...init(props2, emit)
+    };
   }
 };
 function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
@@ -25559,6 +25635,7 @@ function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     input: withCtx(() => [
       createVNode(_component_van_checkbox_group, {
+        ref: $setup.fieldRef,
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled,
@@ -25594,7 +25671,7 @@ function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_checkbox_group, {
-        ref: "fieldEditor",
+        ref: $setup.fieldRef,
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled
@@ -25646,20 +25723,41 @@ const _sfc_main$a = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
+    const fieldRef = ref(null);
     const showPicker = ref(false);
     const currentDate = ref(new Date());
+    const type4 = computed$1(() => props2.item.options.type || "datetime");
+    const autowidth = computed$1(() => {
+      if (props2.item.options.autowidth === void 0) {
+        return true;
+      }
+      return props2.item.options.autowidth;
+    });
+    const format2 = computed$1(() => {
+      if (props2.item.options.format) {
+        return props2.item.options.format;
+      }
+      if (props2.item.options.type === "datetime") {
+        return "YYYY-MM-DD HH:mm:ss";
+      }
+      return "YYYY-MM-DD";
+    });
     const onShowPicker = () => {
       if (!props2.item.options.readonly && !props2.item.options.disabled) {
         showPicker.value = true;
       }
     };
     const onConfirm = (val) => {
-      emit("update:modelValue", moment(val).format("YYYY-MM-DD"));
+      emit("update:modelValue", moment(val).format(format2.value));
       showPicker.value = false;
     };
     return {
+      fieldRef,
       showPicker,
       currentDate,
+      type: type4,
+      autowidth,
+      format: format2,
       onShowPicker,
       onConfirm,
       ...init(props2, emit)
@@ -25684,8 +25782,10 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
       disabled: _ctx.item.options && _ctx.item.options.disabled,
       placeholder: _ctx.item.options && _ctx.item.options.placeholder,
       rules: _ctx.rules,
-      onClick: $setup.onShowPicker
-    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "rules", "onClick"])) : (openBlock(), createBlock(_component_widget_form_item, {
+      onClick: $setup.onShowPicker,
+      onFocus: _ctx.handleFocusEvent,
+      onBlur: _ctx.handleBlurEvent
+    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "rules", "onClick", "onFocus", "onBlur"])) : (openBlock(), createBlock(_component_widget_form_item, {
       key: 1,
       designer: _ctx.designer,
       rules: _ctx.rules,
@@ -25696,19 +25796,21 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_el_date_picker, {
-          ref: "fieldEditor",
+          ref: $setup.fieldRef,
           modelValue: _ctx.fieldModel,
           "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
-          type: "date",
-          style: normalizeStyle([{ "display": "inline-flex" }, { width: _ctx.item.options.autowidth ? "100%" : "220px" }]),
+          type: $setup.type,
+          style: normalizeStyle([{ "display": "inline-flex" }, { width: $setup.autowidth ? "100%" : "220px" }]),
           disabled: _ctx.item.options && _ctx.item.options.disabled,
           readonly: _ctx.item.options && _ctx.item.options.readonly,
           placeholder: _ctx.item.options && _ctx.item.options.placeholder,
           clearable: _ctx.item.options && _ctx.item.options.clearable,
-          format: _ctx.item.options && _ctx.item.options.format || "YYYY-MM-DD",
-          "value-format": _ctx.item.options && _ctx.item.options.valueFormat || "YYYY-MM-DD",
-          editable: _ctx.item.options && _ctx.item.options.editable
-        }, null, 8, ["modelValue", "style", "disabled", "readonly", "placeholder", "clearable", "format", "value-format", "editable"])
+          format: $setup.format,
+          "value-format": $setup.format,
+          editable: _ctx.item.options && _ctx.item.options.editable,
+          onFocus: _ctx.handleFocusEvent,
+          onBlur: _ctx.handleBlurEvent
+        }, null, 8, ["modelValue", "type", "style", "disabled", "readonly", "placeholder", "clearable", "format", "value-format", "editable", "onFocus", "onBlur"])
       ]),
       _: 1
     }, 8, ["designer", "rules", "prop", "label", "selected", "index"])),
@@ -25719,13 +25821,14 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_van_datetime_picker, {
+          ref: $setup.fieldRef,
           modelValue: $setup.currentDate,
           "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $setup.currentDate = $event),
-          type: "date",
+          type: $setup.type,
           title: "\u9009\u62E9\u65E5\u671F",
           onConfirm: $setup.onConfirm,
           onCancel: _cache[3] || (_cache[3] = ($event) => $setup.showPicker = false)
-        }, null, 8, ["modelValue", "onConfirm"])
+        }, null, 8, ["modelValue", "type", "onConfirm"])
       ]),
       _: 1
     }, 8, ["show"])
@@ -25743,7 +25846,18 @@ const _sfc_main$9 = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
-    return init(props2, emit);
+    const fieldRef = ref(null);
+    const autowidth = computed$1(() => {
+      if (props2.item.options.autowidth === void 0) {
+        return true;
+      }
+      return props2.item.options.autowidth;
+    });
+    return {
+      fieldRef,
+      autowidth,
+      ...init(props2, emit)
+    };
   }
 };
 const _hoisted_1$2 = /* @__PURE__ */ createElementVNode("div", { class: "ep-upload__text" }, [
@@ -25769,8 +25883,8 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_upload, {
-        ref: "fieldEditor",
-        style: normalizeStyle({ width: _ctx.item.options.autowidth ? "100%" : "" }),
+        ref: $setup.fieldRef,
+        style: normalizeStyle({ width: $setup.autowidth ? "100%" : "" }),
         "show-file-list": true,
         action: _ctx.item.options && _ctx.item.options.action,
         disabled: _ctx.item.options && _ctx.item.options.disabled,
@@ -25807,8 +25921,15 @@ const _sfc_main$8 = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
+    const fieldRef = ref(null);
     const dialogImageUrl = ref("");
     const dialogVisible = ref(false);
+    const autowidth = computed$1(() => {
+      if (props2.item.options.autowidth === void 0) {
+        return true;
+      }
+      return props2.item.options.autowidth;
+    });
     const fileList = ref([{
       name: "food1.jpeg",
       uid: 1663834651944,
@@ -25879,8 +26000,10 @@ const _sfc_main$8 = {
       });
     };
     return {
+      fieldRef,
       dialogImageUrl,
       dialogVisible,
+      autowidth,
       fileList,
       handleRemove,
       handlePictureCardPreview,
@@ -25928,11 +26051,11 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_upload, {
-        ref: "fieldEditor",
+        ref: $setup.fieldRef,
         "file-list": $setup.fileList,
         "onUpdate:file-list": _cache[0] || (_cache[0] = ($event) => $setup.fileList = $event),
         "list-type": "picture-card",
-        style: normalizeStyle({ width: _ctx.item.options.autowidth ? "100%" : "" }),
+        style: normalizeStyle({ width: $setup.autowidth ? "100%" : "" }),
         action: _ctx.item.options && _ctx.item.options.action,
         disabled: _ctx.item.options && _ctx.item.options.disabled,
         limit: _ctx.item.options && _ctx.item.options.limit,
@@ -26029,7 +26152,34 @@ const _sfc_main$7 = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
-    return init(props2, emit);
+    const fieldRef = ref(null);
+    const append = computed$1(() => {
+      if (props2.item.options.append) {
+        return props2.item.options.append;
+      }
+      return "";
+    });
+    const limitInput = (val) => {
+      if (props2.item.options.type === "number") {
+        const limitMin = props2.item.options.min || 0;
+        const limitMax = props2.item.options.max || 9;
+        if (val > limitMax) {
+          emit("update:modelValue", String(limitMax));
+          return false;
+        }
+        if (val < limitMin) {
+          emit("update:modelValue", String(limitMin));
+          return false;
+        }
+      }
+      return true;
+    };
+    return {
+      fieldRef,
+      append,
+      limitInput,
+      ...init(props2, emit)
+    };
   }
 };
 function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
@@ -26038,9 +26188,10 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_widget_form_item = __unplugin_components_2;
   return _ctx.h5 ? (openBlock(), createBlock(_component_van_field, {
     key: 0,
+    ref: $setup.fieldRef,
     modelValue: _ctx.fieldModel,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.fieldModel = $event),
-    type: "text",
+    type: _ctx.item.options && _ctx.item.options.type,
     name: _ctx.item.options && _ctx.item.options.name,
     label: _ctx.item.options && _ctx.item.options.label,
     disabled: _ctx.item.options && _ctx.item.options.disabled,
@@ -26049,8 +26200,17 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
     clearable: _ctx.item.options && _ctx.item.options.clearable,
     maxlength: _ctx.item.options && _ctx.item.options.maxlength || null,
     rules: _ctx.rules,
-    autocomplete: "off"
-  }, null, 8, ["modelValue", "name", "label", "disabled", "readonly", "placeholder", "clearable", "maxlength", "rules"])) : (openBlock(), createBlock(_component_widget_form_item, {
+    autocomplete: "off",
+    onFocus: _ctx.handleFocusEvent,
+    onBlur: _cache[1] || (_cache[1] = ($event) => $setup.limitInput(_ctx.fieldModel) && _ctx.handleBlurEvent)
+  }, createSlots({ _: 2 }, [
+    $setup.append ? {
+      name: "button",
+      fn: withCtx(() => [
+        createTextVNode(toDisplayString($setup.append), 1)
+      ])
+    } : void 0
+  ]), 1032, ["modelValue", "type", "name", "label", "disabled", "readonly", "placeholder", "clearable", "maxlength", "rules", "onFocus"])) : (openBlock(), createBlock(_component_widget_form_item, {
     key: 1,
     designer: _ctx.designer,
     rules: _ctx.rules,
@@ -26060,17 +26220,29 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
     index: _ctx.index
   }, {
     default: withCtx(() => [
-      createVNode(_component_el_input, {
-        ref: "fieldEditor",
+      (openBlock(), createBlock(_component_el_input, {
+        ref: $setup.fieldRef,
+        key: _ctx.item.options.type,
         modelValue: _ctx.fieldModel,
-        "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
-        type: "text",
+        "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.fieldModel = $event),
+        type: _ctx.item.options && _ctx.item.options.type,
         disabled: _ctx.item.options && _ctx.item.options.disabled,
         readonly: _ctx.designer || _ctx.item.options && _ctx.item.options.readonly,
         placeholder: _ctx.item.options && _ctx.item.options.placeholder,
         clearable: _ctx.item.options && _ctx.item.options.clearable,
-        maxlength: _ctx.item.options && _ctx.item.options.maxlength
-      }, null, 8, ["modelValue", "disabled", "readonly", "placeholder", "clearable", "maxlength"])
+        maxlength: _ctx.item.options && _ctx.item.options.maxlength,
+        min: _ctx.item.options && _ctx.item.options.min,
+        max: _ctx.item.options && _ctx.item.options.max,
+        onFocus: _ctx.handleFocusEvent,
+        onBlur: _cache[3] || (_cache[3] = ($event) => $setup.limitInput(_ctx.fieldModel) && _ctx.handleBlurEvent)
+      }, createSlots({ _: 2 }, [
+        $setup.append ? {
+          name: "append",
+          fn: withCtx(() => [
+            createTextVNode(toDisplayString($setup.append), 1)
+          ])
+        } : void 0
+      ]), 1032, ["modelValue", "type", "disabled", "readonly", "placeholder", "clearable", "maxlength", "min", "max", "onFocus"]))
     ]),
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
@@ -26087,7 +26259,11 @@ const _sfc_main$6 = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
-    return init(props2, emit);
+    const fieldRef = ref(null);
+    return {
+      fieldRef,
+      ...init(props2, emit)
+    };
   }
 };
 function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
@@ -26104,6 +26280,7 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     input: withCtx(() => [
       createVNode(_component_van_stepper, {
+        ref: $setup.fieldRef,
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled,
@@ -26131,7 +26308,7 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_input_number, {
-        ref: "fieldEditor",
+        ref: $setup.fieldRef,
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled,
@@ -26141,8 +26318,10 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
         max: _ctx.item.options && _ctx.item.options.max,
         step: _ctx.item.options && _ctx.item.options.step,
         precision: _ctx.item.options && _ctx.item.options.precision,
-        "controls-position": _ctx.item.options && _ctx.item.options.controlsPosition
-      }, null, 8, ["modelValue", "disabled", "readonly", "placeholder", "min", "max", "step", "precision", "controls-position"])
+        "controls-position": _ctx.item.options && _ctx.item.options.controlsPosition,
+        onFocus: _ctx.handleFocusEvent,
+        onBlur: _ctx.handleBlurEvent
+      }, null, 8, ["modelValue", "disabled", "readonly", "placeholder", "min", "max", "step", "precision", "controls-position", "onFocus", "onBlur"])
     ]),
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
@@ -26161,7 +26340,11 @@ const _sfc_main$5 = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
-    return init(props2, emit);
+    const fieldRef = ref(null);
+    return {
+      fieldRef,
+      ...init(props2, emit)
+    };
   }
 };
 function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
@@ -26181,6 +26364,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     input: withCtx(() => [
       createVNode(_component_van_radio_group, {
+        ref: $setup.fieldRef,
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled,
@@ -26216,7 +26400,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_radio_group, {
-        ref: "fieldEditor",
+        ref: $setup.fieldRef,
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled
@@ -26267,40 +26451,75 @@ const _sfc_main$4 = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
+    const fieldRef = ref(null);
     const showPicker = ref(false);
     const valueTxt = ref("");
     const customFieldName = {
       text: "label",
       children: "children"
     };
-    if (props2.item.options.optionItems) {
-      const item = props2.item.options.optionItems.find((p) => p.value === props2.modelValue);
-      if (item) {
-        valueTxt.value = item.label || "";
-      }
-    }
-    const modelValue = computed$1(() => props2.modelValue);
-    watch(modelValue, (val) => {
-      if (!val) {
+    const options = computed$1(() => props2.item.options);
+    watch(() => props2.modelValue, (val) => {
+      if (val) {
+        const item = options.value.optionItems.find((p) => p.value === val);
+        if (item) {
+          valueTxt.value = item.label || "";
+        }
+      } else {
         valueTxt.value = "";
+      }
+    }, { immediate: true });
+    watch(() => options.value.source, (val) => {
+      if (val === "dynamic") {
+        emit("update:modelValue", null);
+        options.value.defaultValue = null;
+      } else {
+        options.value.defaultValue = "1";
       }
     });
     const onConfirm = (currentValue) => {
-      emit("update:modelValue", currentValue.value);
-      valueTxt.value = currentValue.label;
+      if (currentValue) {
+        emit("update:modelValue", currentValue.value);
+        valueTxt.value = currentValue.label;
+      }
       showPicker.value = false;
     };
     const onShowPicker = () => {
-      if (!props2.item.options.readonly && !props2.item.options.disabled) {
+      if (!options.value.readonly && !options.value.disabled) {
         showPicker.value = true;
       }
     };
+    const items = ref([]);
+    const optionItems = computed$1(() => {
+      if (options.value.source === "static") {
+        return options.value.optionItems;
+      }
+      return items.value;
+    });
+    if (options.value.source === "dynamic") {
+      if (options.value.action) {
+        axios.get(options.value.action).then(function(res) {
+          console.log("res :>> ", res);
+          items.value = res;
+          const first = items.value[0] || { value: "" };
+          emit("update:modelValue", first.value);
+        }).catch(function(error) {
+          items.value = [];
+          emit("update:modelValue", null);
+          console.log("error :>> ", error);
+        });
+      } else {
+        emit("update:modelValue", null);
+      }
+    }
     return {
+      fieldRef,
       showPicker,
       valueTxt,
       customFieldName,
       onConfirm,
       onShowPicker,
+      optionItems,
       ...init(props2, emit)
     };
   }
@@ -26315,6 +26534,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(Fragment, null, [
     _ctx.h5 ? (openBlock(), createBlock(_component_van_field, {
       key: 0,
+      ref: $setup.fieldRef,
       modelValue: $setup.valueTxt,
       "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $setup.valueTxt = $event),
       "is-link": "",
@@ -26325,8 +26545,10 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
       placeholder: _ctx.item.options && _ctx.item.options.placeholder,
       clearable: _ctx.item.options && _ctx.item.options.clearable,
       rules: _ctx.rules,
-      onClick: $setup.onShowPicker
-    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "clearable", "rules", "onClick"])) : (openBlock(), createBlock(_component_widget_form_item, {
+      onClick: $setup.onShowPicker,
+      onFocus: _ctx.handleFocusEvent,
+      onBlur: _ctx.handleBlurEvent
+    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "clearable", "rules", "onClick", "onFocus", "onBlur"])) : (openBlock(), createBlock(_component_widget_form_item, {
       key: 1,
       designer: _ctx.designer,
       rules: _ctx.rules,
@@ -26337,16 +26559,19 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_el_select, {
-          ref: "fieldEditor",
+          ref: $setup.fieldRef,
           modelValue: _ctx.fieldModel,
           "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
+          "value-key": "value",
           style: { "flex": "1" },
           disabled: _ctx.item.options && _ctx.item.options.disabled,
           placeholder: _ctx.item.options && _ctx.item.options.placeholder,
-          clearable: _ctx.item.options && _ctx.item.options.clearable
+          clearable: _ctx.item.options && _ctx.item.options.clearable,
+          onFocus: _ctx.handleFocusEvent,
+          onBlur: _ctx.handleBlurEvent
         }, {
           default: withCtx(() => [
-            (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.item.options.optionItems, (r, i) => {
+            (openBlock(true), createElementBlock(Fragment, null, renderList($setup.optionItems, (r, i) => {
               return openBlock(), createBlock(_component_el_option, {
                 key: i,
                 label: r.label,
@@ -26355,7 +26580,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
             }), 128))
           ]),
           _: 1
-        }, 8, ["modelValue", "disabled", "placeholder", "clearable"])
+        }, 8, ["modelValue", "disabled", "placeholder", "clearable", "onFocus", "onBlur"])
       ]),
       _: 1
     }, 8, ["designer", "rules", "prop", "label", "selected", "index"])),
@@ -26366,7 +26591,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_van_picker, {
-          columns: _ctx.item.options.optionItems,
+          columns: $setup.optionItems,
           "columns-field-names": $setup.customFieldName,
           onConfirm: $setup.onConfirm,
           onCancel: _cache[2] || (_cache[2] = ($event) => $setup.showPicker = false)
@@ -26422,7 +26647,11 @@ const _sfc_main$2 = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
-    return init(props2, emit);
+    const fieldRef = ref(null);
+    return {
+      fieldRef,
+      ...init(props2, emit)
+    };
   }
 };
 function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
@@ -26431,6 +26660,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_widget_form_item = __unplugin_components_2;
   return _ctx.h5 ? (openBlock(), createBlock(_component_van_field, {
     key: 0,
+    ref: $setup.fieldRef,
     modelValue: _ctx.fieldModel,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.fieldModel = $event),
     type: "textarea",
@@ -26441,11 +26671,13 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
     placeholder: _ctx.item.options && _ctx.item.options.placeholder,
     maxlength: _ctx.item.options && _ctx.item.options.maxlength || null,
     rows: _ctx.item.options && _ctx.item.options.rows,
-    "show-word-limit": _ctx.item.options && _ctx.item.options.showWordLimit,
+    "show-word-limit": _ctx.item.options && _ctx.item.options.showWordLimit || true,
     autosize: true,
     rules: _ctx.rules,
-    autocomplete: "off"
-  }, null, 8, ["modelValue", "name", "label", "disabled", "readonly", "placeholder", "maxlength", "rows", "show-word-limit", "rules"])) : (openBlock(), createBlock(_component_widget_form_item, {
+    autocomplete: "off",
+    onFocus: _ctx.handleFocusEvent,
+    onBlur: _ctx.handleBlurEvent
+  }, null, 8, ["modelValue", "name", "label", "disabled", "readonly", "placeholder", "maxlength", "rows", "show-word-limit", "rules", "onFocus", "onBlur"])) : (openBlock(), createBlock(_component_widget_form_item, {
     key: 1,
     designer: _ctx.designer,
     rules: _ctx.rules,
@@ -26456,7 +26688,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_input, {
-        ref: "fieldEditor",
+        ref: $setup.fieldRef,
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
         type: "textarea",
@@ -26465,9 +26697,11 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
         placeholder: _ctx.item.options && _ctx.item.options.placeholder,
         maxlength: _ctx.item.options && _ctx.item.options.maxlength,
         rows: _ctx.item.options && _ctx.item.options.rows,
-        "show-word-limit": _ctx.item.options && _ctx.item.options.showWordLimit,
-        autosize: _ctx.item.options && _ctx.item.options.autosize
-      }, null, 8, ["modelValue", "disabled", "readonly", "placeholder", "maxlength", "rows", "show-word-limit", "autosize"])
+        "show-word-limit": _ctx.item.options && _ctx.item.options.showWordLimit || true,
+        autosize: _ctx.item.options && _ctx.item.options.autosize,
+        onFocus: _ctx.handleFocusEvent,
+        onBlur: _ctx.handleBlurEvent
+      }, null, 8, ["modelValue", "disabled", "readonly", "placeholder", "maxlength", "rows", "show-word-limit", "autosize", "onFocus", "onBlur"])
     ]),
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
@@ -26483,14 +26717,30 @@ const _sfc_main$1 = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
+    const fieldRef = ref(null);
     const showPicker = ref(false);
+    const autowidth = computed$1(() => {
+      if (props2.item.options.autowidth === void 0) {
+        return true;
+      }
+      return props2.item.options.autowidth;
+    });
+    const format2 = computed$1(() => {
+      if (props2.item.options.format) {
+        return props2.item.options.format;
+      }
+      return "HH:mm:ss";
+    });
     const onShowPicker = () => {
       if (!props2.item.options.readonly && !props2.item.options.disabled) {
         showPicker.value = true;
       }
     };
     return {
+      fieldRef,
       showPicker,
+      autowidth,
+      format: format2,
       onShowPicker,
       ...init(props2, emit)
     };
@@ -26527,18 +26777,20 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_el_time_picker, {
-          ref: "fieldEditor",
+          ref: $setup.fieldRef,
           modelValue: _ctx.fieldModel,
           "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
-          style: normalizeStyle([{ "display": "inline-flex" }, { width: _ctx.item.options.autowidth ? "100%" : "220px" }]),
+          style: normalizeStyle([{ "display": "inline-flex" }, { width: $setup.autowidth ? "100%" : "220px" }]),
           disabled: _ctx.item.options && _ctx.item.options.disabled,
           readonly: _ctx.item.options && _ctx.item.options.readonly,
           placeholder: _ctx.item.options && _ctx.item.options.placeholder,
           clearable: _ctx.item.options && _ctx.item.options.clearable,
-          format: _ctx.item.options && _ctx.item.options.format || "HH:mm:ss",
-          "value-format": _ctx.item.options && _ctx.item.options.valueFormat || "HH:mm:ss",
-          editable: _ctx.item.options && _ctx.item.options.editable
-        }, null, 8, ["modelValue", "style", "disabled", "readonly", "placeholder", "clearable", "format", "value-format", "editable"])
+          format: $setup.format,
+          "value-format": $setup.format,
+          editable: _ctx.item.options && _ctx.item.options.editable,
+          onFocus: _ctx.handleFocusEvent,
+          onBlur: _ctx.handleBlurEvent
+        }, null, 8, ["modelValue", "style", "disabled", "readonly", "placeholder", "clearable", "format", "value-format", "editable", "onFocus", "onBlur"])
       ]),
       _: 1
     }, 8, ["designer", "rules", "prop", "label", "selected", "index"])),
@@ -26549,13 +26801,16 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_van_datetime_picker, {
+          ref: $setup.fieldRef,
           modelValue: _ctx.fieldModel,
           "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.fieldModel = $event),
           type: "time",
           title: "\u9009\u62E9\u65F6\u95F4",
           onConfirm: _cache[3] || (_cache[3] = ($event) => $setup.showPicker = false),
-          onCancel: _cache[4] || (_cache[4] = ($event) => $setup.showPicker = false)
-        }, null, 8, ["modelValue"])
+          onCancel: _cache[4] || (_cache[4] = ($event) => $setup.showPicker = false),
+          onFocus: _ctx.handleFocusEvent,
+          onBlur: _ctx.handleBlurEvent
+        }, null, 8, ["modelValue", "onFocus", "onBlur"])
       ]),
       _: 1
     }, 8, ["show"])
@@ -26609,6 +26864,12 @@ const _sfc_main = {
       }
       return positon;
     });
+    const inputPosition = computed$1(() => {
+      if (props2.h5) {
+        return props2.jsonObject.formConfig && props2.jsonObject.formConfig.inputPosition || "right";
+      }
+      return "left";
+    });
     const labelWidth = computed$1(() => props2.jsonObject.formConfig && props2.jsonObject.formConfig.labelWidth || "100px");
     const size = computed$1(() => props2.jsonObject.formConfig && props2.jsonObject.formConfig.size || "default");
     const flex = computed$1(() => props2.jsonObject.formConfig && props2.jsonObject.formConfig.flex || false);
@@ -26634,6 +26895,7 @@ const _sfc_main = {
     return {
       itemStype,
       labelPosition,
+      inputPosition,
       labelWidth,
       size,
       flex,
@@ -26654,7 +26916,8 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
       key: 0,
       ref: "widgetFormRef",
       "label-width": $setup.labelWidth,
-      "label-align": $setup.labelPosition
+      "label-align": $setup.labelPosition,
+      "input-align": $setup.inputPosition
     }, {
       default: withCtx(() => [
         createVNode(_component_van_cell_group, { inset: "" }, {
@@ -26664,17 +26927,18 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
                 key: index2,
                 modelValue: $setup.formModel[widget.options.name],
                 "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
+                "form-data": $setup.formModel,
                 item: widget,
                 index: index2,
                 h5: $props.h5
-              }, null, 8, ["modelValue", "onUpdate:modelValue", "item", "index", "h5"]);
+              }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index", "h5"]);
             }), 128))
           ]),
           _: 1
         })
       ]),
       _: 1
-    }, 8, ["label-width", "label-align"])) : (openBlock(), createBlock(_component_el_form, {
+    }, 8, ["label-width", "label-align", "input-align"])) : (openBlock(), createBlock(_component_el_form, {
       key: 1,
       ref: "widgetFormRef",
       class: normalizeClass(["form-widget-list", [{ flex: $setup.flex }]]),
@@ -26694,9 +26958,10 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
             (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
               modelValue: $setup.formModel[widget.options.name],
               "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
+              "form-data": $setup.formModel,
               item: widget,
               index: index2
-            }, null, 8, ["modelValue", "onUpdate:modelValue", "item", "index"]))
+            }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index"]))
           ], 4);
         }), 128))
       ]),
