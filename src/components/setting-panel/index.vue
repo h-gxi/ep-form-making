@@ -41,10 +41,10 @@
                 </el-select>
               </el-form-item>
               <el-form-item v-if="fieldConfig.format!==undefined" label="时间格式">
-                <el-input v-model="fieldConfig.format" placeholder="请输入时间格式" />
+                <el-input v-model="fieldConfig.format" :placeholder="formatPlaceholder" />
               </el-form-item>
               <el-form-item v-if="selected.type==='input'" label="输入类型">
-                <el-select v-model="fieldConfig.type" @change="inputTypeChange">
+                <el-select v-model="fieldConfig.type" :disabled="isUseTemplate" @change="inputTypeChange">
                   <el-option label="文本(text)" value="text" />
                   <el-option label="数字(number)" value="number" />
                 </el-select>
@@ -112,7 +112,7 @@
                 />
                 <el-input v-else v-model="fieldConfig.defaultValue" />
               </el-form-item>
-              <el-form-item v-if="fieldConfig.placeholder!==undefined" label="占位提示">
+              <el-form-item v-if="fieldConfig.placeholder!==undefined && fieldConfig.type!=='number'" label="占位提示">
                 <el-input v-model="fieldConfig.placeholder" />
               </el-form-item>
               <el-form-item v-if="fieldConfig.append!==undefined" label="后置内容">
@@ -423,24 +423,29 @@ export default {
       return 'YYYY-MM-DD'
     })
 
-    const isFormReadonly = computed(() => {
-      const { editable } = props.formConfig
-      if (editable) {
-        return true
+    const formatPlaceholder = computed(() => {
+      if (props.selected.type === 'time') {
+        return 'HH:mm:ss'
       }
-      return false
+      if (props.selected.options.type === 'date') {
+        return 'YYYY-MM-DD'
+      }
+      return 'YYYY-MM-DD HH:mm:ss'
     })
+
+    const isFormReadonly = computed(() => !!props.formConfig.editable)
 
     const isNameReadonly = computed(() => {
       if (props.nameReadonly) {
         return true
       }
-      const { useTemplate } = props.formConfig
-      if (useTemplate) {
-        return true
-      }
-      return false
+      return !!props.formConfig.useTemplate
     })
+
+    /**
+     * 使用模板时，组件部分属性禁止修改
+     */
+    const isUseTemplate = computed(() => !!props.formConfig.useTemplate)
 
     const nameTipMsg = computed(() => {
       if (props.nameReadonly) {
@@ -481,6 +486,7 @@ export default {
     const inputTypeChange = (val) => {
       if (val === 'number') {
         fieldConfig.value.defaultValue = '0'
+        fieldConfig.value.placeholder = ''
       } else {
         fieldConfig.value.defaultValue = ''
       }
@@ -504,10 +510,12 @@ export default {
       settingConfig,
       rules,
       format,
+      formatPlaceholder,
       isDisabled,
       inputNumberValue,
       isFormReadonly,
       isNameReadonly,
+      isUseTemplate,
       nameTipMsg,
       handleChange,
       inputTypeChange
