@@ -316,14 +316,10 @@ export default {
     }
 
     /** 模板数据 */
-    const templateJson = ref([])
+    const localFormTemplates = ref([])
     const getFormTemplates = computed(() => {
       if (!props.formTemplates) {
-        return [{
-          title: '请假表单',
-          img: new URL('../../assets/leave.jpg', import.meta.url).href,
-          json: templateJson.value
-        }]
+        return localFormTemplates.value
       }
       return props.formTemplates
     })
@@ -350,7 +346,11 @@ export default {
       // 初始化模板数据
       const response = await fetch(new URL('../../assets/leave.json', import.meta.url).href)
       const json = await response.json()
-      templateJson.value = json
+      localFormTemplates.value = [{
+        title: '请假表单',
+        img: new URL('../../assets/leave.jpg', import.meta.url).href,
+        json
+      }]
     })
 
     onUnmounted(() => {
