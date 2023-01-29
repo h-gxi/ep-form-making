@@ -327,8 +327,8 @@ export default {
     /** 载入模板后触发事件 */
     const changeFormTemplates = (data) => {
       console.log('data :>> ', data)
-      state.widgetList = data.widgetList
-      state.formConfig = data.formConfig
+      const { widgetList, formConfig } = data
+      _.merge(state, { widgetList, formConfig })
       state.selected = {}
     }
 
