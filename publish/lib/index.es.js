@@ -4,8 +4,6 @@ import { ElMessage, ElMessageBox } from "element-plus";
 import axios from "axios";
 import _ from "lodash";
 var index$l = "";
-var message = "";
-var messageBox = "";
 if (typeof window !== "undefined") {
   let loadSvg = function() {
     var body = document.body;
@@ -1991,7 +1989,7 @@ class ElementPlusError extends Error {
 function throwError(scope, m) {
   throw new ElementPlusError(`[${scope}] ${m}`);
 }
-function debugWarn(scope, message2) {
+function debugWarn(scope, message) {
 }
 const classNameToArray = (cls = "") => cls.split(" ").filter((item) => !!item.trim());
 const hasClass = (el, cls) => {
@@ -16606,7 +16604,7 @@ const formProps$1 = buildProps({
   scrollToError: Boolean
 });
 const formEmits = {
-  validate: (prop, isValid, message2) => (isArray(prop) || isString(prop)) && isBoolean(isValid) && isString(message2)
+  validate: (prop, isValid, message) => (isArray(prop) || isString(prop)) && isBoolean(isValid) && isString(message)
 };
 function useFormLabelWidth() {
   const potentialLabelWidthArr = ref([]);
@@ -22510,8 +22508,8 @@ const ElTabs = withInstall$1(Tabs$1, {
 const ElTabPane = withNoopInstall(TabPane);
 const SCOPE$1 = "ElUpload";
 class UploadAjaxError extends Error {
-  constructor(message2, status, method4, url2) {
-    super(message2);
+  constructor(message, status, method4, url2) {
+    super(message);
     this.name = "UploadAjaxError";
     this.status = status;
     this.method = method4;
@@ -23929,8 +23927,8 @@ function createTranslate(name2) {
   const prefix = camelize(name2) + ".";
   return (path, ...args) => {
     const messages2 = stdin_default$s.messages();
-    const message2 = get(messages2, prefix + path) || get(messages2, path);
-    return isFunction(message2) ? message2(...args) : message2;
+    const message = get(messages2, prefix + path) || get(messages2, path);
+    return isFunction(message) ? message(...args) : message;
   };
 }
 function genBem(name2, mods) {
@@ -25517,11 +25515,11 @@ function runRuleValidator(value, rule) {
   });
 }
 function getRuleMessage(value, rule) {
-  const { message: message2 } = rule;
-  if (isFunction(message2)) {
-    return message2(value, rule);
+  const { message } = rule;
+  if (isFunction(message)) {
+    return message(value, rule);
   }
-  return message2 || "";
+  return message || "";
 }
 function startComposing({ target }) {
   target.composing = true;
@@ -25929,15 +25927,15 @@ var stdin_default$i = defineComponent({
       if (form2 && form2.props.showErrorMessage === false) {
         return;
       }
-      const message2 = props2.errorMessage || state.validateMessage;
-      if (message2) {
+      const message = props2.errorMessage || state.validateMessage;
+      if (message) {
         const slot = slots["error-message"];
         const errorMessageAlign = getProp2("errorMessageAlign");
         return createVNode("div", {
           "class": bem$f("error-message", errorMessageAlign)
         }, [slot ? slot({
-          message: message2
-        }) : message2]);
+          message
+        }) : message]);
       }
     };
     const renderLabel = () => {
@@ -31168,7 +31166,7 @@ var ace$2 = { exports: {} };
         return opt && opt.get ? opt.get.call(this) : this["$" + name2];
       }
     };
-    function warn2(message2) {
+    function warn2(message) {
       if (typeof console != "undefined" && console.warn)
         console.warn.apply(console, arguments);
     }
@@ -43624,10 +43622,10 @@ var ace$2 = { exports: {} };
         cursorLayer.isBlinking = !this.$readOnly && style != "wide";
         dom.setCssClass(cursorLayer.element, "ace_slim-cursors", /slim/.test(style));
       };
-      this.prompt = function(message2, options, callback) {
+      this.prompt = function(message, options, callback) {
         var editor = this;
         config.loadModule("./ext/prompt", function(module4) {
-          module4.prompt(editor, message2, options, callback);
+          module4.prompt(editor, message, options, callback);
         });
       };
     }).call(Editor.prototype);
@@ -43732,7 +43730,7 @@ var ace$2 = { exports: {} };
         }
       },
       placeholder: {
-        set: function(message2) {
+        set: function(message) {
           if (!this.$updatePlaceholder) {
             this.$updatePlaceholder = function() {
               var value = this.session && (this.renderer.$composition || this.getValue());
