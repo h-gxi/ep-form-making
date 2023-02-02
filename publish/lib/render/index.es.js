@@ -1,6 +1,5 @@
 import { getCurrentScope, onScopeDispose, ref, watch, unref, getCurrentInstance, onMounted, nextTick, computed as computed$1, openBlock, createElementBlock, createElementVNode, warn, inject, watchEffect, onBeforeUnmount, toRef, onUnmounted, isRef, onBeforeMount, provide, defineComponent, mergeProps, renderSlot, useAttrs as useAttrs$1, useSlots, shallowRef, onUpdated, withDirectives, createCommentVNode, Fragment, normalizeClass, createBlock, withCtx, resolveDynamicComponent, withModifiers, createVNode, toDisplayString, normalizeStyle, vShow, Transition, reactive, cloneVNode, Text, Comment, toRefs, resolveComponent, Teleport, readonly, onDeactivated, renderList, createTextVNode, vModelCheckbox, vModelRadio, h, onBeforeUpdate, resolveDirective, withKeys, vModelText, createSlots, toRaw as toRaw$1, triggerRef, TransitionGroup, onActivated, isVNode } from "vue";
 import moment from "moment";
-import { ElMessage } from "element-plus";
 import axios from "axios";
 var index$k = "";
 var freeGlobal = typeof global == "object" && global && global.Object === Object && global;
@@ -25921,6 +25920,7 @@ const _sfc_main$8 = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
+    const { proxy } = getCurrentInstance();
     const fieldRef = ref(null);
     const dialogImageUrl = ref("");
     const dialogVisible = ref(false);
@@ -25948,12 +25948,12 @@ const _sfc_main$8 = {
       if (!fileTypes.some((ext) => {
         return file.type === "image/" + ext;
       })) {
-        ElMessage.error(`\u4E0D\u652F\u6301\u683C\u5F0F\uFF1A${file.type}`);
+        proxy.$message.error(`\u4E0D\u652F\u6301\u683C\u5F0F\uFF1A${file.type}`);
         return false;
       }
       const fileMaxSize = props2.item.options.fileMaxSize || 5;
       if (file.size >= Number(fileMaxSize) * 1024 * 1024) {
-        ElMessage.error(`\u6587\u4EF6\u5927\u5C0F\u5DF2\u8D85\u51FA\uFF1A${fileMaxSize}MB`);
+        proxy.$message.error(`\u6587\u4EF6\u5927\u5C0F\u5DF2\u8D85\u51FA\uFF1A${fileMaxSize}MB`);
         return false;
       }
     };
@@ -25967,10 +25967,10 @@ const _sfc_main$8 = {
       console.log("uploadFile :>> ", uploadFile);
       console.log("uploadFiles :>> ", uploadFiles);
       console.log("fileList :>> ", fileList);
-      ElMessage.error("\u4E0A\u4F20\u5931\u8D25\uFF01");
+      proxy.$message.error("\u4E0A\u4F20\u5931\u8D25\uFF01");
     };
     const handleOnExceed = () => {
-      ElMessage.error(`\u6700\u5927\u4E0A\u4F20\u6570\u91CF(${props2.item.options.limit})\u5DF2\u8D85\u51FA.`);
+      proxy.$message.error(`\u6700\u5927\u4E0A\u4F20\u6570\u91CF(${props2.item.options.limit})\u5DF2\u8D85\u51FA.`);
     };
     const handleHttpRequest = (options) => {
       console.log("options :>> ", options);

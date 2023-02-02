@@ -19,7 +19,7 @@ import 'ep-form-making/lib/style.css'
 
 const app = createApp(App)
 // ...
-app.use(epFormMaking) // use 第二个参数注册组件name，默认值'EpFormMaking'
+app.use(epFormMaking) // use 第二个参数注册组件name，默认值'EpFormMaking' 第三个参数注册全局message
 // app.use(renderFrom)
 app.mount('#app')
 ```

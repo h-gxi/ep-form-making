@@ -1,8 +1,8 @@
 import require$$0, { getCurrentScope, onScopeDispose, ref, watch, shallowRef, watchEffect, readonly, unref, getCurrentInstance, onMounted, nextTick, computed as computed$1, openBlock, createElementBlock, createElementVNode, warn, provide, inject, onBeforeUnmount, toRef, onUnmounted, isRef, onBeforeMount, defineComponent, mergeProps, renderSlot, useSlots, createBlock, Transition, withCtx, withDirectives, normalizeClass, resolveDynamicComponent, createCommentVNode, createTextVNode, toDisplayString, Fragment, createVNode, vShow, useAttrs as useAttrs$1, onUpdated, withModifiers, normalizeStyle, reactive, cloneVNode, Text, Comment, toRefs, resolveComponent, Teleport, onDeactivated, renderList, vModelCheckbox, vModelRadio, h, onBeforeUpdate, resolveDirective, withKeys, vModelText, toHandlers, createSlots, toRaw as toRaw$1, triggerRef, TransitionGroup, onActivated, isVNode } from "vue";
 import moment from "moment";
-import { ElMessage, ElMessageBox } from "element-plus";
 import axios from "axios";
 import _ from "lodash";
+import { ElMessageBox, ElMessage } from "element-plus";
 var index$l = "";
 if (typeof window !== "undefined") {
   let loadSvg = function() {
@@ -1585,11 +1585,11 @@ function debounceFilter(ms, options = {}) {
   let timer;
   let maxTimer;
   const filter = (invoke) => {
-    const duration = resolveUnref(ms);
+    const duration2 = resolveUnref(ms);
     const maxDuration = resolveUnref(options.maxWait);
     if (timer)
       clearTimeout(timer);
-    if (duration <= 0 || maxDuration !== void 0 && maxDuration <= 0) {
+    if (duration2 <= 0 || maxDuration !== void 0 && maxDuration <= 0) {
       if (maxTimer) {
         clearTimeout(maxTimer);
         maxTimer = null;
@@ -1609,7 +1609,7 @@ function debounceFilter(ms, options = {}) {
         clearTimeout(maxTimer);
       maxTimer = null;
       invoke();
-    }, duration);
+    }, duration2);
   };
   return filter;
 }
@@ -24782,8 +24782,8 @@ var stdin_default$m = defineComponent({
       return option3;
     };
     const getIndexByOffset = (offset) => clamp(Math.round(-offset / props2.itemHeight), 0, count() - 1);
-    const momentum = (distance, duration) => {
-      const speed = Math.abs(distance / duration);
+    const momentum = (distance, duration2) => {
+      const speed = Math.abs(distance / duration2);
       distance = state.offset + speed / 3e-3 * (distance < 0 ? -1 : 1);
       const index2 = getIndexByOffset(distance);
       state.duration = +props2.swipeDuration;
@@ -24835,10 +24835,10 @@ var stdin_default$m = defineComponent({
         return;
       }
       const distance = state.offset - momentumOffset;
-      const duration = Date.now() - touchStartTime;
-      const allowMomentum = duration < MOMENTUM_LIMIT_TIME && Math.abs(distance) > MOMENTUM_LIMIT_DISTANCE;
+      const duration2 = Date.now() - touchStartTime;
+      const allowMomentum = duration2 < MOMENTUM_LIMIT_TIME && Math.abs(distance) > MOMENTUM_LIMIT_DISTANCE;
       if (allowMomentum) {
-        momentum(distance, duration);
+        momentum(distance, duration2);
         return;
       }
       const index2 = getIndexByOffset(state.offset);
@@ -26259,10 +26259,10 @@ const proxyPickerMethods = (picker, callback) => {
     }
   });
 };
-function scrollLeftTo(scroller, to, duration) {
+function scrollLeftTo(scroller, to, duration2) {
   let count = 0;
   const from = scroller.scrollLeft;
-  const frames = duration === 0 ? 1 : Math.round(duration * 1e3 / 16);
+  const frames = duration2 === 0 ? 1 : Math.round(duration2 * 1e3 / 16);
   function animate() {
     scroller.scrollLeft += (to - from) / frames;
     if (++count < frames) {
@@ -26271,10 +26271,10 @@ function scrollLeftTo(scroller, to, duration) {
   }
   animate();
 }
-function scrollTopTo(scroller, to, duration, callback) {
+function scrollTopTo(scroller, to, duration2, callback) {
   let current2 = getScrollTop(scroller);
   const isDown = current2 < to;
-  const frames = duration === 0 ? 1 : Math.round(duration * 1e3 / 16);
+  const frames = duration2 === 0 ? 1 : Math.round(duration2 * 1e3 / 16);
   const step = (to - current2) / frames;
   function animate() {
     current2 += step;
@@ -26736,8 +26736,8 @@ var stdin_default$c = defineComponent({
       if (!props2.touchable || !state.swiping) {
         return;
       }
-      const duration = Date.now() - touchStartTime;
-      const speed = delta.value / duration;
+      const duration2 = Date.now() - touchStartTime;
+      const speed = delta.value / duration2;
       const shouldSwipe = Math.abs(speed) > 0.25 || Math.abs(delta.value) > size.value / 2;
       if (shouldSwipe && isCorrectDirection.value) {
         const offset = props2.vertical ? touch.offsetY.value : touch.offsetX.value;
@@ -29230,6 +29230,7 @@ const _sfc_main$g = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
+    const { proxy } = getCurrentInstance();
     const fieldRef = ref(null);
     const dialogImageUrl = ref("");
     const dialogVisible = ref(false);
@@ -29257,12 +29258,12 @@ const _sfc_main$g = {
       if (!fileTypes.some((ext) => {
         return file.type === "image/" + ext;
       })) {
-        ElMessage.error(`\u4E0D\u652F\u6301\u683C\u5F0F\uFF1A${file.type}`);
+        proxy.$message.error(`\u4E0D\u652F\u6301\u683C\u5F0F\uFF1A${file.type}`);
         return false;
       }
       const fileMaxSize = props2.item.options.fileMaxSize || 5;
       if (file.size >= Number(fileMaxSize) * 1024 * 1024) {
-        ElMessage.error(`\u6587\u4EF6\u5927\u5C0F\u5DF2\u8D85\u51FA\uFF1A${fileMaxSize}MB`);
+        proxy.$message.error(`\u6587\u4EF6\u5927\u5C0F\u5DF2\u8D85\u51FA\uFF1A${fileMaxSize}MB`);
         return false;
       }
     };
@@ -29276,10 +29277,10 @@ const _sfc_main$g = {
       console.log("uploadFile :>> ", uploadFile);
       console.log("uploadFiles :>> ", uploadFiles);
       console.log("fileList :>> ", fileList);
-      ElMessage.error("\u4E0A\u4F20\u5931\u8D25\uFF01");
+      proxy.$message.error("\u4E0A\u4F20\u5931\u8D25\uFF01");
     };
     const handleOnExceed = () => {
-      ElMessage.error(`\u6700\u5927\u4E0A\u4F20\u6570\u91CF(${props2.item.options.limit})\u5DF2\u8D85\u51FA.`);
+      proxy.$message.error(`\u6700\u5927\u4E0A\u4F20\u6570\u91CF(${props2.item.options.limit})\u5DF2\u8D85\u51FA.`);
     };
     const handleHttpRequest = (options) => {
       console.log("options :>> ", options);
@@ -52400,8 +52401,8 @@ function AnimationStateManager() {
       }
       animationStates = [];
     },
-    animate: function animate(target, currentRect, toRect, duration) {
-      if (duration) {
+    animate: function animate(target, currentRect, toRect, duration2) {
+      if (duration2) {
         css(target, "transition", "");
         css(target, "transform", "");
         var elMatrix = matrix(this.el), scaleX = elMatrix && elMatrix.a, scaleY = elMatrix && elMatrix.d, translateX = (currentRect.left - toRect.left) / (scaleX || 1), translateY = (currentRect.top - toRect.top) / (scaleY || 1);
@@ -52409,7 +52410,7 @@ function AnimationStateManager() {
         target.animatingY = !!translateY;
         css(target, "transform", "translate3d(" + translateX + "px," + translateY + "px,0)");
         this.forRepaintDummy = repaint(target);
-        css(target, "transition", "transform " + duration + "ms" + (this.options.easing ? " " + this.options.easing : ""));
+        css(target, "transition", "transform " + duration2 + "ms" + (this.options.easing ? " " + this.options.easing : ""));
         css(target, "transform", "translate3d(0,0,0)");
         typeof target.animated === "number" && clearTimeout(target.animated);
         target.animated = setTimeout(function() {
@@ -52418,7 +52419,7 @@ function AnimationStateManager() {
           target.animated = false;
           target.animatingX = false;
           target.animatingY = false;
-        }, duration);
+        }, duration2);
       }
     }
   };
@@ -57849,6 +57850,7 @@ const _sfc_main$4 = {
     }
   },
   setup(props2) {
+    const { proxy } = getCurrentInstance();
     const panelHeight = computed$1(() => {
       return props2.height + "px";
     });
@@ -57898,7 +57900,7 @@ const _sfc_main$4 = {
     const handleChange = () => {
       if (!fieldConfig.value.name) {
         fieldConfig.value.name = props2.selected.id;
-        ElMessage.error("\u7EC4\u4EF6\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A.");
+        proxy.$message.error("\u7EC4\u4EF6\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A.");
       }
     };
     watch(fieldConfig, (e) => {
@@ -59608,6 +59610,10 @@ const _sfc_main$1 = {
       type: Boolean,
       default: true
     },
+    formConfig: {
+      type: Object,
+      default: null
+    },
     formTemplates: {
       type: Array,
       default: () => []
@@ -59619,11 +59625,13 @@ const _sfc_main$1 = {
   },
   emits: ["change"],
   setup(props2, { emit }) {
+    const { proxy } = getCurrentInstance();
     const leftTabs = ref("basic");
     const activeNames = ref(["1", "2", "3"]);
     const panelHeight = computed$1(() => {
       return props2.height + "px";
     });
+    const useTemplate = computed$1(() => props2.formConfig && props2.formConfig.useTemplate || 0);
     const basicFieldsFilter = basicFields.filter((m) => {
       if (props2.hideFields) {
         return !props2.hideFields.includes(m.type);
@@ -59640,6 +59648,10 @@ const _sfc_main$1 = {
       return Math.floor(Math.random() * 1e5 + Math.random() * 2e4 + Math.random() * 5e3);
     };
     const handleFieldWidgetClone = (origin) => {
+      if (useTemplate.value) {
+        proxy.$message.error("\u4F7F\u7528\u6A21\u677F\u65F6\u65E0\u6CD5\u6DFB\u52A0\u7EC4\u4EF6.");
+        return false;
+      }
       const newWidget = _.cloneDeep(origin);
       newWidget.id = newWidget.type.replace(/-/g, "") + generateId2();
       if (origin.type === "grid") {
@@ -59656,7 +59668,7 @@ const _sfc_main$1 = {
     };
     const loadFormTemplate = (json) => {
       console.log("json :>> ", json);
-      ElMessageBox.confirm(
+      proxy.$message.confirm(
         "\u662F\u5426\u8F7D\u5165\u5F53\u524D\u6A21\u677F\uFF1F\u52A0\u8F7D\u540E\u4F1A\u8986\u76D6\u8BBE\u8BA1\u5668\u4E2D\u8868\u5355\u7EC4\u4EF6.",
         "\u63D0\u793A",
         {
@@ -59670,16 +59682,12 @@ const _sfc_main$1 = {
         } else {
           emit("change", json);
         }
-        ElMessage({
-          message: "\u8868\u5355\u6A21\u677F\u52A0\u8F7D\u6210\u529F.",
-          type: "success"
-        });
+        proxy.$message.success("\u8868\u5355\u6A21\u677F\u52A0\u8F7D\u6210\u529F.");
       }).catch((error) => {
-        console.error(error);
-        ElMessage({
-          message: "\u8868\u5355\u6A21\u677F\u52A0\u8F7D\u5931\u8D25.",
-          type: "error"
-        });
+        if (error !== "cancel") {
+          console.log("error :>> ", error);
+          proxy.$message.error("\u8868\u5355\u6A21\u677F\u52A0\u8F7D\u5931\u8D25.");
+        }
       });
     };
     return {
@@ -60216,6 +60224,7 @@ const _sfc_main = {
   },
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
+    const { proxy } = getCurrentInstance();
     const globalConfig2 = {
       customShow: true,
       nameReadonly: false,
@@ -60257,6 +60266,7 @@ const _sfc_main = {
         });
       }
     });
+    const isEmptyData = computed$1(() => state.widgetList.length === 0);
     const layoutType = ref("PC");
     const changeLayoutType = (newType) => {
       layoutType.value = newType;
@@ -60267,12 +60277,12 @@ const _sfc_main = {
       }
       if (type4 === "remove") {
         if (state.formConfig.useTemplate) {
-          ElMessage.error("\u4F7F\u7528\u6A21\u677F\u65F6\u7EC4\u4EF6\u4E0D\u80FD\u5220\u9664.");
+          proxy.$message.error("\u4F7F\u7528\u6A21\u677F\u65F6\u7981\u6B62\u4FEE\u6539\u8868\u5355\u7EC4\u4EF6.");
           return false;
         }
         const field = state.widgetList[index2];
         if (props2.usedConditionIds && props2.usedConditionIds.includes(field.id)) {
-          ElMessage.error("\u8BE5\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
+          proxy.$message.error("\u8BE5\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
           return false;
         }
         state.widgetList.splice(index2, 1);
@@ -60302,6 +60312,7 @@ const _sfc_main = {
         const formDataRawJson = JSON.stringify(formData);
         console.log("formDataJson :>> ", formDataJson);
         console.log("formDataRawJson :>> ", formDataRawJson);
+        proxy.$message.success("\u8BF7\u5728\u63A7\u5236\u53F0\u4E2D\u67E5\u770B\u63D0\u4EA4\u6570\u636E.");
       }).catch((error) => {
         console.log("error :>> ", error);
       });
@@ -60310,15 +60321,30 @@ const _sfc_main = {
       previewRef.value.clearFormModel();
     };
     const clear = () => {
-      if (props2.usedConditionIds && state.widgetList.length > 0) {
-        if (props2.usedConditionIds.some((id) => state.widgetList.find((m) => m.id === id))) {
-          ElMessage.error("\u5C1A\u6709\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
-          return false;
+      proxy.$message.confirm(
+        "\u6E05\u7A7A\u540E\u65E0\u6CD5\u6062\u590D\uFF0C\u662F\u5426\u6E05\u7A7A\u5F53\u524D\u8868\u5355\uFF1F",
+        "\u63D0\u793A",
+        {
+          confirmButtonText: "\u786E\u8BA4",
+          cancelButtonText: "\u53D6\u6D88",
+          type: "warning"
         }
-      }
-      state.widgetList.splice(0);
-      state.selected = {};
-      state.formConfig = { ...defaultFormConfig };
+      ).then(() => {
+        if (props2.usedConditionIds && state.widgetList.length > 0) {
+          if (props2.usedConditionIds.some((id) => state.widgetList.find((m) => m.id === id))) {
+            proxy.$message.error("\u5C1A\u6709\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
+            return false;
+          }
+        }
+        state.widgetList.splice(0);
+        state.selected = {};
+        state.formConfig = { ...defaultFormConfig };
+        proxy.$message.success("\u5DF2\u6E05\u7A7A.");
+      }).catch((error) => {
+        if (error !== "cancel") {
+          console.log("error :>> ", error);
+        }
+      });
     };
     const localFormTemplates = ref([]);
     const getFormTemplates = computed$1(() => {
@@ -60362,6 +60388,7 @@ const _sfc_main = {
       panelHeight,
       formHeight,
       layoutType,
+      isEmptyData,
       changeLayoutType,
       onChangeWidgetList,
       dialogJSON,
@@ -60436,9 +60463,10 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
                 height: $setup.panelHeight,
                 "hide-fields": $props.hideFields,
                 "custom-show": $setup.globalConfig.customShow,
+                "form-config": $setup.state.formConfig,
                 "form-templates": $setup.getFormTemplates,
                 onChange: $setup.changeFormTemplates
-              }, null, 8, ["height", "hide-fields", "custom-show", "form-templates", "onChange"])
+              }, null, 8, ["height", "hide-fields", "custom-show", "form-config", "form-templates", "onChange"])
             ]),
             _: 1
           }),
@@ -60530,6 +60558,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
                               type: "primary",
                               link: "",
                               size: "default",
+                              disabled: $setup.isEmptyData,
                               onClick: _cache[3] || (_cache[3] = ($event) => $setup.dialogPreview = true)
                             }, {
                               default: withCtx(() => [
@@ -60542,12 +60571,13 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
                                 _hoisted_7
                               ]),
                               _: 1
-                            })) : createCommentVNode("", true),
+                            }, 8, ["disabled"])) : createCommentVNode("", true),
                             $setup.globalConfig.clearButtonShow ? (openBlock(), createBlock(_component_el_button, {
                               key: 2,
                               type: "primary",
                               link: "",
                               size: "default",
+                              disabled: $setup.isEmptyData,
                               onClick: $setup.clear
                             }, {
                               default: withCtx(() => [
@@ -60560,7 +60590,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
                                 _hoisted_8
                               ]),
                               _: 1
-                            }, 8, ["onClick"])) : createCommentVNode("", true)
+                            }, 8, ["disabled", "onClick"])) : createCommentVNode("", true)
                           ])
                         ]),
                         _: 1
@@ -60698,9 +60728,46 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   }, 8, ["locale"]);
 }
 var Designer = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render]]);
-const install = function(app, tag2 = "EpFormMaking") {
+const duration = 2500;
+function useMessage() {
+  const message = (message2, type4, onClose) => {
+    return ElMessage({
+      message: message2,
+      type: type4,
+      showClose: true,
+      duration,
+      onClose
+    });
+  };
+  const success = (msg, onClose) => {
+    return message(msg, "success", onClose);
+  };
+  const warning3 = (msg, onClose) => {
+    return message(msg, "warning", onClose);
+  };
+  const error = (msg, onClose) => {
+    return message(msg, "error", onClose);
+  };
+  const confirm = (msg, title, options) => {
+    return ElMessageBox.confirm(
+      msg,
+      title || "\u8B66\u544A",
+      Object.assign(
+        {
+          confirmButtonText: "\u786E\u8BA4",
+          cancelButtonText: "\u53D6\u6D88",
+          type: "warning"
+        },
+        options
+      )
+    );
+  };
+  return { success, warning: warning3, error, confirm };
+}
+const install = function(app, tag2 = "EpFormMaking", message = useMessage) {
   app.component(tag2, Designer);
   app.component(RenderFrom.name, RenderFrom);
+  app.config.globalProperties.$message = message();
 };
 var install$1 = {
   install
