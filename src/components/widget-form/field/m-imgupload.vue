@@ -73,8 +73,7 @@
 </template>
 
 <script>
-import { computed, ref } from 'vue'
-import { ElMessage } from 'element-plus'
+import { computed, ref, getCurrentInstance } from 'vue'
 import axios from 'axios'
 import props from './props'
 import field from './field'
@@ -84,6 +83,8 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
+    const { proxy } = getCurrentInstance()
+
     const fieldRef = ref(null)
     const dialogImageUrl = ref('')
     const dialogVisible = ref(false)
@@ -120,13 +121,13 @@ export default {
       if (!fileTypes.some((ext) => {
         return file.type === 'image/' + ext
       })) {
-        ElMessage.error(`不支持格式：${file.type}`)
+        proxy.$message.error(`不支持格式：${file.type}`)
         return false
       }
       /** 判断照片大小 */
       const fileMaxSize = props.item.options.fileMaxSize || 5
       if (file.size >= Number(fileMaxSize) * 1024 * 1024) {
-        ElMessage.error(`文件大小已超出：${fileMaxSize}MB`)
+        proxy.$message.error(`文件大小已超出：${fileMaxSize}MB`)
         return false
       }
     }
@@ -142,11 +143,11 @@ export default {
       console.log('uploadFile :>> ', uploadFile)
       console.log('uploadFiles :>> ', uploadFiles)
       console.log('fileList :>> ', fileList)
-      ElMessage.error('上传失败！')
+      proxy.$message.error('上传失败！')
     }
     /** 当超出限制时，执行的钩子函数 */
     const handleOnExceed = () => {
-      ElMessage.error(`最大上传数量(${props.item.options.limit})已超出.`)
+      proxy.$message.error(`最大上传数量(${props.item.options.limit})已超出.`)
     }
     /** 覆盖默认的 Xhr 行为 */
     const handleHttpRequest = (options) => {

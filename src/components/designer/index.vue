@@ -136,9 +136,8 @@
 
 <script>
 import _ from 'lodash'
-import { ref, reactive, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
+import { ref, reactive, computed, onMounted, onUnmounted, watch, nextTick, getCurrentInstance } from 'vue'
 import { defaultFormConfig } from '@/config/formConfig'
-import { ElMessage, ElMessageBox } from 'element-plus'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 import en from 'element-plus/dist/locale/en.mjs'
 
@@ -188,6 +187,8 @@ export default {
   },
   emits: ['update:modelValue'],
   setup(props, { emit }) {
+    const { proxy } = getCurrentInstance()
+
     const globalConfig = {
       customShow: true, // 显示表单模板
       nameReadonly: false, // 禁止修改组件名称
@@ -254,12 +255,12 @@ export default {
       }
       if (type === 'remove') {
         if (state.formConfig.useTemplate) {
-          ElMessage.error('使用模板时禁止修改表单组件.')
+          proxy.$message.error('使用模板时禁止修改表单组件.')
           return false
         }
         const field = state.widgetList[index]
         if (props.usedConditionIds && props.usedConditionIds.includes(field.id)) {
-          ElMessage.error('该组件已作为流程判断条件，无法删除.')
+          proxy.$message.error('该组件已作为流程判断条件，无法删除.')
           return false
         }
         state.widgetList.splice(index, 1)
@@ -296,10 +297,7 @@ export default {
         const formDataRawJson = JSON.stringify(formData)
         console.log('formDataJson :>> ', formDataJson)
         console.log('formDataRawJson :>> ', formDataRawJson)
-        ElMessage({
-          message: '请在控制台中查看提交数据.',
-          type: 'success'
-        })
+        proxy.$message.success('请在控制台中查看提交数据.')
       }).catch(error => {
         console.log('error :>> ', error)
       })
@@ -312,7 +310,7 @@ export default {
 
     /** 清空 */
     const clear = () => {
-      ElMessageBox.confirm('清空后无法恢复，是否清空当前表单？',
+      proxy.$message.confirm('清空后无法恢复，是否清空当前表单？',
         '提示', {
           confirmButtonText: '确认',
           cancelButtonText: '取消',
@@ -320,7 +318,7 @@ export default {
         }).then(() => {
         if (props.usedConditionIds && state.widgetList.length > 0) {
           if (props.usedConditionIds.some((id) => state.widgetList.find(m => m.id === id))) {
-            ElMessage.error('尚有组件已作为流程判断条件，无法删除.')
+            proxy.$message.error('尚有组件已作为流程判断条件，无法删除.')
             return false
           }
         }
@@ -328,10 +326,7 @@ export default {
         state.selected = {}
         // 恢复全局设置
         state.formConfig = { ...defaultFormConfig }
-        ElMessage({
-          message: '已清空.',
-          type: 'success'
-        })
+        proxy.$message.success('已清空.')
       }).catch((error) => {
         if (error !== 'cancel') {
           console.log('error :>> ', error)

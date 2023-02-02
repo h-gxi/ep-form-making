@@ -362,8 +362,7 @@
 </template>
 
 <script>
-import { ref, computed, watch } from 'vue'
-import { ElMessage } from 'element-plus'
+import { ref, computed, watch, getCurrentInstance } from 'vue'
 
 export default {
   props: {
@@ -399,6 +398,8 @@ export default {
     }
   },
   setup(props) {
+    const { proxy } = getCurrentInstance()
+
     const panelHeight = computed(() => {
       return props.height + 'px'
     })
@@ -461,7 +462,7 @@ export default {
     const handleChange = () => {
       if (!fieldConfig.value.name) {
         fieldConfig.value.name = props.selected.id
-        ElMessage.error('组件名称不能为空.')
+        proxy.$message.error('组件名称不能为空.')
       }
     }
 

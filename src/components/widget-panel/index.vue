@@ -75,11 +75,10 @@
 </template>
 
 <script>
-import { ref, computed } from 'vue'
+import { ref, computed, getCurrentInstance } from 'vue'
 import _ from 'lodash'
 import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
 import { basicFields, complexFields } from '@/config/widgetsConfig'
-import { ElMessage, ElMessageBox } from 'element-plus'
 
 export default {
   components: {
@@ -122,6 +121,8 @@ export default {
   },
   emits: ['change'],
   setup(props, { emit }) {
+    const { proxy } = getCurrentInstance()
+
     const leftTabs = ref('basic')
     const activeNames = ref(['1', '2', '3'])
 
@@ -151,7 +152,7 @@ export default {
     /** 开始移动组件时触发，创建唯一ID */
     const handleFieldWidgetClone = (origin) => {
       if (useTemplate.value) {
-        ElMessage.error('使用模板时无法添加组件.')
+        proxy.$message.error('使用模板时无法添加组件.')
         return false
       }
       const newWidget = _.cloneDeep(origin)
@@ -173,7 +174,7 @@ export default {
     /** 使用模板 */
     const loadFormTemplate = (json) => {
       console.log('json :>> ', json)
-      ElMessageBox.confirm(
+      proxy.$message.confirm(
         '是否载入当前模板？加载后会覆盖设计器中表单组件.',
         '提示',
         {
@@ -188,17 +189,11 @@ export default {
           emit('change', json)
         }
 
-        ElMessage({
-          message: '表单模板加载成功.',
-          type: 'success'
-        })
+        proxy.$message.success('表单模板加载成功.')
       }).catch((error) => {
         if (error !== 'cancel') {
           console.log('error :>> ', error)
-          ElMessage({
-            message: '表单模板加载失败.',
-            type: 'error'
-          })
+          proxy.$message.error('表单模板加载失败.')
         }
       })
     }
