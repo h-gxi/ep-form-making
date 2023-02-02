@@ -104,6 +104,11 @@ export default {
       type: Boolean,
       default: true
     },
+    /** 表单配置 */
+    formConfig: {
+      type: Object,
+      default: null
+    },
     /** 表单模板数据 */
     formTemplates: {
       type: Array,
@@ -124,6 +129,8 @@ export default {
       return props.height + 'px'
     })
 
+    const useTemplate = computed(() => props.formConfig && props.formConfig.useTemplate || 0)
+
     const basicFieldsFilter = basicFields.filter(m => {
       if (props.hideFields) {
         return !props.hideFields.includes(m.type)
@@ -143,6 +150,10 @@ export default {
 
     /** 开始移动组件时触发，创建唯一ID */
     const handleFieldWidgetClone = (origin) => {
+      if (useTemplate.value) {
+        ElMessage.error('使用模板时无法添加组件.')
+        return false
+      }
       const newWidget = _.cloneDeep(origin)
       newWidget.id = newWidget.type.replace(/-/g, '') + generateId()
       if (origin.type === 'grid') {
@@ -181,12 +192,14 @@ export default {
           message: '表单模板加载成功.',
           type: 'success'
         })
-      }).catch(error => {
-        console.error(error)
-        ElMessage({
-          message: '表单模板加载失败.',
-          type: 'error'
-        })
+      }).catch((error) => {
+        if (error !== 'cancel') {
+          console.log('error :>> ', error)
+          ElMessage({
+            message: '表单模板加载失败.',
+            type: 'error'
+          })
+        }
       })
     }
 

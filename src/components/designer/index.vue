@@ -6,6 +6,7 @@
           :height="panelHeight"
           :hide-fields="hideFields"
           :custom-show="globalConfig.customShow"
+          :form-config="state.formConfig"
           :form-templates="getFormTemplates"
           @change="changeFormTemplates"
         />
@@ -52,6 +53,7 @@
                   type="primary"
                   link
                   size="default"
+                  :disabled="isEmptyData"
                   @click="dialogPreview = true"
                 >
                   <el-icon class="m-icon"><i-ep-view /></el-icon>
@@ -62,6 +64,7 @@
                   type="primary"
                   link
                   size="default"
+                  :disabled="isEmptyData"
                   @click="clear"
                 >
                   <el-icon class="m-icon"><i-ep-delete /></el-icon>
@@ -135,7 +138,7 @@
 import _ from 'lodash'
 import { ref, reactive, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { defaultFormConfig } from '@/config/formConfig'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 import en from 'element-plus/dist/locale/en.mjs'
 
@@ -236,6 +239,8 @@ export default {
       }
     })
 
+    const isEmptyData = computed(() => state.widgetList.length === 0)
+
     /** 平台类型 */
     const layoutType = ref('PC')
 
@@ -249,7 +254,7 @@ export default {
       }
       if (type === 'remove') {
         if (state.formConfig.useTemplate) {
-          ElMessage.error('使用模板时组件不能删除.')
+          ElMessage.error('使用模板时禁止修改表单组件.')
           return false
         }
         const field = state.widgetList[index]
@@ -291,6 +296,10 @@ export default {
         const formDataRawJson = JSON.stringify(formData)
         console.log('formDataJson :>> ', formDataJson)
         console.log('formDataRawJson :>> ', formDataRawJson)
+        ElMessage({
+          message: '请在控制台中查看提交数据.',
+          type: 'success'
+        })
       }).catch(error => {
         console.log('error :>> ', error)
       })
@@ -303,16 +312,31 @@ export default {
 
     /** 清空 */
     const clear = () => {
-      if (props.usedConditionIds && state.widgetList.length > 0) {
-        if (props.usedConditionIds.some((id) => state.widgetList.find(m => m.id === id))) {
-          ElMessage.error('尚有组件已作为流程判断条件，无法删除.')
-          return false
+      ElMessageBox.confirm('清空后无法恢复，是否清空当前表单？',
+        '提示', {
+          confirmButtonText: '确认',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+        if (props.usedConditionIds && state.widgetList.length > 0) {
+          if (props.usedConditionIds.some((id) => state.widgetList.find(m => m.id === id))) {
+            ElMessage.error('尚有组件已作为流程判断条件，无法删除.')
+            return false
+          }
         }
-      }
-      state.widgetList.splice(0)
-      state.selected = {}
-      // 恢复全局设置
-      state.formConfig = { ...defaultFormConfig }
+        state.widgetList.splice(0)
+        state.selected = {}
+        // 恢复全局设置
+        state.formConfig = { ...defaultFormConfig }
+        ElMessage({
+          message: '已清空.',
+          type: 'success'
+        })
+      }).catch((error) => {
+        if (error !== 'cancel') {
+          console.log('error :>> ', error)
+        }
+      })
     }
 
     /** 模板数据 */
@@ -366,6 +390,7 @@ export default {
       panelHeight,
       formHeight,
       layoutType,
+      isEmptyData,
       changeLayoutType,
       onChangeWidgetList,
       dialogJSON,
