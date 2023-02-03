@@ -3502,7 +3502,7 @@ const __default__$r = {
   name: "ElIcon",
   inheritAttrs: false
 };
-const _sfc_main$$ = /* @__PURE__ */ defineComponent({
+const _sfc_main$10 = /* @__PURE__ */ defineComponent({
   ...__default__$r,
   props: iconProps$1,
   setup(__props) {
@@ -3526,7 +3526,7 @@ const _sfc_main$$ = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var Icon$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$$, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/icon/src/icon.vue"]]);
+var Icon$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$10, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/icon/src/icon.vue"]]);
 const ElIcon = withInstall$1(Icon$1);
 let hiddenTextarea = void 0;
 const HIDDEN_STYLE = `
@@ -3704,14 +3704,14 @@ const inputEmits = {
   compositionupdate: (evt) => evt instanceof CompositionEvent,
   compositionend: (evt) => evt instanceof CompositionEvent
 };
-const _hoisted_1$v = ["role"];
-const _hoisted_2$m = ["id", "type", "disabled", "formatter", "parser", "readonly", "autocomplete", "tabindex", "aria-label", "placeholder"];
+const _hoisted_1$w = ["role"];
+const _hoisted_2$n = ["id", "type", "disabled", "formatter", "parser", "readonly", "autocomplete", "tabindex", "aria-label", "placeholder"];
 const _hoisted_3$d = ["id", "tabindex", "disabled", "readonly", "autocomplete", "aria-label", "placeholder"];
 const __default__$q = {
   name: "ElInput",
   inheritAttrs: false
 };
-const _sfc_main$_ = /* @__PURE__ */ defineComponent({
+const _sfc_main$$ = /* @__PURE__ */ defineComponent({
   ...__default__$q,
   props: inputProps,
   emits: inputEmits,
@@ -4029,7 +4029,7 @@ const _sfc_main$_ = /* @__PURE__ */ defineComponent({
               onBlur: handleBlur,
               onChange: handleChange,
               onKeydown: handleKeydown
-            }), null, 16, _hoisted_2$m),
+            }), null, 16, _hoisted_2$n),
             createCommentVNode(" suffix slot "),
             unref(suffixVisible) ? (openBlock(), createElementBlock("span", {
               key: 1,
@@ -4132,13 +4132,13 @@ const _sfc_main$_ = /* @__PURE__ */ defineComponent({
             class: normalizeClass(unref(nsInput).e("count"))
           }, toDisplayString(unref(textLength)) + " / " + toDisplayString(unref(attrs).maxlength), 7)) : createCommentVNode("v-if", true)
         ], 64))
-      ], 16, _hoisted_1$v)), [
+      ], 16, _hoisted_1$w)), [
         [vShow, _ctx.type !== "hidden"]
       ]);
     };
   }
 });
-var Input = /* @__PURE__ */ _export_sfc$1(_sfc_main$_, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/input/src/input.vue"]]);
+var Input = /* @__PURE__ */ _export_sfc$1(_sfc_main$$, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/input/src/input.vue"]]);
 const ElInput = withInstall$1(Input);
 const GAP = 4;
 const BAR_MAP = {
@@ -4181,7 +4181,7 @@ const thumbProps = buildProps({
   },
   always: Boolean
 });
-const _sfc_main$Z = /* @__PURE__ */ defineComponent({
+const _sfc_main$_ = /* @__PURE__ */ defineComponent({
   __name: "thumb",
   props: thumbProps,
   setup(__props) {
@@ -4301,7 +4301,7 @@ const _sfc_main$Z = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var Thumb = /* @__PURE__ */ _export_sfc$1(_sfc_main$Z, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/scrollbar/src/thumb.vue"]]);
+var Thumb = /* @__PURE__ */ _export_sfc$1(_sfc_main$_, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/scrollbar/src/thumb.vue"]]);
 const barProps = buildProps({
   always: {
     type: Boolean,
@@ -4318,7 +4318,7 @@ const barProps = buildProps({
     default: 1
   }
 });
-const _sfc_main$Y = /* @__PURE__ */ defineComponent({
+const _sfc_main$Z = /* @__PURE__ */ defineComponent({
   __name: "bar",
   props: barProps,
   setup(__props, { expose }) {
@@ -4355,7 +4355,7 @@ const _sfc_main$Y = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var Bar = /* @__PURE__ */ _export_sfc$1(_sfc_main$Y, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/scrollbar/src/bar.vue"]]);
+var Bar = /* @__PURE__ */ _export_sfc$1(_sfc_main$Z, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/scrollbar/src/bar.vue"]]);
 const scrollbarProps = buildProps({
   height: {
     type: [String, Number],
@@ -4402,7 +4402,7 @@ const scrollbarEmits = {
 const __default__$p = {
   name: "ElScrollbar"
 };
-const _sfc_main$X = /* @__PURE__ */ defineComponent({
+const _sfc_main$Y = /* @__PURE__ */ defineComponent({
   ...__default__$p,
   props: scrollbarProps,
   emits: scrollbarEmits,
@@ -4551,7 +4551,7 @@ const _sfc_main$X = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var Scrollbar = /* @__PURE__ */ _export_sfc$1(_sfc_main$X, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/scrollbar/src/scrollbar.vue"]]);
+var Scrollbar = /* @__PURE__ */ _export_sfc$1(_sfc_main$Y, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/scrollbar/src/scrollbar.vue"]]);
 const ElScrollbar = withInstall$1(Scrollbar);
 const usePopperProps = buildProps({
   role: {
@@ -4563,7 +4563,7 @@ const __default__$o = {
   name: "ElPopperRoot",
   inheritAttrs: false
 };
-const _sfc_main$W = /* @__PURE__ */ defineComponent({
+const _sfc_main$X = /* @__PURE__ */ defineComponent({
   ...__default__$o,
   props: usePopperProps,
   setup(__props, { expose }) {
@@ -4587,7 +4587,7 @@ const _sfc_main$W = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var Popper = /* @__PURE__ */ _export_sfc$1(_sfc_main$W, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/popper/src/popper.vue"]]);
+var Popper = /* @__PURE__ */ _export_sfc$1(_sfc_main$X, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/popper/src/popper.vue"]]);
 const usePopperArrowProps = buildProps({
   arrowOffset: {
     type: Number,
@@ -4598,7 +4598,7 @@ const __default__$n = {
   name: "ElPopperArrow",
   inheritAttrs: false
 };
-const _sfc_main$V = /* @__PURE__ */ defineComponent({
+const _sfc_main$W = /* @__PURE__ */ defineComponent({
   ...__default__$n,
   props: usePopperArrowProps,
   setup(__props, { expose }) {
@@ -4624,7 +4624,7 @@ const _sfc_main$V = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var ElPopperArrow = /* @__PURE__ */ _export_sfc$1(_sfc_main$V, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/popper/src/arrow.vue"]]);
+var ElPopperArrow = /* @__PURE__ */ _export_sfc$1(_sfc_main$W, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/popper/src/arrow.vue"]]);
 const NAME = "ElOnlyChild";
 const OnlyChild = defineComponent({
   name: NAME,
@@ -4698,7 +4698,7 @@ const __default__$m = {
   name: "ElPopperTrigger",
   inheritAttrs: false
 };
-const _sfc_main$U = /* @__PURE__ */ defineComponent({
+const _sfc_main$V = /* @__PURE__ */ defineComponent({
   ...__default__$m,
   props: usePopperTriggerProps,
   setup(__props, { expose }) {
@@ -4797,7 +4797,7 @@ const _sfc_main$U = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var ElPopperTrigger = /* @__PURE__ */ _export_sfc$1(_sfc_main$U, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/popper/src/trigger.vue"]]);
+var ElPopperTrigger = /* @__PURE__ */ _export_sfc$1(_sfc_main$V, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/popper/src/trigger.vue"]]);
 var E = "top", R = "bottom", W = "right", P = "left", me = "auto", G = [E, R, W, P], U = "start", J = "end", Xe = "clippingParents", je = "viewport", K = "popper", Ye = "reference", De = G.reduce(function(t2, e) {
   return t2.concat([e + "-" + U, e + "-" + J]);
 }, []), Ee = [].concat(G, [me]).reduce(function(t2, e) {
@@ -5444,7 +5444,7 @@ const FOCUS_AFTER_TRAPPED_OPTS = {
 const ON_TRAP_FOCUS_EVT = "focusAfterTrapped";
 const ON_RELEASE_FOCUS_EVT = "focusAfterReleased";
 const FOCUS_TRAP_INJECTION_KEY = Symbol("elFocusTrap");
-const _sfc_main$T = defineComponent({
+const _sfc_main$U = defineComponent({
   name: "ElFocusTrap",
   inheritAttrs: false,
   props: {
@@ -5646,10 +5646,10 @@ const _sfc_main$T = defineComponent({
     };
   }
 });
-function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
   return renderSlot(_ctx.$slots, "default", { handleKeydown: _ctx.onKeydown });
 }
-var ElFocusTrap = /* @__PURE__ */ _export_sfc$1(_sfc_main$T, [["render", _sfc_render$p], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/focus-trap/src/focus-trap.vue"]]);
+var ElFocusTrap = /* @__PURE__ */ _export_sfc$1(_sfc_main$U, [["render", _sfc_render$q], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/focus-trap/src/focus-trap.vue"]]);
 const POSITIONING_STRATEGIES = ["fixed", "absolute"];
 const usePopperCoreConfigProps = buildProps({
   boundariesPadding: {
@@ -5806,7 +5806,7 @@ function deriveExtraModifiers(options, modifiers) {
 const __default__$l = {
   name: "ElPopperContent"
 };
-const _sfc_main$S = /* @__PURE__ */ defineComponent({
+const _sfc_main$T = /* @__PURE__ */ defineComponent({
   ...__default__$l,
   props: usePopperContentProps,
   emits: usePopperContentEmits,
@@ -5991,7 +5991,7 @@ const _sfc_main$S = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var ElPopperContent = /* @__PURE__ */ _export_sfc$1(_sfc_main$S, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/popper/src/content.vue"]]);
+var ElPopperContent = /* @__PURE__ */ _export_sfc$1(_sfc_main$T, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/popper/src/content.vue"]]);
 const ElPopper = withInstall$1(Popper);
 const ns = useNamespace("tooltip");
 const useTooltipContentProps = buildProps({
@@ -6057,7 +6057,7 @@ const useTooltipProps = buildProps({
   }
 });
 const TOOLTIP_INJECTION_KEY = Symbol("elTooltip");
-const _sfc_main$R = defineComponent({
+const _sfc_main$S = defineComponent({
   name: "ElTooltipContent",
   components: {
     ElPopperContent
@@ -6174,7 +6174,7 @@ const _sfc_main$R = defineComponent({
     };
   }
 });
-function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_popper_content = resolveComponent("el-popper-content");
   return openBlock(), createBlock(Teleport, {
     disabled: !_ctx.teleported,
@@ -6229,7 +6229,7 @@ function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["name", "onAfterLeave", "onBeforeEnter", "onAfterEnter", "onBeforeLeave"])
   ], 8, ["disabled", "to"]);
 }
-var ElTooltipContent = /* @__PURE__ */ _export_sfc$1(_sfc_main$R, [["render", _sfc_render$o], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/tooltip/src/content.vue"]]);
+var ElTooltipContent = /* @__PURE__ */ _export_sfc$1(_sfc_main$S, [["render", _sfc_render$p], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/tooltip/src/content.vue"]]);
 const isTriggerType = (trigger, type4) => {
   if (isArray(trigger)) {
     return trigger.includes(type4);
@@ -6241,7 +6241,7 @@ const whenTrigger = (trigger, type4, handler) => {
     isTriggerType(unref(trigger), type4) && handler(e);
   };
 };
-const _sfc_main$Q = defineComponent({
+const _sfc_main$R = defineComponent({
   name: "ElTooltipTrigger",
   components: {
     ElPopperTrigger
@@ -6292,7 +6292,7 @@ const _sfc_main$Q = defineComponent({
     };
   }
 });
-function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_popper_trigger = resolveComponent("el-popper-trigger");
   return openBlock(), createBlock(_component_el_popper_trigger, {
     id: _ctx.id,
@@ -6314,9 +6314,9 @@ function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
     _: 3
   }, 8, ["id", "virtual-ref", "open", "virtual-triggering", "class", "onBlur", "onClick", "onContextmenu", "onFocus", "onMouseenter", "onMouseleave", "onKeydown"]);
 }
-var ElTooltipTrigger = /* @__PURE__ */ _export_sfc$1(_sfc_main$Q, [["render", _sfc_render$n], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/tooltip/src/trigger.vue"]]);
+var ElTooltipTrigger = /* @__PURE__ */ _export_sfc$1(_sfc_main$R, [["render", _sfc_render$o], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/tooltip/src/trigger.vue"]]);
 const { useModelToggleProps, useModelToggle, useModelToggleEmits } = createModelToggleComposable("visible");
-const _sfc_main$P = defineComponent({
+const _sfc_main$Q = defineComponent({
   name: "ElTooltip",
   components: {
     ElPopper,
@@ -6433,9 +6433,9 @@ const _sfc_main$P = defineComponent({
     };
   }
 });
-const _hoisted_1$u = ["innerHTML"];
-const _hoisted_2$l = { key: 1 };
-function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$v = ["innerHTML"];
+const _hoisted_2$m = { key: 1 };
+function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_tooltip_trigger = resolveComponent("el-tooltip-trigger");
   const _component_el_popper_arrow = resolveComponent("el-popper-arrow");
   const _component_el_tooltip_content = resolveComponent("el-tooltip-content");
@@ -6491,7 +6491,7 @@ function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
             _ctx.rawContent ? (openBlock(), createElementBlock("span", {
               key: 0,
               innerHTML: _ctx.content
-            }, null, 8, _hoisted_1$u)) : (openBlock(), createElementBlock("span", _hoisted_2$l, toDisplayString(_ctx.content), 1))
+            }, null, 8, _hoisted_1$v)) : (openBlock(), createElementBlock("span", _hoisted_2$m, toDisplayString(_ctx.content), 1))
           ]),
           _ctx.compatShowArrow ? (openBlock(), createBlock(_component_el_popper_arrow, {
             key: 0,
@@ -6504,7 +6504,7 @@ function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
     _: 3
   }, 8, ["role"]);
 }
-var Tooltip = /* @__PURE__ */ _export_sfc$1(_sfc_main$P, [["render", _sfc_render$m], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/tooltip/src/tooltip.vue"]]);
+var Tooltip = /* @__PURE__ */ _export_sfc$1(_sfc_main$Q, [["render", _sfc_render$n], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/tooltip/src/tooltip.vue"]]);
 const ElTooltip = withInstall$1(Tooltip);
 const buttonTypes = [
   "default",
@@ -7477,11 +7477,11 @@ function useButtonCustomStyle(props2) {
     return styles;
   });
 }
-const _hoisted_1$t = ["aria-disabled", "disabled", "autofocus", "type"];
+const _hoisted_1$u = ["aria-disabled", "disabled", "autofocus", "type"];
 const __default__$k = {
   name: "ElButton"
 };
-const _sfc_main$O = /* @__PURE__ */ defineComponent({
+const _sfc_main$P = /* @__PURE__ */ defineComponent({
   ...__default__$k,
   props: buttonProps,
   emits: buttonEmits,
@@ -7579,11 +7579,11 @@ const _sfc_main$O = /* @__PURE__ */ defineComponent({
         }, [
           renderSlot(_ctx.$slots, "default")
         ], 2)) : createCommentVNode("v-if", true)
-      ], 14, _hoisted_1$t);
+      ], 14, _hoisted_1$u);
     };
   }
 });
-var Button = /* @__PURE__ */ _export_sfc$1(_sfc_main$O, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/button/src/button.vue"]]);
+var Button = /* @__PURE__ */ _export_sfc$1(_sfc_main$P, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/button/src/button.vue"]]);
 const buttonGroupProps = {
   size: buttonProps.size,
   type: buttonProps.type
@@ -7591,7 +7591,7 @@ const buttonGroupProps = {
 const __default__$j = {
   name: "ElButtonGroup"
 };
-const _sfc_main$N = /* @__PURE__ */ defineComponent({
+const _sfc_main$O = /* @__PURE__ */ defineComponent({
   ...__default__$j,
   props: buttonGroupProps,
   setup(__props) {
@@ -7610,7 +7610,7 @@ const _sfc_main$N = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var ButtonGroup = /* @__PURE__ */ _export_sfc$1(_sfc_main$N, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/button/src/button-group.vue"]]);
+var ButtonGroup = /* @__PURE__ */ _export_sfc$1(_sfc_main$O, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/button/src/button-group.vue"]]);
 const ElButton = withInstall$1(Button, {
   ButtonGroup
 });
@@ -8229,12 +8229,12 @@ const timePickerDefaultProps = buildProps({
   },
   unlinkPanels: Boolean
 });
-const _hoisted_1$s = ["id", "name", "placeholder", "value", "disabled", "readonly"];
-const _hoisted_2$k = ["id", "name", "placeholder", "value", "disabled", "readonly"];
+const _hoisted_1$t = ["id", "name", "placeholder", "value", "disabled", "readonly"];
+const _hoisted_2$l = ["id", "name", "placeholder", "value", "disabled", "readonly"];
 const __default__$i = {
   name: "Picker"
 };
-const _sfc_main$M = /* @__PURE__ */ defineComponent({
+const _sfc_main$N = /* @__PURE__ */ defineComponent({
   ...__default__$i,
   props: timePickerDefaultProps,
   emits: [
@@ -8781,7 +8781,7 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
               onChange: handleStartChange,
               onFocus: handleFocusInput,
               onBlur: handleBlurInput
-            }, null, 42, _hoisted_1$s),
+            }, null, 42, _hoisted_1$t),
             renderSlot(_ctx.$slots, "range-separator", {}, () => [
               createElementVNode("span", {
                 class: normalizeClass(unref(nsRange).b("separator"))
@@ -8801,7 +8801,7 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
               onBlur: handleBlurInput,
               onInput: handleEndInput,
               onChange: handleEndChange
-            }, null, 42, _hoisted_2$k),
+            }, null, 42, _hoisted_2$l),
             _ctx.clearIcon ? (openBlock(), createBlock(unref(ElIcon), {
               key: 1,
               class: normalizeClass([
@@ -8844,7 +8844,7 @@ const _sfc_main$M = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var CommonPicker = /* @__PURE__ */ _export_sfc$1(_sfc_main$M, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/time-picker/src/common/picker.vue"]]);
+var CommonPicker = /* @__PURE__ */ _export_sfc$1(_sfc_main$N, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/time-picker/src/common/picker.vue"]]);
 const panelTimePickerProps = buildProps({
   ...timePanelSharedProps,
   datetimeRole: String,
@@ -9057,9 +9057,9 @@ const basicTimeSpinnerProps = buildProps({
   },
   ...disabledTimeListsProps
 });
-const _hoisted_1$r = ["onClick"];
-const _hoisted_2$j = ["onMouseenter"];
-const _sfc_main$L = /* @__PURE__ */ defineComponent({
+const _hoisted_1$s = ["onClick"];
+const _hoisted_2$k = ["onMouseenter"];
+const _sfc_main$M = /* @__PURE__ */ defineComponent({
   __name: "basic-time-spinner",
   props: basicTimeSpinnerProps,
   emits: ["change", "select-range", "set-option"],
@@ -9281,7 +9281,7 @@ const _sfc_main$L = /* @__PURE__ */ defineComponent({
                   ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
                     createTextVNode(toDisplayString(("0" + key).slice(-2)), 1)
                   ], 64))
-                ], 10, _hoisted_1$r);
+                ], 10, _hoisted_1$s);
               }), 128))
             ]),
             _: 2
@@ -9335,14 +9335,14 @@ const _sfc_main$L = /* @__PURE__ */ defineComponent({
                 ], 2);
               }), 128))
             ], 2)
-          ], 42, _hoisted_2$j);
+          ], 42, _hoisted_2$k);
         }), 128)) : createCommentVNode("v-if", true)
       ], 2);
     };
   }
 });
-var TimeSpinner = /* @__PURE__ */ _export_sfc$1(_sfc_main$L, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/time-picker/src/time-picker-com/basic-time-spinner.vue"]]);
-const _sfc_main$K = /* @__PURE__ */ defineComponent({
+var TimeSpinner = /* @__PURE__ */ _export_sfc$1(_sfc_main$M, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/time-picker/src/time-picker-com/basic-time-spinner.vue"]]);
+const _sfc_main$L = /* @__PURE__ */ defineComponent({
   __name: "panel-time-pick",
   props: panelTimePickerProps,
   emits: ["pick", "select-range", "set-picker-option"],
@@ -9494,15 +9494,15 @@ const _sfc_main$K = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var TimePickPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$K, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/time-picker/src/time-picker-com/panel-time-pick.vue"]]);
+var TimePickPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$L, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/time-picker/src/time-picker-com/panel-time-pick.vue"]]);
 const panelTimeRangeProps = buildProps({
   ...timePanelSharedProps,
   parsedValue: {
     type: definePropType(Array)
   }
 });
-const _hoisted_1$q = ["disabled"];
-const _sfc_main$J = /* @__PURE__ */ defineComponent({
+const _hoisted_1$r = ["disabled"];
+const _sfc_main$K = /* @__PURE__ */ defineComponent({
   __name: "panel-time-range",
   props: panelTimeRangeProps,
   emits: ["pick", "select-range", "set-picker-option"],
@@ -9762,13 +9762,13 @@ const _sfc_main$J = /* @__PURE__ */ defineComponent({
             class: normalizeClass([unref(nsTime).be("panel", "btn"), "confirm"]),
             disabled: unref(btnConfirmDisabled),
             onClick: _cache[1] || (_cache[1] = ($event) => handleConfirm())
-          }, toDisplayString(unref(t2)("el.datepicker.confirm")), 11, _hoisted_1$q)
+          }, toDisplayString(unref(t2)("el.datepicker.confirm")), 11, _hoisted_1$r)
         ], 2)
       ], 2)) : createCommentVNode("v-if", true);
     };
   }
 });
-var TimeRangePanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$J, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/time-picker/src/time-picker-com/panel-time-range.vue"]]);
+var TimeRangePanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$K, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/time-picker/src/time-picker-com/panel-time-range.vue"]]);
 dayjs.extend(customParseFormat);
 var TimePicker = defineComponent({
   name: "ElTimePicker",
@@ -10096,13 +10096,13 @@ const useCheckbox = (props2, slots) => {
     size
   };
 };
-const _hoisted_1$p = ["tabindex", "role", "aria-checked"];
-const _hoisted_2$i = ["id", "aria-hidden", "name", "tabindex", "disabled", "true-value", "false-value"];
+const _hoisted_1$q = ["tabindex", "role", "aria-checked"];
+const _hoisted_2$j = ["id", "aria-hidden", "name", "tabindex", "disabled", "true-value", "false-value"];
 const _hoisted_3$c = ["id", "aria-hidden", "disabled", "value", "name", "tabindex"];
 const __default__$h = {
   name: "ElCheckbox"
 };
-const _sfc_main$I = /* @__PURE__ */ defineComponent({
+const _sfc_main$J = /* @__PURE__ */ defineComponent({
   ...__default__$h,
   props: checkboxProps$1,
   emits: checkboxEmits,
@@ -10162,7 +10162,7 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
               onChange: _cache[1] || (_cache[1] = (...args) => unref(handleChange) && unref(handleChange)(...args)),
               onFocus: _cache[2] || (_cache[2] = ($event) => focus.value = true),
               onBlur: _cache[3] || (_cache[3] = ($event) => focus.value = false)
-            }, null, 42, _hoisted_2$i)), [
+            }, null, 42, _hoisted_2$j)), [
               [vModelCheckbox, unref(model)]
             ]) : withDirectives((openBlock(), createElementBlock("input", {
               key: 1,
@@ -10184,7 +10184,7 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
             createElementVNode("span", {
               class: normalizeClass(unref(ns2).e("inner"))
             }, null, 2)
-          ], 10, _hoisted_1$p),
+          ], 10, _hoisted_1$q),
           unref(hasOwnLabel) ? (openBlock(), createElementBlock("span", {
             key: 0,
             class: normalizeClass(unref(ns2).e("label"))
@@ -10200,13 +10200,13 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var Checkbox$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$I, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/checkbox/src/checkbox.vue"]]);
-const _hoisted_1$o = ["name", "tabindex", "disabled", "true-value", "false-value"];
-const _hoisted_2$h = ["name", "tabindex", "disabled", "value"];
+var Checkbox$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$J, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/checkbox/src/checkbox.vue"]]);
+const _hoisted_1$p = ["name", "tabindex", "disabled", "true-value", "false-value"];
+const _hoisted_2$i = ["name", "tabindex", "disabled", "value"];
 const __default__$g = {
   name: "ElCheckboxButton"
 };
-const _sfc_main$H = /* @__PURE__ */ defineComponent({
+const _sfc_main$I = /* @__PURE__ */ defineComponent({
   ...__default__$g,
   props: checkboxProps$1,
   emits: checkboxEmits,
@@ -10249,7 +10249,7 @@ const _sfc_main$H = /* @__PURE__ */ defineComponent({
           onChange: _cache[1] || (_cache[1] = (...args) => unref(handleChange) && unref(handleChange)(...args)),
           onFocus: _cache[2] || (_cache[2] = ($event) => focus.value = true),
           onBlur: _cache[3] || (_cache[3] = ($event) => focus.value = false)
-        }, null, 42, _hoisted_1$o)), [
+        }, null, 42, _hoisted_1$p)), [
           [vModelCheckbox, unref(model)]
         ]) : withDirectives((openBlock(), createElementBlock("input", {
           key: 1,
@@ -10263,7 +10263,7 @@ const _sfc_main$H = /* @__PURE__ */ defineComponent({
           onChange: _cache[5] || (_cache[5] = (...args) => unref(handleChange) && unref(handleChange)(...args)),
           onFocus: _cache[6] || (_cache[6] = ($event) => focus.value = true),
           onBlur: _cache[7] || (_cache[7] = ($event) => focus.value = false)
-        }, null, 42, _hoisted_2$h)), [
+        }, null, 42, _hoisted_2$i)), [
           [vModelCheckbox, unref(model)]
         ]),
         _ctx.$slots.default || _ctx.label ? (openBlock(), createElementBlock("span", {
@@ -10279,11 +10279,11 @@ const _sfc_main$H = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var CheckboxButton = /* @__PURE__ */ _export_sfc$1(_sfc_main$H, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/checkbox/src/checkbox-button.vue"]]);
+var CheckboxButton = /* @__PURE__ */ _export_sfc$1(_sfc_main$I, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/checkbox/src/checkbox-button.vue"]]);
 const __default__$f = {
   name: "ElCheckboxGroup"
 };
-const _sfc_main$G = /* @__PURE__ */ defineComponent({
+const _sfc_main$H = /* @__PURE__ */ defineComponent({
   ...__default__$f,
   props: useCheckboxGroupProps,
   emits: checkboxGroupEmits,
@@ -10338,7 +10338,7 @@ const _sfc_main$G = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var CheckboxGroup$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$G, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/checkbox/src/checkbox-group.vue"]]);
+var CheckboxGroup$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$H, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/checkbox/src/checkbox-group.vue"]]);
 const ElCheckbox = withInstall$1(Checkbox$1, {
   CheckboxButton,
   CheckboxGroup: CheckboxGroup$1
@@ -10403,11 +10403,11 @@ const useRadio = (props2, emit) => {
     modelValue
   };
 };
-const _hoisted_1$n = ["value", "name", "disabled"];
+const _hoisted_1$o = ["value", "name", "disabled"];
 const __default__$e = {
   name: "ElRadio"
 };
-const _sfc_main$F = /* @__PURE__ */ defineComponent({
+const _sfc_main$G = /* @__PURE__ */ defineComponent({
   ...__default__$e,
   props: radioProps,
   emits: radioEmits,
@@ -10449,7 +10449,7 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
             onFocus: _cache[1] || (_cache[1] = ($event) => focus.value = true),
             onBlur: _cache[2] || (_cache[2] = ($event) => focus.value = false),
             onChange: handleChange
-          }, null, 42, _hoisted_1$n), [
+          }, null, 42, _hoisted_1$o), [
             [vModelRadio, unref(modelValue)]
           ]),
           createElementVNode("span", {
@@ -10469,7 +10469,7 @@ const _sfc_main$F = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var Radio$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$F, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/radio/src/radio.vue"]]);
+var Radio$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$G, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/radio/src/radio.vue"]]);
 const radioButtonProps = buildProps({
   ...radioPropsBase,
   name: {
@@ -10477,11 +10477,11 @@ const radioButtonProps = buildProps({
     default: ""
   }
 });
-const _hoisted_1$m = ["value", "name", "disabled"];
+const _hoisted_1$n = ["value", "name", "disabled"];
 const __default__$d = {
   name: "ElRadioButton"
 };
-const _sfc_main$E = /* @__PURE__ */ defineComponent({
+const _sfc_main$F = /* @__PURE__ */ defineComponent({
   ...__default__$d,
   props: radioButtonProps,
   setup(__props) {
@@ -10518,7 +10518,7 @@ const _sfc_main$E = /* @__PURE__ */ defineComponent({
           disabled: unref(disabled),
           onFocus: _cache[1] || (_cache[1] = ($event) => focus.value = true),
           onBlur: _cache[2] || (_cache[2] = ($event) => focus.value = false)
-        }, null, 42, _hoisted_1$m), [
+        }, null, 42, _hoisted_1$n), [
           [vModelRadio, unref(modelValue)]
         ]),
         createElementVNode("span", {
@@ -10535,7 +10535,7 @@ const _sfc_main$E = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var RadioButton = /* @__PURE__ */ _export_sfc$1(_sfc_main$E, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/radio/src/radio-button.vue"]]);
+var RadioButton = /* @__PURE__ */ _export_sfc$1(_sfc_main$F, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/radio/src/radio-button.vue"]]);
 const radioGroupProps$1 = buildProps({
   id: {
     type: String,
@@ -10569,11 +10569,11 @@ const radioGroupProps$1 = buildProps({
   }
 });
 const radioGroupEmits = radioEmits;
-const _hoisted_1$l = ["id", "aria-label", "aria-labelledby"];
+const _hoisted_1$m = ["id", "aria-label", "aria-labelledby"];
 const __default__$c = {
   name: "ElRadioGroup"
 };
-const _sfc_main$D = /* @__PURE__ */ defineComponent({
+const _sfc_main$E = /* @__PURE__ */ defineComponent({
   ...__default__$c,
   props: radioGroupProps$1,
   emits: radioGroupEmits,
@@ -10621,11 +10621,11 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
         "aria-labelledby": unref(isLabeledByFormItem) ? unref(formItem2).labelId : void 0
       }, [
         renderSlot(_ctx.$slots, "default")
-      ], 10, _hoisted_1$l);
+      ], 10, _hoisted_1$m);
     };
   }
 });
-var RadioGroup$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$D, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/radio/src/radio-group.vue"]]);
+var RadioGroup$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$E, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/radio/src/radio-group.vue"]]);
 const ElRadio = withInstall$1(Radio$1, {
   RadioButton,
   RadioGroup: RadioGroup$1
@@ -10649,7 +10649,7 @@ var NodeContent = defineComponent({
   }
 });
 const CASCADER_PANEL_INJECTION_KEY = Symbol();
-const _sfc_main$C = defineComponent({
+const _sfc_main$D = defineComponent({
   name: "ElCascaderNode",
   components: {
     ElCheckbox,
@@ -10764,9 +10764,9 @@ const _sfc_main$C = defineComponent({
     };
   }
 });
-const _hoisted_1$k = ["id", "aria-haspopup", "aria-owns", "aria-expanded", "tabindex"];
-const _hoisted_2$g = /* @__PURE__ */ createElementVNode("span", null, null, -1);
-function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$l = ["id", "aria-haspopup", "aria-owns", "aria-expanded", "tabindex"];
+const _hoisted_2$h = /* @__PURE__ */ createElementVNode("span", null, null, -1);
+function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_checkbox = resolveComponent("el-checkbox");
   const _component_el_radio = resolveComponent("el-radio");
   const _component_check = resolveComponent("check");
@@ -10813,7 +10813,7 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createCommentVNode("\n        Add an empty element to avoid render label,\n        do not use empty fragment here for https://github.com/vuejs/vue-next/pull/2485\n      "),
-        _hoisted_2$g
+        _hoisted_2$h
       ]),
       _: 1
     }, 8, ["model-value", "label", "disabled", "onUpdate:modelValue"])) : _ctx.isLeaf && _ctx.node.checked ? (openBlock(), createBlock(_component_el_icon, {
@@ -10847,10 +10847,10 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
         _: 1
       }, 8, ["class"]))
     ], 64)) : createCommentVNode("v-if", true)
-  ], 42, _hoisted_1$k);
+  ], 42, _hoisted_1$l);
 }
-var ElCascaderNode = /* @__PURE__ */ _export_sfc$1(_sfc_main$C, [["render", _sfc_render$l], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/cascader-panel/src/node.vue"]]);
-const _sfc_main$B = defineComponent({
+var ElCascaderNode = /* @__PURE__ */ _export_sfc$1(_sfc_main$D, [["render", _sfc_render$m], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/cascader-panel/src/node.vue"]]);
+const _sfc_main$C = defineComponent({
   name: "ElCascaderMenu",
   components: {
     Loading: loading_default,
@@ -10928,7 +10928,7 @@ const _sfc_main$B = defineComponent({
     };
   }
 });
-function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_cascader_node = resolveComponent("el-cascader-node");
   const _component_loading = resolveComponent("loading");
   const _component_el_icon = resolveComponent("el-icon");
@@ -10981,7 +10981,7 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["class", "wrap-class", "view-class", "onMousemove", "onMouseleave"]);
 }
-var ElCascaderMenu = /* @__PURE__ */ _export_sfc$1(_sfc_main$B, [["render", _sfc_render$k], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/cascader-panel/src/menu.vue"]]);
+var ElCascaderMenu = /* @__PURE__ */ _export_sfc$1(_sfc_main$C, [["render", _sfc_render$l], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/cascader-panel/src/menu.vue"]]);
 var ExpandTrigger = /* @__PURE__ */ ((ExpandTrigger2) => {
   ExpandTrigger2["CLICK"] = "click";
   ExpandTrigger2["HOVER"] = "hover";
@@ -11211,7 +11211,7 @@ const sortByOriginalOrder = (oldNodes, newNodes) => {
   res.push(...newNodesCopy);
   return res;
 };
-const _sfc_main$A = defineComponent({
+const _sfc_main$B = defineComponent({
   name: "ElCascaderPanel",
   components: {
     ElCascaderMenu
@@ -11451,7 +11451,7 @@ const _sfc_main$A = defineComponent({
     };
   }
 });
-function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_cascader_menu = resolveComponent("el-cascader-menu");
   return openBlock(), createElementBlock("div", {
     class: normalizeClass([_ctx.ns.b("panel"), _ctx.ns.is("bordered", _ctx.border)]),
@@ -11468,7 +11468,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     }), 128))
   ], 34);
 }
-var CascaderPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$A, [["render", _sfc_render$j], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/cascader-panel/src/index.vue"]]);
+var CascaderPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$B, [["render", _sfc_render$k], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/cascader-panel/src/index.vue"]]);
 CascaderPanel.install = (app) => {
   app.component(CascaderPanel.name, CascaderPanel);
 };
@@ -11505,7 +11505,7 @@ const tagEmits = {
 const __default__$b = {
   name: "ElTag"
 };
-const _sfc_main$z = /* @__PURE__ */ defineComponent({
+const _sfc_main$A = /* @__PURE__ */ defineComponent({
   ...__default__$b,
   props: tagProps,
   emits: tagEmits,
@@ -11586,7 +11586,7 @@ const _sfc_main$z = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var Tag = /* @__PURE__ */ _export_sfc$1(_sfc_main$z, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/tag/src/tag.vue"]]);
+var Tag = /* @__PURE__ */ _export_sfc$1(_sfc_main$A, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/tag/src/tag.vue"]]);
 const ElTag = withInstall$1(Tag);
 const DEFAULT_INPUT_HEIGHT = 40;
 const INPUT_HEIGHT_MAP = {
@@ -11611,7 +11611,7 @@ const popperOptions = {
   ]
 };
 const COMPONENT_NAME$2 = "ElCascader";
-const _sfc_main$y = defineComponent({
+const _sfc_main$z = defineComponent({
   name: COMPONENT_NAME$2,
   components: {
     ElCascaderPanel: _CascaderPanel,
@@ -12035,10 +12035,10 @@ const _sfc_main$y = defineComponent({
     };
   }
 });
-const _hoisted_1$j = { key: 0 };
-const _hoisted_2$f = ["placeholder"];
+const _hoisted_1$k = { key: 0 };
+const _hoisted_2$g = ["placeholder"];
 const _hoisted_3$b = ["onClick"];
-function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_circle_close = resolveComponent("circle-close");
   const _component_el_icon = resolveComponent("el-icon");
   const _component_arrow_down = resolveComponent("arrow-down");
@@ -12146,7 +12146,7 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
               onClose: ($event) => _ctx.deleteTag(tag2)
             }, {
               default: withCtx(() => [
-                tag2.isCollapseTag === false ? (openBlock(), createElementBlock("span", _hoisted_1$j, toDisplayString(tag2.text), 1)) : (openBlock(), createBlock(_component_el_tooltip, {
+                tag2.isCollapseTag === false ? (openBlock(), createElementBlock("span", _hoisted_1$k, toDisplayString(tag2.text), 1)) : (openBlock(), createBlock(_component_el_tooltip, {
                   key: 1,
                   teleported: false,
                   disabled: _ctx.popperVisible || !_ctx.collapseTagsTooltip,
@@ -12203,7 +12203,7 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
             onCompositionstart: _cache[8] || (_cache[8] = (...args) => _ctx.handleComposition && _ctx.handleComposition(...args)),
             onCompositionupdate: _cache[9] || (_cache[9] = (...args) => _ctx.handleComposition && _ctx.handleComposition(...args)),
             onCompositionend: _cache[10] || (_cache[10] = (...args) => _ctx.handleComposition && _ctx.handleComposition(...args))
-          }, null, 42, _hoisted_2$f)), [
+          }, null, 42, _hoisted_2$g)), [
             [vModelText, _ctx.searchInputValue]
           ]) : createCommentVNode("v-if", true)
         ], 2)) : createCommentVNode("v-if", true)
@@ -12266,7 +12266,7 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
     _: 3
   }, 8, ["visible", "teleported", "popper-class", "popper-options", "transition", "onHide"]);
 }
-var Cascader$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$y, [["render", _sfc_render$i], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/cascader/src/index.vue"]]);
+var Cascader$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$z, [["render", _sfc_render$j], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/cascader/src/index.vue"]]);
 Cascader$1.install = (app) => {
   app.component(Cascader$1.name, Cascader$1);
 };
@@ -12581,14 +12581,14 @@ var ElDatePickerCell = defineComponent({
     };
   }
 });
-const _hoisted_1$i = ["aria-label"];
-const _hoisted_2$e = {
+const _hoisted_1$j = ["aria-label"];
+const _hoisted_2$f = {
   key: 0,
   scope: "col"
 };
 const _hoisted_3$a = ["aria-label"];
 const _hoisted_4$6 = ["aria-current", "aria-selected", "tabindex"];
-const _sfc_main$x = /* @__PURE__ */ defineComponent({
+const _sfc_main$y = /* @__PURE__ */ defineComponent({
   __name: "basic-date-table",
   props: basicDateTableProps,
   emits: ["changerange", "pick", "select"],
@@ -12898,7 +12898,7 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
           ref: tbodyRef
         }, [
           createElementVNode("tr", null, [
-            _ctx.showWeekNumber ? (openBlock(), createElementBlock("th", _hoisted_2$e, toDisplayString(unref(t2)("el.datepicker.week")), 1)) : createCommentVNode("v-if", true),
+            _ctx.showWeekNumber ? (openBlock(), createElementBlock("th", _hoisted_2$f, toDisplayString(unref(t2)("el.datepicker.week")), 1)) : createCommentVNode("v-if", true),
             (openBlock(true), createElementBlock(Fragment, null, renderList(unref(WEEKS), (week, key) => {
               return openBlock(), createElementBlock("th", {
                 key,
@@ -12929,19 +12929,19 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
             ], 2);
           }), 128))
         ], 512)
-      ], 42, _hoisted_1$i);
+      ], 42, _hoisted_1$j);
     };
   }
 });
-var DateTable = /* @__PURE__ */ _export_sfc$1(_sfc_main$x, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/basic-date-table.vue"]]);
+var DateTable = /* @__PURE__ */ _export_sfc$1(_sfc_main$y, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/basic-date-table.vue"]]);
 const basicMonthTableProps = buildProps({
   ...datePickerSharedProps,
   selectionMode: selectionModeWithDefault("month")
 });
-const _hoisted_1$h = ["aria-label"];
-const _hoisted_2$d = ["aria-selected", "aria-label", "tabindex", "onKeydown"];
+const _hoisted_1$i = ["aria-label"];
+const _hoisted_2$e = ["aria-selected", "aria-label", "tabindex", "onKeydown"];
 const _hoisted_3$9 = { class: "cell" };
-const _sfc_main$w = /* @__PURE__ */ defineComponent({
+const _sfc_main$x = /* @__PURE__ */ defineComponent({
   __name: "basic-month-table",
   props: basicMonthTableProps,
   emits: ["changerange", "pick", "select"],
@@ -13125,27 +13125,27 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
                   createElementVNode("div", null, [
                     createElementVNode("span", _hoisted_3$9, toDisplayString(unref(t2)("el.datepicker.months." + months.value[cell.text])), 1)
                   ])
-                ], 42, _hoisted_2$d);
+                ], 42, _hoisted_2$e);
               }), 128))
             ]);
           }), 128))
         ], 512)
-      ], 42, _hoisted_1$h);
+      ], 42, _hoisted_1$i);
     };
   }
 });
-var MonthTable = /* @__PURE__ */ _export_sfc$1(_sfc_main$w, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/basic-month-table.vue"]]);
+var MonthTable = /* @__PURE__ */ _export_sfc$1(_sfc_main$x, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/basic-month-table.vue"]]);
 const { date: date$1, disabledDate, parsedValue } = datePickerSharedProps;
 const basicYearTableProps = buildProps({
   date: date$1,
   disabledDate,
   parsedValue
 });
-const _hoisted_1$g = ["aria-label"];
-const _hoisted_2$c = ["aria-selected", "tabindex", "onKeydown"];
+const _hoisted_1$h = ["aria-label"];
+const _hoisted_2$d = ["aria-selected", "tabindex", "onKeydown"];
 const _hoisted_3$8 = { class: "cell" };
 const _hoisted_4$5 = { key: 1 };
-const _sfc_main$v = /* @__PURE__ */ defineComponent({
+const _sfc_main$w = /* @__PURE__ */ defineComponent({
   __name: "basic-year-table",
   props: basicYearTableProps,
   emits: ["pick"],
@@ -13229,23 +13229,23 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
                     ]
                   }, [
                     createElementVNode("span", _hoisted_3$8, toDisplayString(unref(startYear) + i * 4 + j), 1)
-                  ], 42, _hoisted_2$c)) : (openBlock(), createElementBlock("td", _hoisted_4$5))
+                  ], 42, _hoisted_2$d)) : (openBlock(), createElementBlock("td", _hoisted_4$5))
                 ], 64);
               }), 64))
             ]);
           }), 64))
         ], 512)
-      ], 10, _hoisted_1$g);
+      ], 10, _hoisted_1$h);
     };
   }
 });
-var YearTable = /* @__PURE__ */ _export_sfc$1(_sfc_main$v, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/basic-year-table.vue"]]);
-const _hoisted_1$f = ["onClick"];
-const _hoisted_2$b = ["aria-label"];
+var YearTable = /* @__PURE__ */ _export_sfc$1(_sfc_main$w, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/basic-year-table.vue"]]);
+const _hoisted_1$g = ["onClick"];
+const _hoisted_2$c = ["aria-label"];
 const _hoisted_3$7 = ["aria-label"];
 const _hoisted_4$4 = ["aria-label"];
 const _hoisted_5$4 = ["aria-label"];
-const _sfc_main$u = /* @__PURE__ */ defineComponent({
+const _sfc_main$v = /* @__PURE__ */ defineComponent({
   __name: "panel-date-pick",
   props: panelDatePickProps,
   emits: ["pick", "set-picker-option", "panel-change"],
@@ -13651,7 +13651,7 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
                 type: "button",
                 class: normalizeClass(unref(ppNs).e("shortcut")),
                 onClick: ($event) => handleShortcutClick(shortcut)
-              }, toDisplayString(shortcut.text), 11, _hoisted_1$f);
+              }, toDisplayString(shortcut.text), 11, _hoisted_1$g);
             }), 128))
           ], 2)) : createCommentVNode("v-if", true),
           createElementVNode("div", {
@@ -13715,7 +13715,7 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
                     ]),
                     _: 1
                   })
-                ], 10, _hoisted_2$b),
+                ], 10, _hoisted_2$c),
                 withDirectives(createElementVNode("button", {
                   type: "button",
                   "aria-label": unref(t2)(`el.datepicker.prevMonth`),
@@ -13858,7 +13858,7 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var DatePickPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$u, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/panel-date-pick.vue"]]);
+var DatePickPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$v, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/panel-date-pick.vue"]]);
 const panelDateRangeProps = buildProps({
   ...panelSharedProps,
   ...panelRangeSharedProps
@@ -13961,12 +13961,12 @@ const useRangePicker = (props2, {
     t: t2
   };
 };
-const _hoisted_1$e = ["onClick"];
-const _hoisted_2$a = ["disabled"];
+const _hoisted_1$f = ["onClick"];
+const _hoisted_2$b = ["disabled"];
 const _hoisted_3$6 = ["disabled"];
 const _hoisted_4$3 = ["disabled"];
 const _hoisted_5$3 = ["disabled"];
-const _sfc_main$t = /* @__PURE__ */ defineComponent({
+const _sfc_main$u = /* @__PURE__ */ defineComponent({
   __name: "panel-date-range",
   props: panelDateRangeProps,
   emits: [
@@ -14312,7 +14312,7 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
                 type: "button",
                 class: normalizeClass(unref(ppNs).e("shortcut")),
                 onClick: ($event) => unref(handleShortcutClick)(shortcut)
-              }, toDisplayString(shortcut.text), 11, _hoisted_1$e);
+              }, toDisplayString(shortcut.text), 11, _hoisted_1$f);
             }), 128))
           ], 2)) : createCommentVNode("v-if", true),
           createElementVNode("div", {
@@ -14458,7 +14458,7 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
                     ]),
                     _: 1
                   })
-                ], 10, _hoisted_2$a)) : createCommentVNode("v-if", true),
+                ], 10, _hoisted_2$b)) : createCommentVNode("v-if", true),
                 _ctx.unlinkPanels ? (openBlock(), createElementBlock("button", {
                   key: 1,
                   type: "button",
@@ -14602,7 +14602,7 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var DateRangePickPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$t, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/panel-date-range.vue"]]);
+var DateRangePickPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$u, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/panel-date-range.vue"]]);
 const panelMonthRangeProps = buildProps({
   ...panelRangeSharedProps
 });
@@ -14654,13 +14654,13 @@ const useMonthRangeHeader = ({
     rightYear
   };
 };
-const _hoisted_1$d = ["onClick"];
-const _hoisted_2$9 = ["disabled"];
+const _hoisted_1$e = ["onClick"];
+const _hoisted_2$a = ["disabled"];
 const _hoisted_3$5 = ["disabled"];
 const __default__$a = {
   name: "DatePickerMonthRange"
 };
-const _sfc_main$s = /* @__PURE__ */ defineComponent({
+const _sfc_main$t = /* @__PURE__ */ defineComponent({
   ...__default__$a,
   props: panelMonthRangeProps,
   emits: panelMonthRangeEmits,
@@ -14759,7 +14759,7 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                 type: "button",
                 class: normalizeClass(unref(ppNs).e("shortcut")),
                 onClick: ($event) => unref(handleShortcutClick)(shortcut)
-              }, toDisplayString(shortcut.text), 11, _hoisted_1$d);
+              }, toDisplayString(shortcut.text), 11, _hoisted_1$e);
             }), 128))
           ], 2)) : createCommentVNode("v-if", true),
           createElementVNode("div", {
@@ -14799,7 +14799,7 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
                     ]),
                     _: 1
                   })
-                ], 10, _hoisted_2$9)) : createCommentVNode("v-if", true),
+                ], 10, _hoisted_2$a)) : createCommentVNode("v-if", true),
                 createElementVNode("div", null, toDisplayString(unref(leftLabel)), 1)
               ], 2),
               createVNode(MonthTable, {
@@ -14866,7 +14866,7 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var MonthRangePickPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$s, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/panel-month-range.vue"]]);
+var MonthRangePickPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$t, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/date-picker/src/date-picker-com/panel-month-range.vue"]]);
 const getPanel = function(type4) {
   switch (type4) {
     case "daterange":
@@ -15030,10 +15030,10 @@ const dialogContentProps = buildProps({
 const dialogContentEmits = {
   close: () => true
 };
-const _hoisted_1$c = ["aria-label"];
-const _hoisted_2$8 = ["id"];
+const _hoisted_1$d = ["aria-label"];
+const _hoisted_2$9 = ["id"];
 const __default__$9 = { name: "ElDialogContent" };
-const _sfc_main$r = /* @__PURE__ */ defineComponent({
+const _sfc_main$s = /* @__PURE__ */ defineComponent({
   ...__default__$9,
   props: dialogContentProps,
   emits: dialogContentEmits,
@@ -15087,14 +15087,14 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["class"])
-          ], 10, _hoisted_1$c)) : createCommentVNode("v-if", true)
+          ], 10, _hoisted_1$d)) : createCommentVNode("v-if", true)
         ], 2),
         createElementVNode("div", {
           id: unref(bodyId),
           class: normalizeClass(unref(ns2).e("body"))
         }, [
           renderSlot(_ctx.$slots, "default")
-        ], 10, _hoisted_2$8),
+        ], 10, _hoisted_2$9),
         _ctx.$slots.footer ? (openBlock(), createElementBlock("footer", {
           key: 0,
           class: normalizeClass(unref(ns2).e("footer"))
@@ -15105,7 +15105,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var ElDialogContent = /* @__PURE__ */ _export_sfc$1(_sfc_main$r, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/dialog/src/dialog-content.vue"]]);
+var ElDialogContent = /* @__PURE__ */ _export_sfc$1(_sfc_main$s, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/dialog/src/dialog-content.vue"]]);
 const dialogProps = buildProps({
   ...dialogContentProps,
   appendToBody: {
@@ -15324,11 +15324,11 @@ const useDialog = (props2, targetRef) => {
     zIndex: zIndex2
   };
 };
-const _hoisted_1$b = ["aria-label", "aria-labelledby", "aria-describedby"];
+const _hoisted_1$c = ["aria-label", "aria-labelledby", "aria-describedby"];
 const __default__$8 = {
   name: "ElDialog"
 };
-const _sfc_main$q = /* @__PURE__ */ defineComponent({
+const _sfc_main$r = /* @__PURE__ */ defineComponent({
   ...__default__$8,
   props: dialogProps,
   emits: dialogEmits,
@@ -15452,7 +15452,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                     ]),
                     _: 3
                   }, 8, ["trapped", "onFocusAfterTrapped", "onFocusAfterReleased", "onReleaseRequested"])
-                ], 42, _hoisted_1$b)
+                ], 42, _hoisted_1$c)
               ]),
               _: 3
             }, 8, ["mask", "overlay-class", "z-index"]), [
@@ -15465,7 +15465,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var Dialog = /* @__PURE__ */ _export_sfc$1(_sfc_main$q, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/dialog/src/dialog.vue"]]);
+var Dialog = /* @__PURE__ */ _export_sfc$1(_sfc_main$r, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/dialog/src/dialog.vue"]]);
 const ElDialog = withInstall$1(Dialog);
 const formProps$1 = buildProps({
   model: Object,
@@ -15549,7 +15549,7 @@ const filterFields = (fields, props2) => {
 const __default__$7 = {
   name: "ElForm"
 };
-const _sfc_main$p = /* @__PURE__ */ defineComponent({
+const _sfc_main$q = /* @__PURE__ */ defineComponent({
   ...__default__$7,
   props: formProps$1,
   emits: formEmits,
@@ -15676,7 +15676,7 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var Form$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$p, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/form/src/form.vue"]]);
+var Form$1 = /* @__PURE__ */ _export_sfc$1(_sfc_main$q, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/form/src/form.vue"]]);
 function _extends() {
   _extends = Object.assign ? Object.assign.bind() : function(target) {
     for (var i = 1; i < arguments.length; i++) {
@@ -16850,11 +16850,11 @@ var FormLabelWrap = defineComponent({
     };
   }
 });
-const _hoisted_1$a = ["role", "aria-labelledby"];
+const _hoisted_1$b = ["role", "aria-labelledby"];
 const __default__$6 = {
   name: "ElFormItem"
 };
-const _sfc_main$o = /* @__PURE__ */ defineComponent({
+const _sfc_main$p = /* @__PURE__ */ defineComponent({
   ...__default__$6,
   props: formItemProps,
   setup(__props, { expose }) {
@@ -17132,11 +17132,11 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
             _: 3
           }, 8, ["name"])
         ], 6)
-      ], 10, _hoisted_1$a);
+      ], 10, _hoisted_1$b);
     };
   }
 });
-var FormItem = /* @__PURE__ */ _export_sfc$1(_sfc_main$o, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/form/src/form-item.vue"]]);
+var FormItem = /* @__PURE__ */ _export_sfc$1(_sfc_main$p, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/form/src/form-item.vue"]]);
 const ElForm = withInstall$1(Form$1, {
   FormItem
 });
@@ -17195,12 +17195,12 @@ const inputNumberEmits = {
   [INPUT_EVENT]: (val) => isNumber(val) || isNil(val),
   [UPDATE_MODEL_EVENT]: (val) => isNumber(val) || isNil(val)
 };
-const _hoisted_1$9 = ["aria-label", "onKeydown"];
-const _hoisted_2$7 = ["aria-label", "onKeydown"];
+const _hoisted_1$a = ["aria-label", "onKeydown"];
+const _hoisted_2$8 = ["aria-label", "onKeydown"];
 const __default__$5 = {
   name: "ElInputNumber"
 };
-const _sfc_main$n = /* @__PURE__ */ defineComponent({
+const _sfc_main$o = /* @__PURE__ */ defineComponent({
   ...__default__$5,
   props: inputNumberProps,
   emits: inputNumberEmits,
@@ -17426,7 +17426,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           })
-        ], 42, _hoisted_1$9)), [
+        ], 42, _hoisted_1$a)), [
           [unref(RepeatClick), decrease]
         ]) : createCommentVNode("v-if", true),
         _ctx.controls ? withDirectives((openBlock(), createElementBlock("span", {
@@ -17442,7 +17442,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           })
-        ], 42, _hoisted_2$7)), [
+        ], 42, _hoisted_2$8)), [
           [unref(RepeatClick), increase]
         ]) : createCommentVNode("v-if", true),
         createVNode(unref(ElInput), {
@@ -17473,7 +17473,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var InputNumber = /* @__PURE__ */ _export_sfc$1(_sfc_main$n, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/input-number/src/input-number.vue"]]);
+var InputNumber = /* @__PURE__ */ _export_sfc$1(_sfc_main$o, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/input-number/src/input-number.vue"]]);
 const ElInputNumber = withInstall$1(InputNumber);
 const selectGroupKey = "ElSelectGroup";
 const selectKey = "ElSelect";
@@ -17565,7 +17565,7 @@ function useOption(props2, states) {
     hoverItem
   };
 }
-const _sfc_main$m = defineComponent({
+const _sfc_main$n = defineComponent({
   name: "ElOption",
   componentName: "ElOption",
   props: {
@@ -17626,7 +17626,7 @@ const _sfc_main$m = defineComponent({
     };
   }
 });
-function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
   return withDirectives((openBlock(), createElementBlock("li", {
     class: normalizeClass([
       _ctx.ns.be("dropdown", "item"),
@@ -17646,8 +17646,8 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
     [vShow, _ctx.visible]
   ]);
 }
-var Option = /* @__PURE__ */ _export_sfc$1(_sfc_main$m, [["render", _sfc_render$h], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/select/src/option.vue"]]);
-const _sfc_main$l = defineComponent({
+var Option = /* @__PURE__ */ _export_sfc$1(_sfc_main$n, [["render", _sfc_render$i], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/select/src/option.vue"]]);
+const _sfc_main$m = defineComponent({
   name: "ElSelectDropdown",
   componentName: "ElSelectDropdown",
   setup() {
@@ -17674,7 +17674,7 @@ const _sfc_main$l = defineComponent({
     };
   }
 });
-function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("div", {
     class: normalizeClass([_ctx.ns.b("dropdown"), _ctx.ns.is("multiple", _ctx.isMultiple), _ctx.popperClass]),
     style: normalizeStyle({ [_ctx.isFitInputWidth ? "width" : "minWidth"]: _ctx.minWidth })
@@ -17682,7 +17682,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     renderSlot(_ctx.$slots, "default")
   ], 6);
 }
-var ElSelectMenu = /* @__PURE__ */ _export_sfc$1(_sfc_main$l, [["render", _sfc_render$g], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/select/src/select-dropdown.vue"]]);
+var ElSelectMenu = /* @__PURE__ */ _export_sfc$1(_sfc_main$m, [["render", _sfc_render$h], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/select/src/select-dropdown.vue"]]);
 function useSelectStates(props2) {
   const { t: t2 } = useLocale();
   return reactive({
@@ -18348,7 +18348,7 @@ const useSelect = (props2, states, ctx) => {
   };
 };
 const COMPONENT_NAME = "ElSelect";
-const _sfc_main$k = defineComponent({
+const _sfc_main$l = defineComponent({
   name: COMPONENT_NAME,
   componentName: COMPONENT_NAME,
   components: {
@@ -18654,10 +18654,10 @@ const _sfc_main$k = defineComponent({
     };
   }
 });
-const _hoisted_1$8 = { class: "select-trigger" };
-const _hoisted_2$6 = ["disabled", "autocomplete"];
+const _hoisted_1$9 = { class: "select-trigger" };
+const _hoisted_2$7 = ["disabled", "autocomplete"];
 const _hoisted_3$4 = { style: { "height": "100%", "display": "flex", "justify-content": "center", "align-items": "center" } };
-function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_tag = resolveComponent("el-tag");
   const _component_el_tooltip = resolveComponent("el-tooltip");
   const _component_el_icon = resolveComponent("el-icon");
@@ -18688,7 +18688,7 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
       onShow: _ctx.handleMenuEnter
     }, {
       default: withCtx(() => [
-        createElementVNode("div", _hoisted_1$8, [
+        createElementVNode("div", _hoisted_1$9, [
           _ctx.multiple ? (openBlock(), createElementBlock("div", {
             key: 0,
             ref: "tags",
@@ -18848,7 +18848,7 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
               onCompositionupdate: _cache[13] || (_cache[13] = (...args) => _ctx.handleComposition && _ctx.handleComposition(...args)),
               onCompositionend: _cache[14] || (_cache[14] = (...args) => _ctx.handleComposition && _ctx.handleComposition(...args)),
               onInput: _cache[15] || (_cache[15] = (...args) => _ctx.debouncedQueryChange && _ctx.debouncedQueryChange(...args))
-            }, null, 46, _hoisted_2$6)), [
+            }, null, 46, _hoisted_2$7)), [
               [vModelText, _ctx.query]
             ]) : createCommentVNode("v-if", true)
           ], 6)) : createCommentVNode("v-if", true),
@@ -18958,8 +18958,8 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
     [_directive_click_outside, _ctx.handleClose, _ctx.popperPaneRef]
   ]);
 }
-var Select = /* @__PURE__ */ _export_sfc$1(_sfc_main$k, [["render", _sfc_render$f], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/select/src/select.vue"]]);
-const _sfc_main$j = defineComponent({
+var Select = /* @__PURE__ */ _export_sfc$1(_sfc_main$l, [["render", _sfc_render$g], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/select/src/select.vue"]]);
+const _sfc_main$k = defineComponent({
   name: "ElOptionGroup",
   componentName: "ElOptionGroup",
   props: {
@@ -19005,7 +19005,7 @@ const _sfc_main$j = defineComponent({
     };
   }
 });
-function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
   return withDirectives((openBlock(), createElementBlock("ul", {
     class: normalizeClass(_ctx.ns.be("group", "wrap"))
   }, [
@@ -19023,7 +19023,7 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
     [vShow, _ctx.visible]
   ]);
 }
-var OptionGroup = /* @__PURE__ */ _export_sfc$1(_sfc_main$j, [["render", _sfc_render$e], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/select/src/option-group.vue"]]);
+var OptionGroup = /* @__PURE__ */ _export_sfc$1(_sfc_main$k, [["render", _sfc_render$f], ["__file", "/home/runner/work/element-plus/element-plus/packages/components/select/src/option-group.vue"]]);
 const ElSelect = withInstall$1(Select, {
   Option,
   OptionGroup
@@ -19087,15 +19087,15 @@ const progressProps = buildProps({
     default: (percentage) => `${percentage}%`
   }
 });
-const _hoisted_1$7 = ["aria-valuenow"];
-const _hoisted_2$5 = { viewBox: "0 0 100 100" };
+const _hoisted_1$8 = ["aria-valuenow"];
+const _hoisted_2$6 = { viewBox: "0 0 100 100" };
 const _hoisted_3$3 = ["d", "stroke", "stroke-width"];
 const _hoisted_4$2 = ["d", "stroke", "opacity", "stroke-linecap", "stroke-width"];
 const _hoisted_5$2 = { key: 0 };
 const __default__$4 = {
   name: "ElProgress"
 };
-const _sfc_main$i = /* @__PURE__ */ defineComponent({
+const _sfc_main$j = /* @__PURE__ */ defineComponent({
   ...__default__$4,
   props: progressProps,
   setup(__props) {
@@ -19242,7 +19242,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
           class: normalizeClass(unref(ns2).b("circle")),
           style: normalizeStyle({ height: `${_ctx.width}px`, width: `${_ctx.width}px` })
         }, [
-          (openBlock(), createElementBlock("svg", _hoisted_2$5, [
+          (openBlock(), createElementBlock("svg", _hoisted_2$6, [
             createElementVNode("path", {
               class: normalizeClass(unref(ns2).be("circle", "track")),
               d: unref(trackPath),
@@ -19277,11 +19277,11 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
             }))
           ])
         ], 6)) : createCommentVNode("v-if", true)
-      ], 10, _hoisted_1$7);
+      ], 10, _hoisted_1$8);
     };
   }
 });
-var Progress = /* @__PURE__ */ _export_sfc$1(_sfc_main$i, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/progress/src/progress.vue"]]);
+var Progress = /* @__PURE__ */ _export_sfc$1(_sfc_main$j, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/progress/src/progress.vue"]]);
 const ElProgress = withInstall$1(Progress);
 const SCOPE$1 = "ElUpload";
 class UploadAjaxError extends Error {
@@ -19487,15 +19487,15 @@ const uploadListProps = buildProps({
 const uploadListEmits = {
   remove: (file) => !!file
 };
-const _hoisted_1$6 = ["onKeydown"];
-const _hoisted_2$4 = ["src"];
+const _hoisted_1$7 = ["onKeydown"];
+const _hoisted_2$5 = ["src"];
 const _hoisted_3$2 = ["onClick"];
 const _hoisted_4$1 = ["onClick"];
 const _hoisted_5$1 = ["onClick"];
 const __default__$3 = {
   name: "ElUploadList"
 };
-const _sfc_main$h = /* @__PURE__ */ defineComponent({
+const _sfc_main$i = /* @__PURE__ */ defineComponent({
   ...__default__$3,
   props: uploadListProps,
   emits: uploadListEmits,
@@ -19543,7 +19543,7 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
                   class: normalizeClass(unref(nsUpload).be("list", "item-thumbnail")),
                   src: file.url,
                   alt: ""
-                }, null, 10, _hoisted_2$4)) : createCommentVNode("v-if", true),
+                }, null, 10, _hoisted_2$5)) : createCommentVNode("v-if", true),
                 _ctx.listType !== "picture" && (file.status === "uploading" || _ctx.listType !== "picture-card") ? (openBlock(), createElementBlock("div", {
                   key: 1,
                   class: normalizeClass(unref(nsUpload).be("list", "item-info"))
@@ -19643,7 +19643,7 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
                   ], 10, _hoisted_5$1)) : createCommentVNode("v-if", true)
                 ], 2)) : createCommentVNode("v-if", true)
               ])
-            ], 42, _hoisted_1$6);
+            ], 42, _hoisted_1$7);
           }), 128)),
           renderSlot(_ctx.$slots, "append")
         ]),
@@ -19652,7 +19652,7 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var UploadList = /* @__PURE__ */ _export_sfc$1(_sfc_main$h, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/upload/src/upload-list.vue"]]);
+var UploadList = /* @__PURE__ */ _export_sfc$1(_sfc_main$i, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/upload/src/upload-list.vue"]]);
 const uploadDraggerProps = buildProps({
   disabled: {
     type: Boolean,
@@ -19662,11 +19662,11 @@ const uploadDraggerProps = buildProps({
 const uploadDraggerEmits = {
   file: (file) => isArray(file)
 };
-const _hoisted_1$5 = ["onDrop", "onDragover"];
+const _hoisted_1$6 = ["onDrop", "onDragover"];
 const __default__$2 = {
   name: "ElUploadDrag"
 };
-const _sfc_main$g = /* @__PURE__ */ defineComponent({
+const _sfc_main$h = /* @__PURE__ */ defineComponent({
   ...__default__$2,
   props: uploadDraggerProps,
   emits: uploadDraggerEmits,
@@ -19720,11 +19720,11 @@ const _sfc_main$g = /* @__PURE__ */ defineComponent({
         onDragleave: _cache[0] || (_cache[0] = withModifiers(($event) => dragover.value = false, ["prevent"]))
       }, [
         renderSlot(_ctx.$slots, "default")
-      ], 42, _hoisted_1$5);
+      ], 42, _hoisted_1$6);
     };
   }
 });
-var UploadDragger = /* @__PURE__ */ _export_sfc$1(_sfc_main$g, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/upload/src/upload-dragger.vue"]]);
+var UploadDragger = /* @__PURE__ */ _export_sfc$1(_sfc_main$h, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/upload/src/upload-dragger.vue"]]);
 const uploadContentProps = buildProps({
   ...uploadBaseProps,
   beforeUpload: {
@@ -19756,13 +19756,13 @@ const uploadContentProps = buildProps({
     default: NOOP
   }
 });
-const _hoisted_1$4 = ["onKeydown"];
-const _hoisted_2$3 = ["name", "multiple", "accept"];
+const _hoisted_1$5 = ["onKeydown"];
+const _hoisted_2$4 = ["name", "multiple", "accept"];
 const __default__$1 = {
   name: "ElUploadContent",
   inheritAttrs: false
 };
-const _sfc_main$f = /* @__PURE__ */ defineComponent({
+const _sfc_main$g = /* @__PURE__ */ defineComponent({
   ...__default__$1,
   props: uploadContentProps,
   setup(__props, { expose }) {
@@ -19913,12 +19913,12 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
           onChange: handleChange,
           onClick: _cache[0] || (_cache[0] = withModifiers(() => {
           }, ["stop"]))
-        }, null, 42, _hoisted_2$3)
-      ], 42, _hoisted_1$4);
+        }, null, 42, _hoisted_2$4)
+      ], 42, _hoisted_1$5);
     };
   }
 });
-var UploadContent = /* @__PURE__ */ _export_sfc$1(_sfc_main$f, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/upload/src/upload-content.vue"]]);
+var UploadContent = /* @__PURE__ */ _export_sfc$1(_sfc_main$g, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/upload/src/upload-content.vue"]]);
 const SCOPE = "ElUpload";
 const revokeObjectURL = (file) => {
   var _a2;
@@ -20045,7 +20045,7 @@ const useHandlers = (props2, uploadRef) => {
 const __default__ = {
   name: "ElUpload"
 };
-const _sfc_main$e = /* @__PURE__ */ defineComponent({
+const _sfc_main$f = /* @__PURE__ */ defineComponent({
   ...__default__,
   props: uploadProps,
   setup(__props, { expose }) {
@@ -20153,7 +20153,7 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent({
     };
   }
 });
-var Upload = /* @__PURE__ */ _export_sfc$1(_sfc_main$e, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/upload/src/upload.vue"]]);
+var Upload = /* @__PURE__ */ _export_sfc$1(_sfc_main$f, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/upload/src/upload.vue"]]);
 const ElUpload = withInstall$1(Upload);
 var base$1 = "";
 var form = "";
@@ -25262,7 +25262,7 @@ var _export_sfc = (sfc, props2) => {
   }
   return target;
 };
-const _sfc_main$d = {
+const _sfc_main$e = {
   props: {
     type: {
       type: String,
@@ -25302,8 +25302,8 @@ const _sfc_main$d = {
     };
   }
 };
-const _hoisted_1$3 = { class: "widget-form-item-container" };
-const _hoisted_2$2 = {
+const _hoisted_1$4 = { class: "widget-form-item-container" };
+const _hoisted_2$3 = {
   key: 2,
   class: "drag-handler"
 };
@@ -25311,12 +25311,12 @@ const _hoisted_3$1 = {
   key: 3,
   class: "drag-action"
 };
-function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_form_item = ElFormItem;
   const _component_i_ep_rank = resolveComponent("i-ep-rank");
   const _component_el_icon = ElIcon;
   const _component_i_ep_delete = resolveComponent("i-ep-delete");
-  return openBlock(), createElementBlock("div", _hoisted_1$3, [
+  return openBlock(), createElementBlock("div", _hoisted_1$4, [
     $props.type === "text" ? (openBlock(), createElementBlock("div", {
       key: 0,
       class: normalizeClass({ "selected": $props.designer && $props.selected }),
@@ -25336,7 +25336,7 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       _: 3
     }, 8, ["label", "rules", "prop", "class"])),
-    $props.designer && $props.selected ? (openBlock(), createElementBlock("div", _hoisted_2$2, [
+    $props.designer && $props.selected ? (openBlock(), createElementBlock("div", _hoisted_2$3, [
       createVNode(_component_el_icon, { class: "m-icon" }, {
         default: withCtx(() => [
           createVNode(_component_i_ep_rank)
@@ -25356,7 +25356,7 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
     ])) : createCommentVNode("", true)
   ]);
 }
-var __unplugin_components_2 = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$d]]);
+var __unplugin_components_2 = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$e]]);
 var cascader = "";
 var input = "";
 var popper = "";
@@ -25487,7 +25487,7 @@ const init = (props2, emit) => {
     handleFocusEvent
   };
 };
-const _sfc_main$c = {
+const _sfc_main$d = {
   name: "MCascader",
   props,
   emits: ["update:modelValue"],
@@ -25529,7 +25529,7 @@ const _sfc_main$c = {
     };
   }
 };
-function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_field = Field;
   const _component_el_cascader = ElCascader;
   const _component_widget_form_item = __unplugin_components_2;
@@ -25596,7 +25596,7 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"])
   ], 64);
 }
-var mCascader = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$c]]);
+var mCascader = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$d]]);
 var __glob_0_0 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mCascader
@@ -25605,7 +25605,7 @@ var checkboxGroup = "";
 var checkboxButton = "";
 var index$6 = "";
 var index$5 = "";
-const _sfc_main$b = {
+const _sfc_main$c = {
   name: "MCheckbox",
   props,
   emits: ["update:modelValue"],
@@ -25617,7 +25617,7 @@ const _sfc_main$b = {
     };
   }
 };
-function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_checkbox = Checkbox;
   const _component_van_checkbox_group = CheckboxGroup;
   const _component_van_field = Field;
@@ -25708,7 +25708,7 @@ function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
 }
-var mCheckbox = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$b]]);
+var mCheckbox = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$c]]);
 var __glob_0_1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mCheckbox
@@ -25717,7 +25717,7 @@ var index$4 = "";
 var index$3 = "";
 var datePicker = "";
 var button = "";
-const _sfc_main$a = {
+const _sfc_main$b = {
   name: "MDate",
   props,
   emits: ["update:modelValue"],
@@ -25763,7 +25763,7 @@ const _sfc_main$a = {
     };
   }
 };
-function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_field = Field;
   const _component_el_date_picker = ElDatePicker;
   const _component_widget_form_item = __unplugin_components_2;
@@ -25833,14 +25833,14 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"])
   ], 64);
 }
-var mDate = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$a]]);
+var mDate = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$b]]);
 var __glob_0_2 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mDate
 }, Symbol.toStringTag, { value: "Module" }));
 var upload = "";
 var progress = "";
-const _sfc_main$9 = {
+const _sfc_main$a = {
   name: "MFileupload",
   props,
   emits: ["update:modelValue"],
@@ -25859,15 +25859,15 @@ const _sfc_main$9 = {
     };
   }
 };
-const _hoisted_1$2 = /* @__PURE__ */ createElementVNode("div", { class: "ep-upload__text" }, [
+const _hoisted_1$3 = /* @__PURE__ */ createElementVNode("div", { class: "ep-upload__text" }, [
   /* @__PURE__ */ createTextVNode(" \u5C06\u6587\u4EF6\u62D6\u5230\u6B64\u5904\uFF0C\u6216 "),
   /* @__PURE__ */ createElementVNode("em", null, "\u70B9\u51FB\u4E0A\u4F20")
 ], -1);
-const _hoisted_2$1 = {
+const _hoisted_2$2 = {
   key: 0,
   class: "ep-upload__tip"
 };
-function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_i_ep_upload_filled = resolveComponent("i-ep-upload-filled");
   const _component_el_icon = ElIcon;
   const _component_el_upload = ElUpload;
@@ -25891,7 +25891,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
         limit: _ctx.item.options && _ctx.item.options.limit
       }, {
         tip: withCtx(() => [
-          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_2$1, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
+          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_2$2, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
         ]),
         default: withCtx(() => [
           createVNode(_component_el_icon, { class: "ep-icon--upload" }, {
@@ -25900,7 +25900,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
             ]),
             _: 1
           }),
-          _hoisted_1$2
+          _hoisted_1$3
         ]),
         _: 1
       }, 8, ["style", "action", "disabled", "drag", "limit"])
@@ -25908,14 +25908,14 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index"]);
 }
-var mFileupload = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9]]);
+var mFileupload = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$a]]);
 var __glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mFileupload
 }, Symbol.toStringTag, { value: "Module" }));
 var dialog = "";
 var overlay = "";
-const _sfc_main$8 = {
+const _sfc_main$9 = {
   name: "MImgupload",
   props,
   emits: ["update:modelValue"],
@@ -26016,8 +26016,8 @@ const _sfc_main$8 = {
     };
   }
 };
-const _hoisted_1$1 = ["src"];
-const _hoisted_2 = {
+const _hoisted_1$2 = ["src"];
+const _hoisted_2$1 = {
   key: 0,
   class: "ep-upload-list__iitem-info"
 };
@@ -26032,7 +26032,7 @@ const _hoisted_9 = {
   class: "ep-upload__tip"
 };
 const _hoisted_10 = ["src"];
-function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_i_ep_plus = resolveComponent("i-ep-plus");
   const _component_el_icon = ElIcon;
   const _component_el_progress = ElProgress;
@@ -26071,8 +26071,8 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
             class: "ep-upload-list__item-thumbnail",
             src: file.url,
             alt: ""
-          }, null, 8, _hoisted_1$1),
-          file.status === "uploading" ? (openBlock(), createElementBlock("div", _hoisted_2, [
+          }, null, 8, _hoisted_1$2),
+          file.status === "uploading" ? (openBlock(), createElementBlock("div", _hoisted_2$1, [
             file.status === "uploading" ? (openBlock(), createBlock(_component_el_progress, {
               key: 0,
               type: "circle",
@@ -26142,12 +26142,12 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index"]);
 }
-var mImgupload = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$8]]);
+var mImgupload = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9]]);
 var __glob_0_4 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mImgupload
 }, Symbol.toStringTag, { value: "Module" }));
-const _sfc_main$7 = {
+const _sfc_main$8 = {
   name: "MInput",
   props,
   emits: ["update:modelValue"],
@@ -26182,7 +26182,7 @@ const _sfc_main$7 = {
     };
   }
 };
-function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_field = Field;
   const _component_el_input = ElInput;
   const _component_widget_form_item = __unplugin_components_2;
@@ -26247,14 +26247,14 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
 }
-var mInput = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$7]]);
+var mInput = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$8]]);
 var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mInput
 }, Symbol.toStringTag, { value: "Module" }));
 var inputNumber = "";
 var index$2 = "";
-const _sfc_main$6 = {
+const _sfc_main$7 = {
   name: "MNumber",
   props,
   emits: ["update:modelValue"],
@@ -26266,7 +26266,7 @@ const _sfc_main$6 = {
     };
   }
 };
-function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_stepper = Stepper;
   const _component_van_field = Field;
   const _component_el_input_number = ElInputNumber;
@@ -26326,7 +26326,7 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
 }
-var mNumber = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$6]]);
+var mNumber = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$7]]);
 var __glob_0_6 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mNumber
@@ -26335,7 +26335,7 @@ var radioGroup = "";
 var radioButton = "";
 var index$1 = "";
 var index = "";
-const _sfc_main$5 = {
+const _sfc_main$6 = {
   name: "MRadio",
   props,
   emits: ["update:modelValue"],
@@ -26347,7 +26347,7 @@ const _sfc_main$5 = {
     };
   }
 };
-function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_radio = Radio;
   const _component_van_radio_group = RadioGroup;
   const _component_van_field = Field;
@@ -26438,7 +26438,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
 }
-var mRadio = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$5]]);
+var mRadio = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$6]]);
 var __glob_0_7 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mRadio
@@ -26446,7 +26446,7 @@ var __glob_0_7 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProp
 var option = "";
 var optionGroup = "";
 var select = "";
-const _sfc_main$4 = {
+const _sfc_main$5 = {
   name: "MSelect",
   props,
   emits: ["update:modelValue"],
@@ -26524,7 +26524,7 @@ const _sfc_main$4 = {
     };
   }
 };
-function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_field = Field;
   const _component_el_option = ElOption;
   const _component_el_select = ElSelect;
@@ -26601,12 +26601,12 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"])
   ], 64);
 }
-var mSelect = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$4]]);
+var mSelect = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$5]]);
 var __glob_0_8 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mSelect
 }, Symbol.toStringTag, { value: "Module" }));
-const _sfc_main$3 = {
+const _sfc_main$4 = {
   name: "MText",
   props,
   emits: ["update:modelValue"],
@@ -26614,7 +26614,7 @@ const _sfc_main$3 = {
     return init(props2, emit);
   }
 };
-function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_widget_form_item = __unplugin_components_2;
   return openBlock(), createBlock(_component_widget_form_item, {
     designer: _ctx.designer,
@@ -26637,12 +26637,12 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "type", "selected", "index"]);
 }
-var mText = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$3]]);
+var mText = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$4]]);
 var __glob_0_9 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mText
 }, Symbol.toStringTag, { value: "Module" }));
-const _sfc_main$2 = {
+const _sfc_main$3 = {
   name: "MTextarea",
   props,
   emits: ["update:modelValue"],
@@ -26654,7 +26654,7 @@ const _sfc_main$2 = {
     };
   }
 };
-function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_field = Field;
   const _component_el_input = ElInput;
   const _component_widget_form_item = __unplugin_components_2;
@@ -26706,13 +26706,13 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
 }
-var mTextarea = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$2]]);
+var mTextarea = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$3]]);
 var __glob_0_10 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mTextarea
 }, Symbol.toStringTag, { value: "Module" }));
 var timePicker = "";
-const _sfc_main$1 = {
+const _sfc_main$2 = {
   name: "MTime",
   props,
   emits: ["update:modelValue"],
@@ -26746,7 +26746,7 @@ const _sfc_main$1 = {
     };
   }
 };
-function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_field = Field;
   const _component_el_time_picker = ElTimePicker;
   const _component_widget_form_item = __unplugin_components_2;
@@ -26816,7 +26816,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"])
   ], 64);
 }
-var mTime = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render$1]]);
+var mTime = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$2]]);
 var __glob_0_11 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mTime
@@ -26828,7 +26828,7 @@ for (const path in modules) {
   comps[cname] = modules[path].default;
 }
 var index_vue_vue_type_style_index_0_lang = "";
-const _sfc_main = {
+const _sfc_main$1 = {
   name: "RenderForm",
   components: { ...comps },
   props: {
@@ -26906,12 +26906,12 @@ const _sfc_main = {
     };
   }
 };
-const _hoisted_1 = { class: "render-form-container" };
-function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$1 = { class: "render-form-container" };
+function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_cell_group = CellGroup;
   const _component_van_form = Form;
   const _component_el_form = ElForm;
-  return openBlock(), createElementBlock("div", _hoisted_1, [
+  return openBlock(), createElementBlock("div", _hoisted_1$1, [
     $props.h5 ? (openBlock(), createBlock(_component_van_form, {
       key: 0,
       ref: "widgetFormRef",
@@ -26969,9 +26969,124 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["class", "model", "label-position", "label-width", "size"]))
   ]);
 }
-var RenderFrom = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render]]);
+var RenderForm = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render$1]]);
+var index_vue_vue_type_style_index_0_scoped_true_lang = "";
+const _sfc_main = {
+  name: "DetailForm",
+  props: {
+    h5: {
+      type: Boolean,
+      default: false
+    },
+    widgetList: {
+      type: Object,
+      required: true
+    },
+    formData: {
+      type: Object,
+      required: true
+    },
+    color: {
+      type: String,
+      default: null
+    },
+    fontSize: {
+      type: [String, Number],
+      default: null
+    },
+    labelColor: {
+      type: String,
+      default: null
+    },
+    labelFontSize: {
+      type: [String, Number],
+      default: null
+    },
+    labelWidth: {
+      type: [String, Number],
+      default: null
+    }
+  },
+  setup(props2) {
+    const cellStype = computed$1(() => {
+      const style = {};
+      if (props2.color) {
+        style.color = props2.color;
+      }
+      if (props2.fontSize) {
+        if (typeof props2.fontSize === "number") {
+          style.fontSize = props2.fontSize + "px";
+        }
+        if (typeof props2.fontSize === "string") {
+          style.fontSize = props2.fontSize;
+        }
+      }
+      return style;
+    });
+    const labelStyle = computed$1(() => {
+      const style = {};
+      if (props2.labelColor) {
+        style.color = props2.labelColor;
+      }
+      if (props2.labelFontSize) {
+        if (typeof props2.labelFontSize === "number") {
+          style.fontSize = props2.labelFontSize + "px";
+        }
+        if (typeof props2.labelFontSize === "string") {
+          style.fontSize = props2.labelFontSize;
+        }
+      }
+      if (props2.labelWidth) {
+        if (typeof props2.labelWidth === "number") {
+          style.width = props2.labelWidth + "px";
+        }
+        if (typeof props2.labelWidth === "string") {
+          style.width = props2.labelWidth;
+        }
+      }
+      return style;
+    });
+    const detailCells = computed$1(() => {
+      const list = [];
+      props2.widgetList.forEach((item) => {
+        list.push({
+          name: item.options.name,
+          title: item.options.label,
+          value: props2.formData[item.options.name]
+        });
+      });
+      return list;
+    });
+    return {
+      cellStype,
+      labelStyle,
+      detailCells
+    };
+  }
+};
+const _hoisted_1 = { class: "detail-form-container" };
+const _hoisted_2 = { class: "detail-cell__value" };
+function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", _hoisted_1, [
+    (openBlock(true), createElementBlock(Fragment, null, renderList($setup.detailCells, (item, index2) => {
+      return openBlock(), createElementBlock("div", {
+        key: index2,
+        class: "detail-cell",
+        style: normalizeStyle($setup.cellStype)
+      }, [
+        createElementVNode("div", {
+          class: "detail-cell__title",
+          style: normalizeStyle($setup.labelStyle)
+        }, toDisplayString(item.title), 5),
+        createElementVNode("div", _hoisted_2, toDisplayString(item.value), 1)
+      ], 4);
+    }), 128))
+  ]);
+}
+var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-779581d0"]]);
 const install = function(app) {
-  app.component(RenderFrom.name, RenderFrom);
+  app.component(RenderForm.name, RenderForm);
+  app.component(DetailForm.name, DetailForm);
 };
 var installRender = {
   install
