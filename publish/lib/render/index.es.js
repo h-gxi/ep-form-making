@@ -25470,10 +25470,9 @@ var props = {
   }
 };
 const init = (props2, emit) => {
-  const defaultValue = computed$1(() => props2.item.options.defaultValue);
   const fieldModel = computed$1({
     get() {
-      return props2.modelValue || defaultValue.value;
+      return props2.modelValue;
     },
     set(val) {
       if (!props2.designer && !props2.item.notFormItem) {
@@ -25481,8 +25480,10 @@ const init = (props2, emit) => {
       }
     }
   });
-  watch(defaultValue, (val) => {
-    fieldModel.value = val;
+  watch(() => props2.item.options.defaultValue, (val) => {
+    if (!props2.modelValue) {
+      fieldModel.value = val;
+    }
   }, { immediate: true });
   let rules2 = reactive([{
     required: props2.item.options.required,

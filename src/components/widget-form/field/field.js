@@ -1,13 +1,10 @@
 import { ref, reactive, computed, watch } from 'vue'
 
 const init = (props, emit) => {
-  /** 默认值 */
-  const defaultValue = computed(() => props.item.options.defaultValue)
-
-  /** 字段值 */
+  /** v-model */
   const fieldModel = computed({
     get() {
-      return props.modelValue || defaultValue.value
+      return props.modelValue
     },
     set(val) {
       /** notFormItem非表单项字段不提交后台
@@ -20,8 +17,10 @@ const init = (props, emit) => {
   })
 
   /** 更新默认值，初始化默认值 */
-  watch(defaultValue, (val) => {
-    fieldModel.value = val
+  watch(() => props.item.options.defaultValue, (val) => {
+    if (!props.modelValue) {
+      fieldModel.value = val
+    }
   }, { immediate: true })
 
   /** 校验规则 */
