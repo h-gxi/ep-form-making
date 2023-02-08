@@ -1,5 +1,5 @@
 <template>
-  <el-config-provider namespace="ep">
+  <el-config-provider namespace="ep" :locale="locale">
     <div class="render-form-container">
       <van-form
         v-if="h5"
@@ -57,6 +57,8 @@
 <script>
 import { ref, computed, provide } from 'vue'
 import fields from '../widget-form/field/index'
+import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+import en from 'element-plus/dist/locale/en.mjs'
 
 export default {
   name: 'RenderForm',
@@ -76,6 +78,11 @@ export default {
     formData: {
       type: Object,
       default: null
+    },
+    /** 多语言 */
+    language: {
+      type: String,
+      default: 'zh-cn'
     }
   },
   setup(props) {
@@ -91,6 +98,8 @@ export default {
         paddingRight: props.jsonObject.formConfig.paddingRight + 'px'
       }
     }
+
+    const locale = computed(() => (props.language === 'zh-cn' ? zhCn : en))
 
     const labelPosition = computed(() => {
       const positon = props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition || 'left'
@@ -137,6 +146,7 @@ export default {
 
     return {
       itemStype,
+      locale,
       labelPosition,
       inputPosition,
       labelWidth,
