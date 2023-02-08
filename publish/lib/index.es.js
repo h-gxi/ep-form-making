@@ -30138,6 +30138,285 @@ for (const path in modules) {
   const cname = modules[path].default.name;
   comps[cname] = modules[path].default;
 }
+/*! Element Plus v2.2.14 */
+var zhCn = {
+  name: "zh-cn",
+  el: {
+    colorpicker: {
+      confirm: "\u786E\u5B9A",
+      clear: "\u6E05\u7A7A"
+    },
+    datepicker: {
+      now: "\u6B64\u523B",
+      today: "\u4ECA\u5929",
+      cancel: "\u53D6\u6D88",
+      clear: "\u6E05\u7A7A",
+      confirm: "\u786E\u5B9A",
+      selectDate: "\u9009\u62E9\u65E5\u671F",
+      selectTime: "\u9009\u62E9\u65F6\u95F4",
+      startDate: "\u5F00\u59CB\u65E5\u671F",
+      startTime: "\u5F00\u59CB\u65F6\u95F4",
+      endDate: "\u7ED3\u675F\u65E5\u671F",
+      endTime: "\u7ED3\u675F\u65F6\u95F4",
+      prevYear: "\u524D\u4E00\u5E74",
+      nextYear: "\u540E\u4E00\u5E74",
+      prevMonth: "\u4E0A\u4E2A\u6708",
+      nextMonth: "\u4E0B\u4E2A\u6708",
+      year: "\u5E74",
+      month1: "1 \u6708",
+      month2: "2 \u6708",
+      month3: "3 \u6708",
+      month4: "4 \u6708",
+      month5: "5 \u6708",
+      month6: "6 \u6708",
+      month7: "7 \u6708",
+      month8: "8 \u6708",
+      month9: "9 \u6708",
+      month10: "10 \u6708",
+      month11: "11 \u6708",
+      month12: "12 \u6708",
+      weeks: {
+        sun: "\u65E5",
+        mon: "\u4E00",
+        tue: "\u4E8C",
+        wed: "\u4E09",
+        thu: "\u56DB",
+        fri: "\u4E94",
+        sat: "\u516D"
+      },
+      months: {
+        jan: "\u4E00\u6708",
+        feb: "\u4E8C\u6708",
+        mar: "\u4E09\u6708",
+        apr: "\u56DB\u6708",
+        may: "\u4E94\u6708",
+        jun: "\u516D\u6708",
+        jul: "\u4E03\u6708",
+        aug: "\u516B\u6708",
+        sep: "\u4E5D\u6708",
+        oct: "\u5341\u6708",
+        nov: "\u5341\u4E00\u6708",
+        dec: "\u5341\u4E8C\u6708"
+      }
+    },
+    select: {
+      loading: "\u52A0\u8F7D\u4E2D",
+      noMatch: "\u65E0\u5339\u914D\u6570\u636E",
+      noData: "\u65E0\u6570\u636E",
+      placeholder: "\u8BF7\u9009\u62E9"
+    },
+    cascader: {
+      noMatch: "\u65E0\u5339\u914D\u6570\u636E",
+      loading: "\u52A0\u8F7D\u4E2D",
+      placeholder: "\u8BF7\u9009\u62E9",
+      noData: "\u6682\u65E0\u6570\u636E"
+    },
+    pagination: {
+      goto: "\u524D\u5F80",
+      pagesize: "\u6761/\u9875",
+      total: "\u5171 {total} \u6761",
+      pageClassifier: "\u9875",
+      deprecationWarning: "\u4F60\u4F7F\u7528\u4E86\u4E00\u4E9B\u5DF2\u88AB\u5E9F\u5F03\u7684\u7528\u6CD5\uFF0C\u8BF7\u53C2\u8003 el-pagination \u7684\u5B98\u65B9\u6587\u6863"
+    },
+    messagebox: {
+      title: "\u63D0\u793A",
+      confirm: "\u786E\u5B9A",
+      cancel: "\u53D6\u6D88",
+      error: "\u8F93\u5165\u7684\u6570\u636E\u4E0D\u5408\u6CD5!"
+    },
+    upload: {
+      deleteTip: "\u6309 delete \u952E\u53EF\u5220\u9664",
+      delete: "\u5220\u9664",
+      preview: "\u67E5\u770B\u56FE\u7247",
+      continue: "\u7EE7\u7EED\u4E0A\u4F20"
+    },
+    table: {
+      emptyText: "\u6682\u65E0\u6570\u636E",
+      confirmFilter: "\u7B5B\u9009",
+      resetFilter: "\u91CD\u7F6E",
+      clearFilter: "\u5168\u90E8",
+      sumText: "\u5408\u8BA1"
+    },
+    tree: {
+      emptyText: "\u6682\u65E0\u6570\u636E"
+    },
+    transfer: {
+      noMatch: "\u65E0\u5339\u914D\u6570\u636E",
+      noData: "\u65E0\u6570\u636E",
+      titles: ["\u5217\u8868 1", "\u5217\u8868 2"],
+      filterPlaceholder: "\u8BF7\u8F93\u5165\u641C\u7D22\u5185\u5BB9",
+      noCheckedFormat: "\u5171 {total} \u9879",
+      hasCheckedFormat: "\u5DF2\u9009 {checked}/{total} \u9879"
+    },
+    image: {
+      error: "\u52A0\u8F7D\u5931\u8D25"
+    },
+    pageHeader: {
+      title: "\u8FD4\u56DE"
+    },
+    popconfirm: {
+      confirmButtonText: "\u786E\u5B9A",
+      cancelButtonText: "\u53D6\u6D88"
+    }
+  }
+};
+/*! Element Plus v2.2.14 */
+var en = {
+  name: "en",
+  el: {
+    colorpicker: {
+      confirm: "OK",
+      clear: "Clear",
+      defaultLabel: "color picker",
+      description: "current color is {color}. press enter to select a new color."
+    },
+    datepicker: {
+      now: "Now",
+      today: "Today",
+      cancel: "Cancel",
+      clear: "Clear",
+      confirm: "OK",
+      dateTablePrompt: "Use the arrow keys and enter to select the day of the month",
+      monthTablePrompt: "Use the arrow keys and enter to select the month",
+      yearTablePrompt: "Use the arrow keys and enter to select the year",
+      selectedDate: "Selected date",
+      selectDate: "Select date",
+      selectTime: "Select time",
+      startDate: "Start Date",
+      startTime: "Start Time",
+      endDate: "End Date",
+      endTime: "End Time",
+      prevYear: "Previous Year",
+      nextYear: "Next Year",
+      prevMonth: "Previous Month",
+      nextMonth: "Next Month",
+      year: "",
+      month1: "January",
+      month2: "February",
+      month3: "March",
+      month4: "April",
+      month5: "May",
+      month6: "June",
+      month7: "July",
+      month8: "August",
+      month9: "September",
+      month10: "October",
+      month11: "November",
+      month12: "December",
+      week: "week",
+      weeks: {
+        sun: "Sun",
+        mon: "Mon",
+        tue: "Tue",
+        wed: "Wed",
+        thu: "Thu",
+        fri: "Fri",
+        sat: "Sat"
+      },
+      weeksFull: {
+        sun: "Sunday",
+        mon: "Monday",
+        tue: "Tuesday",
+        wed: "Wednesday",
+        thu: "Thursday",
+        fri: "Friday",
+        sat: "Saturday"
+      },
+      months: {
+        jan: "Jan",
+        feb: "Feb",
+        mar: "Mar",
+        apr: "Apr",
+        may: "May",
+        jun: "Jun",
+        jul: "Jul",
+        aug: "Aug",
+        sep: "Sep",
+        oct: "Oct",
+        nov: "Nov",
+        dec: "Dec"
+      }
+    },
+    inputNumber: {
+      decrease: "decrease number",
+      increase: "increase number"
+    },
+    select: {
+      loading: "Loading",
+      noMatch: "No matching data",
+      noData: "No data",
+      placeholder: "Select"
+    },
+    dropdown: {
+      toggleDropdown: "Toggle Dropdown"
+    },
+    cascader: {
+      noMatch: "No matching data",
+      loading: "Loading",
+      placeholder: "Select",
+      noData: "No data"
+    },
+    pagination: {
+      goto: "Go to",
+      pagesize: "/page",
+      total: "Total {total}",
+      pageClassifier: "",
+      deprecationWarning: "Deprecated usages detected, please refer to the el-pagination documentation for more details"
+    },
+    dialog: {
+      close: "Close this dialog"
+    },
+    drawer: {
+      close: "Close this dialog"
+    },
+    messagebox: {
+      title: "Message",
+      confirm: "OK",
+      cancel: "Cancel",
+      error: "Illegal input",
+      close: "Close this dialog"
+    },
+    upload: {
+      deleteTip: "press delete to remove",
+      delete: "Delete",
+      preview: "Preview",
+      continue: "Continue"
+    },
+    slider: {
+      defaultLabel: "slider between {min} and {max}",
+      defaultRangeStartLabel: "pick start value",
+      defaultRangeEndLabel: "pick end value"
+    },
+    table: {
+      emptyText: "No Data",
+      confirmFilter: "Confirm",
+      resetFilter: "Reset",
+      clearFilter: "All",
+      sumText: "Sum"
+    },
+    tree: {
+      emptyText: "No Data"
+    },
+    transfer: {
+      noMatch: "No matching data",
+      noData: "No data",
+      titles: ["List 1", "List 2"],
+      filterPlaceholder: "Enter keyword",
+      noCheckedFormat: "{total} items",
+      hasCheckedFormat: "{checked}/{total} checked"
+    },
+    image: {
+      error: "FAILED"
+    },
+    pageHeader: {
+      title: "Back"
+    },
+    popconfirm: {
+      confirmButtonText: "Yes",
+      cancelButtonText: "No"
+    }
+  }
+};
 var index_vue_vue_type_style_index_0_lang$4 = "";
 const _sfc_main$9 = {
   name: "RenderForm",
@@ -30154,6 +30433,10 @@ const _sfc_main$9 = {
     formData: {
       type: Object,
       default: null
+    },
+    language: {
+      type: String,
+      default: "zh-cn"
     }
   },
   setup(props2) {
@@ -30168,6 +30451,7 @@ const _sfc_main$9 = {
         paddingRight: props2.jsonObject.formConfig.paddingRight + "px"
       };
     };
+    const locale = computed$1(() => props2.language === "zh-cn" ? zhCn : en);
     const labelPosition = computed$1(() => {
       const positon = props2.jsonObject.formConfig && props2.jsonObject.formConfig.labelPosition || "left";
       if (props2.h5 && positon === "top") {
@@ -30205,6 +30489,7 @@ const _sfc_main$9 = {
     };
     return {
       itemStype,
+      locale,
       labelPosition,
       inputPosition,
       labelWidth,
@@ -30223,7 +30508,10 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_form = Form;
   const _component_el_form = ElForm;
   const _component_el_config_provider = ElConfigProvider;
-  return openBlock(), createBlock(_component_el_config_provider, { namespace: "ep" }, {
+  return openBlock(), createBlock(_component_el_config_provider, {
+    namespace: "ep",
+    locale: $setup.locale
+  }, {
     default: withCtx(() => [
       createElementVNode("div", _hoisted_1$l, [
         $props.h5 ? (openBlock(), createBlock(_component_van_form, {
@@ -30284,7 +30572,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
       ])
     ]),
     _: 1
-  });
+  }, 8, ["locale"]);
 }
 var RenderForm = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9]]);
 var ace$2 = { exports: {} };
@@ -59914,285 +60202,6 @@ const defaultFormConfig = {
   useTemplate: 0,
   editable: 0
 };
-/*! Element Plus v2.2.14 */
-var zhCn = {
-  name: "zh-cn",
-  el: {
-    colorpicker: {
-      confirm: "\u786E\u5B9A",
-      clear: "\u6E05\u7A7A"
-    },
-    datepicker: {
-      now: "\u6B64\u523B",
-      today: "\u4ECA\u5929",
-      cancel: "\u53D6\u6D88",
-      clear: "\u6E05\u7A7A",
-      confirm: "\u786E\u5B9A",
-      selectDate: "\u9009\u62E9\u65E5\u671F",
-      selectTime: "\u9009\u62E9\u65F6\u95F4",
-      startDate: "\u5F00\u59CB\u65E5\u671F",
-      startTime: "\u5F00\u59CB\u65F6\u95F4",
-      endDate: "\u7ED3\u675F\u65E5\u671F",
-      endTime: "\u7ED3\u675F\u65F6\u95F4",
-      prevYear: "\u524D\u4E00\u5E74",
-      nextYear: "\u540E\u4E00\u5E74",
-      prevMonth: "\u4E0A\u4E2A\u6708",
-      nextMonth: "\u4E0B\u4E2A\u6708",
-      year: "\u5E74",
-      month1: "1 \u6708",
-      month2: "2 \u6708",
-      month3: "3 \u6708",
-      month4: "4 \u6708",
-      month5: "5 \u6708",
-      month6: "6 \u6708",
-      month7: "7 \u6708",
-      month8: "8 \u6708",
-      month9: "9 \u6708",
-      month10: "10 \u6708",
-      month11: "11 \u6708",
-      month12: "12 \u6708",
-      weeks: {
-        sun: "\u65E5",
-        mon: "\u4E00",
-        tue: "\u4E8C",
-        wed: "\u4E09",
-        thu: "\u56DB",
-        fri: "\u4E94",
-        sat: "\u516D"
-      },
-      months: {
-        jan: "\u4E00\u6708",
-        feb: "\u4E8C\u6708",
-        mar: "\u4E09\u6708",
-        apr: "\u56DB\u6708",
-        may: "\u4E94\u6708",
-        jun: "\u516D\u6708",
-        jul: "\u4E03\u6708",
-        aug: "\u516B\u6708",
-        sep: "\u4E5D\u6708",
-        oct: "\u5341\u6708",
-        nov: "\u5341\u4E00\u6708",
-        dec: "\u5341\u4E8C\u6708"
-      }
-    },
-    select: {
-      loading: "\u52A0\u8F7D\u4E2D",
-      noMatch: "\u65E0\u5339\u914D\u6570\u636E",
-      noData: "\u65E0\u6570\u636E",
-      placeholder: "\u8BF7\u9009\u62E9"
-    },
-    cascader: {
-      noMatch: "\u65E0\u5339\u914D\u6570\u636E",
-      loading: "\u52A0\u8F7D\u4E2D",
-      placeholder: "\u8BF7\u9009\u62E9",
-      noData: "\u6682\u65E0\u6570\u636E"
-    },
-    pagination: {
-      goto: "\u524D\u5F80",
-      pagesize: "\u6761/\u9875",
-      total: "\u5171 {total} \u6761",
-      pageClassifier: "\u9875",
-      deprecationWarning: "\u4F60\u4F7F\u7528\u4E86\u4E00\u4E9B\u5DF2\u88AB\u5E9F\u5F03\u7684\u7528\u6CD5\uFF0C\u8BF7\u53C2\u8003 el-pagination \u7684\u5B98\u65B9\u6587\u6863"
-    },
-    messagebox: {
-      title: "\u63D0\u793A",
-      confirm: "\u786E\u5B9A",
-      cancel: "\u53D6\u6D88",
-      error: "\u8F93\u5165\u7684\u6570\u636E\u4E0D\u5408\u6CD5!"
-    },
-    upload: {
-      deleteTip: "\u6309 delete \u952E\u53EF\u5220\u9664",
-      delete: "\u5220\u9664",
-      preview: "\u67E5\u770B\u56FE\u7247",
-      continue: "\u7EE7\u7EED\u4E0A\u4F20"
-    },
-    table: {
-      emptyText: "\u6682\u65E0\u6570\u636E",
-      confirmFilter: "\u7B5B\u9009",
-      resetFilter: "\u91CD\u7F6E",
-      clearFilter: "\u5168\u90E8",
-      sumText: "\u5408\u8BA1"
-    },
-    tree: {
-      emptyText: "\u6682\u65E0\u6570\u636E"
-    },
-    transfer: {
-      noMatch: "\u65E0\u5339\u914D\u6570\u636E",
-      noData: "\u65E0\u6570\u636E",
-      titles: ["\u5217\u8868 1", "\u5217\u8868 2"],
-      filterPlaceholder: "\u8BF7\u8F93\u5165\u641C\u7D22\u5185\u5BB9",
-      noCheckedFormat: "\u5171 {total} \u9879",
-      hasCheckedFormat: "\u5DF2\u9009 {checked}/{total} \u9879"
-    },
-    image: {
-      error: "\u52A0\u8F7D\u5931\u8D25"
-    },
-    pageHeader: {
-      title: "\u8FD4\u56DE"
-    },
-    popconfirm: {
-      confirmButtonText: "\u786E\u5B9A",
-      cancelButtonText: "\u53D6\u6D88"
-    }
-  }
-};
-/*! Element Plus v2.2.14 */
-var en = {
-  name: "en",
-  el: {
-    colorpicker: {
-      confirm: "OK",
-      clear: "Clear",
-      defaultLabel: "color picker",
-      description: "current color is {color}. press enter to select a new color."
-    },
-    datepicker: {
-      now: "Now",
-      today: "Today",
-      cancel: "Cancel",
-      clear: "Clear",
-      confirm: "OK",
-      dateTablePrompt: "Use the arrow keys and enter to select the day of the month",
-      monthTablePrompt: "Use the arrow keys and enter to select the month",
-      yearTablePrompt: "Use the arrow keys and enter to select the year",
-      selectedDate: "Selected date",
-      selectDate: "Select date",
-      selectTime: "Select time",
-      startDate: "Start Date",
-      startTime: "Start Time",
-      endDate: "End Date",
-      endTime: "End Time",
-      prevYear: "Previous Year",
-      nextYear: "Next Year",
-      prevMonth: "Previous Month",
-      nextMonth: "Next Month",
-      year: "",
-      month1: "January",
-      month2: "February",
-      month3: "March",
-      month4: "April",
-      month5: "May",
-      month6: "June",
-      month7: "July",
-      month8: "August",
-      month9: "September",
-      month10: "October",
-      month11: "November",
-      month12: "December",
-      week: "week",
-      weeks: {
-        sun: "Sun",
-        mon: "Mon",
-        tue: "Tue",
-        wed: "Wed",
-        thu: "Thu",
-        fri: "Fri",
-        sat: "Sat"
-      },
-      weeksFull: {
-        sun: "Sunday",
-        mon: "Monday",
-        tue: "Tuesday",
-        wed: "Wednesday",
-        thu: "Thursday",
-        fri: "Friday",
-        sat: "Saturday"
-      },
-      months: {
-        jan: "Jan",
-        feb: "Feb",
-        mar: "Mar",
-        apr: "Apr",
-        may: "May",
-        jun: "Jun",
-        jul: "Jul",
-        aug: "Aug",
-        sep: "Sep",
-        oct: "Oct",
-        nov: "Nov",
-        dec: "Dec"
-      }
-    },
-    inputNumber: {
-      decrease: "decrease number",
-      increase: "increase number"
-    },
-    select: {
-      loading: "Loading",
-      noMatch: "No matching data",
-      noData: "No data",
-      placeholder: "Select"
-    },
-    dropdown: {
-      toggleDropdown: "Toggle Dropdown"
-    },
-    cascader: {
-      noMatch: "No matching data",
-      loading: "Loading",
-      placeholder: "Select",
-      noData: "No data"
-    },
-    pagination: {
-      goto: "Go to",
-      pagesize: "/page",
-      total: "Total {total}",
-      pageClassifier: "",
-      deprecationWarning: "Deprecated usages detected, please refer to the el-pagination documentation for more details"
-    },
-    dialog: {
-      close: "Close this dialog"
-    },
-    drawer: {
-      close: "Close this dialog"
-    },
-    messagebox: {
-      title: "Message",
-      confirm: "OK",
-      cancel: "Cancel",
-      error: "Illegal input",
-      close: "Close this dialog"
-    },
-    upload: {
-      deleteTip: "press delete to remove",
-      delete: "Delete",
-      preview: "Preview",
-      continue: "Continue"
-    },
-    slider: {
-      defaultLabel: "slider between {min} and {max}",
-      defaultRangeStartLabel: "pick start value",
-      defaultRangeEndLabel: "pick end value"
-    },
-    table: {
-      emptyText: "No Data",
-      confirmFilter: "Confirm",
-      resetFilter: "Reset",
-      clearFilter: "All",
-      sumText: "Sum"
-    },
-    tree: {
-      emptyText: "No Data"
-    },
-    transfer: {
-      noMatch: "No matching data",
-      noData: "No data",
-      titles: ["List 1", "List 2"],
-      filterPlaceholder: "Enter keyword",
-      noCheckedFormat: "{total} items",
-      hasCheckedFormat: "{checked}/{total} checked"
-    },
-    image: {
-      error: "FAILED"
-    },
-    pageHeader: {
-      title: "Back"
-    },
-    popconfirm: {
-      confirmButtonText: "Yes",
-      cancelButtonText: "No"
-    }
-  }
-};
 var index_vue_vue_type_style_index_0_lang = "";
 const _sfc_main$1 = {
   props: {
@@ -60375,7 +60384,7 @@ const _sfc_main$1 = {
       window.onresize = () => {
         setDesignerHeight();
       };
-      const response = await fetch(new URL("data:application/json;base64,eyJ3aWRnZXRMaXN0IjpbeyJ0eXBlIjoic2VsZWN0IiwibmFtZSI6IumAieaLqeWZqCIsImljb24iOiJzZWxlY3QtZmllbGQiLCJvcHRpb25zIjp7Im5hbWUiOiJUeXBlIiwibGFiZWwiOiLor7flgYfnsbvlnosiLCJ3aWR0aCI6MTAwLCJkZWZhdWx0VmFsdWUiOm51bGwsIm9wdGlvbkl0ZW1zIjpbeyJsYWJlbCI6IuW5tOWBhyIsInZhbHVlIjoiMSJ9LHsibGFiZWwiOiLkuovlgYciLCJ2YWx1ZSI6IjIifSx7ImxhYmVsIjoi55eF5YGHIiwidmFsdWUiOiIzIn0seyJsYWJlbCI6Iuiwg+S8keWBhyIsInZhbHVlIjo0fSx7ImxhYmVsIjoi5ama5YGHIiwidmFsdWUiOjV9LHsibGFiZWwiOiLkuKflgYciLCJ2YWx1ZSI6Nn0seyJsYWJlbCI6IuS6p+WBhyIsInZhbHVlIjo3fSx7ImxhYmVsIjoi6Zmq5Lqn5YGHIiwidmFsdWUiOjh9LHsibGFiZWwiOiLkuqfmo4DlgYciLCJ2YWx1ZSI6OX0seyJsYWJlbCI6IuWTuuS5s+WBhyIsInZhbHVlIjoxMH0seyJsYWJlbCI6IumZquiAg+WBhyIsInZhbHVlIjoxMX0seyJsYWJlbCI6IuWFtuS7liIsInZhbHVlIjoxMn1dLCJzb3VyY2UiOiJzdGF0aWMiLCJhY3Rpb24iOiIvYXBpL2Jhc2ljL2FwcHJvdmFsL2xlYXZlLXR5cGVzIiwicGxhY2Vob2xkZXIiOiLor7fpgInmi6kiLCJyZXF1aXJlZCI6dHJ1ZSwicmVxdWlyZWRNZXNzYWdlIjoi6K+36YCJ5oup6K+35YGH57G75Z6LIn0sImV2ZW50cyI6eyJvbkNoYW5nZSI6IiIsIm9uRm9jdXMiOiIiLCJvbkJsdXIiOiIifSwiaWQiOiJzZWxlY3Q3MzY2NSJ9LHsidHlwZSI6ImRhdGUiLCJuYW1lIjoi5pel5pyf6YCJ5oupIiwiaWNvbiI6ImRhdGUtZmllbGQiLCJvcHRpb25zIjp7Im5hbWUiOiJCVGltZSIsImxhYmVsIjoi5byA5aeL5pe26Ze0Iiwid2lkdGgiOjEwMCwiZGVmYXVsdFZhbHVlIjpudWxsLCJ0eXBlIjoiZGF0ZXRpbWUiLCJmb3JtYXQiOiIiLCJwbGFjZWhvbGRlciI6Iuivt+mAieaLqSIsInJlcXVpcmVkIjp0cnVlLCJyZXF1aXJlZE1lc3NhZ2UiOiLor7fpgInmi6nlvIDlp4vml7bpl7QifSwiZXZlbnRzIjp7Im9uQ2hhbmdlIjoiIiwib25Gb2N1cyI6IiIsIm9uQmx1ciI6IiIsIm9uVmFsaWRhdGUiOiJjb25zdCB7IEJUaW1lLCBFVGltZSB9ID0gZm9ybURhdGE7XHJcbmlmKEJUaW1lICYmIEVUaW1lKSB7XHJcbiAgY29uc3Qgc3RhcnRUaW1lID0gbmV3IERhdGUoQlRpbWUpOyAvLyDlvIDlp4vml7bpl7RcclxuICBjb25zdCBlbmRUaW1lID0gbmV3IERhdGUoRVRpbWUpOyAvLyDnu5PmnZ/ml7bpl7RcclxuICBpZihzdGFydFRpbWUgPj0gZW5kVGltZSkge1xyXG4gICAgY2FsbGJhY2soJ+W8gOWni+aXtumXtOS4jeiDveWkp+S6jue7k+adn+aXtumXtCcpXHJcbiAgfVxyXG59XHJcbmNhbGxiYWNrKCkifSwiaWQiOiJkYXRlNzU4MjcifSx7InR5cGUiOiJkYXRlIiwibmFtZSI6IuaXpeacn+mAieaLqSIsImljb24iOiJkYXRlLWZpZWxkIiwib3B0aW9ucyI6eyJuYW1lIjoiRVRpbWUiLCJsYWJlbCI6Iue7k+adn+aXtumXtCIsIndpZHRoIjoxMDAsImRlZmF1bHRWYWx1ZSI6bnVsbCwidHlwZSI6ImRhdGV0aW1lIiwiZm9ybWF0IjoiIiwicGxhY2Vob2xkZXIiOiLor7fpgInmi6kiLCJyZXF1aXJlZCI6dHJ1ZSwicmVxdWlyZWRNZXNzYWdlIjoi6K+36YCJ5oup57uT5p2f5pe26Ze0In0sImV2ZW50cyI6eyJvbkNoYW5nZSI6Ii8vIOiHquWKqOiuoeeul+ivt+WBh+aXtumVv1xyXG5jb25zdCB7IEJUaW1lLCBFVGltZSwgbGVhdmVEYXlzIH0gPSBmb3JtRGF0YTtcclxuaWYoQlRpbWUgJiYgRVRpbWUpIHtcclxuICBjb25zdCBzdGFydFRpbWUgPSBuZXcgRGF0ZShCVGltZSk7IC8vIOW8gOWni+aXtumXtFxyXG4gIGNvbnN0IGVuZFRpbWUgPSBuZXcgRGF0ZShFVGltZSk7IC8vIOe7k+adn+aXtumXtFxyXG4gIGNvbnN0IGRpZmZUaW1lID0gZW5kVGltZSAtIHN0YXJ0VGltZTsgIC8vIOavq+enkuaVsFxyXG4gIGNvbnN0IGRpZmZIb3VycyA9IE1hdGguY2VpbCgoZW5kVGltZSAtIHN0YXJ0VGltZSkgLyAxMDAwIC8gNjAgLyA2MCkgLy8g5bCP5pe2XHJcbiAgY29uc3QgZGlmZkRheXMgPSBNYXRoLmNlaWwoKGVuZFRpbWUgLSBzdGFydFRpbWUpIC8gMTAwMCAvIDYwIC8gNjAgLyAyNCkgLy/lpKnmlbBcclxuICBmb3JtRGF0YVsnbGVhdmVEYXlzJ10gPSBkaWZmRGF5cztcclxufSIsIm9uRm9jdXMiOiIiLCJvbkJsdXIiOiIiLCJvblZhbGlkYXRlIjoiIn0sImlkIjoiZGF0ZTEwMjI1NyJ9LHsidHlwZSI6ImlucHV0IiwibmFtZSI6Iui+k+WFpeahhiIsImljb24iOiJpbnB1dC1maWVsZCIsIm9wdGlvbnMiOnsibmFtZSI6ImxlYXZlRGF5cyIsImxhYmVsIjoi6K+35YGH5pe26ZW/Iiwid2lkdGgiOjEwMCwiZGVmYXVsdFZhbHVlIjoiMCIsInR5cGUiOiJudW1iZXIiLCJtaW4iOjAsIm1heCI6MzAsIm1heGxlbmd0aCI6IiIsInBsYWNlaG9sZGVyIjoiIiwiYXBwZW5kIjoi5aSpIiwicmVxdWlyZWQiOnRydWUsInJlcXVpcmVkTWVzc2FnZSI6Iuivt+i+k+WFpeivt+WBh+aXtumVvyJ9LCJldmVudHMiOnsib25DaGFuZ2UiOiIiLCJvbkZvY3VzIjoiIiwib25CbHVyIjoiIiwib25WYWxpZGF0ZSI6IiJ9LCJpZCI6ImlucHV0NjkzMjQifSx7InR5cGUiOiJ0ZXh0YXJlYSIsIm5hbWUiOiLlpJrooYzovpPlhaUiLCJpY29uIjoidGV4dGFyZWEtZmllbGQiLCJvcHRpb25zIjp7Im5hbWUiOiJyZW1hcmsiLCJsYWJlbCI6Iuivt+WBh+S6i+eUsSIsIndpZHRoIjoxMDAsImRlZmF1bHRWYWx1ZSI6IiIsIm1heGxlbmd0aCI6IjEwMCIsInJvd3MiOjMsImF1dG9zaXplIjpmYWxzZSwicGxhY2Vob2xkZXIiOiLor7fovpPlhaUiLCJyZXF1aXJlZCI6ZmFsc2UsInJlcXVpcmVkTWVzc2FnZSI6IuS4jeiDveS4uuepuu+8gSJ9LCJldmVudHMiOnsib25DaGFuZ2UiOiIiLCJvbkZvY3VzIjoiIiwib25CbHVyIjoiIn0sImlkIjoidGV4dGFyZWE3NTI0MSJ9XSwiZm9ybUNvbmZpZyI6eyJzaXplIjoiZGVmYXVsdCIsImxhYmVsV2lkdGgiOjgwLCJsYWJlbFBvc2l0aW9uIjoicmlnaHQiLCJpbnB1dFBvc2l0aW9uIjoicmlnaHQiLCJmbGV4Ijp0cnVlLCJwYWRkaW5nTGVmdCI6OCwicGFkZGluZ1JpZ2h0Ijo4LCJ1c2VUZW1wbGF0ZSI6MSwiZWRpdGFibGUiOjB9fQ==", self.location).href);
+      const response = await fetch(new URL("data:application/json;base64,eyJ3aWRnZXRMaXN0IjpbeyJ0eXBlIjoic2VsZWN0IiwibmFtZSI6IumAieaLqeWZqCIsImljb24iOiJzZWxlY3QtZmllbGQiLCJvcHRpb25zIjp7Im5hbWUiOiJUeXBlIiwibGFiZWwiOiLor7flgYfnsbvlnosiLCJ3aWR0aCI6MTAwLCJkZWZhdWx0VmFsdWUiOm51bGwsIm9wdGlvbkl0ZW1zIjpbeyJsYWJlbCI6IuW5tOWBhyIsInZhbHVlIjoiMSJ9LHsibGFiZWwiOiLkuovlgYciLCJ2YWx1ZSI6IjIifSx7ImxhYmVsIjoi55eF5YGHIiwidmFsdWUiOiIzIn0seyJsYWJlbCI6Iuiwg+S8keWBhyIsInZhbHVlIjoiNCJ9LHsibGFiZWwiOiLlqZrlgYciLCJ2YWx1ZSI6IjUifSx7ImxhYmVsIjoi5Lin5YGHIiwidmFsdWUiOiI2In0seyJsYWJlbCI6IuS6p+WBhyIsInZhbHVlIjoiNyJ9LHsibGFiZWwiOiLpmarkuqflgYciLCJ2YWx1ZSI6IjgifSx7ImxhYmVsIjoi5Lqn5qOA5YGHIiwidmFsdWUiOiI5In0seyJsYWJlbCI6IuWTuuS5s+WBhyIsInZhbHVlIjoiMTAifSx7ImxhYmVsIjoi6Zmq6ICD5YGHIiwidmFsdWUiOiIxMSJ9LHsibGFiZWwiOiLlhbbku5YiLCJ2YWx1ZSI6IjEyIn1dLCJzb3VyY2UiOiJzdGF0aWMiLCJhY3Rpb24iOiIvYXBpL2Jhc2ljL2FwcHJvdmFsL2xlYXZlLXR5cGVzIiwicGxhY2Vob2xkZXIiOiLor7fpgInmi6kiLCJyZXF1aXJlZCI6dHJ1ZSwicmVxdWlyZWRNZXNzYWdlIjoi6K+36YCJ5oup6K+35YGH57G75Z6LIn0sImV2ZW50cyI6eyJvbkNoYW5nZSI6IiIsIm9uRm9jdXMiOiIiLCJvbkJsdXIiOiIifSwiaWQiOiJzZWxlY3Q3MzY2NSJ9LHsidHlwZSI6ImRhdGUiLCJuYW1lIjoi5pel5pyf6YCJ5oupIiwiaWNvbiI6ImRhdGUtZmllbGQiLCJvcHRpb25zIjp7Im5hbWUiOiJCVGltZSIsImxhYmVsIjoi5byA5aeL5pe26Ze0Iiwid2lkdGgiOjEwMCwiZGVmYXVsdFZhbHVlIjpudWxsLCJ0eXBlIjoiZGF0ZXRpbWUiLCJmb3JtYXQiOiIiLCJwbGFjZWhvbGRlciI6Iuivt+mAieaLqSIsInJlcXVpcmVkIjp0cnVlLCJyZXF1aXJlZE1lc3NhZ2UiOiLor7fpgInmi6nlvIDlp4vml7bpl7QifSwiZXZlbnRzIjp7Im9uQ2hhbmdlIjoiIiwib25Gb2N1cyI6IiIsIm9uQmx1ciI6IiIsIm9uVmFsaWRhdGUiOiJjb25zdCB7IEJUaW1lLCBFVGltZSB9ID0gZm9ybURhdGE7XHJcbmlmKEJUaW1lICYmIEVUaW1lKSB7XHJcbiAgY29uc3Qgc3RhcnRUaW1lID0gbmV3IERhdGUoQlRpbWUpOyAvLyDlvIDlp4vml7bpl7RcclxuICBjb25zdCBlbmRUaW1lID0gbmV3IERhdGUoRVRpbWUpOyAvLyDnu5PmnZ/ml7bpl7RcclxuICBpZihzdGFydFRpbWUgPj0gZW5kVGltZSkge1xyXG4gICAgY2FsbGJhY2soJ+W8gOWni+aXtumXtOS4jeiDveWkp+S6jue7k+adn+aXtumXtCcpXHJcbiAgfVxyXG59XHJcbmNhbGxiYWNrKCkifSwiaWQiOiJkYXRlNzU4MjcifSx7InR5cGUiOiJkYXRlIiwibmFtZSI6IuaXpeacn+mAieaLqSIsImljb24iOiJkYXRlLWZpZWxkIiwib3B0aW9ucyI6eyJuYW1lIjoiRVRpbWUiLCJsYWJlbCI6Iue7k+adn+aXtumXtCIsIndpZHRoIjoxMDAsImRlZmF1bHRWYWx1ZSI6bnVsbCwidHlwZSI6ImRhdGV0aW1lIiwiZm9ybWF0IjoiIiwicGxhY2Vob2xkZXIiOiLor7fpgInmi6kiLCJyZXF1aXJlZCI6dHJ1ZSwicmVxdWlyZWRNZXNzYWdlIjoi6K+36YCJ5oup57uT5p2f5pe26Ze0In0sImV2ZW50cyI6eyJvbkNoYW5nZSI6Ii8vIOiHquWKqOiuoeeul+ivt+WBh+aXtumVv1xyXG5jb25zdCB7IEJUaW1lLCBFVGltZSwgbGVhdmVEYXlzIH0gPSBmb3JtRGF0YTtcclxuaWYoQlRpbWUgJiYgRVRpbWUpIHtcclxuICBjb25zdCBzdGFydFRpbWUgPSBuZXcgRGF0ZShCVGltZSk7IC8vIOW8gOWni+aXtumXtFxyXG4gIGNvbnN0IGVuZFRpbWUgPSBuZXcgRGF0ZShFVGltZSk7IC8vIOe7k+adn+aXtumXtFxyXG4gIGNvbnN0IGRpZmZUaW1lID0gZW5kVGltZSAtIHN0YXJ0VGltZTsgIC8vIOavq+enkuaVsFxyXG4gIGNvbnN0IGRpZmZIb3VycyA9IE1hdGguY2VpbCgoZW5kVGltZSAtIHN0YXJ0VGltZSkgLyAxMDAwIC8gNjAgLyA2MCkgLy8g5bCP5pe2XHJcbiAgY29uc3QgZGlmZkRheXMgPSBNYXRoLmNlaWwoKGVuZFRpbWUgLSBzdGFydFRpbWUpIC8gMTAwMCAvIDYwIC8gNjAgLyAyNCkgLy/lpKnmlbBcclxuICBmb3JtRGF0YVsnbGVhdmVEYXlzJ10gPSBTdHJpbmcoZGlmZkRheXMpO1xyXG59Iiwib25Gb2N1cyI6IiIsIm9uQmx1ciI6IiIsIm9uVmFsaWRhdGUiOiIifSwiaWQiOiJkYXRlMTAyMjU3In0seyJ0eXBlIjoiaW5wdXQiLCJuYW1lIjoi6L6T5YWl5qGGIiwiaWNvbiI6ImlucHV0LWZpZWxkIiwib3B0aW9ucyI6eyJuYW1lIjoibGVhdmVEYXlzIiwibGFiZWwiOiLor7flgYfml7bplb8iLCJ3aWR0aCI6MTAwLCJkZWZhdWx0VmFsdWUiOiIwIiwidHlwZSI6Im51bWJlciIsIm1pbiI6MCwibWF4IjozMCwibWF4bGVuZ3RoIjoiIiwicGxhY2Vob2xkZXIiOiIiLCJhcHBlbmQiOiLlpKkiLCJyZXF1aXJlZCI6dHJ1ZSwicmVxdWlyZWRNZXNzYWdlIjoi6K+36L6T5YWl6K+35YGH5pe26ZW/In0sImV2ZW50cyI6eyJvbkNoYW5nZSI6IiIsIm9uRm9jdXMiOiIiLCJvbkJsdXIiOiIiLCJvblZhbGlkYXRlIjoiIn0sImlkIjoiaW5wdXQ2OTMyNCJ9LHsidHlwZSI6InRleHRhcmVhIiwibmFtZSI6IuWkmuihjOi+k+WFpSIsImljb24iOiJ0ZXh0YXJlYS1maWVsZCIsIm9wdGlvbnMiOnsibmFtZSI6InJlbWFyayIsImxhYmVsIjoi6K+35YGH5LqL55SxIiwid2lkdGgiOjEwMCwiZGVmYXVsdFZhbHVlIjoiIiwibWF4bGVuZ3RoIjoiMTAwIiwicm93cyI6MywiYXV0b3NpemUiOmZhbHNlLCJwbGFjZWhvbGRlciI6Iuivt+i+k+WFpSIsInJlcXVpcmVkIjpmYWxzZSwicmVxdWlyZWRNZXNzYWdlIjoi5LiN6IO95Li656m677yBIn0sImV2ZW50cyI6eyJvbkNoYW5nZSI6IiIsIm9uRm9jdXMiOiIiLCJvbkJsdXIiOiIifSwiaWQiOiJ0ZXh0YXJlYTc1MjQxIn1dLCJmb3JtQ29uZmlnIjp7InNpemUiOiJkZWZhdWx0IiwibGFiZWxXaWR0aCI6ODAsImxhYmVsUG9zaXRpb24iOiJyaWdodCIsImlucHV0UG9zaXRpb24iOiJyaWdodCIsImZsZXgiOnRydWUsInBhZGRpbmdMZWZ0Ijo4LCJwYWRkaW5nUmlnaHQiOjgsInVzZVRlbXBsYXRlIjoxLCJlZGl0YWJsZSI6MH19", self.location).href);
       const json = await response.json();
       localFormTemplates.value = [{
         title: "\u8BF7\u5047\u8868\u5355",
