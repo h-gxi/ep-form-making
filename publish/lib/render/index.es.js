@@ -1,4 +1,4 @@
-import { getCurrentScope, onScopeDispose, ref, watch, unref, getCurrentInstance, onMounted, nextTick, computed as computed$1, openBlock, createElementBlock, createElementVNode, warn, inject, watchEffect, onBeforeUnmount, toRef, onUnmounted, isRef, onBeforeMount, provide, defineComponent, mergeProps, renderSlot, useAttrs as useAttrs$1, useSlots, shallowRef, onUpdated, withDirectives, createCommentVNode, Fragment, normalizeClass, createBlock, withCtx, resolveDynamicComponent, withModifiers, createVNode, toDisplayString, normalizeStyle, vShow, Transition, reactive, cloneVNode, Text, Comment, toRefs, resolveComponent, Teleport, readonly, onDeactivated, renderList, createTextVNode, vModelCheckbox, vModelRadio, h, onBeforeUpdate, resolveDirective, withKeys, vModelText, createSlots, toRaw as toRaw$1, triggerRef, TransitionGroup, onActivated, isVNode } from "vue";
+import { getCurrentScope, onScopeDispose, ref, watch, unref, getCurrentInstance, onMounted, nextTick, computed as computed$1, openBlock, createElementBlock, createElementVNode, warn, provide, inject, watchEffect, onBeforeUnmount, toRef, onUnmounted, isRef, onBeforeMount, defineComponent, mergeProps, renderSlot, useAttrs as useAttrs$1, useSlots, shallowRef, onUpdated, withDirectives, createCommentVNode, Fragment, normalizeClass, createBlock, withCtx, resolveDynamicComponent, withModifiers, createVNode, toDisplayString, normalizeStyle, vShow, Transition, reactive, cloneVNode, Text, Comment, toRefs, resolveComponent, Teleport, readonly, onDeactivated, renderList, createTextVNode, vModelCheckbox, vModelRadio, h, onBeforeUpdate, resolveDirective, withKeys, vModelText, createSlots, toRaw as toRaw$1, triggerRef, TransitionGroup, onActivated, isVNode } from "vue";
 import moment from "moment";
 import axios from "axios";
 var index$k = "";
@@ -1894,6 +1894,7 @@ const isElement$1 = (e) => {
   return e instanceof Element;
 };
 const escapeStringRegexp = (string3 = "") => string3.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&").replace(/-/g, "\\x2d");
+const keysOf = (arr) => Object.keys(arr);
 const entriesOf = (arr) => Object.entries(arr);
 const getProp = (obj, path, defaultValue) => {
   return {
@@ -2541,6 +2542,35 @@ function useGlobalConfig(key, defaultValue = void 0) {
     return config;
   }
 }
+const provideGlobalConfig = (config, app, global2 = false) => {
+  var _a2;
+  const inSetup = !!getCurrentInstance();
+  const oldConfig = inSetup ? useGlobalConfig() : void 0;
+  const provideFn = (_a2 = app == null ? void 0 : app.provide) != null ? _a2 : inSetup ? provide : void 0;
+  if (!provideFn) {
+    return;
+  }
+  const context = computed$1(() => {
+    const cfg = unref(config);
+    if (!(oldConfig == null ? void 0 : oldConfig.value))
+      return cfg;
+    return mergeConfig(oldConfig.value, cfg);
+  });
+  provideFn(configProviderContextKey, context);
+  if (global2 || !globalConfig.value) {
+    globalConfig.value = context.value;
+  }
+  return context;
+};
+const mergeConfig = (a, b) => {
+  var _a2;
+  const keys2 = [.../* @__PURE__ */ new Set([...keysOf(a), ...keysOf(b)])];
+  const obj = {};
+  for (const key of keys2) {
+    obj[key] = (_a2 = b[key]) != null ? _a2 : a[key];
+  }
+  return obj;
+};
 const useSizeProp = buildProp({
   type: String,
   values: componentSizes,
@@ -12272,6 +12302,47 @@ Cascader$1.install = (app) => {
 };
 const _Cascader = Cascader$1;
 const ElCascader = _Cascader;
+const messageConfig = {};
+const configProviderProps$1 = buildProps({
+  a11y: {
+    type: Boolean,
+    default: true
+  },
+  locale: {
+    type: definePropType(Object)
+  },
+  size: useSizeProp,
+  button: {
+    type: definePropType(Object)
+  },
+  experimentalFeatures: {
+    type: definePropType(Object)
+  },
+  keyboardNavigation: {
+    type: Boolean,
+    default: true
+  },
+  message: {
+    type: definePropType(Object)
+  },
+  zIndex: Number,
+  namespace: {
+    type: String,
+    default: "el"
+  }
+});
+const ConfigProvider = defineComponent({
+  name: "ElConfigProvider",
+  props: configProviderProps$1,
+  setup(props2, { slots }) {
+    watch(() => props2.message, (val) => {
+      Object.assign(messageConfig, val != null ? val : {});
+    }, { immediate: true, deep: true });
+    const config = provideGlobalConfig(props2);
+    return () => renderSlot(slots, "default", { config: config == null ? void 0 : config.value });
+  }
+});
+const ElConfigProvider = withInstall$1(ConfigProvider);
 var advancedFormat$1 = { exports: {} };
 (function(module2, exports2) {
   !function(e, t2) {
@@ -20156,6 +20227,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
 var Upload = /* @__PURE__ */ _export_sfc$1(_sfc_main$f, [["__file", "/home/runner/work/element-plus/element-plus/packages/components/upload/src/upload.vue"]]);
 const ElUpload = withInstall$1(Upload);
 var base$1 = "";
+var configProvider = "";
 var form = "";
 const isDef = (val) => val !== void 0 && val !== null;
 const isFunction = (val) => typeof val === "function";
@@ -26911,63 +26983,69 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_cell_group = CellGroup;
   const _component_van_form = Form;
   const _component_el_form = ElForm;
-  return openBlock(), createElementBlock("div", _hoisted_1$1, [
-    $props.h5 ? (openBlock(), createBlock(_component_van_form, {
-      key: 0,
-      ref: "widgetFormRef",
-      "label-width": $setup.labelWidth,
-      "label-align": $setup.labelPosition,
-      "input-align": $setup.inputPosition
-    }, {
-      default: withCtx(() => [
-        createVNode(_component_van_cell_group, { inset: "" }, {
+  const _component_el_config_provider = ElConfigProvider;
+  return openBlock(), createBlock(_component_el_config_provider, { namespace: "ep" }, {
+    default: withCtx(() => [
+      createElementVNode("div", _hoisted_1$1, [
+        $props.h5 ? (openBlock(), createBlock(_component_van_form, {
+          key: 0,
+          ref: "widgetFormRef",
+          "label-width": $setup.labelWidth,
+          "label-align": $setup.labelPosition,
+          "input-align": $setup.inputPosition
+        }, {
+          default: withCtx(() => [
+            createVNode(_component_van_cell_group, { inset: "" }, {
+              default: withCtx(() => [
+                (openBlock(true), createElementBlock(Fragment, null, renderList($props.jsonObject.widgetList, (widget, index2) => {
+                  return openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+                    key: index2,
+                    modelValue: $setup.formModel[widget.options.name],
+                    "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
+                    "form-data": $setup.formModel,
+                    item: widget,
+                    index: index2,
+                    h5: $props.h5
+                  }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index", "h5"]);
+                }), 128))
+              ]),
+              _: 1
+            })
+          ]),
+          _: 1
+        }, 8, ["label-width", "label-align", "input-align"])) : (openBlock(), createBlock(_component_el_form, {
+          key: 1,
+          ref: "widgetFormRef",
+          class: normalizeClass(["form-widget-list", [{ flex: $setup.flex }]]),
+          model: $setup.formModel,
+          "validate-on-rule-change": false,
+          "hide-required-asterisk": false,
+          "label-position": $setup.labelPosition,
+          "label-width": $setup.labelWidth,
+          size: $setup.size
+        }, {
           default: withCtx(() => [
             (openBlock(true), createElementBlock(Fragment, null, renderList($props.jsonObject.widgetList, (widget, index2) => {
-              return openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+              return openBlock(), createElementBlock("div", {
                 key: index2,
-                modelValue: $setup.formModel[widget.options.name],
-                "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
-                "form-data": $setup.formModel,
-                item: widget,
-                index: index2,
-                h5: $props.h5
-              }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index", "h5"]);
+                style: normalizeStyle($setup.itemStype(widget.options.width))
+              }, [
+                (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+                  modelValue: $setup.formModel[widget.options.name],
+                  "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
+                  "form-data": $setup.formModel,
+                  item: widget,
+                  index: index2
+                }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index"]))
+              ], 4);
             }), 128))
           ]),
           _: 1
-        })
-      ]),
-      _: 1
-    }, 8, ["label-width", "label-align", "input-align"])) : (openBlock(), createBlock(_component_el_form, {
-      key: 1,
-      ref: "widgetFormRef",
-      class: normalizeClass(["form-widget-list", [{ flex: $setup.flex }]]),
-      model: $setup.formModel,
-      "validate-on-rule-change": false,
-      "hide-required-asterisk": false,
-      "label-position": $setup.labelPosition,
-      "label-width": $setup.labelWidth,
-      size: $setup.size
-    }, {
-      default: withCtx(() => [
-        (openBlock(true), createElementBlock(Fragment, null, renderList($props.jsonObject.widgetList, (widget, index2) => {
-          return openBlock(), createElementBlock("div", {
-            key: index2,
-            style: normalizeStyle($setup.itemStype(widget.options.width))
-          }, [
-            (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
-              modelValue: $setup.formModel[widget.options.name],
-              "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
-              "form-data": $setup.formModel,
-              item: widget,
-              index: index2
-            }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index"]))
-          ], 4);
-        }), 128))
-      ]),
-      _: 1
-    }, 8, ["class", "model", "label-position", "label-width", "size"]))
-  ]);
+        }, 8, ["class", "model", "label-position", "label-width", "size"]))
+      ])
+    ]),
+    _: 1
+  });
 }
 var RenderForm = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render$1]]);
 var index_vue_vue_type_style_index_0_scoped_true_lang = "";

@@ -1,16 +1,45 @@
 <template>
-  <div class="render-form-container">
-    <van-form
-      v-if="h5"
-      ref="widgetFormRef"
-      :label-width="labelWidth"
-      :label-align="labelPosition"
-      :input-align="inputPosition"
-    >
-      <van-cell-group inset>
-        <template
+  <el-config-provider namespace="ep">
+    <div class="render-form-container">
+      <van-form
+        v-if="h5"
+        ref="widgetFormRef"
+        :label-width="labelWidth"
+        :label-align="labelPosition"
+        :input-align="inputPosition"
+      >
+        <van-cell-group inset>
+          <template
+            v-for="(widget,index) in jsonObject.widgetList"
+            :key="index"
+          >
+            <component
+              :is="`m-${widget.type}`"
+              v-model="formModel[widget.options.name]"
+              :form-data="formModel"
+              :item="widget"
+              :index="index"
+              :h5="h5"
+            />
+          </template>
+        </van-cell-group>
+      </van-form>
+      <el-form
+        v-else
+        ref="widgetFormRef"
+        class="form-widget-list"
+        :class="[{flex}]"
+        :model="formModel"
+        :validate-on-rule-change="false"
+        :hide-required-asterisk="false"
+        :label-position="labelPosition"
+        :label-width="labelWidth"
+        :size="size"
+      >
+        <div
           v-for="(widget,index) in jsonObject.widgetList"
           :key="index"
+          :style="itemStype(widget.options.width)"
         >
           <component
             :is="`m-${widget.type}`"
@@ -18,38 +47,11 @@
             :form-data="formModel"
             :item="widget"
             :index="index"
-            :h5="h5"
           />
-        </template>
-      </van-cell-group>
-    </van-form>
-    <el-form
-      v-else
-      ref="widgetFormRef"
-      class="form-widget-list"
-      :class="[{flex}]"
-      :model="formModel"
-      :validate-on-rule-change="false"
-      :hide-required-asterisk="false"
-      :label-position="labelPosition"
-      :label-width="labelWidth"
-      :size="size"
-    >
-      <div
-        v-for="(widget,index) in jsonObject.widgetList"
-        :key="index"
-        :style="itemStype(widget.options.width)"
-      >
-        <component
-          :is="`m-${widget.type}`"
-          v-model="formModel[widget.options.name]"
-          :form-data="formModel"
-          :item="widget"
-          :index="index"
-        />
-      </div>
-    </el-form>
-  </div>
+        </div>
+      </el-form>
+    </div>
+  </el-config-provider>
 </template>
 
 <script>

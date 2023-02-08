@@ -30221,63 +30221,69 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_cell_group = CellGroup;
   const _component_van_form = Form;
   const _component_el_form = ElForm;
-  return openBlock(), createElementBlock("div", _hoisted_1$l, [
-    $props.h5 ? (openBlock(), createBlock(_component_van_form, {
-      key: 0,
-      ref: "widgetFormRef",
-      "label-width": $setup.labelWidth,
-      "label-align": $setup.labelPosition,
-      "input-align": $setup.inputPosition
-    }, {
-      default: withCtx(() => [
-        createVNode(_component_van_cell_group, { inset: "" }, {
+  const _component_el_config_provider = ElConfigProvider;
+  return openBlock(), createBlock(_component_el_config_provider, { namespace: "ep" }, {
+    default: withCtx(() => [
+      createElementVNode("div", _hoisted_1$l, [
+        $props.h5 ? (openBlock(), createBlock(_component_van_form, {
+          key: 0,
+          ref: "widgetFormRef",
+          "label-width": $setup.labelWidth,
+          "label-align": $setup.labelPosition,
+          "input-align": $setup.inputPosition
+        }, {
+          default: withCtx(() => [
+            createVNode(_component_van_cell_group, { inset: "" }, {
+              default: withCtx(() => [
+                (openBlock(true), createElementBlock(Fragment, null, renderList($props.jsonObject.widgetList, (widget, index2) => {
+                  return openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+                    key: index2,
+                    modelValue: $setup.formModel[widget.options.name],
+                    "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
+                    "form-data": $setup.formModel,
+                    item: widget,
+                    index: index2,
+                    h5: $props.h5
+                  }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index", "h5"]);
+                }), 128))
+              ]),
+              _: 1
+            })
+          ]),
+          _: 1
+        }, 8, ["label-width", "label-align", "input-align"])) : (openBlock(), createBlock(_component_el_form, {
+          key: 1,
+          ref: "widgetFormRef",
+          class: normalizeClass(["form-widget-list", [{ flex: $setup.flex }]]),
+          model: $setup.formModel,
+          "validate-on-rule-change": false,
+          "hide-required-asterisk": false,
+          "label-position": $setup.labelPosition,
+          "label-width": $setup.labelWidth,
+          size: $setup.size
+        }, {
           default: withCtx(() => [
             (openBlock(true), createElementBlock(Fragment, null, renderList($props.jsonObject.widgetList, (widget, index2) => {
-              return openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+              return openBlock(), createElementBlock("div", {
                 key: index2,
-                modelValue: $setup.formModel[widget.options.name],
-                "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
-                "form-data": $setup.formModel,
-                item: widget,
-                index: index2,
-                h5: $props.h5
-              }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index", "h5"]);
+                style: normalizeStyle($setup.itemStype(widget.options.width))
+              }, [
+                (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+                  modelValue: $setup.formModel[widget.options.name],
+                  "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
+                  "form-data": $setup.formModel,
+                  item: widget,
+                  index: index2
+                }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index"]))
+              ], 4);
             }), 128))
           ]),
           _: 1
-        })
-      ]),
-      _: 1
-    }, 8, ["label-width", "label-align", "input-align"])) : (openBlock(), createBlock(_component_el_form, {
-      key: 1,
-      ref: "widgetFormRef",
-      class: normalizeClass(["form-widget-list", [{ flex: $setup.flex }]]),
-      model: $setup.formModel,
-      "validate-on-rule-change": false,
-      "hide-required-asterisk": false,
-      "label-position": $setup.labelPosition,
-      "label-width": $setup.labelWidth,
-      size: $setup.size
-    }, {
-      default: withCtx(() => [
-        (openBlock(true), createElementBlock(Fragment, null, renderList($props.jsonObject.widgetList, (widget, index2) => {
-          return openBlock(), createElementBlock("div", {
-            key: index2,
-            style: normalizeStyle($setup.itemStype(widget.options.width))
-          }, [
-            (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
-              modelValue: $setup.formModel[widget.options.name],
-              "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
-              "form-data": $setup.formModel,
-              item: widget,
-              index: index2
-            }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index"]))
-          ], 4);
-        }), 128))
-      ]),
-      _: 1
-    }, 8, ["class", "model", "label-position", "label-width", "size"]))
-  ]);
+        }, 8, ["class", "model", "label-position", "label-width", "size"]))
+      ])
+    ]),
+    _: 1
+  });
 }
 var RenderForm = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9]]);
 var ace$2 = { exports: {} };
