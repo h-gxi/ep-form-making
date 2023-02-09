@@ -55,7 +55,8 @@
 </template>
 
 <script>
-import { ref, computed, provide } from 'vue'
+import _ from 'lodash'
+import { ref, computed, watch, nextTick, provide } from 'vue'
 import fields from '../widget-form/field/index'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 import en from 'element-plus/dist/locale/en.mjs'
@@ -85,9 +86,8 @@ export default {
       default: 'zh-cn'
     }
   },
-  setup(props) {
-    console.log('jsonObject :>> ', props.jsonObject)
-
+  emits: ['change'],
+  setup(props, { emit }) {
     const itemStype = (width) => {
       if (!props.jsonObject.formConfig.flex) {
         return { width: '100%' }
@@ -121,8 +121,32 @@ export default {
 
     const widgetFormRef = ref(null)
 
+    /** 允许作为流程条件的组件 */
+    const widgetTypes = ['input', 'textarea', 'number', 'radio', 'checkbox', 'select']
+
     /** 表单数据对象 */
-    const formModel = ref(props.formData || {})
+    const formModel = ref({})
+    watch(() => props.formData, val => {
+      formModel.value = _.cloneDeep(val)
+    }, { immediate: true })
+
+    /**
+     * vue3监听对象时无法获取oldVal修改之前的值
+     * 这里将监听对象序列化成字符串解决监听问题
+     */
+    watch(() => _.cloneDeep(formModel.value), (val, oldVal) => {
+      const { widgetList } = props.jsonObject
+      const filter = widgetList.filter(m => widgetTypes.includes(m.type) && m.options && m.options.required)
+      const names = filter.map(p => p.options.name)
+
+      const change = Object.keys(val).some(k => names.includes(k) && val[k] !== oldVal[k])
+      if (change) {
+        emit('change', val)
+      }
+      // console.log('change :>> ', change)
+      // console.log('val :>> ', val)
+      // console.log('oldVal :>> ', oldVal)
+    })
 
     /** 获取表单数据 */
     const getFormModel = () => {
@@ -137,7 +161,8 @@ export default {
     /** 清空表单数据 */
     const clearFormModel = () => {
       if (props.h5) {
-        formModel.value = {} // vant不会重置绑定数据
+        /** vant不会重置绑定数据 */
+        formModel.value = _.cloneDeep(props.formData || {})
         widgetFormRef.value.resetValidation()
       } else {
         widgetFormRef.value.resetFields()

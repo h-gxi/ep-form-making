@@ -121,7 +121,7 @@
       destroy-on-close
     >
       <el-scrollbar>
-        <render-form ref="previewRef" :json-object="state" :h5="isH5" />
+        <render-form ref="previewRef" :json-object="state" :h5="isH5" :form-data="initFormData" @change="renderChange" />
       </el-scrollbar>
       <template #footer>
         <span class="dialog-footer">
@@ -207,6 +207,22 @@ export default {
       formConfig: { ...defaultFormConfig },
       selected: {}
     })
+
+    const initFormData = ref({})
+
+    // setTimeout(() => {
+    //   initFormData.value = {
+    //     BTime: '2023-02-08 00:00:00',
+    //     ETime: '2023-02-08 16:03:15',
+    //     Type: '2',
+    //     leaveDays: '1',
+    //     remark: '123'
+    //   }
+    // }, 7000)
+
+    const renderChange = (val) => {
+      console.log('renderChange :>> ', val)
+    }
 
     const locale = computed(() => (props.language === 'zh-cn' ? zhCn : en))
 
@@ -381,6 +397,7 @@ export default {
       designerMain,
       designerHeight,
       state,
+      initFormData,
       locale,
       panelHeight,
       formHeight,
@@ -401,7 +418,8 @@ export default {
       resetPreview,
       clear,
       getFormTemplates,
-      changeFormTemplates
+      changeFormTemplates,
+      renderChange
     }
   }
 }
