@@ -136,12 +136,14 @@ export default {
      */
     watch(() => _.cloneDeep(formModel.value), (val, oldVal) => {
       const { widgetList } = props.jsonObject
-      const filter = widgetList.filter(m => widgetTypes.includes(m.type) && m.options && m.options.required)
-      const names = filter.map(p => p.options.name)
+      if (widgetList) {
+        const filter = widgetList.filter(m => widgetTypes.includes(m.type) && m.options && m.options.required)
+        const names = filter.map(p => p.options.name)
 
-      const change = Object.keys(val).some(k => names.includes(k) && val[k] !== oldVal[k])
-      if (change) {
-        emit('change', val)
+        const change = Object.keys(val).some(k => names.includes(k) && val[k] !== oldVal[k])
+        if (change) {
+          emit('change', val)
+        }
       }
       // console.log('change :>> ', change)
       // console.log('val :>> ', val)
