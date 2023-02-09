@@ -30476,11 +30476,13 @@ const _sfc_main$9 = {
     }, { immediate: true });
     watch(() => _.cloneDeep(formModel.value), (val, oldVal) => {
       const { widgetList } = props2.jsonObject;
-      const filter = widgetList.filter((m) => widgetTypes.includes(m.type) && m.options && m.options.required);
-      const names2 = filter.map((p) => p.options.name);
-      const change = Object.keys(val).some((k) => names2.includes(k) && val[k] !== oldVal[k]);
-      if (change) {
-        emit("change", val);
+      if (widgetList) {
+        const filter = widgetList.filter((m) => widgetTypes.includes(m.type) && m.options && m.options.required);
+        const names2 = filter.map((p) => p.options.name);
+        const change = Object.keys(val).some((k) => names2.includes(k) && val[k] !== oldVal[k]);
+        if (change) {
+          emit("change", val);
+        }
       }
     });
     const getFormModel = () => {
