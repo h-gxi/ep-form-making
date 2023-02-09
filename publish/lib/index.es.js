@@ -1,7 +1,7 @@
+import _ from "lodash";
 import require$$0, { getCurrentScope, onScopeDispose, ref, watch, shallowRef, watchEffect, readonly, unref, getCurrentInstance, onMounted, nextTick, computed as computed$1, openBlock, createElementBlock, createElementVNode, warn, provide, inject, onBeforeUnmount, toRef, onUnmounted, isRef, onBeforeMount, defineComponent, mergeProps, renderSlot, useSlots, createBlock, Transition, withCtx, withDirectives, normalizeClass, resolveDynamicComponent, createCommentVNode, createTextVNode, toDisplayString, Fragment, createVNode, vShow, useAttrs as useAttrs$1, onUpdated, withModifiers, normalizeStyle, reactive, cloneVNode, Text, Comment, toRefs, resolveComponent, Teleport, onDeactivated, renderList, vModelCheckbox, vModelRadio, h, onBeforeUpdate, resolveDirective, withKeys, vModelText, toHandlers, createSlots, toRaw as toRaw$1, triggerRef, TransitionGroup, onActivated, isVNode } from "vue";
 import moment from "moment";
 import axios from "axios";
-import _ from "lodash";
 import { ElMessageBox, ElMessage } from "element-plus";
 var index$l = "";
 if (typeof window !== "undefined") {
@@ -30439,8 +30439,8 @@ const _sfc_main$9 = {
       default: "zh-cn"
     }
   },
-  setup(props2) {
-    console.log("jsonObject :>> ", props2.jsonObject);
+  emits: ["change"],
+  setup(props2, { emit }) {
     const itemStype = (width2) => {
       if (!props2.jsonObject.formConfig.flex) {
         return { width: "100%" };
@@ -30469,7 +30469,20 @@ const _sfc_main$9 = {
     const size = computed$1(() => props2.jsonObject.formConfig && props2.jsonObject.formConfig.size || "default");
     const flex = computed$1(() => props2.jsonObject.formConfig && props2.jsonObject.formConfig.flex || false);
     const widgetFormRef = ref(null);
-    const formModel = ref(props2.formData || {});
+    const widgetTypes = ["input", "textarea", "number", "radio", "checkbox", "select"];
+    const formModel = ref({});
+    watch(() => props2.formData, (val) => {
+      formModel.value = _.cloneDeep(val);
+    }, { immediate: true });
+    watch(() => _.cloneDeep(formModel.value), (val, oldVal) => {
+      const { widgetList } = props2.jsonObject;
+      const filter = widgetList.filter((m) => widgetTypes.includes(m.type) && m.options && m.options.required);
+      const names2 = filter.map((p) => p.options.name);
+      const change = Object.keys(val).some((k) => names2.includes(k) && val[k] !== oldVal[k]);
+      if (change) {
+        emit("change", val);
+      }
+    });
     const getFormModel = () => {
       return new Promise((resolve, reject) => {
         widgetFormRef.value.validate().then(() => {
@@ -30481,7 +30494,7 @@ const _sfc_main$9 = {
     };
     const clearFormModel = () => {
       if (props2.h5) {
-        formModel.value = {};
+        formModel.value = _.cloneDeep(props2.formData || {});
         widgetFormRef.value.resetValidation();
       } else {
         widgetFormRef.value.resetFields();
@@ -60257,6 +60270,10 @@ const _sfc_main$1 = {
       formConfig: { ...defaultFormConfig },
       selected: {}
     });
+    const initFormData = ref({});
+    const renderChange = (val) => {
+      console.log("renderChange :>> ", val);
+    };
     const locale = computed$1(() => props2.language === "zh-cn" ? zhCn : en);
     if (props2.modelValue) {
       _.merge(state, props2.modelValue);
@@ -60400,6 +60417,7 @@ const _sfc_main$1 = {
       designerMain,
       designerHeight,
       state,
+      initFormData,
       locale,
       panelHeight,
       formHeight,
@@ -60420,7 +60438,8 @@ const _sfc_main$1 = {
       resetPreview,
       clear,
       getFormTemplates,
-      changeFormTemplates
+      changeFormTemplates,
+      renderChange
     };
   }
 };
@@ -60731,8 +60750,10 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
               createVNode(_component_render_form, {
                 ref: "previewRef",
                 "json-object": $setup.state,
-                h5: $setup.isH5
-              }, null, 8, ["json-object", "h5"])
+                h5: $setup.isH5,
+                "form-data": $setup.initFormData,
+                onChange: $setup.renderChange
+              }, null, 8, ["json-object", "h5", "form-data", "onChange"])
             ]),
             _: 1
           })

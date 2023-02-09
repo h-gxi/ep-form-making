@@ -1,3 +1,4 @@
+import _ from "lodash";
 import { getCurrentScope, onScopeDispose, ref, watch, unref, getCurrentInstance, onMounted, nextTick, computed as computed$1, openBlock, createElementBlock, createElementVNode, warn, provide, inject, watchEffect, onBeforeUnmount, toRef, onUnmounted, isRef, onBeforeMount, defineComponent, mergeProps, renderSlot, useAttrs as useAttrs$1, useSlots, shallowRef, onUpdated, withDirectives, createCommentVNode, Fragment, normalizeClass, createBlock, withCtx, resolveDynamicComponent, withModifiers, createVNode, toDisplayString, normalizeStyle, vShow, Transition, reactive, cloneVNode, Text, Comment, toRefs, resolveComponent, Teleport, readonly, onDeactivated, renderList, createTextVNode, vModelCheckbox, vModelRadio, h, onBeforeUpdate, resolveDirective, withKeys, vModelText, createSlots, toRaw as toRaw$1, triggerRef, TransitionGroup, onActivated, isVNode } from "vue";
 import moment from "moment";
 import axios from "axios";
@@ -1883,7 +1884,7 @@ const cacheStringFunction = (fn2) => {
 };
 const camelizeRE$1 = /-(\w)/g;
 const camelize$1 = cacheStringFunction((str) => {
-  return str.replace(camelizeRE$1, (_, c) => c ? c.toUpperCase() : "");
+  return str.replace(camelizeRE$1, (_2, c) => c ? c.toUpperCase() : "");
 });
 const capitalize = cacheStringFunction((str) => str.charAt(0).toUpperCase() + str.slice(1));
 const isUndefined = (val) => val === void 0;
@@ -2945,7 +2946,7 @@ var English = {
   }
 };
 const buildTranslator = (locale) => (path, option2) => translate(path, option2, unref(locale));
-const translate = (path, option2, locale) => get$1(locale, path, path).replace(/\{(\w+)\}/g, (_, key) => {
+const translate = (path, option2, locale) => get$1(locale, path, path).replace(/\{(\w+)\}/g, (_2, key) => {
   var _a2;
   return `${(_a2 = option2 == null ? void 0 : option2[key]) != null ? _a2 : `{${key}}`}`;
 });
@@ -4658,7 +4659,7 @@ var ElPopperArrow = /* @__PURE__ */ _export_sfc$1(_sfc_main$W, [["__file", "/hom
 const NAME = "ElOnlyChild";
 const OnlyChild = defineComponent({
   name: NAME,
-  setup(_, {
+  setup(_2, {
     slots,
     attrs
   }) {
@@ -5170,14 +5171,14 @@ function Qt(t2) {
     }, []), b = e.rects.reference, w = e.rects.popper, O = /* @__PURE__ */ new Map(), j = true, A = d[0], k = 0; k < d.length; k++) {
       var D = d[k], S = q(D), L = te(D) === U, re = [E, R].indexOf(S) >= 0, oe = re ? "width" : "height", M = ne(e, { placement: D, boundary: u, rootBoundary: m, altBoundary: v, padding: c }), T = re ? L ? W : P : L ? R : E;
       b[oe] > w[oe] && (T = be(T));
-      var pe = be(T), _ = [];
-      if (i && _.push(M[S] <= 0), s && _.push(M[T] <= 0, M[pe] <= 0), _.every(function(z) {
+      var pe = be(T), _2 = [];
+      if (i && _2.push(M[S] <= 0), s && _2.push(M[T] <= 0, M[pe] <= 0), _2.every(function(z) {
         return z;
       })) {
         A = D, j = false;
         break;
       }
-      O.set(D, _);
+      O.set(D, _2);
     }
     if (j)
       for (var ue = h2 ? 3 : 1, xe = function(z) {
@@ -5235,7 +5236,7 @@ function on(t2) {
   var e = t2.state, n = t2.options, r = t2.name, o = n.mainAxis, i = o === void 0 ? true : o, a = n.altAxis, s = a === void 0 ? false : a, f = n.boundary, c = n.rootBoundary, u = n.altBoundary, m = n.padding, v = n.tether, l = v === void 0 ? true : v, h2 = n.tetherOffset, p = h2 === void 0 ? 0 : h2, g = ne(e, { boundary: f, rootBoundary: c, padding: m, altBoundary: u }), x = q(e.placement), y = te(e.placement), $ = !y, d = Le(x), b = rn(d), w = e.modifiersData.popperOffsets, O = e.rects.reference, j = e.rects.popper, A = typeof p == "function" ? p(Object.assign({}, e.rects, { placement: e.placement })) : p, k = typeof A == "number" ? { mainAxis: A, altAxis: A } : Object.assign({ mainAxis: 0, altAxis: 0 }, A), D = e.modifiersData.offset ? e.modifiersData.offset[e.placement] : null, S = { x: 0, y: 0 };
   if (w) {
     if (i) {
-      var L, re = d === "y" ? E : P, oe = d === "y" ? R : W, M = d === "y" ? "height" : "width", T = w[d], pe = T + g[re], _ = T - g[oe], ue = l ? -j[M] / 2 : 0, xe = y === U ? O[M] : j[M], ie = y === U ? -j[M] : -O[M], le = e.elements.arrow, z = l && le ? ke(le) : { width: 0, height: 0 }, V = e.modifiersData["arrow#persistent"] ? e.modifiersData["arrow#persistent"].padding : st(), de = V[re], ae = V[oe], Y = fe(0, O[M], z[M]), jt = $ ? O[M] / 2 - ue - Y - de - k.mainAxis : xe - Y - de - k.mainAxis, Dt = $ ? -O[M] / 2 + ue + Y + ae + k.mainAxis : ie + Y + ae + k.mainAxis, Oe = e.elements.arrow && se(e.elements.arrow), Et = Oe ? d === "y" ? Oe.clientTop || 0 : Oe.clientLeft || 0 : 0, Ce = (L = D == null ? void 0 : D[d]) != null ? L : 0, Pt = T + jt - Ce - Et, At = T + Dt - Ce, qe = fe(l ? ve(pe, Pt) : pe, T, l ? X(_, At) : _);
+      var L, re = d === "y" ? E : P, oe = d === "y" ? R : W, M = d === "y" ? "height" : "width", T = w[d], pe = T + g[re], _2 = T - g[oe], ue = l ? -j[M] / 2 : 0, xe = y === U ? O[M] : j[M], ie = y === U ? -j[M] : -O[M], le = e.elements.arrow, z = l && le ? ke(le) : { width: 0, height: 0 }, V = e.modifiersData["arrow#persistent"] ? e.modifiersData["arrow#persistent"].padding : st(), de = V[re], ae = V[oe], Y = fe(0, O[M], z[M]), jt = $ ? O[M] / 2 - ue - Y - de - k.mainAxis : xe - Y - de - k.mainAxis, Dt = $ ? -O[M] / 2 + ue + Y + ae + k.mainAxis : ie + Y + ae + k.mainAxis, Oe = e.elements.arrow && se(e.elements.arrow), Et = Oe ? d === "y" ? Oe.clientTop || 0 : Oe.clientLeft || 0 : 0, Ce = (L = D == null ? void 0 : D[d]) != null ? L : 0, Pt = T + jt - Ce - Et, At = T + Dt - Ce, qe = fe(l ? ve(pe, Pt) : pe, T, l ? X(_2, At) : _2);
       w[d] = qe, S[d] = qe - T;
     }
     if (s) {
@@ -7671,7 +7672,7 @@ var dayjs_min = { exports: {} };
     } }, v = "en", D = {};
     D[v] = M;
     var p = function(t3) {
-      return t3 instanceof _;
+      return t3 instanceof _2;
     }, S = function t3(e2, n2, r2) {
       var i2;
       if (!e2)
@@ -7691,12 +7692,12 @@ var dayjs_min = { exports: {} };
       if (p(t3))
         return t3.clone();
       var n2 = "object" == typeof e2 ? e2 : {};
-      return n2.date = t3, n2.args = arguments, new _(n2);
+      return n2.date = t3, n2.args = arguments, new _2(n2);
     }, O = g;
     O.l = S, O.i = p, O.w = function(t3, e2) {
       return w(t3, { locale: e2.$L, utc: e2.$u, x: e2.$x, $offset: e2.$offset });
     };
-    var _ = function() {
+    var _2 = function() {
       function M2(t3) {
         this.$L = S(t3.locale, null, true), this.parse(t3);
       }
@@ -7839,13 +7840,13 @@ var dayjs_min = { exports: {} };
       }, m2.toString = function() {
         return this.$d.toUTCString();
       }, M2;
-    }(), T = _.prototype;
+    }(), T = _2.prototype;
     return w.prototype = T, [["$ms", r], ["$s", i], ["$m", s], ["$H", u], ["$W", a], ["$M", f], ["$y", c], ["$D", d]].forEach(function(t3) {
       T[t3[1]] = function(e2) {
         return this.$g(e2, t3[0], t3[1]);
       };
     }), w.extend = function(t3, e2) {
-      return t3.$i || (t3(e2, _, w), t3.$i = true), w;
+      return t3.$i || (t3(e2, _2, w), t3.$i = true), w;
     }, w.locale = S, w.isDayjs = p, w.unix = function(t3) {
       return w(1e3 * t3);
     }, w.en = D[v], w.Ls = D, w.p = {}, w;
@@ -8354,7 +8355,7 @@ const _sfc_main$N = /* @__PURE__ */ defineComponent({
       pickerVisible.value = visible;
       let result;
       if (isArray(date4)) {
-        result = date4.map((_) => _.toDate());
+        result = date4.map((_2) => _2.toDate());
       } else {
         result = date4 ? date4.toDate() : date4;
       }
@@ -8436,7 +8437,7 @@ const _sfc_main$N = /* @__PURE__ */ defineComponent({
         const availableResult = pickerOptions.value.getRangeAvailableTime(dayOrDays);
         if (!isEqual$1(availableResult, dayOrDays)) {
           dayOrDays = availableResult;
-          emitInput(isArray(dayOrDays) ? dayOrDays.map((_) => _.toDate()) : dayOrDays.toDate());
+          emitInput(isArray(dayOrDays) ? dayOrDays.map((_2) => _2.toDate()) : dayOrDays.toDate());
         }
       }
       if (isArray(dayOrDays) && dayOrDays.some((day) => !day)) {
@@ -8539,7 +8540,7 @@ const _sfc_main$N = /* @__PURE__ */ defineComponent({
         const value = parseUserInputToDayjs(displayValue.value);
         if (value) {
           if (isValidValue(value)) {
-            emitInput(isArray(value) ? value.map((_) => _.toDate()) : value.toDate());
+            emitInput(isArray(value) ? value.map((_2) => _2.toDate()) : value.toDate());
             userInput.value = null;
           }
         }
@@ -9582,7 +9583,7 @@ const _sfc_main$K = /* @__PURE__ */ defineComponent({
       handleChange(startTime.value, date4.millisecond(0));
     };
     const isValidValue = (_date) => {
-      const parsedDate = _date.map((_) => dayjs(_).locale(lang2.value));
+      const parsedDate = _date.map((_2) => dayjs(_2).locale(lang2.value));
       const result = getRangeAvailableTime(parsedDate);
       return parsedDate[0].isSame(result[0]) && parsedDate[1].isSame(result[1]);
     };
@@ -12674,7 +12675,7 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
     const tableRows = ref([[], [], [], [], [], []]);
     let focusWithClick = false;
     const firstDayOfWeek = props2.date.$locale().weekStart || 7;
-    const WEEKS_CONSTANT = props2.date.locale("en").localeData().weekdaysShort().map((_) => _.toLowerCase());
+    const WEEKS_CONSTANT = props2.date.locale("en").localeData().weekdaysShort().map((_2) => _2.toLowerCase());
     const offsetDay = computed$1(() => {
       return firstDayOfWeek > 3 ? 7 - firstDayOfWeek : -firstDayOfWeek;
     });
@@ -13027,7 +13028,7 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
     const { t: t2, lang: lang2 } = useLocale();
     const tbodyRef = ref();
     const currentCellRef = ref();
-    const months = ref(props2.date.locale("en").localeData().monthsShort().map((_) => _.toLowerCase()));
+    const months = ref(props2.date.locale("en").localeData().monthsShort().map((_2) => _2.toLowerCase()));
     const tableRows = ref([
       [],
       [],
@@ -13281,7 +13282,7 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
           ref_key: "tbodyRef",
           ref: tbodyRef
         }, [
-          (openBlock(), createElementBlock(Fragment, null, renderList(3, (_, i) => {
+          (openBlock(), createElementBlock(Fragment, null, renderList(3, (_2, i) => {
             return createElementVNode("tr", { key: i }, [
               (openBlock(), createElementBlock(Fragment, null, renderList(4, (__, j) => {
                 return openBlock(), createElementBlock(Fragment, {
@@ -13322,7 +13323,7 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
   emits: ["pick", "set-picker-option", "panel-change"],
   setup(__props, { emit: contextEmit }) {
     const props2 = __props;
-    const timeWithinRange = (_, __, ___) => true;
+    const timeWithinRange = (_2, __, ___) => true;
     const ppNs = useNamespace("picker-panel");
     const dpNs = useNamespace("date-picker");
     const attrs = useAttrs$1();
@@ -13564,7 +13565,7 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
     };
     const formatToString = (value) => {
       if (selectionMode.value === "dates") {
-        return value.map((_) => _.format(props2.format));
+        return value.map((_2) => _2.format(props2.format));
       }
       return value.format(props2.format);
     };
@@ -14261,7 +14262,7 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
         }
       }
     };
-    const handleDateChange = (_, type4) => {
+    const handleDateChange = (_2, type4) => {
       dateUserInput.value[type4] = null;
     };
     const handleTimeInput = (value, type4) => {
@@ -14333,10 +14334,10 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
       emit("pick", null);
     };
     const formatToString = (value) => {
-      return isArray(value) ? value.map((_) => _.format(format2)) : value.format(format2);
+      return isArray(value) ? value.map((_2) => _2.format(format2)) : value.format(format2);
     };
     const parseUserInput = (value) => {
-      return isArray(value) ? value.map((_) => dayjs(_, format2).locale(lang2.value)) : dayjs(value, format2).locale(lang2.value);
+      return isArray(value) ? value.map((_2) => dayjs(_2, format2).locale(lang2.value)) : dayjs(value, format2).locale(lang2.value);
     };
     function onParsedValueChanged(minDate2, maxDate2) {
       if (props2.unlinkPanels && maxDate2) {
@@ -15892,7 +15893,7 @@ function format(template) {
         case "%j":
           try {
             return JSON.stringify(args[i++]);
-          } catch (_) {
+          } catch (_2) {
             return "[Circular]";
           }
           break;
@@ -20633,7 +20634,7 @@ function unitToPx(value) {
   return parseFloat(value);
 }
 const camelizeRE = /-(\w)/g;
-const camelize = (str) => str.replace(camelizeRE, (_, c) => c.toUpperCase());
+const camelize = (str) => str.replace(camelizeRE, (_2, c) => c.toUpperCase());
 const kebabCase = (str) => str.replace(/([A-Z])/g, "-$1").toLowerCase().replace(/^-/, "");
 function padZero(num, targetLength = 2) {
   let str = num + "";
@@ -21081,7 +21082,7 @@ var stdin_default$q = defineComponent({
 });
 const Icon = withInstall(stdin_default$q);
 const [name$o, bem$m] = createNamespace("loading");
-const SpinIcon = Array(12).fill(null).map((_, index2) => createVNode("i", {
+const SpinIcon = Array(12).fill(null).map((_2, index2) => createVNode("i", {
   "class": bem$m("line", String(index2 + 1))
 }, null));
 const CircularIcon = createVNode("svg", {
@@ -23628,7 +23629,7 @@ var stdin_default$c = defineComponent({
         });
       });
     };
-    const renderDot = (_, index2) => {
+    const renderDot = (_2, index2) => {
       const active = index2 === activeIndicator.value;
       const style = active ? {
         backgroundColor: props2.indicatorColor
@@ -27201,8 +27202,8 @@ const _sfc_main$1 = {
       default: "zh-cn"
     }
   },
-  setup(props2) {
-    console.log("jsonObject :>> ", props2.jsonObject);
+  emits: ["change"],
+  setup(props2, { emit }) {
     const itemStype = (width2) => {
       if (!props2.jsonObject.formConfig.flex) {
         return { width: "100%" };
@@ -27231,7 +27232,20 @@ const _sfc_main$1 = {
     const size = computed$1(() => props2.jsonObject.formConfig && props2.jsonObject.formConfig.size || "default");
     const flex = computed$1(() => props2.jsonObject.formConfig && props2.jsonObject.formConfig.flex || false);
     const widgetFormRef = ref(null);
-    const formModel = ref(props2.formData || {});
+    const widgetTypes = ["input", "textarea", "number", "radio", "checkbox", "select"];
+    const formModel = ref({});
+    watch(() => props2.formData, (val) => {
+      formModel.value = _.cloneDeep(val);
+    }, { immediate: true });
+    watch(() => _.cloneDeep(formModel.value), (val, oldVal) => {
+      const { widgetList } = props2.jsonObject;
+      const filter = widgetList.filter((m) => widgetTypes.includes(m.type) && m.options && m.options.required);
+      const names2 = filter.map((p) => p.options.name);
+      const change = Object.keys(val).some((k) => names2.includes(k) && val[k] !== oldVal[k]);
+      if (change) {
+        emit("change", val);
+      }
+    });
     const getFormModel = () => {
       return new Promise((resolve, reject) => {
         widgetFormRef.value.validate().then(() => {
@@ -27243,7 +27257,7 @@ const _sfc_main$1 = {
     };
     const clearFormModel = () => {
       if (props2.h5) {
-        formModel.value = {};
+        formModel.value = _.cloneDeep(props2.formData || {});
         widgetFormRef.value.resetValidation();
       } else {
         widgetFormRef.value.resetFields();
