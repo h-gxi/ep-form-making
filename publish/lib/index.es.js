@@ -29811,7 +29811,7 @@ const _sfc_main$d = {
       if (options.value.action) {
         axios.get(options.value.action).then(function(res) {
           console.log("res :>> ", res);
-          items.value = res;
+          items.value = res.data.result || res.data;
           const first = items.value[0] || { value: "" };
           emit("update:modelValue", first.value);
         }).catch(function(error) {
@@ -60846,13 +60846,44 @@ const _sfc_main = {
     const detailCells = computed$1(() => {
       const list = [];
       props2.widgetList.forEach((item) => {
-        list.push({
-          name: item.options.name,
-          title: item.options.label,
-          value: props2.formData[item.options.name]
-        });
+        const { name: name2, label: title } = item.options;
+        const obj = {
+          name: name2,
+          title,
+          value: props2.formData[name2]
+        };
+        if (item.type === "select") {
+          const { optionItems, _optionItems } = item.options;
+          if (_optionItems) {
+            const first = _optionItems.find((m) => String(m.value) === String(obj.value));
+            if (first) {
+              obj.value = first.label;
+            }
+          } else {
+            const first = optionItems.find((m) => String(m.value) === String(obj.value));
+            if (first) {
+              obj.value = first.label;
+            }
+          }
+        }
+        list.push(obj);
       });
       return list;
+    });
+    onMounted(() => {
+      props2.widgetList.forEach((item) => {
+        if (item.type === "select") {
+          const { source, action } = item.options;
+          if (source === "dynamic") {
+            axios.get(action).then(function(res) {
+              console.log("res :>> ", res);
+              item.options["_optionItems"] = res.data.result || res.data;
+            }).catch(function(error) {
+              console.log("error :>> ", error);
+            });
+          }
+        }
+      });
     });
     return {
       cellStype,
@@ -60880,7 +60911,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     }), 128))
   ]);
 }
-var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-779581d0"]]);
+var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-b4960e30"]]);
 const duration = 2500;
 function useMessage() {
   const message = (message2, type4, onClose) => {
