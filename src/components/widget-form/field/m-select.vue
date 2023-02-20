@@ -127,7 +127,7 @@ export default {
         axios.get(options.value.action)
           .then(function(res) {
             console.log('res :>> ', res)
-            items.value = res
+            items.value = res.data.result || res.data
             const first = items.value[0] || { value: '' }
             emit('update:modelValue', first.value)
           })

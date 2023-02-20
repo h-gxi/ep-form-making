@@ -17,7 +17,8 @@
 </template>
 
 <script>
-import { computed } from 'vue'
+import axios from 'axios'
+import { computed, onMounted } from 'vue'
 
 export default {
   name: 'DetailForm',
@@ -107,13 +108,48 @@ export default {
     const detailCells = computed(() => {
       const list = []
       props.widgetList.forEach(item => {
-        list.push({
-          name: item.options.name,
-          title: item.options.label,
-          value: props.formData[item.options.name]
-        })
+        const { name, label: title } = item.options
+        const obj = {
+          name,
+          title,
+          value: props.formData[name]
+        }
+        // 处理m-select
+        if (item.type === 'select') {
+          const { optionItems, _optionItems } = item.options
+          if (_optionItems) {
+            const first = _optionItems.find(m => String(m.value) === String(obj.value))
+            if (first) {
+              obj.value = first.label
+            }
+          } else {
+            const first = optionItems.find(m => String(m.value) === String(obj.value))
+            if (first) {
+              obj.value = first.label
+            }
+          }
+        }
+        list.push(obj)
       })
       return list
+    })
+
+    onMounted(() => {
+      props.widgetList.forEach(item => {
+        if (item.type === 'select') {
+          const { source, action } = item.options
+          if (source === 'dynamic') {
+            axios.get(action)
+              .then(function(res) {
+                console.log('res :>> ', res)
+                item.options['_optionItems'] = res.data.result || res.data
+              })
+              .catch(function(error) {
+                console.log('error :>> ', error)
+              })
+          }
+        }
+      })
     })
 
     return {
@@ -129,22 +165,31 @@ export default {
 .detail-form-container {
   position: relative;
   .detail-cell {
-    position: relative;
     display: flex;
-    box-sizing: border-box;
-    width: 100%;
-    padding: 10px 15px;
-    overflow: hidden;
-    color: #323233;
-    line-height: 24px;
-    background: #fff;
+    font-size: 14px;
   }
   .detail-cell__title {
-    width: 100px;
-    color: #909399;
+    width: 80px;
+    display: inline-flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    flex: 0 0 auto;
+    font-size: 14px;
+    color: #606266;
+    height: 32px;
+    line-height: 32px;
+    padding: 0 12px 0 0;
+    box-sizing: border-box;
   }
   .detail-cell__value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     flex: 1;
+    line-height: 32px;
+    position: relative;
+    font-size: 14px;
+    min-width: 0;
   }
 }
 </style>
