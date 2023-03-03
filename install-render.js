@@ -1,5 +1,3 @@
-
-import '@/styles/index.scss'
 import RenderForm from '@/components/render-form/index.vue'
 import DetailForm from '@/components/detail-form/index.vue'
 
@@ -11,3 +9,5 @@ const install = function(app) {
 export default {
   install
 }
+
+export { RenderForm, DetailForm }

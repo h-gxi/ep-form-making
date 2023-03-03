@@ -1,7 +1,3 @@
-
-import '@/styles/index.scss'
-import 'virtual:svg-icons-register'
-
 import Designer from '@/components/designer/index.vue'
 import RenderForm from '@/components/render-form/index.vue'
 import DetailForm from '@/components/detail-form/index.vue'
@@ -17,3 +13,5 @@ const install = function(app, message = useMessage, tag = 'EpFormMaking') {
 export default {
   install
 }
+
+export { Designer, RenderForm, DetailForm }
