@@ -6,7 +6,6 @@ import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import Components from 'unplugin-vue-components/vite'
-import { ElementPlusResolver, VantResolver } from 'unplugin-vue-components/resolvers'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -19,13 +18,6 @@ export default defineConfig({
   },
   optimizeDeps: {
     include: ['@/../lib/vuedraggable/dist/vuedraggable.umd.js']
-  },
-  css: {
-    preprocessorOptions: {
-      scss: {
-        additionalData: `@use "@/styles/element/index.scss" as *;`
-      }
-    }
   },
   build: {
     commonjsOptions: {
@@ -60,11 +52,7 @@ export default defineConfig({
       // allow auto import and register components used in markdown
       include: [/\.vue$/, /\.vue\?vue/, /\.md$/],
       resolvers: [
-        IconsResolver(),
-        ElementPlusResolver({
-          importStyle: 'sass'
-        }),
-        VantResolver()
+        IconsResolver()
       ]
     }),
 

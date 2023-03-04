@@ -1,7 +1,3 @@
-// :root {
-//   --ep-color-primary: red;
-// }
-
 
 body {
   font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB",
@@ -20,7 +16,7 @@ html, body, #app {
 }
 
 a {
-  color: var(--ep-color-primary);
+  color: #409eff;
 }
 
 ol, ul {
@@ -33,8 +29,8 @@ ol, ul {
 code {
   border-radius: 2px;
   padding: 2px 4px;
-  background-color: var(--ep-color-primary-light-9);
-  color: var(--ep-color-primary);
+  background-color: #ecf5ff;
+  color: #409eff;
 }
 
 .m-icon {
@@ -45,19 +41,4 @@ code {
   vertical-align: -0.15em;
   fill: currentColor;
   overflow: hidden;
-}
-
-.ep-upload-dragger .ep-upload__text em {
-  color: var(--ep-color-primary);
-  font-style: normal;
-}
-.ep-upload-dragger .ep-icon--upload {
-  font-size: 67px;
-  color: var(--ep-text-color-placeholder);
-  margin-bottom: 16px;
-  line-height: 50px;
-}
-
-.w-100\%, .w-full, [w-full=""] {
-  width: 100%;
 }

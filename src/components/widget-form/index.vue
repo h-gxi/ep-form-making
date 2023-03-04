@@ -231,8 +231,8 @@ export default {
     font-size: 0;
     height: 3px;
     box-sizing: border-box;
-    background: var(--ep-color-primary);
-    border: 2px solid var(--ep-color-primary);
+    background: #409eff;
+    border: 2px solid #409eff;
     outline-width: 0;
     padding: 0;
     overflow: hidden;

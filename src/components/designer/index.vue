@@ -1,5 +1,5 @@
 <template>
-  <el-config-provider namespace="ep" :locale="locale">
+  <el-config-provider :locale="locale">
     <el-container v-show="show" ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
       <el-aside width="250px">
         <widget-panel
@@ -117,7 +117,7 @@
       :width="isH5 ? '375px':'50%'"
       :close-on-click-modal="false"
       :close-on-press-escape="false"
-      :custom-class="isH5 ? 'dialog-H5':'dialog-PC'"
+      :class="isH5 ? 'dialog-H5':'dialog-PC'"
       destroy-on-close
     >
       <el-scrollbar>
@@ -429,14 +429,14 @@ export default {
 .designer-container {
   height: 100%;
   padding: 10px;
-  color: var(--ep-text-color-primary);
+  color: #303133;
   background-color: #f2f3f5;
 
-  .ep-card {
+  .el-card {
     margin: auto;
     height: 100%;
 
-    .ep-card__header, .ep-card__body {
+    .el-card__header, .el-card__body {
       padding: 10px;
     }
     .card-header {
@@ -444,19 +444,19 @@ export default {
     }
   }
 
-  .ep-header {
+  .el-header {
     padding: 0 10px;
   }
 
-  .ep-button.is-link {
+  .el-button.is-link {
     padding: 8px 0;
   }
 
-  .ep-button [class*=ep-icon] + span {
+  .el-button [class*=ep-icon] + span {
     margin-left: 0;
   }
 
-  .ep-main {
+  .el-main {
     padding: 10px;
   }
 
@@ -467,7 +467,7 @@ export default {
   display: flex;
   flex-direction: column;
 
-  .ep-dialog__body {
+  .el-dialog__body {
     flex: 1;
     padding-left: 0;
     padding-right: 0;
@@ -480,7 +480,7 @@ export default {
   display: flex;
   flex-direction: column;
 
-  .ep-dialog__body {
+  .el-dialog__body {
     flex: 1;
     overflow: hidden;
   }

@@ -1,5 +1,5 @@
 <template>
-  <el-config-provider namespace="ep" :locale="locale">
+  <el-config-provider :locale="locale">
     <div class="render-form-container">
       <van-form
         v-if="h5"

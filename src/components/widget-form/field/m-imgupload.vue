@@ -67,7 +67,7 @@
       </template>
     </el-upload>
     <el-dialog v-model="dialogVisible">
-      <img w-full :src="dialogImageUrl" alt="Preview Image">
+      <img style="width: 100%;" :src="dialogImageUrl" alt="Preview Image">
     </el-dialog>
   </widget-form-item>
 </template>
@@ -196,4 +196,17 @@ export default {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+  .el-upload-dragger .el-upload__text em {
+    color: #409eff;
+    font-style: normal;
+  }
+  .el-upload-dragger .el-icon--upload {
+    font-size: 67px;
+    color: #a8abb2;
+    margin-bottom: 16px;
+    line-height: 50px;
+  }
+</style>
 

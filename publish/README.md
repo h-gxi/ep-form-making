@@ -22,7 +22,6 @@ import 'ep-form-making/lib/style.css'
 
 const app = createApp(App)
 // ...
-// use 第二个参数注册全局message，第三个参数注册组件name 默认值'EpFormMaking' 
 app.use(epFormMaking) 
 // app.use(renderFrom)
 app.mount('#app')

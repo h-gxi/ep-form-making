@@ -88,7 +88,7 @@ export default {
     position: absolute;
     top: -2px;
     left: -2px;
-    background: var(--ep-color-primary);
+    background: #409eff;
     color: white;
     height: 22px;
     line-height: 22px;
@@ -100,14 +100,14 @@ export default {
     position: absolute;
     right: 0;
     bottom: 0;
-    background: var(--ep-color-primary);
+    background: #409eff;
     color: white;
     z-index: 9;
     cursor: pointer;
   }
 
-  .ep-form-item.selected {
-    outline: 2px solid var(--ep-color-primary);
+  .el-form-item.selected {
+    outline: 2px solid #409eff;
   }
 }
 </style>

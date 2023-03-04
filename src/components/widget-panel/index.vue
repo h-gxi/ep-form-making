@@ -232,11 +232,11 @@ export default {
 
     &:hover {
       background: #F4F6FC;
-      outline: 1px solid var(--ep-color-primary);
+      outline: 1px solid #409eff;
     }
   }
 
-  .ep-collapse-item__content {
+  .el-collapse-item__content {
     padding-bottom: 6px;
   }
 

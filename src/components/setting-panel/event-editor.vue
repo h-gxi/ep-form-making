@@ -88,12 +88,12 @@ export default {
 .eventItem {
   margin-bottom: 0;
 
-  .ep-form-item__label {
+  .el-form-item__label {
     flex: 1;
     justify-content: flex-start;
     padding-left: 20px;
   }
-  .ep-form-item__content {
+  .el-form-item__content {
     justify-content: flex-end;
     padding-right: 30px;
   }
