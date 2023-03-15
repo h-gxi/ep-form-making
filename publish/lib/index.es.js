@@ -5,6 +5,7 @@ import axios from "axios";
 import ElementPlus, { ElMessageBox, ElMessage } from "element-plus";
 import { Form, Field, CellGroup, Radio, RadioGroup, Checkbox, CheckboxGroup, Stepper, Cascader, Popup, Picker, DatetimePicker } from "vant";
 const _hoisted_1$t = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -13,14 +14,15 @@ const _hoisted_2$s = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32V256zm448-64v-64H416v64h192zM224 896h576V256H224v640zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32zm192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32z"
 }, null, -1);
-const _hoisted_3$m = [
+const _hoisted_3$n = [
   _hoisted_2$s
 ];
 function render$g(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$t, _hoisted_3$m);
+  return openBlock(), createElementBlock("svg", _hoisted_1$t, _hoisted_3$n);
 }
 var __unplugin_components_5 = { name: "ep-delete", render: render$g };
 const _hoisted_1$s = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -29,11 +31,11 @@ const _hoisted_2$r = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "m186.496 544l41.408 41.344a32 32 0 1 1-45.248 45.312l-96-96a32 32 0 0 1 0-45.312l96-96a32 32 0 1 1 45.248 45.312L186.496 480h290.816V186.432l-41.472 41.472a32 32 0 1 1-45.248-45.184l96-96.128a32 32 0 0 1 45.312 0l96 96.064a32 32 0 0 1-45.248 45.184l-41.344-41.28V480H832l-41.344-41.344a32 32 0 0 1 45.248-45.312l96 96a32 32 0 0 1 0 45.312l-96 96a32 32 0 0 1-45.248-45.312L832 544H541.312v293.44l41.344-41.28a32 32 0 1 1 45.248 45.248l-96 96a32 32 0 0 1-45.312 0l-96-96a32 32 0 1 1 45.312-45.248l41.408 41.408V544H186.496z"
 }, null, -1);
-const _hoisted_3$l = [
+const _hoisted_3$m = [
   _hoisted_2$r
 ];
 function render$f(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$s, _hoisted_3$l);
+  return openBlock(), createElementBlock("svg", _hoisted_1$s, _hoisted_3$m);
 }
 var __unplugin_components_0$8 = { name: "ep-rank", render: render$f };
 var index_vue_vue_type_style_index_0_lang$5 = "";
@@ -89,7 +91,7 @@ const _hoisted_2$q = {
   key: 2,
   class: "drag-handler"
 };
-const _hoisted_3$k = {
+const _hoisted_3$l = {
   key: 3,
   class: "drag-action"
 };
@@ -126,7 +128,7 @@ function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
         _: 1
       })
     ])) : createCommentVNode("", true),
-    $props.designer && $props.selected ? (openBlock(), createElementBlock("div", _hoisted_3$k, [
+    $props.designer && $props.selected ? (openBlock(), createElementBlock("div", _hoisted_3$l, [
       createVNode(_component_el_icon, { class: "m-icon" }, {
         default: withCtx(() => [
           createVNode(_component_i_ep_delete, {
@@ -604,6 +606,7 @@ var __glob_0_2 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProp
   "default": mDate
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$q = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -612,11 +615,11 @@ const _hoisted_2$p = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M544 864V672h128L512 480L352 672h128v192H320v-1.6c-5.376.32-10.496 1.6-16 1.6A240 240 0 0 1 64 624c0-123.136 93.12-223.488 212.608-237.248A239.808 239.808 0 0 1 512 192a239.872 239.872 0 0 1 235.456 194.752c119.488 13.76 212.48 114.112 212.48 237.248a240 240 0 0 1-240 240c-5.376 0-10.56-1.28-16-1.6v1.6H544z"
 }, null, -1);
-const _hoisted_3$j = [
+const _hoisted_3$k = [
   _hoisted_2$p
 ];
 function render$e(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$q, _hoisted_3$j);
+  return openBlock(), createElementBlock("svg", _hoisted_1$q, _hoisted_3$k);
 }
 var __unplugin_components_0$6 = { name: "ep-upload-filled", render: render$e };
 const _sfc_main$i = {
@@ -693,6 +696,7 @@ var __glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProp
   "default": mFileupload
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$o = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -701,14 +705,15 @@ const _hoisted_2$n = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "m795.904 750.72l124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704a352 352 0 0 0 0 704zm-32-384v-96a32 32 0 0 1 64 0v96h96a32 32 0 0 1 0 64h-96v96a32 32 0 0 1-64 0v-96h-96a32 32 0 0 1 0-64h96z"
 }, null, -1);
-const _hoisted_3$i = [
+const _hoisted_3$j = [
   _hoisted_2$n
 ];
 function render$d(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$o, _hoisted_3$i);
+  return openBlock(), createElementBlock("svg", _hoisted_1$o, _hoisted_3$j);
 }
 var __unplugin_components_1$4 = { name: "ep-zoom-in", render: render$d };
 const _hoisted_1$n = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -717,11 +722,11 @@ const _hoisted_2$m = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M480 480V128a32 32 0 0 1 64 0v352h352a32 32 0 1 1 0 64H544v352a32 32 0 1 1-64 0V544H128a32 32 0 0 1 0-64h352z"
 }, null, -1);
-const _hoisted_3$h = [
+const _hoisted_3$i = [
   _hoisted_2$m
 ];
 function render$c(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$n, _hoisted_3$h);
+  return openBlock(), createElementBlock("svg", _hoisted_1$n, _hoisted_3$i);
 }
 var __unplugin_components_0$5 = { name: "ep-plus", render: render$c };
 var mImgupload_vue_vue_type_style_index_0_scoped_true_lang = "";
@@ -831,17 +836,17 @@ const _hoisted_2$l = {
   key: 0,
   class: "ep-upload-list__iitem-info"
 };
-const _hoisted_3$g = { key: 0 };
-const _hoisted_4$7 = { key: 1 };
-const _hoisted_5$4 = { key: 2 };
-const _hoisted_6$3 = { class: "ep-upload-list__item-actions" };
-const _hoisted_7$2 = ["onClick"];
-const _hoisted_8$2 = ["onClick"];
-const _hoisted_9$2 = {
+const _hoisted_3$h = { key: 0 };
+const _hoisted_4$9 = { key: 1 };
+const _hoisted_5$6 = { key: 2 };
+const _hoisted_6$4 = { class: "ep-upload-list__item-actions" };
+const _hoisted_7$3 = ["onClick"];
+const _hoisted_8$3 = ["onClick"];
+const _hoisted_9$3 = {
   key: 0,
   class: "ep-upload__tip"
 };
-const _hoisted_10$1 = ["src"];
+const _hoisted_10$3 = ["src"];
 function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_i_ep_plus = __unplugin_components_0$5;
   const _component_el_icon = resolveComponent("el-icon");
@@ -892,12 +897,12 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
             }, {
               default: withCtx(({ percentage }) => [
                 createElementVNode("div", null, toDisplayString(file.progress === "warning" ? "0" : percentage) + "%", 1),
-                file.progress === "success" ? (openBlock(), createElementBlock("div", _hoisted_3$g, "\u4E0A\u4F20\u5B8C\u6210")) : file.progress === "warning" ? (openBlock(), createElementBlock("div", _hoisted_4$7, "\u4E0A\u4F20\u5931\u8D25\uFF01")) : (openBlock(), createElementBlock("div", _hoisted_5$4, "\u4E0A\u4F20\u4E2D..."))
+                file.progress === "success" ? (openBlock(), createElementBlock("div", _hoisted_3$h, "\u4E0A\u4F20\u5B8C\u6210")) : file.progress === "warning" ? (openBlock(), createElementBlock("div", _hoisted_4$9, "\u4E0A\u4F20\u5931\u8D25\uFF01")) : (openBlock(), createElementBlock("div", _hoisted_5$6, "\u4E0A\u4F20\u4E2D..."))
               ]),
               _: 2
             }, 1032, ["percentage", "status"])) : createCommentVNode("", true)
           ])) : createCommentVNode("", true),
-          createElementVNode("span", _hoisted_6$3, [
+          createElementVNode("span", _hoisted_6$4, [
             createElementVNode("span", {
               class: "ep-upload-list__item-preview",
               onClick: ($event) => $setup.handlePictureCardPreview(file)
@@ -908,7 +913,7 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
                 ]),
                 _: 1
               })
-            ], 8, _hoisted_7$2),
+            ], 8, _hoisted_7$3),
             createElementVNode("span", {
               class: "ep-upload-list__item-delete",
               onClick: ($event) => $setup.handleRemove(file)
@@ -919,11 +924,11 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
                 ]),
                 _: 1
               })
-            ], 8, _hoisted_8$2)
+            ], 8, _hoisted_8$3)
           ])
         ]),
         tip: withCtx(() => [
-          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_9$2, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
+          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_9$3, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
         ]),
         default: withCtx(() => [
           createVNode(_component_el_icon, { class: "m-icon" }, {
@@ -944,7 +949,7 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
             style: { "width": "100%" },
             src: $setup.dialogImageUrl,
             alt: "Preview Image"
-          }, null, 8, _hoisted_10$1)
+          }, null, 8, _hoisted_10$3)
         ]),
         _: 1
       }, 8, ["modelValue"])
@@ -1018,8 +1023,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
       name: "button",
       fn: withCtx(() => [
         createTextVNode(toDisplayString($setup.append), 1)
-      ]),
-      key: "0"
+      ])
     } : void 0
   ]), 1032, ["modelValue", "type", "name", "label", "disabled", "readonly", "placeholder", "clearable", "maxlength", "rules", "onFocus"])) : (openBlock(), createBlock(_component_widget_form_item, {
     key: 1,
@@ -1051,8 +1055,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
           name: "append",
           fn: withCtx(() => [
             createTextVNode(toDisplayString($setup.append), 1)
-          ]),
-          key: "0"
+          ])
         } : void 0
       ]), 1032, ["modelValue", "type", "disabled", "readonly", "placeholder", "clearable", "maxlength", "min", "max", "onFocus"]))
     ]),
@@ -1629,7 +1632,7 @@ for (const path in modules) {
   const cname = modules[path].default.name;
   comps[cname] = modules[path].default;
 }
-/*! Element Plus v2.2.27 */
+/*! Element Plus v2.2.14 */
 var zhCn = {
   name: "zh-cn",
   el: {
@@ -1751,7 +1754,7 @@ var zhCn = {
     }
   }
 };
-/*! Element Plus v2.2.27 */
+/*! Element Plus v2.2.14 */
 var en = {
   name: "en",
   el: {
@@ -2712,7 +2715,7 @@ var ace$2 = { exports: {} };
     exports2.importCssStylsheet = function(uri, doc) {
       exports2.buildDom(["link", { rel: "stylesheet", href: uri }], exports2.getDocumentHead(doc));
     };
-    exports2.scrollbarWidth = function(doc) {
+    exports2.scrollbarWidth = function(document2) {
       var inner = exports2.createElement("ace_inner");
       inner.style.width = "100%";
       inner.style.minWidth = "0px";
@@ -2728,14 +2731,12 @@ var ace$2 = { exports: {} };
       style.height = "150px";
       style.display = "block";
       outer.appendChild(inner);
-      var body = doc && doc.documentElement || document && document.documentElement;
-      if (!body)
-        return 0;
+      var body = document2.documentElement;
       body.appendChild(outer);
       var noScrollbar = inner.offsetWidth;
       style.overflow = "scroll";
       var withScrollbar = inner.offsetWidth;
-      if (noScrollbar === withScrollbar) {
+      if (noScrollbar == withScrollbar) {
         withScrollbar = outer.clientWidth;
       }
       body.removeChild(outer);
@@ -3159,7 +3160,7 @@ var ace$2 = { exports: {} };
         };
       }
     };
-    exports2.version = "1.14.0";
+    exports2.version = "1.11.2";
   });
   ace.define("ace/loader_build", ["require", "exports", "module", "ace/lib/fixoldbrowsers", "ace/config"], function(require, exports2, module2) {
     require("./lib/fixoldbrowsers");
@@ -3377,7 +3378,6 @@ var ace$2 = { exports: {} };
           106: "*"
         }
       };
-      ret.PRINTABLE_KEYS[173] = "-";
       var name, i;
       for (i in ret.FUNCTION_KEYS) {
         name = ret.FUNCTION_KEYS[i].toLowerCase();
@@ -3393,6 +3393,7 @@ var ace$2 = { exports: {} };
       ret.enter = ret["return"];
       ret.escape = ret.esc;
       ret.del = ret["delete"];
+      ret[173] = "-";
       (function() {
         var mods = ["cmd", "ctrl", "alt", "shift"];
         for (var i2 = Math.pow(2, mods.length); i2--; ) {
@@ -3950,21 +3951,6 @@ var ace$2 = { exports: {} };
         var isFocused = document.activeElement === text;
       } catch (e) {
       }
-      this.setAriaOptions = function(options) {
-        if (options.activeDescendant) {
-          text.setAttribute("aria-haspopup", "true");
-          text.setAttribute("aria-autocomplete", "list");
-          text.setAttribute("aria-activedescendant", options.activeDescendant);
-        } else {
-          text.setAttribute("aria-haspopup", "false");
-          text.setAttribute("aria-autocomplete", "both");
-          text.removeAttribute("aria-activedescendant");
-        }
-        if (options.role) {
-          text.setAttribute("role", options.role);
-        }
-      };
-      this.setAriaOptions({ role: "textbox" });
       event.addListener(text, "blur", function(e) {
         if (ignoreFocusEvents)
           return;
@@ -10107,11 +10093,11 @@ var ace$2 = { exports: {} };
           if (dir != 1) {
             do {
               token = iterator.stepBackward();
-            } while (token && re.test(token.type) && !/^comment.end/.test(token.type));
-            token = iterator.stepForward();
+            } while (token && re.test(token.type));
+            iterator.stepForward();
           }
           range.start.row = iterator.getCurrentTokenRow();
-          range.start.column = iterator.getCurrentTokenColumn() + (/^comment.start/.test(token.type) ? token.value.length : 2);
+          range.start.column = iterator.getCurrentTokenColumn() + 2;
           iterator = new TokenIterator(this, row, column);
           if (dir != -1) {
             var lastRow = -1;
@@ -10124,15 +10110,12 @@ var ace$2 = { exports: {} };
               } else if (iterator.$row > lastRow) {
                 break;
               }
-            } while (token && re.test(token.type) && !/^comment.start/.test(token.type));
+            } while (token && re.test(token.type));
             token = iterator.stepBackward();
           } else
             token = iterator.getCurrentToken();
           range.end.row = iterator.getCurrentTokenRow();
-          range.end.column = iterator.getCurrentTokenColumn();
-          if (!/^comment.end/.test(token.type)) {
-            range.end.column += token.value.length - 2;
-          }
+          range.end.column = iterator.getCurrentTokenColumn() + token.value.length - 2;
           return range;
         }
       };
@@ -10386,18 +10369,14 @@ var ace$2 = { exports: {} };
         }
         return range;
       };
-      this.getMatchingBracketRanges = function(pos, isBackwards) {
+      this.getMatchingBracketRanges = function(pos) {
         var line = this.getLine(pos.row);
-        var bracketsRegExp = /([\(\[\{])|([\)\]\}])/;
-        var chr = !isBackwards && line.charAt(pos.column - 1);
-        var match = chr && chr.match(bracketsRegExp);
+        var chr = line.charAt(pos.column - 1);
+        var match = chr && chr.match(/([\(\[\{])|([\)\]\}])/);
         if (!match) {
-          chr = (isBackwards === void 0 || isBackwards) && line.charAt(pos.column);
-          pos = {
-            row: pos.row,
-            column: pos.column + 1
-          };
-          match = chr && chr.match(bracketsRegExp);
+          chr = line.charAt(pos.column);
+          pos = { row: pos.row, column: pos.column + 1 };
+          match = chr && chr.match(/([\(\[\{])|([\)\]\}])/);
         }
         if (!match)
           return null;
@@ -10497,164 +10476,6 @@ var ace$2 = { exports: {} };
           valueIndex = 0;
         }
         return null;
-      };
-      this.getMatchingTags = function(pos) {
-        var iterator = new TokenIterator(this, pos.row, pos.column);
-        var token = this.$findTagName(iterator);
-        if (!token)
-          return;
-        var prevToken = iterator.stepBackward();
-        if (prevToken.value === "<") {
-          return this.$findClosingTag(iterator, token);
-        } else {
-          return this.$findOpeningTag(iterator, token);
-        }
-      };
-      this.$findTagName = function(iterator) {
-        var token = iterator.getCurrentToken();
-        var found = false;
-        var backward = false;
-        if (token && token.type.indexOf("tag-name") === -1) {
-          do {
-            if (backward)
-              token = iterator.stepBackward();
-            else
-              token = iterator.stepForward();
-            if (token) {
-              if (token.value === "/>") {
-                backward = true;
-              } else if (token.type.indexOf("tag-name") !== -1) {
-                found = true;
-              }
-            }
-          } while (token && !found);
-        }
-        return token;
-      };
-      this.$findClosingTag = function(iterator, token) {
-        var prevToken;
-        var currentTag = token.value;
-        var tag = token.value;
-        var depth = 0;
-        var openTagStart = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn(), iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + 1);
-        token = iterator.stepForward();
-        var openTagName = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn(), iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + token.value.length);
-        var foundOpenTagEnd = false;
-        do {
-          prevToken = token;
-          token = iterator.stepForward();
-          if (token) {
-            if (token.value === ">" && !foundOpenTagEnd) {
-              var openTagEnd = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn(), iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + 1);
-              foundOpenTagEnd = true;
-            }
-            if (token.type.indexOf("tag-name") !== -1) {
-              currentTag = token.value;
-              if (tag === currentTag) {
-                if (prevToken.value === "<") {
-                  depth++;
-                } else if (prevToken.value === "</") {
-                  depth--;
-                  if (depth < 0) {
-                    iterator.stepBackward();
-                    var closeTagStart = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn(), iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + 2);
-                    token = iterator.stepForward();
-                    var closeTagName = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn(), iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + token.value.length);
-                    token = iterator.stepForward();
-                    if (token && token.value === ">") {
-                      var closeTagEnd = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn(), iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + 1);
-                    } else {
-                      return;
-                    }
-                  }
-                }
-              }
-            } else if (tag === currentTag && token.value === "/>") {
-              depth--;
-              if (depth < 0) {
-                var closeTagStart = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn(), iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + 2);
-                var closeTagName = closeTagStart;
-                var closeTagEnd = closeTagName;
-                var openTagEnd = new Range(openTagName.end.row, openTagName.end.column, openTagName.end.row, openTagName.end.column + 1);
-              }
-            }
-          }
-        } while (token && depth >= 0);
-        if (openTagStart && openTagEnd && closeTagStart && closeTagEnd && openTagName && closeTagName) {
-          return {
-            openTag: new Range(openTagStart.start.row, openTagStart.start.column, openTagEnd.end.row, openTagEnd.end.column),
-            closeTag: new Range(closeTagStart.start.row, closeTagStart.start.column, closeTagEnd.end.row, closeTagEnd.end.column),
-            openTagName,
-            closeTagName
-          };
-        }
-      };
-      this.$findOpeningTag = function(iterator, token) {
-        var prevToken = iterator.getCurrentToken();
-        var tag = token.value;
-        var depth = 0;
-        var startRow = iterator.getCurrentTokenRow();
-        var startColumn = iterator.getCurrentTokenColumn();
-        var endColumn = startColumn + 2;
-        var closeTagStart = new Range(startRow, startColumn, startRow, endColumn);
-        iterator.stepForward();
-        var closeTagName = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn(), iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + token.value.length);
-        token = iterator.stepForward();
-        if (!token || token.value !== ">")
-          return;
-        var closeTagEnd = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn(), iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + 1);
-        iterator.stepBackward();
-        iterator.stepBackward();
-        do {
-          token = prevToken;
-          startRow = iterator.getCurrentTokenRow();
-          startColumn = iterator.getCurrentTokenColumn();
-          endColumn = startColumn + token.value.length;
-          prevToken = iterator.stepBackward();
-          if (token) {
-            if (token.type.indexOf("tag-name") !== -1) {
-              if (tag === token.value) {
-                if (prevToken.value === "<") {
-                  depth++;
-                  if (depth > 0) {
-                    var openTagName = new Range(startRow, startColumn, startRow, endColumn);
-                    var openTagStart = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn(), iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + 1);
-                    do {
-                      token = iterator.stepForward();
-                    } while (token && token.value !== ">");
-                    var openTagEnd = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn(), iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + 1);
-                  }
-                } else if (prevToken.value === "</") {
-                  depth--;
-                }
-              }
-            } else if (token.value === "/>") {
-              var stepCount = 0;
-              var tmpToken = prevToken;
-              while (tmpToken) {
-                if (tmpToken.type.indexOf("tag-name") !== -1 && tmpToken.value === tag) {
-                  depth--;
-                  break;
-                } else if (tmpToken.value === "<") {
-                  break;
-                }
-                tmpToken = iterator.stepBackward();
-                stepCount++;
-              }
-              for (var i = 0; i < stepCount; i++) {
-                iterator.stepForward();
-              }
-            }
-          }
-        } while (prevToken && depth <= 0);
-        if (openTagStart && openTagEnd && closeTagStart && closeTagEnd && openTagName && closeTagName) {
-          return {
-            openTag: new Range(openTagStart.start.row, openTagStart.start.column, openTagEnd.end.row, openTagEnd.end.column),
-            closeTag: new Range(closeTagStart.start.row, closeTagStart.start.column, closeTagEnd.end.row, closeTagEnd.end.column),
-            openTagName,
-            closeTagName
-          };
-        }
       };
     }
     exports2.BracketMatch = BracketMatch;
@@ -12273,12 +12094,11 @@ var ace$2 = { exports: {} };
         }
         if (range) {
           var startColumn = range.start.column;
-          var endColumn = range.end.column;
+          var endColumn = range.start.column;
           var i = 0, j = ranges.length - 1;
-          while (i < j && ranges[i].start.column < startColumn && ranges[i].start.row == 0)
+          while (i < j && ranges[i].start.column < startColumn && ranges[i].start.row == range.start.row)
             i++;
-          var endRow = range.end.row - range.start.row;
-          while (i < j && ranges[j].end.column > endColumn && ranges[j].end.row == endRow)
+          while (i < j && ranges[j].end.column > endColumn && ranges[j].end.row == range.end.row)
             j--;
           ranges = ranges.slice(i, j + 1);
           for (i = 0, j = ranges.length; i < j; i++) {
@@ -13724,13 +13544,6 @@ var ace$2 = { exports: {} };
         readOnly: true
       },
       {
-        name: "openlink",
-        bindKey: bindKey("Ctrl+F3", "F3"),
-        exec: function(editor) {
-          editor.openLink();
-        }
-      },
-      {
         name: "joinlines",
         description: "Join lines",
         bindKey: bindKey(null, null),
@@ -13858,20 +13671,6 @@ var ace$2 = { exports: {} };
     }
   });
   ace.define("ace/editor", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/lib/lang", "ace/lib/useragent", "ace/keyboard/textinput", "ace/mouse/mouse_handler", "ace/mouse/fold_handler", "ace/keyboard/keybinding", "ace/edit_session", "ace/search", "ace/range", "ace/lib/event_emitter", "ace/commands/command_manager", "ace/commands/default_commands", "ace/config", "ace/token_iterator", "ace/clipboard"], function(require, exports2, module2) {
-    var __values = this && this.__values || function(o) {
-      var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
-      if (m)
-        return m.call(o);
-      if (o && typeof o.length === "number")
-        return {
-          next: function() {
-            if (o && i >= o.length)
-              o = void 0;
-            return { value: o && o[i++], done: !o };
-          }
-        };
-      throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
-    };
     var oop = require("./lib/oop");
     var dom = require("./lib/dom");
     var lang = require("./lib/lang");
@@ -14191,19 +13990,7 @@ var ace$2 = { exports: {} };
             });
             session.$bracketHighlight = null;
           }
-          var pos = self2.getCursorPosition();
-          var handler = self2.getKeyboardHandler();
-          var isBackwards = handler && handler.$getDirectionForHighlight && handler.$getDirectionForHighlight(self2);
-          var ranges = session.getMatchingBracketRanges(pos, isBackwards);
-          if (!ranges) {
-            var iterator = new TokenIterator(session, pos.row, pos.column);
-            var token = iterator.getCurrentToken();
-            if (token && /\b(?:tag-open|tag-name)/.test(token.type)) {
-              var tagNamesRanges = session.getMatchingTags(pos);
-              if (tagNamesRanges)
-                ranges = [tagNamesRanges.openTagName, tagNamesRanges.closeTagName];
-            }
-          }
+          var ranges = session.getMatchingBracketRanges(self2.getCursorPosition());
           if (!ranges && session.$mode.getMatching)
             ranges = session.$mode.getMatching(self2.session);
           if (!ranges) {
@@ -14231,6 +14018,103 @@ var ace$2 = { exports: {} };
           };
           if (self2.getHighlightIndentGuides())
             self2.renderer.$textLayer.$highlightIndentGuide();
+        }, 50);
+      };
+      this.$highlightTags = function() {
+        if (this.$highlightTagPending)
+          return;
+        var self2 = this;
+        this.$highlightTagPending = true;
+        setTimeout(function() {
+          self2.$highlightTagPending = false;
+          var session = self2.session;
+          if (!session || session.destroyed)
+            return;
+          var pos = self2.getCursorPosition();
+          var iterator = new TokenIterator(self2.session, pos.row, pos.column);
+          var token = iterator.getCurrentToken();
+          if (!token || !/\b(?:tag-open|tag-name)/.test(token.type)) {
+            session.removeMarker(session.$tagHighlight);
+            session.$tagHighlight = null;
+            return;
+          }
+          if (token.type.indexOf("tag-open") !== -1) {
+            token = iterator.stepForward();
+            if (!token)
+              return;
+          }
+          var tag = token.value;
+          var currentTag = token.value;
+          var depth = 0;
+          var prevToken = iterator.stepBackward();
+          if (prevToken.value === "<") {
+            do {
+              prevToken = token;
+              token = iterator.stepForward();
+              if (token) {
+                if (token.type.indexOf("tag-name") !== -1) {
+                  currentTag = token.value;
+                  if (tag === currentTag) {
+                    if (prevToken.value === "<") {
+                      depth++;
+                    } else if (prevToken.value === "</") {
+                      depth--;
+                    }
+                  }
+                } else if (tag === currentTag && token.value === "/>") {
+                  depth--;
+                }
+              }
+            } while (token && depth >= 0);
+          } else {
+            do {
+              token = prevToken;
+              prevToken = iterator.stepBackward();
+              if (token) {
+                if (token.type.indexOf("tag-name") !== -1) {
+                  if (tag === token.value) {
+                    if (prevToken.value === "<") {
+                      depth++;
+                    } else if (prevToken.value === "</") {
+                      depth--;
+                    }
+                  }
+                } else if (token.value === "/>") {
+                  var stepCount = 0;
+                  var tmpToken = prevToken;
+                  while (tmpToken) {
+                    if (tmpToken.type.indexOf("tag-name") !== -1 && tmpToken.value === tag) {
+                      depth--;
+                      break;
+                    } else if (tmpToken.value === "<") {
+                      break;
+                    }
+                    tmpToken = iterator.stepBackward();
+                    stepCount++;
+                  }
+                  for (var i = 0; i < stepCount; i++) {
+                    iterator.stepForward();
+                  }
+                }
+              }
+            } while (prevToken && depth <= 0);
+            iterator.stepForward();
+          }
+          if (!token) {
+            session.removeMarker(session.$tagHighlight);
+            session.$tagHighlight = null;
+            return;
+          }
+          var row = iterator.getCurrentTokenRow();
+          var column = iterator.getCurrentTokenColumn();
+          var range = new Range(row, column, row, column + token.value.length);
+          var sbm = session.$backMarkers[session.$tagHighlight];
+          if (session.$tagHighlight && sbm != void 0 && range.compareRange(sbm.range) !== 0) {
+            session.removeMarker(session.$tagHighlight);
+            session.$tagHighlight = null;
+          }
+          if (!session.$tagHighlight)
+            session.$tagHighlight = session.addMarker(range, "ace_bracket", "text");
         }, 50);
       };
       this.focus = function() {
@@ -14261,6 +14145,7 @@ var ace$2 = { exports: {} };
       this.$cursorChange = function() {
         this.renderer.updateCursor();
         this.$highlightBrackets();
+        this.$highlightTags();
         this.$updateHighlightActiveLine();
       };
       this.onDocumentChange = function(delta) {
@@ -14979,46 +14864,6 @@ var ace$2 = { exports: {} };
           }
         }
       };
-      this.findLinkAt = function(row, column) {
-        var e_1, _a;
-        var line = this.session.getLine(row);
-        var wordParts = line.split(/((?:https?|ftp):\/\/[\S]+)/);
-        var columnPosition = column;
-        if (columnPosition < 0)
-          columnPosition = 0;
-        var previousPosition = 0, currentPosition = 0, match;
-        try {
-          for (var wordParts_1 = __values(wordParts), wordParts_1_1 = wordParts_1.next(); !wordParts_1_1.done; wordParts_1_1 = wordParts_1.next()) {
-            var item = wordParts_1_1.value;
-            currentPosition = previousPosition + item.length;
-            if (columnPosition >= previousPosition && columnPosition <= currentPosition) {
-              if (item.match(/((?:https?|ftp):\/\/[\S]+)/)) {
-                match = item.replace(/[\s:.,'";}\]]+$/, "");
-                break;
-              }
-            }
-            previousPosition = currentPosition;
-          }
-        } catch (e_1_1) {
-          e_1 = { error: e_1_1 };
-        } finally {
-          try {
-            if (wordParts_1_1 && !wordParts_1_1.done && (_a = wordParts_1.return))
-              _a.call(wordParts_1);
-          } finally {
-            if (e_1)
-              throw e_1.error;
-          }
-        }
-        return match;
-      };
-      this.openLink = function() {
-        var cursor = this.selection.getCursor();
-        var url = this.findLinkAt(cursor.row, cursor.column);
-        if (url)
-          window.open(url, "_blank");
-        return url != null;
-      };
       this.removeLines = function() {
         var rows = this.$getSelectedRows();
         this.session.removeFullLines(rows.first, rows.last);
@@ -15212,10 +15057,6 @@ var ace$2 = { exports: {} };
         var cursor = this.getCursorPosition();
         var iterator = new TokenIterator(this.session, cursor.row, cursor.column);
         var prevToken = iterator.getCurrentToken();
-        var tokenCount = 0;
-        if (prevToken && prevToken.type.indexOf("tag-name") !== -1) {
-          prevToken = iterator.stepBackward();
-        }
         var token = prevToken || iterator.stepForward();
         if (!token)
           return;
@@ -15263,7 +15104,7 @@ var ace$2 = { exports: {} };
             if (isNaN(depth[token.value])) {
               depth[token.value] = 0;
             }
-            if (prevToken.value === "<" && tokenCount > 1) {
+            if (prevToken.value === "<") {
               depth[token.value]++;
             } else if (prevToken.value === "</") {
               depth[token.value]--;
@@ -15275,7 +15116,6 @@ var ace$2 = { exports: {} };
           }
           if (!found) {
             prevToken = token;
-            tokenCount++;
             token = iterator.stepForward();
             i = 0;
           }
@@ -15292,25 +15132,37 @@ var ace$2 = { exports: {} };
               range = this.session.getBracketRange(pos);
           }
         } else if (matchType === "tag") {
-          if (!token || token.type.indexOf("tag-name") === -1)
+          if (token && token.type.indexOf("tag-name") !== -1)
+            var tag = token.value;
+          else
             return;
           range = new Range(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() - 2, iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() - 2);
           if (range.compare(cursor.row, cursor.column) === 0) {
-            var tagsRanges = this.session.getMatchingTags(cursor);
-            if (tagsRanges) {
-              if (tagsRanges.openTag.contains(cursor.row, cursor.column)) {
-                range = tagsRanges.closeTag;
-                pos = range.start;
-              } else {
-                range = tagsRanges.openTag;
-                if (tagsRanges.closeTag.start.row === cursor.row && tagsRanges.closeTag.start.column === cursor.column)
-                  pos = range.end;
-                else
-                  pos = range.start;
+            found = false;
+            do {
+              token = prevToken;
+              prevToken = iterator.stepBackward();
+              if (prevToken) {
+                if (prevToken.type.indexOf("tag-close") !== -1) {
+                  range.setEnd(iterator.getCurrentTokenRow(), iterator.getCurrentTokenColumn() + 1);
+                }
+                if (token.value === tag && token.type.indexOf("tag-name") !== -1) {
+                  if (prevToken.value === "<") {
+                    depth[tag]++;
+                  } else if (prevToken.value === "</") {
+                    depth[tag]--;
+                  }
+                  if (depth[tag] === 0)
+                    found = true;
+                }
               }
-            }
+            } while (prevToken && !found);
           }
-          pos = pos || range.start;
+          if (token && token.type.indexOf("tag-name")) {
+            pos = range.start;
+            if (pos.row == cursor.row && Math.abs(pos.column - cursor.column) < 2)
+              pos = range.end;
+          }
         }
         pos = range && range.cursor || pos;
         if (pos) {
@@ -16756,7 +16608,7 @@ var ace$2 = { exports: {} };
         var height = config.lineHeight, top = this.$getTop(range.start.row, config), padding = this.$padding;
         var selections = this.session.$bidiHandler.getSelections(range.start.column, range.end.column);
         selections.forEach(function(selection) {
-          this.elt(clazz, "height:" + height + "px;width:" + (selection.width + (extraLength || 0)) + "px;top:" + top + "px;left:" + (padding + selection.left) + "px;" + (extraStyle || ""));
+          this.elt(clazz, "height:" + height + "px;width:" + selection.width + (extraLength || 0) + "px;top:" + top + "px;left:" + (padding + selection.left) + "px;" + (extraStyle || ""));
         }, this);
       };
       this.drawFullLineMarker = function(stringBuilder, range, clazz, config, extraStyle) {
@@ -16798,7 +16650,6 @@ var ace$2 = { exports: {} };
       this.SPACE_CHAR = "\xB7";
       this.$padding = 0;
       this.MAX_LINE_LENGTH = 1e4;
-      this.MAX_CHUNK_LENGTH = 250;
       this.$updateEolChar = function() {
         var doc = this.session.doc;
         var unixMode = doc.getNewLineCharacter() == "\n" && doc.getNewLineMode() != "windows";
@@ -17008,7 +16859,6 @@ var ace$2 = { exports: {} };
             lineEl.className = "ace_line_group";
           } else {
             lineEl.className = "ace_line";
-            lineEl.setAttribute("role", "option");
           }
           fragment.push(line);
           row++;
@@ -17029,18 +16879,6 @@ var ace$2 = { exports: {} };
         "text": true,
         "rparen": true,
         "lparen": true
-      };
-      this.$renderTokenInChunks = function(parent, screenColumn, token, value) {
-        var newScreenColumn;
-        for (var i = 0; i < value.length; i += this.MAX_CHUNK_LENGTH) {
-          var valueChunk = value.substring(i, i + this.MAX_CHUNK_LENGTH);
-          var tokenChunk = {
-            type: token.type,
-            value: valueChunk
-          };
-          newScreenColumn = this.$renderToken(parent, screenColumn + i, tokenChunk, valueChunk);
-        }
-        return newScreenColumn;
       };
       this.$renderToken = function(parent, screenColumn, token, value) {
         var self2 = this;
@@ -17096,15 +16934,17 @@ var ace$2 = { exports: {} };
           }
         }
         valueFragment.appendChild(this.dom.createTextNode(i ? value.slice(i) : value, this.element));
-        var span = this.dom.createElement("span");
         if (!this.$textToken[token.type]) {
           var classes = "ace_" + token.type.replace(/\./g, " ace_");
+          var span = this.dom.createElement("span");
           if (token.type == "fold")
             span.style.width = token.value.length * this.config.characterWidth + "px";
           span.className = classes;
+          span.appendChild(valueFragment);
+          parent.appendChild(span);
+        } else {
+          parent.appendChild(valueFragment);
         }
-        span.appendChild(valueFragment);
-        parent.appendChild(span);
         return screenColumn + value.length;
       };
       this.renderIndentGuide = function(parent, value, max) {
@@ -17198,10 +17038,8 @@ var ace$2 = { exports: {} };
         var line = this.session.doc.getLine(cell.row);
         if (line !== "") {
           var childNodes = cell.element.childNodes;
-          if (childNodes) {
-            var node = childNodes[indentLevel - 1];
-            if (node && node.classList && node.classList.contains("ace_indent-guide"))
-              node.classList.add("ace_indent-guide-active");
+          if (childNodes && childNodes[indentLevel - 1] && childNodes[indentLevel - 1].classList) {
+            childNodes[indentLevel - 1].classList.add("ace_indent-guide-active");
           }
         }
       };
@@ -17257,11 +17095,11 @@ var ace$2 = { exports: {} };
             chars -= value.length;
           }
           if (chars + value.length < splitChars) {
-            screenColumn = this.$renderTokenInChunks(lineEl, screenColumn, token, value);
+            screenColumn = this.$renderToken(lineEl, screenColumn, token, value);
             chars += value.length;
           } else {
             while (chars + value.length >= splitChars) {
-              screenColumn = this.$renderTokenInChunks(lineEl, screenColumn, token, value.substring(0, splitChars - chars));
+              screenColumn = this.$renderToken(lineEl, screenColumn, token, value.substring(0, splitChars - chars));
               value = value.substring(splitChars - chars);
               chars = splitChars;
               lineEl = this.$createLineElement();
@@ -17273,7 +17111,7 @@ var ace$2 = { exports: {} };
             }
             if (value.length != 0) {
               chars += value.length;
-              screenColumn = this.$renderTokenInChunks(lineEl, screenColumn, token, value);
+              screenColumn = this.$renderToken(lineEl, screenColumn, token, value);
             }
           }
         }
@@ -17290,17 +17128,13 @@ var ace$2 = { exports: {} };
             if (!value)
               continue;
           }
-          if (screenColumn + value.length > this.MAX_LINE_LENGTH) {
-            this.$renderOverflowMessage(parent, screenColumn, token, value);
-            return;
-          }
-          screenColumn = this.$renderTokenInChunks(parent, screenColumn, token, value);
+          if (screenColumn + value.length > this.MAX_LINE_LENGTH)
+            return this.$renderOverflowMessage(parent, screenColumn, token, value);
+          screenColumn = this.$renderToken(parent, screenColumn, token, value);
         }
       };
       this.$renderOverflowMessage = function(parent, screenColumn, token, value, hide) {
-        if (token) {
-          this.$renderTokenInChunks(parent, screenColumn, token, value.slice(0, this.MAX_LINE_LENGTH - screenColumn));
-        }
+        token && this.$renderToken(parent, screenColumn, token, value.slice(0, this.MAX_LINE_LENGTH - screenColumn));
         var overflowEl = this.dom.createElement("span");
         overflowEl.className = "ace_inline_button ace_keyword ace_toggle_wrap";
         overflowEl.textContent = hide ? "<hide>" : "<click to see more...>";
@@ -17706,7 +17540,7 @@ var ace$2 = { exports: {} };
     var dom = require("./lib/dom");
     var event = require("./lib/event");
     var EventEmitter = require("./lib/event_emitter").EventEmitter;
-    dom.importCssString(".ace_editor>.ace_sb-v div, .ace_editor>.ace_sb-h div{\n  position: absolute;\n  background: rgba(128, 128, 128, 0.6);\n  -moz-box-sizing: border-box;\n  box-sizing: border-box;\n  border: 1px solid #bbb;\n  border-radius: 2px;\n  z-index: 8;\n}\n.ace_editor>.ace_sb-v, .ace_editor>.ace_sb-h {\n  position: absolute;\n  z-index: 6;\n  background: none;\n  overflow: hidden!important;\n}\n.ace_editor>.ace_sb-v {\n  z-index: 6;\n  right: 0;\n  top: 0;\n  width: 12px;\n}\n.ace_editor>.ace_sb-v div {\n  z-index: 8;\n  right: 0;\n  width: 100%;\n}\n.ace_editor>.ace_sb-h {\n  bottom: 0;\n  left: 0;\n  height: 12px;\n}\n.ace_editor>.ace_sb-h div {\n  bottom: 0;\n  height: 100%;\n}\n.ace_editor>.ace_sb_grabbed {\n  z-index: 8;\n  background: #000;\n}", "ace_scrollbar.css", false);
+    dom.importCssString(".ace_editor>.ace_sb-v div, .ace_editor>.ace_sb-h div{\n  position: absolute;\n  background: rgba(128, 128, 128, 0.6);\n  -moz-box-sizing: border-box;\n  box-sizing: border-box;\n  border: 1px solid #bbb;\n  border-radius: 2px;\n  z-index: 8;\n}\n.ace_editor>.ace_sb-v, .ace_editor>.ace_sb-h {\n  position: absolute;\n  z-index: 6;\n  background: none;  overflow: hidden!important;\n}\n.ace_editor>.ace_sb-v {\n  z-index: 6;\n  right: 0;\n  top: 0;\n  width: 12px;\n}.ace_editor>.ace_sb-v div {\n  z-index: 8;\n  right: 0;\n  width: 100%;\n}.ace_editor>.ace_sb-h {\n  bottom: 0;\n  left: 0;\n  height: 12px;\n}.ace_editor>.ace_sb-h div {\n  bottom: 0;\n  height: 100%;\n}.ace_editor>.ace_sb_grabbed {\n  z-index: 8;\n  background: #000;\n}");
     var ScrollBar = function(parent) {
       this.element = dom.createElement("div");
       this.element.className = "ace_sb" + this.classSuffix;
@@ -17967,11 +17801,10 @@ var ace$2 = { exports: {} };
     var event = require("../lib/event");
     var useragent = require("../lib/useragent");
     var EventEmitter = require("../lib/event_emitter").EventEmitter;
-    var DEFAULT_CHAR_COUNT = 250;
+    var CHAR_COUNT = 256;
     var USE_OBSERVER = typeof ResizeObserver == "function";
     var L = 200;
-    var FontMetrics = exports2.FontMetrics = function(parentEl2, charCount) {
-      this.charCount = charCount || DEFAULT_CHAR_COUNT;
+    var FontMetrics = exports2.FontMetrics = function(parentEl2) {
       this.el = dom.createElement("div");
       this.$setMeasureNodeStyles(this.el.style, true);
       this.$main = dom.createElement("div");
@@ -17981,7 +17814,7 @@ var ace$2 = { exports: {} };
       this.el.appendChild(this.$main);
       this.el.appendChild(this.$measureNode);
       parentEl2.appendChild(this.el);
-      this.$measureNode.textContent = lang.stringRepeat("X", this.charCount);
+      this.$measureNode.textContent = lang.stringRepeat("X", CHAR_COUNT);
       this.$characterSize = { width: 0, height: 0 };
       if (USE_OBSERVER)
         this.$addObserver();
@@ -18042,20 +17875,18 @@ var ace$2 = { exports: {} };
         }
       };
       this.$measureSizes = function(node) {
-        node = node || this.$measureNode;
-        var rect = node.getBoundingClientRect();
-        var charSize = {
-          height: rect.height,
-          width: rect.width / this.charCount
+        var size = {
+          height: (node || this.$measureNode).clientHeight,
+          width: (node || this.$measureNode).clientWidth / CHAR_COUNT
         };
-        if (charSize.width === 0 || charSize.height === 0)
+        if (size.width === 0 || size.height === 0)
           return null;
-        return charSize;
+        return size;
       };
       this.$measureCharWidth = function(ch) {
-        this.$main.textContent = lang.stringRepeat(ch, this.charCount);
+        this.$main.textContent = lang.stringRepeat(ch, CHAR_COUNT);
         var rect = this.$main.getBoundingClientRect();
-        return rect.width / this.charCount;
+        return rect.width / CHAR_COUNT;
       };
       this.getCharacterWidth = function(ch) {
         var w = this.charSizes[ch];
@@ -18890,7 +18721,7 @@ styles.join("\\n")
         row: 0,
         column: 0
       };
-      this.$fontMetrics = new FontMetrics(this.container, this.$textLayer.MAX_CHUNK_LENGTH);
+      this.$fontMetrics = new FontMetrics(this.container);
       this.$textLayer.$setFontMetrics(this.$fontMetrics);
       this.$textLayer.on("changeCharacterSize", function(e) {
         _self.updateCharacterSize();
@@ -19617,40 +19448,31 @@ styles.join("\\n")
         if (this.$size.scrollerHeight === 0)
           return;
         var pos = this.$cursorLayer.getPixelPosition(cursor);
-        var newLeft = pos.left;
-        var newTop = pos.top;
+        var left = pos.left;
+        var top = pos.top;
         var topMargin = $viewMargin && $viewMargin.top || 0;
         var bottomMargin = $viewMargin && $viewMargin.bottom || 0;
-        if (this.$scrollAnimation) {
-          this.$stopAnimation = true;
+        var scrollTop = this.$scrollAnimation ? this.session.getScrollTop() : this.scrollTop;
+        if (scrollTop + topMargin > top) {
+          if (offset && scrollTop + topMargin > top + this.lineHeight)
+            top -= offset * this.$size.scrollerHeight;
+          if (top === 0)
+            top = -this.scrollMargin.top;
+          this.session.setScrollTop(top);
+        } else if (scrollTop + this.$size.scrollerHeight - bottomMargin < top + this.lineHeight) {
+          if (offset && scrollTop + this.$size.scrollerHeight - bottomMargin < top - this.lineHeight)
+            top += offset * this.$size.scrollerHeight;
+          this.session.setScrollTop(top + this.lineHeight + bottomMargin - this.$size.scrollerHeight);
         }
-        var currentTop = this.$scrollAnimation ? this.session.getScrollTop() : this.scrollTop;
-        if (currentTop + topMargin > newTop) {
-          if (offset && currentTop + topMargin > newTop + this.lineHeight)
-            newTop -= offset * this.$size.scrollerHeight;
-          if (newTop === 0)
-            newTop = -this.scrollMargin.top;
-          this.session.setScrollTop(newTop);
-        } else if (currentTop + this.$size.scrollerHeight - bottomMargin < newTop + this.lineHeight) {
-          if (offset && currentTop + this.$size.scrollerHeight - bottomMargin < newTop - this.lineHeight)
-            newTop += offset * this.$size.scrollerHeight;
-          this.session.setScrollTop(newTop + this.lineHeight + bottomMargin - this.$size.scrollerHeight);
-        }
-        var currentLeft = this.scrollLeft;
-        var twoCharsWidth = 2 * this.layerConfig.characterWidth;
-        if (newLeft - twoCharsWidth < currentLeft) {
-          newLeft -= twoCharsWidth;
-          if (newLeft < this.$padding + twoCharsWidth) {
-            newLeft = -this.scrollMargin.left;
-          }
-          this.session.setScrollLeft(newLeft);
-        } else {
-          newLeft += twoCharsWidth;
-          if (currentLeft + this.$size.scrollerWidth < newLeft + this.characterWidth) {
-            this.session.setScrollLeft(Math.round(newLeft + this.characterWidth - this.$size.scrollerWidth));
-          } else if (currentLeft <= this.$padding && newLeft - currentLeft < this.characterWidth) {
-            this.session.setScrollLeft(0);
-          }
+        var scrollLeft = this.scrollLeft;
+        if (scrollLeft > left) {
+          if (left < this.$padding + 2 * this.layerConfig.characterWidth)
+            left = -this.scrollMargin.left;
+          this.session.setScrollLeft(left);
+        } else if (scrollLeft + this.$size.scrollerWidth < left + this.characterWidth) {
+          this.session.setScrollLeft(Math.round(left + this.characterWidth - this.$size.scrollerWidth));
+        } else if (scrollLeft <= this.$padding && left - scrollLeft < this.characterWidth) {
+          this.session.setScrollLeft(0);
         }
       };
       this.getScrollTop = function() {
@@ -19719,17 +19541,7 @@ styles.join("\\n")
         clearInterval(this.$timer);
         _self.session.setScrollTop(steps.shift());
         _self.session.$scrollTop = toValue;
-        function endAnimation() {
-          _self.$timer = clearInterval(_self.$timer);
-          _self.$scrollAnimation = null;
-          _self.$stopAnimation = false;
-          callback && callback();
-        }
         this.$timer = setInterval(function() {
-          if (_self.$stopAnimation) {
-            endAnimation();
-            return;
-          }
           if (!_self.session)
             return clearInterval(_self.$timer);
           if (steps.length) {
@@ -19740,7 +19552,9 @@ styles.join("\\n")
             _self.session.setScrollTop(toValue);
             toValue = null;
           } else {
-            endAnimation();
+            _self.$timer = clearInterval(_self.$timer);
+            _self.$scrollAnimation = null;
+            callback && callback();
           }
         }, 10);
       };
@@ -22107,8 +21921,8 @@ var modeJavascript = { exports: {} };
       return [{ token: "comment", regex: /\/\*/, next: [i.getTagRule(), { token: "comment", regex: "\\*\\/", next: e2 || "pop" }, { defaultToken: "comment", caseInsensitive: true }] }, { token: "comment", regex: "\\/\\/", next: [i.getTagRule(), { token: "comment", regex: "$|^", next: e2 || "pop" }, { defaultToken: "comment", caseInsensitive: true }] }];
     }
     var r = e("../lib/oop"), i = e("./doc_comment_highlight_rules").DocCommentHighlightRules, s = e("./text_highlight_rules").TextHighlightRules, o = "[a-zA-Z\\$_\xA1-\uFFFF][a-zA-Z\\d\\$_\xA1-\uFFFF]*", u = function(e2) {
-      var t2 = this.createKeywordMapper({ "variable.language": "Array|Boolean|Date|Function|Iterator|Number|Object|RegExp|String|Proxy|Symbol|Namespace|QName|XML|XMLList|ArrayBuffer|Float32Array|Float64Array|Int16Array|Int32Array|Int8Array|Uint16Array|Uint32Array|Uint8Array|Uint8ClampedArray|Error|EvalError|InternalError|RangeError|ReferenceError|StopIteration|SyntaxError|TypeError|URIError|decodeURI|decodeURIComponent|encodeURI|encodeURIComponent|eval|isFinite|isNaN|parseFloat|parseInt|JSON|Math|this|arguments|prototype|window|document", keyword: "const|yield|import|get|set|async|await|break|case|catch|continue|default|delete|do|else|finally|for|function|if|in|of|instanceof|new|return|switch|throw|try|typeof|let|var|while|with|debugger|__parent__|__count__|escape|unescape|with|__proto__|class|enum|extends|super|export|implements|private|public|interface|package|protected|static|constructor", "storage.type": "const|let|var|function", "constant.language": "null|Infinity|NaN|undefined", "support.function": "alert", "constant.language.boolean": "true|false" }, "identifier"), n2 = "case|do|else|finally|in|instanceof|return|throw|try|typeof|yield|void", r2 = "\\\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|u{[0-9a-fA-F]{1,6}}|[0-2][0-7]{0,2}|3[0-7][0-7]?|[4-7][0-7]?|.)";
-      this.$rules = { no_regex: [i.getStartRule("doc-start"), f("no_regex"), { token: "string", regex: "'(?=.)", next: "qstring" }, { token: "string", regex: '"(?=.)', next: "qqstring" }, { token: "constant.numeric", regex: /0(?:[xX][0-9a-fA-F]+|[oO][0-7]+|[bB][01]+)\b/ }, { token: "constant.numeric", regex: /(?:\d\d*(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+\b)?/ }, { token: ["storage.type", "punctuation.operator", "support.function", "punctuation.operator", "entity.name.function", "text", "keyword.operator"], regex: "(" + o + ")(\\.)(prototype)(\\.)(" + o + ")(\\s*)(=)", next: "function_arguments" }, { token: ["storage.type", "punctuation.operator", "entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "paren.lparen"], regex: "(" + o + ")(\\.)(" + o + ")(\\s*)(=)(\\s*)(function\\*?)(\\s*)(\\()", next: "function_arguments" }, { token: ["entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "paren.lparen"], regex: "(" + o + ")(\\s*)(=)(\\s*)(function\\*?)(\\s*)(\\()", next: "function_arguments" }, { token: ["storage.type", "punctuation.operator", "entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "entity.name.function", "text", "paren.lparen"], regex: "(" + o + ")(\\.)(" + o + ")(\\s*)(=)(\\s*)(function\\*?)(\\s+)(\\w+)(\\s*)(\\()", next: "function_arguments" }, { token: ["storage.type", "text", "entity.name.function", "text", "paren.lparen"], regex: "(function\\*?)(\\s+)(" + o + ")(\\s*)(\\()", next: "function_arguments" }, { token: ["entity.name.function", "text", "punctuation.operator", "text", "storage.type", "text", "paren.lparen"], regex: "(" + o + ")(\\s*)(:)(\\s*)(function\\*?)(\\s*)(\\()", next: "function_arguments" }, { token: ["text", "text", "storage.type", "text", "paren.lparen"], regex: "(:)(\\s*)(function\\*?)(\\s*)(\\()", next: "function_arguments" }, { token: "keyword", regex: `from(?=\\s*('|"))` }, { token: "keyword", regex: "(?:" + n2 + ")\\b", next: "start" }, { token: "support.constant", regex: /that\b/ }, { token: ["storage.type", "punctuation.operator", "support.function.firebug"], regex: /(console)(\.)(warn|info|log|error|time|trace|timeEnd|assert)\b/ }, { token: t2, regex: o }, { token: "punctuation.operator", regex: /[.](?![.])/, next: "property" }, { token: "storage.type", regex: /=>/, next: "start" }, { token: "keyword.operator", regex: /--|\+\+|\.{3}|===|==|=|!=|!==|<+=?|>+=?|!|&&|\|\||\?:|[!$%&*+\-~\/^]=?/, next: "start" }, { token: "punctuation.operator", regex: /[?:,;.]/, next: "start" }, { token: "paren.lparen", regex: /[\[({]/, next: "start" }, { token: "paren.rparen", regex: /[\])}]/ }, { token: "comment", regex: /^#!.*$/ }], property: [{ token: "text", regex: "\\s+" }, { token: ["storage.type", "punctuation.operator", "entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "entity.name.function", "text", "paren.lparen"], regex: "(" + o + ")(\\.)(" + o + ")(\\s*)(=)(\\s*)(function\\*?)(?:(\\s+)(\\w+))?(\\s*)(\\()", next: "function_arguments" }, { token: "punctuation.operator", regex: /[.](?![.])/ }, { token: "support.function", regex: /(s(?:h(?:ift|ow(?:Mod(?:elessDialog|alDialog)|Help))|croll(?:X|By(?:Pages|Lines)?|Y|To)?|t(?:op|rike)|i(?:n|zeToContent|debar|gnText)|ort|u(?:p|b(?:str(?:ing)?)?)|pli(?:ce|t)|e(?:nd|t(?:Re(?:sizable|questHeader)|M(?:i(?:nutes|lliseconds)|onth)|Seconds|Ho(?:tKeys|urs)|Year|Cursor|Time(?:out)?|Interval|ZOptions|Date|UTC(?:M(?:i(?:nutes|lliseconds)|onth)|Seconds|Hours|Date|FullYear)|FullYear|Active)|arch)|qrt|lice|avePreferences|mall)|h(?:ome|andleEvent)|navigate|c(?:har(?:CodeAt|At)|o(?:s|n(?:cat|textual|firm)|mpile)|eil|lear(?:Timeout|Interval)?|a(?:ptureEvents|ll)|reate(?:StyleSheet|Popup|EventObject))|t(?:o(?:GMTString|S(?:tring|ource)|U(?:TCString|pperCase)|Lo(?:caleString|werCase))|est|a(?:n|int(?:Enabled)?))|i(?:s(?:NaN|Finite)|ndexOf|talics)|d(?:isableExternalCapture|ump|etachEvent)|u(?:n(?:shift|taint|escape|watch)|pdateCommands)|j(?:oin|avaEnabled)|p(?:o(?:p|w)|ush|lugins.refresh|a(?:ddings|rse(?:Int|Float)?)|r(?:int|ompt|eference))|e(?:scape|nableExternalCapture|val|lementFromPoint|x(?:p|ec(?:Script|Command)?))|valueOf|UTC|queryCommand(?:State|Indeterm|Enabled|Value)|f(?:i(?:nd|lter|le(?:ModifiedDate|Size|CreatedDate|UpdatedDate)|xed)|o(?:nt(?:size|color)|rward|rEach)|loor|romCharCode)|watch|l(?:ink|o(?:ad|g)|astIndexOf)|a(?:sin|nchor|cos|t(?:tachEvent|ob|an(?:2)?)|pply|lert|b(?:s|ort))|r(?:ou(?:nd|teEvents)|e(?:size(?:By|To)|calc|turnValue|place|verse|l(?:oad|ease(?:Capture|Events)))|andom)|g(?:o|et(?:ResponseHeader|M(?:i(?:nutes|lliseconds)|onth)|Se(?:conds|lection)|Hours|Year|Time(?:zoneOffset)?|Da(?:y|te)|UTC(?:M(?:i(?:nutes|lliseconds)|onth)|Seconds|Hours|Da(?:y|te)|FullYear)|FullYear|A(?:ttention|llResponseHeaders)))|m(?:in|ove(?:B(?:y|elow)|To(?:Absolute)?|Above)|ergeAttributes|a(?:tch|rgins|x))|b(?:toa|ig|o(?:ld|rderWidths)|link|ack))\b(?=\()/ }, { token: "support.function.dom", regex: /(s(?:ub(?:stringData|mit)|plitText|e(?:t(?:NamedItem|Attribute(?:Node)?)|lect))|has(?:ChildNodes|Feature)|namedItem|c(?:l(?:ick|o(?:se|neNode))|reate(?:C(?:omment|DATASection|aption)|T(?:Head|extNode|Foot)|DocumentFragment|ProcessingInstruction|E(?:ntityReference|lement)|Attribute))|tabIndex|i(?:nsert(?:Row|Before|Cell|Data)|tem)|open|delete(?:Row|C(?:ell|aption)|T(?:Head|Foot)|Data)|focus|write(?:ln)?|a(?:dd|ppend(?:Child|Data))|re(?:set|place(?:Child|Data)|move(?:NamedItem|Child|Attribute(?:Node)?)?)|get(?:NamedItem|Element(?:sBy(?:Name|TagName|ClassName)|ById)|Attribute(?:Node)?)|blur)\b(?=\()/ }, { token: "support.constant", regex: /(s(?:ystemLanguage|cr(?:ipts|ollbars|een(?:X|Y|Top|Left))|t(?:yle(?:Sheets)?|atus(?:Text|bar)?)|ibling(?:Below|Above)|ource|uffixes|e(?:curity(?:Policy)?|l(?:ection|f)))|h(?:istory|ost(?:name)?|as(?:h|Focus))|y|X(?:MLDocument|SLDocument)|n(?:ext|ame(?:space(?:s|URI)|Prop))|M(?:IN_VALUE|AX_VALUE)|c(?:haracterSet|o(?:n(?:structor|trollers)|okieEnabled|lorDepth|mp(?:onents|lete))|urrent|puClass|l(?:i(?:p(?:boardData)?|entInformation)|osed|asses)|alle(?:e|r)|rypto)|t(?:o(?:olbar|p)|ext(?:Transform|Indent|Decoration|Align)|ags)|SQRT(?:1_2|2)|i(?:n(?:ner(?:Height|Width)|put)|ds|gnoreCase)|zIndex|o(?:scpu|n(?:readystatechange|Line)|uter(?:Height|Width)|p(?:sProfile|ener)|ffscreenBuffering)|NEGATIVE_INFINITY|d(?:i(?:splay|alog(?:Height|Top|Width|Left|Arguments)|rectories)|e(?:scription|fault(?:Status|Ch(?:ecked|arset)|View)))|u(?:ser(?:Profile|Language|Agent)|n(?:iqueID|defined)|pdateInterval)|_content|p(?:ixelDepth|ort|ersonalbar|kcs11|l(?:ugins|atform)|a(?:thname|dding(?:Right|Bottom|Top|Left)|rent(?:Window|Layer)?|ge(?:X(?:Offset)?|Y(?:Offset)?))|r(?:o(?:to(?:col|type)|duct(?:Sub)?|mpter)|e(?:vious|fix)))|e(?:n(?:coding|abledPlugin)|x(?:ternal|pando)|mbeds)|v(?:isibility|endor(?:Sub)?|Linkcolor)|URLUnencoded|P(?:I|OSITIVE_INFINITY)|f(?:ilename|o(?:nt(?:Size|Family|Weight)|rmName)|rame(?:s|Element)|gColor)|E|whiteSpace|l(?:i(?:stStyleType|n(?:eHeight|kColor))|o(?:ca(?:tion(?:bar)?|lName)|wsrc)|e(?:ngth|ft(?:Context)?)|a(?:st(?:M(?:odified|atch)|Index|Paren)|yer(?:s|X)|nguage))|a(?:pp(?:MinorVersion|Name|Co(?:deName|re)|Version)|vail(?:Height|Top|Width|Left)|ll|r(?:ity|guments)|Linkcolor|bove)|r(?:ight(?:Context)?|e(?:sponse(?:XML|Text)|adyState))|global|x|m(?:imeTypes|ultiline|enubar|argin(?:Right|Bottom|Top|Left))|L(?:N(?:10|2)|OG(?:10E|2E))|b(?:o(?:ttom|rder(?:Width|RightWidth|BottomWidth|Style|Color|TopWidth|LeftWidth))|ufferDepth|elow|ackground(?:Color|Image)))\b/ }, { token: "identifier", regex: o }, { regex: "", token: "empty", next: "no_regex" }], start: [i.getStartRule("doc-start"), f("start"), { token: "string.regexp", regex: "\\/", next: "regex" }, { token: "text", regex: "\\s+|^$", next: "start" }, { token: "empty", regex: "", next: "no_regex" }], regex: [{ token: "regexp.keyword.operator", regex: "\\\\(?:u[\\da-fA-F]{4}|x[\\da-fA-F]{2}|.)" }, { token: "string.regexp", regex: "/[sxngimy]*", next: "no_regex" }, { token: "invalid", regex: /\{\d+\b,?\d*\}[+*]|[+*$^?][+*]|[$^][?]|\?{3,}/ }, { token: "constant.language.escape", regex: /\(\?[:=!]|\)|\{\d+\b,?\d*\}|[+*]\?|[()$^+*?.]/ }, { token: "constant.language.delimiter", regex: /\|/ }, { token: "constant.language.escape", regex: /\[\^?/, next: "regex_character_class" }, { token: "empty", regex: "$", next: "no_regex" }, { defaultToken: "string.regexp" }], regex_character_class: [{ token: "regexp.charclass.keyword.operator", regex: "\\\\(?:u[\\da-fA-F]{4}|x[\\da-fA-F]{2}|.)" }, { token: "constant.language.escape", regex: "]", next: "regex" }, { token: "constant.language.escape", regex: "-" }, { token: "empty", regex: "$", next: "no_regex" }, { defaultToken: "string.regexp.charachterclass" }], default_parameter: [{ token: "string", regex: "'(?=.)", push: [{ token: "string", regex: "'|$", next: "pop" }, { include: "qstring" }] }, { token: "string", regex: '"(?=.)', push: [{ token: "string", regex: '"|$', next: "pop" }, { include: "qqstring" }] }, { token: "constant.language", regex: "null|Infinity|NaN|undefined" }, { token: "constant.numeric", regex: /0(?:[xX][0-9a-fA-F]+|[oO][0-7]+|[bB][01]+)\b/ }, { token: "constant.numeric", regex: /(?:\d\d*(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+\b)?/ }, { token: "punctuation.operator", regex: ",", next: "function_arguments" }, { token: "text", regex: "\\s+" }, { token: "punctuation.operator", regex: "$" }, { token: "empty", regex: "", next: "no_regex" }], function_arguments: [f("function_arguments"), { token: "variable.parameter", regex: o }, { token: "punctuation.operator", regex: "," }, { token: "text", regex: "\\s+" }, { token: "punctuation.operator", regex: "$" }, { token: "empty", regex: "", next: "no_regex" }], qqstring: [{ token: "constant.language.escape", regex: r2 }, { token: "string", regex: "\\\\$", consumeLineEnd: true }, { token: "string", regex: '"|$', next: "no_regex" }, { defaultToken: "string" }], qstring: [{ token: "constant.language.escape", regex: r2 }, { token: "string", regex: "\\\\$", consumeLineEnd: true }, { token: "string", regex: "'|$", next: "no_regex" }, { defaultToken: "string" }] };
+      var t2 = this.createKeywordMapper({ "variable.language": "Array|Boolean|Date|Function|Iterator|Number|Object|RegExp|String|Proxy|Namespace|QName|XML|XMLList|ArrayBuffer|Float32Array|Float64Array|Int16Array|Int32Array|Int8Array|Uint16Array|Uint32Array|Uint8Array|Uint8ClampedArray|Error|EvalError|InternalError|RangeError|ReferenceError|StopIteration|SyntaxError|TypeError|URIError|decodeURI|decodeURIComponent|encodeURI|encodeURIComponent|eval|isFinite|isNaN|parseFloat|parseInt|JSON|Math|this|arguments|prototype|window|document", keyword: "const|yield|import|get|set|async|await|break|case|catch|continue|default|delete|do|else|finally|for|function|if|in|of|instanceof|new|return|switch|throw|try|typeof|let|var|while|with|debugger|__parent__|__count__|escape|unescape|with|__proto__|class|enum|extends|super|export|implements|private|public|interface|package|protected|static", "storage.type": "const|let|var|function", "constant.language": "null|Infinity|NaN|undefined", "support.function": "alert", "constant.language.boolean": "true|false" }, "identifier"), n2 = "case|do|else|finally|in|instanceof|return|throw|try|typeof|yield|void", r2 = "\\\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|u{[0-9a-fA-F]{1,6}}|[0-2][0-7]{0,2}|3[0-7][0-7]?|[4-7][0-7]?|.)";
+      this.$rules = { no_regex: [i.getStartRule("doc-start"), f("no_regex"), { token: "string", regex: "'(?=.)", next: "qstring" }, { token: "string", regex: '"(?=.)', next: "qqstring" }, { token: "constant.numeric", regex: /0(?:[xX][0-9a-fA-F]+|[oO][0-7]+|[bB][01]+)\b/ }, { token: "constant.numeric", regex: /(?:\d\d*(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+\b)?/ }, { token: ["storage.type", "punctuation.operator", "support.function", "punctuation.operator", "entity.name.function", "text", "keyword.operator"], regex: "(" + o + ")(\\.)(prototype)(\\.)(" + o + ")(\\s*)(=)", next: "function_arguments" }, { token: ["storage.type", "punctuation.operator", "entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "paren.lparen"], regex: "(" + o + ")(\\.)(" + o + ")(\\s*)(=)(\\s*)(function)(\\s*)(\\()", next: "function_arguments" }, { token: ["entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "paren.lparen"], regex: "(" + o + ")(\\s*)(=)(\\s*)(function)(\\s*)(\\()", next: "function_arguments" }, { token: ["storage.type", "punctuation.operator", "entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "entity.name.function", "text", "paren.lparen"], regex: "(" + o + ")(\\.)(" + o + ")(\\s*)(=)(\\s*)(function)(\\s+)(\\w+)(\\s*)(\\()", next: "function_arguments" }, { token: ["storage.type", "text", "entity.name.function", "text", "paren.lparen"], regex: "(function)(\\s+)(" + o + ")(\\s*)(\\()", next: "function_arguments" }, { token: ["entity.name.function", "text", "punctuation.operator", "text", "storage.type", "text", "paren.lparen"], regex: "(" + o + ")(\\s*)(:)(\\s*)(function)(\\s*)(\\()", next: "function_arguments" }, { token: ["text", "text", "storage.type", "text", "paren.lparen"], regex: "(:)(\\s*)(function)(\\s*)(\\()", next: "function_arguments" }, { token: "keyword", regex: `from(?=\\s*('|"))` }, { token: "keyword", regex: "(?:" + n2 + ")\\b", next: "start" }, { token: ["support.constant"], regex: /that\b/ }, { token: ["storage.type", "punctuation.operator", "support.function.firebug"], regex: /(console)(\.)(warn|info|log|error|time|trace|timeEnd|assert)\b/ }, { token: t2, regex: o }, { token: "punctuation.operator", regex: /[.](?![.])/, next: "property" }, { token: "storage.type", regex: /=>/, next: "start" }, { token: "keyword.operator", regex: /--|\+\+|\.{3}|===|==|=|!=|!==|<+=?|>+=?|!|&&|\|\||\?:|[!$%&*+\-~\/^]=?/, next: "start" }, { token: "punctuation.operator", regex: /[?:,;.]/, next: "start" }, { token: "paren.lparen", regex: /[\[({]/, next: "start" }, { token: "paren.rparen", regex: /[\])}]/ }, { token: "comment", regex: /^#!.*$/ }], property: [{ token: "text", regex: "\\s+" }, { token: ["storage.type", "punctuation.operator", "entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "entity.name.function", "text", "paren.lparen"], regex: "(" + o + ")(\\.)(" + o + ")(\\s*)(=)(\\s*)(function)(?:(\\s+)(\\w+))?(\\s*)(\\()", next: "function_arguments" }, { token: "punctuation.operator", regex: /[.](?![.])/ }, { token: "support.function", regex: /(s(?:h(?:ift|ow(?:Mod(?:elessDialog|alDialog)|Help))|croll(?:X|By(?:Pages|Lines)?|Y|To)?|t(?:op|rike)|i(?:n|zeToContent|debar|gnText)|ort|u(?:p|b(?:str(?:ing)?)?)|pli(?:ce|t)|e(?:nd|t(?:Re(?:sizable|questHeader)|M(?:i(?:nutes|lliseconds)|onth)|Seconds|Ho(?:tKeys|urs)|Year|Cursor|Time(?:out)?|Interval|ZOptions|Date|UTC(?:M(?:i(?:nutes|lliseconds)|onth)|Seconds|Hours|Date|FullYear)|FullYear|Active)|arch)|qrt|lice|avePreferences|mall)|h(?:ome|andleEvent)|navigate|c(?:har(?:CodeAt|At)|o(?:s|n(?:cat|textual|firm)|mpile)|eil|lear(?:Timeout|Interval)?|a(?:ptureEvents|ll)|reate(?:StyleSheet|Popup|EventObject))|t(?:o(?:GMTString|S(?:tring|ource)|U(?:TCString|pperCase)|Lo(?:caleString|werCase))|est|a(?:n|int(?:Enabled)?))|i(?:s(?:NaN|Finite)|ndexOf|talics)|d(?:isableExternalCapture|ump|etachEvent)|u(?:n(?:shift|taint|escape|watch)|pdateCommands)|j(?:oin|avaEnabled)|p(?:o(?:p|w)|ush|lugins.refresh|a(?:ddings|rse(?:Int|Float)?)|r(?:int|ompt|eference))|e(?:scape|nableExternalCapture|val|lementFromPoint|x(?:p|ec(?:Script|Command)?))|valueOf|UTC|queryCommand(?:State|Indeterm|Enabled|Value)|f(?:i(?:nd|le(?:ModifiedDate|Size|CreatedDate|UpdatedDate)|xed)|o(?:nt(?:size|color)|rward)|loor|romCharCode)|watch|l(?:ink|o(?:ad|g)|astIndexOf)|a(?:sin|nchor|cos|t(?:tachEvent|ob|an(?:2)?)|pply|lert|b(?:s|ort))|r(?:ou(?:nd|teEvents)|e(?:size(?:By|To)|calc|turnValue|place|verse|l(?:oad|ease(?:Capture|Events)))|andom)|g(?:o|et(?:ResponseHeader|M(?:i(?:nutes|lliseconds)|onth)|Se(?:conds|lection)|Hours|Year|Time(?:zoneOffset)?|Da(?:y|te)|UTC(?:M(?:i(?:nutes|lliseconds)|onth)|Seconds|Hours|Da(?:y|te)|FullYear)|FullYear|A(?:ttention|llResponseHeaders)))|m(?:in|ove(?:B(?:y|elow)|To(?:Absolute)?|Above)|ergeAttributes|a(?:tch|rgins|x))|b(?:toa|ig|o(?:ld|rderWidths)|link|ack))\b(?=\()/ }, { token: "support.function.dom", regex: /(s(?:ub(?:stringData|mit)|plitText|e(?:t(?:NamedItem|Attribute(?:Node)?)|lect))|has(?:ChildNodes|Feature)|namedItem|c(?:l(?:ick|o(?:se|neNode))|reate(?:C(?:omment|DATASection|aption)|T(?:Head|extNode|Foot)|DocumentFragment|ProcessingInstruction|E(?:ntityReference|lement)|Attribute))|tabIndex|i(?:nsert(?:Row|Before|Cell|Data)|tem)|open|delete(?:Row|C(?:ell|aption)|T(?:Head|Foot)|Data)|focus|write(?:ln)?|a(?:dd|ppend(?:Child|Data))|re(?:set|place(?:Child|Data)|move(?:NamedItem|Child|Attribute(?:Node)?)?)|get(?:NamedItem|Element(?:sBy(?:Name|TagName|ClassName)|ById)|Attribute(?:Node)?)|blur)\b(?=\()/ }, { token: "support.constant", regex: /(s(?:ystemLanguage|cr(?:ipts|ollbars|een(?:X|Y|Top|Left))|t(?:yle(?:Sheets)?|atus(?:Text|bar)?)|ibling(?:Below|Above)|ource|uffixes|e(?:curity(?:Policy)?|l(?:ection|f)))|h(?:istory|ost(?:name)?|as(?:h|Focus))|y|X(?:MLDocument|SLDocument)|n(?:ext|ame(?:space(?:s|URI)|Prop))|M(?:IN_VALUE|AX_VALUE)|c(?:haracterSet|o(?:n(?:structor|trollers)|okieEnabled|lorDepth|mp(?:onents|lete))|urrent|puClass|l(?:i(?:p(?:boardData)?|entInformation)|osed|asses)|alle(?:e|r)|rypto)|t(?:o(?:olbar|p)|ext(?:Transform|Indent|Decoration|Align)|ags)|SQRT(?:1_2|2)|i(?:n(?:ner(?:Height|Width)|put)|ds|gnoreCase)|zIndex|o(?:scpu|n(?:readystatechange|Line)|uter(?:Height|Width)|p(?:sProfile|ener)|ffscreenBuffering)|NEGATIVE_INFINITY|d(?:i(?:splay|alog(?:Height|Top|Width|Left|Arguments)|rectories)|e(?:scription|fault(?:Status|Ch(?:ecked|arset)|View)))|u(?:ser(?:Profile|Language|Agent)|n(?:iqueID|defined)|pdateInterval)|_content|p(?:ixelDepth|ort|ersonalbar|kcs11|l(?:ugins|atform)|a(?:thname|dding(?:Right|Bottom|Top|Left)|rent(?:Window|Layer)?|ge(?:X(?:Offset)?|Y(?:Offset)?))|r(?:o(?:to(?:col|type)|duct(?:Sub)?|mpter)|e(?:vious|fix)))|e(?:n(?:coding|abledPlugin)|x(?:ternal|pando)|mbeds)|v(?:isibility|endor(?:Sub)?|Linkcolor)|URLUnencoded|P(?:I|OSITIVE_INFINITY)|f(?:ilename|o(?:nt(?:Size|Family|Weight)|rmName)|rame(?:s|Element)|gColor)|E|whiteSpace|l(?:i(?:stStyleType|n(?:eHeight|kColor))|o(?:ca(?:tion(?:bar)?|lName)|wsrc)|e(?:ngth|ft(?:Context)?)|a(?:st(?:M(?:odified|atch)|Index|Paren)|yer(?:s|X)|nguage))|a(?:pp(?:MinorVersion|Name|Co(?:deName|re)|Version)|vail(?:Height|Top|Width|Left)|ll|r(?:ity|guments)|Linkcolor|bove)|r(?:ight(?:Context)?|e(?:sponse(?:XML|Text)|adyState))|global|x|m(?:imeTypes|ultiline|enubar|argin(?:Right|Bottom|Top|Left))|L(?:N(?:10|2)|OG(?:10E|2E))|b(?:o(?:ttom|rder(?:Width|RightWidth|BottomWidth|Style|Color|TopWidth|LeftWidth))|ufferDepth|elow|ackground(?:Color|Image)))\b/ }, { token: "identifier", regex: o }, { regex: "", token: "empty", next: "no_regex" }], start: [i.getStartRule("doc-start"), f("start"), { token: "string.regexp", regex: "\\/", next: "regex" }, { token: "text", regex: "\\s+|^$", next: "start" }, { token: "empty", regex: "", next: "no_regex" }], regex: [{ token: "regexp.keyword.operator", regex: "\\\\(?:u[\\da-fA-F]{4}|x[\\da-fA-F]{2}|.)" }, { token: "string.regexp", regex: "/[sxngimy]*", next: "no_regex" }, { token: "invalid", regex: /\{\d+\b,?\d*\}[+*]|[+*$^?][+*]|[$^][?]|\?{3,}/ }, { token: "constant.language.escape", regex: /\(\?[:=!]|\)|\{\d+\b,?\d*\}|[+*]\?|[()$^+*?.]/ }, { token: "constant.language.delimiter", regex: /\|/ }, { token: "constant.language.escape", regex: /\[\^?/, next: "regex_character_class" }, { token: "empty", regex: "$", next: "no_regex" }, { defaultToken: "string.regexp" }], regex_character_class: [{ token: "regexp.charclass.keyword.operator", regex: "\\\\(?:u[\\da-fA-F]{4}|x[\\da-fA-F]{2}|.)" }, { token: "constant.language.escape", regex: "]", next: "regex" }, { token: "constant.language.escape", regex: "-" }, { token: "empty", regex: "$", next: "no_regex" }, { defaultToken: "string.regexp.charachterclass" }], function_arguments: [{ token: "variable.parameter", regex: o }, { token: "punctuation.operator", regex: "[, ]+" }, { token: "punctuation.operator", regex: "$" }, { token: "empty", regex: "", next: "no_regex" }], qqstring: [{ token: "constant.language.escape", regex: r2 }, { token: "string", regex: "\\\\$", consumeLineEnd: true }, { token: "string", regex: '"|$', next: "no_regex" }, { defaultToken: "string" }], qstring: [{ token: "constant.language.escape", regex: r2 }, { token: "string", regex: "\\\\$", consumeLineEnd: true }, { token: "string", regex: "'|$", next: "no_regex" }, { defaultToken: "string" }] };
       if (!e2 || !e2.noES6)
         this.$rules.no_regex.unshift({ regex: "[{}]", onMatch: function(e3, t3, n3) {
           this.next = e3 == "{" ? this.nextState : "";
@@ -22120,7 +21934,7 @@ var modeJavascript = { exports: {} };
               return "paren.quasi.end";
           }
           return e3 == "{" ? "paren.lparen" : "paren.rparen";
-        }, nextState: "start" }, { token: "string.quasi.start", regex: /`/, push: [{ token: "constant.language.escape", regex: r2 }, { token: "paren.quasi.start", regex: /\${/, push: "start" }, { token: "string.quasi.end", regex: /`/, next: "pop" }, { defaultToken: "string.quasi" }] }, { token: ["variable.parameter", "text"], regex: "(" + o + ")(\\s*)(?=\\=>)" }, { token: "paren.lparen", regex: "(\\()(?=.+\\s*=>)", next: "function_arguments" }, { token: "variable.language", regex: "(?:(?:(?:Weak)?(?:Set|Map))|Promise)\\b" }), this.$rules.function_arguments.unshift({ token: "keyword.operator", regex: "=", next: "default_parameter" }, { token: "keyword.operator", regex: "\\.{3}" }), this.$rules.property.unshift({ token: "support.function", regex: "(findIndex|repeat|startsWith|endsWith|includes|isSafeInteger|trunc|cbrt|log2|log10|sign|then|catch|finally|resolve|reject|race|any|all|allSettled|keys|entries|isInteger)\\b(?=\\()" }, { token: "constant.language", regex: "(?:MAX_SAFE_INTEGER|MIN_SAFE_INTEGER|EPSILON)\\b" }), (!e2 || e2.jsx != 0) && a.call(this);
+        }, nextState: "start" }, { token: "string.quasi.start", regex: /`/, push: [{ token: "constant.language.escape", regex: r2 }, { token: "paren.quasi.start", regex: /\${/, push: "start" }, { token: "string.quasi.end", regex: /`/, next: "pop" }, { defaultToken: "string.quasi" }] }), (!e2 || e2.jsx != 0) && a.call(this);
       this.embedRules(i, "doc-", [i.getEndRule("no_regex")]), this.normalizeRules();
     };
     r.inherits(u, s), t.JavaScriptHighlightRules = u;
@@ -23072,24 +22886,22 @@ var extLanguage_tools = { exports: {} };
     }).call(y.prototype);
   }), ace.define("ace/autocomplete/popup", ["require", "exports", "module", "ace/virtual_renderer", "ace/editor", "ace/range", "ace/lib/event", "ace/lib/lang", "ace/lib/dom"], function(e, t, n) {
     var r = e("../virtual_renderer").VirtualRenderer, i = e("../editor").Editor, s = e("../range").Range, o = e("../lib/event"), u = e("../lib/lang"), a = e("../lib/dom"), f = function(e2) {
-      return "suggest-aria-id:".concat(e2);
-    }, l = function(e2) {
       var t2 = new r(e2);
       t2.$maxLines = 4;
       var n2 = new i(t2);
       return n2.setHighlightActiveLine(false), n2.setShowPrintMargin(false), n2.renderer.setShowGutter(false), n2.renderer.setHighlightGutterLine(false), n2.$mouseHandler.$focusTimeout = 0, n2.$highlightTagPending = true, n2;
-    }, c = function(e2) {
-      var t2 = a.createElement("div"), n2 = new l(t2);
-      e2 && e2.appendChild(t2), t2.style.display = "none", n2.renderer.content.style.cursor = "default", n2.renderer.setStyle("ace_autocomplete"), n2.renderer.container.setAttribute("role", "listbox"), n2.renderer.container.setAttribute("aria-label", "Autocomplete suggestions"), n2.setOption("displayIndentGuides", false), n2.setOption("dragDelay", 150);
+    }, l = function(e2) {
+      var t2 = a.createElement("div"), n2 = new f(t2);
+      e2 && e2.appendChild(t2), t2.style.display = "none", n2.renderer.content.style.cursor = "default", n2.renderer.setStyle("ace_autocomplete"), n2.setOption("displayIndentGuides", false), n2.setOption("dragDelay", 150);
       var r2 = function() {
       };
       n2.focus = r2, n2.$isFocused = true, n2.renderer.$cursorLayer.restartTimer = r2, n2.renderer.$cursorLayer.element.style.opacity = 0, n2.renderer.$maxLines = 8, n2.renderer.$keepTextAreaAtCursor = false, n2.setHighlightActiveLine(false), n2.session.highlight(""), n2.session.$searchHighlight.clazz = "ace_highlight-marker", n2.on("mousedown", function(e3) {
         var t3 = e3.getDocumentPosition();
-        n2.selection.moveToPosition(t3), h.start.row = h.end.row = t3.row, e3.stop();
+        n2.selection.moveToPosition(t3), c.start.row = c.end.row = t3.row, e3.stop();
       });
-      var i2, c2 = new s(-1, 0, -1, Infinity), h = new s(-1, 0, -1, Infinity);
-      h.id = n2.session.addMarker(h, "ace_active-line", "fullLine"), n2.setSelectOnHover = function(e3) {
-        e3 ? c2.id && (n2.session.removeMarker(c2.id), c2.id = null) : c2.id = n2.session.addMarker(c2, "ace_line-hover", "fullLine");
+      var i2, l2 = new s(-1, 0, -1, Infinity), c = new s(-1, 0, -1, Infinity);
+      c.id = n2.session.addMarker(c, "ace_active-line", "fullLine"), n2.setSelectOnHover = function(e3) {
+        e3 ? l2.id && (n2.session.removeMarker(l2.id), l2.id = null) : l2.id = n2.session.addMarker(l2, "ace_line-hover", "fullLine");
       }, n2.setSelectOnHover(false), n2.on("mousemove", function(e3) {
         if (!i2) {
           i2 = e3;
@@ -23099,37 +22911,32 @@ var extLanguage_tools = { exports: {} };
           return;
         i2 = e3, i2.scrollTop = n2.renderer.scrollTop;
         var t3 = i2.getDocumentPosition().row;
-        c2.start.row != t3 && (c2.id || n2.setRow(t3), d(t3));
+        l2.start.row != t3 && (l2.id || n2.setRow(t3), p(t3));
       }), n2.renderer.on("beforeRender", function() {
-        if (i2 && c2.start.row != -1) {
+        if (i2 && l2.start.row != -1) {
           i2.$pos = null;
           var e3 = i2.getDocumentPosition().row;
-          c2.id || n2.setRow(e3), d(e3, true);
+          l2.id || n2.setRow(e3), p(e3, true);
         }
       }), n2.renderer.on("afterRender", function() {
-        var e3 = n2.getRow(), t3 = n2.renderer.$textLayer, r3 = t3.element.childNodes[e3 - t3.config.firstRow], i3 = document.activeElement;
-        r3 !== t3.selectedNode && t3.selectedNode && (a.removeCssClass(t3.selectedNode, "ace_selected"), i3.removeAttribute("aria-activedescendant"), t3.selectedNode.removeAttribute("id")), t3.selectedNode = r3;
-        if (r3) {
-          a.addCssClass(r3, "ace_selected");
-          var s2 = f(e3);
-          r3.id = s2, n2.renderer.container.setAttribute("aria-activedescendant", s2), i3.setAttribute("aria-activedescendant", s2), r3.setAttribute("aria-label", n2.getData(e3).value);
-        }
+        var e3 = n2.getRow(), t3 = n2.renderer.$textLayer, r3 = t3.element.childNodes[e3 - t3.config.firstRow];
+        r3 !== t3.selectedNode && t3.selectedNode && a.removeCssClass(t3.selectedNode, "ace_selected"), t3.selectedNode = r3, r3 && a.addCssClass(r3, "ace_selected");
       });
-      var p = function() {
-        d(-1);
-      }, d = function(e3, t3) {
-        e3 !== c2.start.row && (c2.start.row = c2.end.row = e3, t3 || n2.session._emit("changeBackMarker"), n2._emit("changeHoverMarker"));
+      var h = function() {
+        p(-1);
+      }, p = function(e3, t3) {
+        e3 !== l2.start.row && (l2.start.row = l2.end.row = e3, t3 || n2.session._emit("changeBackMarker"), n2._emit("changeHoverMarker"));
       };
       n2.getHoveredRow = function() {
-        return c2.start.row;
-      }, o.addListener(n2.container, "mouseout", p), n2.on("hide", p), n2.on("changeSelection", p), n2.session.doc.getLength = function() {
+        return l2.start.row;
+      }, o.addListener(n2.container, "mouseout", h), n2.on("hide", h), n2.on("changeSelection", h), n2.session.doc.getLength = function() {
         return n2.data.length;
       }, n2.session.doc.getLine = function(e3) {
         var t3 = n2.data[e3];
         return typeof t3 == "string" ? t3 : t3 && t3.value || "";
       };
-      var v = n2.session.bgTokenizer;
-      return v.$tokenizeRow = function(e3) {
+      var d = n2.session.bgTokenizer;
+      return d.$tokenizeRow = function(e3) {
         function s2(e4, n3) {
           e4 && r3.push({ type: (t3.className || "") + (n3 || ""), value: e4 });
         }
@@ -23138,33 +22945,33 @@ var extLanguage_tools = { exports: {} };
           return r3;
         typeof t3 == "string" && (t3 = { value: t3 });
         var i3 = t3.caption || t3.value || t3.name, o2 = i3.toLowerCase(), u2 = (n2.filterText || "").toLowerCase(), a2 = 0, f2 = 0;
-        for (var l2 = 0; l2 <= u2.length; l2++)
-          if (l2 != f2 && (t3.matchMask & 1 << l2 || l2 == u2.length)) {
-            var c3 = u2.slice(f2, l2);
-            f2 = l2;
-            var h2 = o2.indexOf(c3, a2);
+        for (var l3 = 0; l3 <= u2.length; l3++)
+          if (l3 != f2 && (t3.matchMask & 1 << l3 || l3 == u2.length)) {
+            var c2 = u2.slice(f2, l3);
+            f2 = l3;
+            var h2 = o2.indexOf(c2, a2);
             if (h2 == -1)
               continue;
-            s2(i3.slice(a2, h2), ""), a2 = h2 + c3.length, s2(i3.slice(h2, a2), "completion-highlight");
+            s2(i3.slice(a2, h2), ""), a2 = h2 + c2.length, s2(i3.slice(h2, a2), "completion-highlight");
           }
         return s2(i3.slice(a2, i3.length), ""), t3.meta && r3.push({ type: "completion-meta", value: t3.meta }), t3.message && r3.push({ type: "completion-message", value: t3.message }), r3;
-      }, v.$updateOnChange = r2, v.start = r2, n2.session.$computeWidth = function() {
+      }, d.$updateOnChange = r2, d.start = r2, n2.session.$computeWidth = function() {
         return this.screenWidth = 0;
       }, n2.isOpen = false, n2.isTopdown = false, n2.autoSelect = true, n2.filterText = "", n2.data = [], n2.setData = function(e3, t3) {
         n2.filterText = t3 || "", n2.setValue(u.stringRepeat("\n", e3.length), -1), n2.data = e3 || [], n2.setRow(0);
       }, n2.getData = function(e3) {
         return n2.data[e3];
       }, n2.getRow = function() {
-        return h.start.row;
+        return c.start.row;
       }, n2.setRow = function(e3) {
-        e3 = Math.max(this.autoSelect ? 0 : -1, Math.min(this.data.length, e3)), h.start.row != e3 && (n2.selection.clearSelection(), h.start.row = h.end.row = e3 || 0, n2.session._emit("changeBackMarker"), n2.moveCursorTo(e3 || 0, 0), n2.isOpen && n2._signal("select"));
+        e3 = Math.max(this.autoSelect ? 0 : -1, Math.min(this.data.length, e3)), c.start.row != e3 && (n2.selection.clearSelection(), c.start.row = c.end.row = e3 || 0, n2.session._emit("changeBackMarker"), n2.moveCursorTo(e3 || 0, 0), n2.isOpen && n2._signal("select"));
       }, n2.on("changeSelection", function() {
         n2.isOpen && n2.setRow(n2.selection.lead.row), n2.renderer.scrollCursorIntoView();
       }), n2.hide = function() {
         this.container.style.display = "none", this._signal("hide"), n2.isOpen = false;
       }, n2.show = function(e3, t3, r3) {
-        var s2 = this.container, o2 = window.innerHeight, u2 = window.innerWidth, a2 = this.renderer, f2 = a2.$maxLines * t3 * 1.4, l2 = e3.top + this.$borderSize, c3 = l2 > o2 / 2 && !r3;
-        c3 && l2 + t3 + f2 > o2 ? (a2.$maxPixelHeight = l2 - 2 * this.$borderSize, s2.style.top = "", s2.style.bottom = o2 - l2 + "px", n2.isTopdown = false) : (l2 += t3, a2.$maxPixelHeight = o2 - l2 - 0.2 * t3, s2.style.top = l2 + "px", s2.style.bottom = "", n2.isTopdown = true), s2.style.display = "";
+        var s2 = this.container, o2 = window.innerHeight, u2 = window.innerWidth, a2 = this.renderer, f2 = a2.$maxLines * t3 * 1.4, l3 = e3.top + this.$borderSize, c2 = l3 > o2 / 2 && !r3;
+        c2 && l3 + t3 + f2 > o2 ? (a2.$maxPixelHeight = l3 - 2 * this.$borderSize, s2.style.top = "", s2.style.bottom = o2 - l3 + "px", n2.isTopdown = false) : (l3 += t3, a2.$maxPixelHeight = o2 - l3 - 0.2 * t3, s2.style.top = l3 + "px", s2.style.bottom = "", n2.isTopdown = true), s2.style.display = "";
         var h2 = e3.left;
         h2 + s2.offsetWidth > u2 && (h2 = u2 - s2.offsetWidth), s2.style.left = h2 + "px", this._signal("show"), i2 = null, n2.isOpen = true;
       }, n2.goTo = function(e3) {
@@ -23187,7 +22994,7 @@ var extLanguage_tools = { exports: {} };
         return this.$borderSize + this.renderer.$padding + this.$imageSize;
       }, n2.$imageSize = 0, n2.$borderSize = 1, n2;
     };
-    a.importCssString("\n.ace_editor.ace_autocomplete .ace_marker-layer .ace_active-line {\n    background-color: #CAD6FA;\n    z-index: 1;\n}\n.ace_dark.ace_editor.ace_autocomplete .ace_marker-layer .ace_active-line {\n    background-color: #3a674e;\n}\n.ace_editor.ace_autocomplete .ace_line-hover {\n    border: 1px solid #abbffe;\n    margin-top: -1px;\n    background: rgba(233,233,253,0.4);\n    position: absolute;\n    z-index: 2;\n}\n.ace_dark.ace_editor.ace_autocomplete .ace_line-hover {\n    border: 1px solid rgba(109, 150, 13, 0.8);\n    background: rgba(58, 103, 78, 0.62);\n}\n.ace_completion-meta {\n    opacity: 0.5;\n    margin: 0.9em;\n}\n.ace_completion-message {\n    color: blue;\n}\n.ace_editor.ace_autocomplete .ace_completion-highlight{\n    color: #2d69c7;\n}\n.ace_dark.ace_editor.ace_autocomplete .ace_completion-highlight{\n    color: #93ca12;\n}\n.ace_editor.ace_autocomplete {\n    width: 300px;\n    z-index: 200000;\n    border: 1px lightgray solid;\n    position: fixed;\n    box-shadow: 2px 3px 5px rgba(0,0,0,.2);\n    line-height: 1.4;\n    background: #fefefe;\n    color: #111;\n}\n.ace_dark.ace_editor.ace_autocomplete {\n    border: 1px #484747 solid;\n    box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.51);\n    line-height: 1.4;\n    background: #25282c;\n    color: #c1c1c1;\n}", "autocompletion.css", false), t.AcePopup = c, t.$singleLineEditor = l, t.getAriaId = f;
+    a.importCssString("\n.ace_editor.ace_autocomplete .ace_marker-layer .ace_active-line {\n    background-color: #CAD6FA;\n    z-index: 1;\n}\n.ace_dark.ace_editor.ace_autocomplete .ace_marker-layer .ace_active-line {\n    background-color: #3a674e;\n}\n.ace_editor.ace_autocomplete .ace_line-hover {\n    border: 1px solid #abbffe;\n    margin-top: -1px;\n    background: rgba(233,233,253,0.4);\n    position: absolute;\n    z-index: 2;\n}\n.ace_dark.ace_editor.ace_autocomplete .ace_line-hover {\n    border: 1px solid rgba(109, 150, 13, 0.8);\n    background: rgba(58, 103, 78, 0.62);\n}\n.ace_completion-meta {\n    opacity: 0.5;\n    margin: 0.9em;\n}\n.ace_completion-message {\n    color: blue;\n}\n.ace_editor.ace_autocomplete .ace_completion-highlight{\n    color: #2d69c7;\n}\n.ace_dark.ace_editor.ace_autocomplete .ace_completion-highlight{\n    color: #93ca12;\n}\n.ace_editor.ace_autocomplete {\n    width: 300px;\n    z-index: 200000;\n    border: 1px lightgray solid;\n    position: fixed;\n    box-shadow: 2px 3px 5px rgba(0,0,0,.2);\n    line-height: 1.4;\n    background: #fefefe;\n    color: #111;\n}\n.ace_dark.ace_editor.ace_autocomplete {\n    border: 1px #484747 solid;\n    box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.51);\n    line-height: 1.4;\n    background: #25282c;\n    color: #c1c1c1;\n}", "autocompletion.css", false), t.AcePopup = l, t.$singleLineEditor = f;
   }), ace.define("ace/autocomplete/util", ["require", "exports", "module"], function(e, t, n) {
     t.parForEach = function(e2, t2, n2) {
       var r2 = 0, i = e2.length;
@@ -23224,11 +23031,11 @@ var extLanguage_tools = { exports: {} };
         }.bind(this));
       }.bind(this)), r2 || this.retrievePrecedingIdentifier(n2, t2.column);
     };
-  }), ace.define("ace/autocomplete", ["require", "exports", "module", "ace/keyboard/hash_handler", "ace/autocomplete/popup", "ace/autocomplete/popup", "ace/autocomplete/util", "ace/lib/lang", "ace/lib/dom", "ace/snippets", "ace/config"], function(e, t, n) {
-    var r = e("./keyboard/hash_handler").HashHandler, i = e("./autocomplete/popup").AcePopup, s = e("./autocomplete/popup").getAriaId, o = e("./autocomplete/util"), u = e("./lib/lang"), a = e("./lib/dom"), f = e("./snippets").snippetManager, l = e("./config"), c = function() {
-      this.autoInsert = false, this.autoSelect = true, this.exactMatch = false, this.gatherCompletionsId = 0, this.keyboardHandler = new r(), this.keyboardHandler.bindKeys(this.commands), this.blurListener = this.blurListener.bind(this), this.changeListener = this.changeListener.bind(this), this.mousedownListener = this.mousedownListener.bind(this), this.mousewheelListener = this.mousewheelListener.bind(this), this.changeTimer = u.delayedCall(function() {
+  }), ace.define("ace/autocomplete", ["require", "exports", "module", "ace/keyboard/hash_handler", "ace/autocomplete/popup", "ace/autocomplete/util", "ace/lib/lang", "ace/lib/dom", "ace/snippets", "ace/config"], function(e, t, n) {
+    var r = e("./keyboard/hash_handler").HashHandler, i = e("./autocomplete/popup").AcePopup, s = e("./autocomplete/util"), o = e("./lib/lang"), u = e("./lib/dom"), a = e("./snippets").snippetManager, f = e("./config"), l = function() {
+      this.autoInsert = false, this.autoSelect = true, this.exactMatch = false, this.gatherCompletionsId = 0, this.keyboardHandler = new r(), this.keyboardHandler.bindKeys(this.commands), this.blurListener = this.blurListener.bind(this), this.changeListener = this.changeListener.bind(this), this.mousedownListener = this.mousedownListener.bind(this), this.mousewheelListener = this.mousewheelListener.bind(this), this.changeTimer = o.delayedCall(function() {
         this.updateCompletions(true);
-      }.bind(this)), this.tooltipTimer = u.delayedCall(this.updateDocTooltip.bind(this), 50);
+      }.bind(this)), this.tooltipTimer = o.delayedCall(this.updateDocTooltip.bind(this), 50);
     };
     (function() {
       this.$init = function() {
@@ -23238,15 +23045,15 @@ var extLanguage_tools = { exports: {} };
       }, this.getPopup = function() {
         return this.popup || this.$init();
       }, this.openPopup = function(e2, t2, n2) {
-        this.popup || this.$init(), this.popup.autoSelect = this.autoSelect, this.popup.setData(this.completions.filtered, this.completions.filterText), this.editor.textInput.setAriaOptions({ activeDescendant: s(this.popup.getRow()) }), e2.keyBinding.addKeyboardHandler(this.keyboardHandler);
+        this.popup || this.$init(), this.popup.autoSelect = this.autoSelect, this.popup.setData(this.completions.filtered, this.completions.filterText), e2.keyBinding.addKeyboardHandler(this.keyboardHandler);
         var r2 = e2.renderer;
         this.popup.setRow(this.autoSelect ? 0 : -1);
         if (!n2) {
           this.popup.setTheme(e2.getTheme()), this.popup.setFontSize(e2.getFontSize());
-          var i2 = r2.layerConfig.lineHeight, o2 = r2.$cursorLayer.getPixelPosition(this.base, true);
-          o2.left -= this.popup.getTextLeftOffset();
-          var u2 = e2.container.getBoundingClientRect();
-          o2.top += u2.top - r2.layerConfig.offset, o2.left += u2.left - e2.renderer.scrollLeft, o2.left += r2.gutterWidth, this.popup.show(o2, i2);
+          var i2 = r2.layerConfig.lineHeight, s2 = r2.$cursorLayer.getPixelPosition(this.base, true);
+          s2.left -= this.popup.getTextLeftOffset();
+          var o2 = e2.container.getBoundingClientRect();
+          s2.top += o2.top - r2.layerConfig.offset, s2.left += o2.left - e2.renderer.scrollLeft, s2.left += r2.gutterWidth, this.popup.show(s2, i2);
         } else
           n2 && !t2 && this.detach();
         this.changeTimer.cancel();
@@ -23280,7 +23087,7 @@ var extLanguage_tools = { exports: {} };
             for (var i2 = 0, s2; s2 = r2[i2]; i2++)
               s2.start.column -= n2.filterText.length, this.editor.session.remove(s2);
           }
-          e2.snippet ? f.insertSnippet(this.editor, e2.snippet) : this.editor.execCommand("insertstring", e2.value || e2);
+          e2.snippet ? a.insertSnippet(this.editor, e2.snippet) : this.editor.execCommand("insertstring", e2.value || e2);
         }
         this.completions == n2 && this.detach(), this.editor.endOperation();
       }, this.commands = { Up: function(e2) {
@@ -23307,12 +23114,12 @@ var extLanguage_tools = { exports: {} };
       }, PageDown: function(e2) {
         e2.completer.popup.gotoPageDown();
       } }, this.gatherCompletions = function(e2, t2) {
-        var n2 = e2.getSession(), r2 = e2.getCursorPosition(), i2 = o.getCompletionPrefix(e2);
+        var n2 = e2.getSession(), r2 = e2.getCursorPosition(), i2 = s.getCompletionPrefix(e2);
         this.base = n2.doc.createAnchor(r2.row, r2.column - i2.length), this.base.$insertRight = true;
-        var s2 = [], u2 = e2.completers.length;
+        var o2 = [], u2 = e2.completers.length;
         return e2.completers.forEach(function(a2, f2) {
           a2.getCompletions(e2, n2, r2, i2, function(n3, r3) {
-            !n3 && r3 && (s2 = s2.concat(r3)), t2(null, { prefix: o.getCompletionPrefix(e2), matches: s2, finished: --u2 === 0 });
+            !n3 && r3 && (o2 = o2.concat(r3)), t2(null, { prefix: s.getCompletionPrefix(e2), matches: o2, finished: --u2 === 0 });
           });
         }), true;
       }, this.showPopup = function(e2, t2) {
@@ -23332,7 +23139,7 @@ var extLanguage_tools = { exports: {} };
         }
         if (t2 && t2.matches) {
           var n2 = this.editor.getSelectionRange().start;
-          return this.base = this.editor.session.doc.createAnchor(n2.row, n2.column), this.base.$insertRight = true, this.completions = new h(t2.matches), this.openPopup(this.editor, "", e2);
+          return this.base = this.editor.session.doc.createAnchor(n2.row, n2.column), this.base.$insertRight = true, this.completions = new c(t2.matches), this.openPopup(this.editor, "", e2);
         }
         var i2 = this.gatherCompletionsId, s2 = function(e3) {
           if (!e3.finished)
@@ -23340,7 +23147,7 @@ var extLanguage_tools = { exports: {} };
           return this.detach();
         }.bind(this), o2 = function(t3) {
           var n3 = t3.prefix, r3 = t3.matches;
-          this.completions = new h(r3), this.exactMatch && (this.completions.exactMatch = true), this.completions.setFilter(n3);
+          this.completions = new c(r3), this.exactMatch && (this.completions.exactMatch = true), this.completions.setFilter(n3);
           var i3 = this.completions.filtered;
           if (!i3.length)
             return s2(t3);
@@ -23379,7 +23186,7 @@ var extLanguage_tools = { exports: {} };
           return this.hideDocTooltip();
         this.showDocTooltip(r2);
       }, this.showDocTooltip = function(e2) {
-        this.tooltipNode || (this.tooltipNode = a.createElement("div"), this.tooltipNode.className = "ace_tooltip ace_doc-tooltip", this.tooltipNode.style.margin = 0, this.tooltipNode.style.pointerEvents = "auto", this.tooltipNode.tabIndex = -1, this.tooltipNode.onblur = this.blurListener.bind(this), this.tooltipNode.onclick = this.onTooltipClick.bind(this));
+        this.tooltipNode || (this.tooltipNode = u.createElement("div"), this.tooltipNode.className = "ace_tooltip ace_doc-tooltip", this.tooltipNode.style.margin = 0, this.tooltipNode.style.pointerEvents = "auto", this.tooltipNode.tabIndex = -1, this.tooltipNode.onblur = this.blurListener.bind(this), this.tooltipNode.onclick = this.onTooltipClick.bind(this));
         var t2 = this.tooltipNode;
         e2.docHTML ? t2.innerHTML = e2.docHTML : e2.docText && (t2.textContent = e2.docText), t2.parentNode || document.body.appendChild(t2);
         var n2 = this.popup, r2 = n2.container.getBoundingClientRect();
@@ -23408,15 +23215,15 @@ var extLanguage_tools = { exports: {} };
         }
         this.editor && this.editor.completer == this && this.editor.completer == null, this.popup = null;
       };
-    }).call(c.prototype), c.for = function(e2) {
-      return e2.completer ? e2.completer : (l.get("sharedPopups") ? (c.$shared || (c.$sharedInstance = new c()), e2.completer = c.$sharedInstance) : (e2.completer = new c(), e2.once("destroy", function(e3, t2) {
+    }).call(l.prototype), l.for = function(e2) {
+      return e2.completer ? e2.completer : (f.get("sharedPopups") ? (l.$shared || (l.$sharedInstance = new l()), e2.completer = l.$sharedInstance) : (e2.completer = new l(), e2.once("destroy", function(e3, t2) {
         t2.completer.destroy();
       })), e2.completer);
-    }, c.startCommand = { name: "startAutocomplete", exec: function(e2, t2) {
-      var n2 = c.for(e2);
+    }, l.startCommand = { name: "startAutocomplete", exec: function(e2, t2) {
+      var n2 = l.for(e2);
       n2.autoInsert = false, n2.autoSelect = true, n2.showPopup(e2, t2), n2.cancelContextMenu();
     }, bindKey: "Ctrl-Space|Ctrl-Shift-Space|Alt-Space" };
-    var h = function(e2, t2) {
+    var c = function(e2, t2) {
       this.all = e2, this.filtered = e2, this.filterText = t2 || "", this.exactMatch = false;
     };
     (function() {
@@ -23440,7 +23247,7 @@ var extLanguage_tools = { exports: {} };
             var u2 = o2.caption || o2.value || o2.snippet;
             if (!u2)
               continue;
-            var a2 = -1, f2 = 0, l2 = 0, c2, h2;
+            var a2 = -1, f2 = 0, l2 = 0, c2, h;
             if (this.exactMatch) {
               if (t2 !== u2.substr(0, t2.length))
                 continue e;
@@ -23454,14 +23261,14 @@ var extLanguage_tools = { exports: {} };
                   c2 = v >= 0 ? m < 0 || v < m ? v : m : m;
                   if (c2 < 0)
                     continue e;
-                  h2 = c2 - a2 - 1, h2 > 0 && (a2 === -1 && (l2 += 10), l2 += h2, f2 |= 1 << d), a2 = c2;
+                  h = c2 - a2 - 1, h > 0 && (a2 === -1 && (l2 += 10), l2 += h, f2 |= 1 << d), a2 = c2;
                 }
             }
             o2.matchMask = f2, o2.exactMatch = l2 ? 0 : 1, o2.$score = (o2.score || 0) - l2, n2.push(o2);
           }
         return n2;
       };
-    }).call(h.prototype), t.Autocomplete = c, t.FilteredList = h;
+    }).call(c.prototype), t.Autocomplete = l, t.FilteredList = c;
   }), ace.define("ace/autocomplete/text_completer", ["require", "exports", "module", "ace/range"], function(e, t, n) {
     function s(e2, t2) {
       var n2 = e2.getTextRange(r.fromPoints({ row: 0, column: 0 }, t2));
@@ -23640,6 +23447,7 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
 }
 var __unplugin_components_8 = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$8], ["__scopeId", "data-v-1419c532"]]);
 const _hoisted_1$j = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -23648,14 +23456,15 @@ const _hoisted_2$j = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M600.704 64a32 32 0 0 1 30.464 22.208l35.2 109.376c14.784 7.232 28.928 15.36 42.432 24.512l112.384-24.192a32 32 0 0 1 34.432 15.36L944.32 364.8a32 32 0 0 1-4.032 37.504l-77.12 85.12a357.12 357.12 0 0 1 0 49.024l77.12 85.248a32 32 0 0 1 4.032 37.504l-88.704 153.6a32 32 0 0 1-34.432 15.296L708.8 803.904c-13.44 9.088-27.648 17.28-42.368 24.512l-35.264 109.376A32 32 0 0 1 600.704 960H423.296a32 32 0 0 1-30.464-22.208L357.696 828.48a351.616 351.616 0 0 1-42.56-24.64l-112.32 24.256a32 32 0 0 1-34.432-15.36L79.68 659.2a32 32 0 0 1 4.032-37.504l77.12-85.248a357.12 357.12 0 0 1 0-48.896l-77.12-85.248A32 32 0 0 1 79.68 364.8l88.704-153.6a32 32 0 0 1 34.432-15.296l112.32 24.256c13.568-9.152 27.776-17.408 42.56-24.64l35.2-109.312A32 32 0 0 1 423.232 64H600.64zm-23.424 64H446.72l-36.352 113.088l-24.512 11.968a294.113 294.113 0 0 0-34.816 20.096l-22.656 15.36l-116.224-25.088l-65.28 113.152l79.68 88.192l-1.92 27.136a293.12 293.12 0 0 0 0 40.192l1.92 27.136l-79.808 88.192l65.344 113.152l116.224-25.024l22.656 15.296a294.113 294.113 0 0 0 34.816 20.096l24.512 11.968L446.72 896h130.688l36.48-113.152l24.448-11.904a288.282 288.282 0 0 0 34.752-20.096l22.592-15.296l116.288 25.024l65.28-113.152l-79.744-88.192l1.92-27.136a293.12 293.12 0 0 0 0-40.256l-1.92-27.136l79.808-88.128l-65.344-113.152l-116.288 24.96l-22.592-15.232a287.616 287.616 0 0 0-34.752-20.096l-24.448-11.904L577.344 128zM512 320a192 192 0 1 1 0 384a192 192 0 0 1 0-384zm0 64a128 128 0 1 0 0 256a128 128 0 0 0 0-256z"
 }, null, -1);
-const _hoisted_3$f = [
+const _hoisted_3$g = [
   _hoisted_2$j
 ];
 function render$b(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$j, _hoisted_3$f);
+  return openBlock(), createElementBlock("svg", _hoisted_1$j, _hoisted_3$g);
 }
 var __unplugin_components_3$1 = { name: "ep-setting", render: render$b };
 const _hoisted_1$i = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -23664,16 +23473,16 @@ const _hoisted_2$i = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M832 512a32 32 0 1 1 64 0v352a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32h352a32 32 0 0 1 0 64H192v640h640V512z"
 }, null, -1);
-const _hoisted_3$e = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_3$f = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "m469.952 554.24l52.8-7.552L847.104 222.4a32 32 0 1 0-45.248-45.248L477.44 501.44l-7.552 52.8zm422.4-422.4a96 96 0 0 1 0 135.808l-331.84 331.84a32 32 0 0 1-18.112 9.088L436.8 623.68a32 32 0 0 1-36.224-36.224l15.104-105.6a32 32 0 0 1 9.024-18.112l331.904-331.84a96 96 0 0 1 135.744 0z"
 }, null, -1);
-const _hoisted_4$6 = [
+const _hoisted_4$8 = [
   _hoisted_2$i,
-  _hoisted_3$e
+  _hoisted_3$f
 ];
 function render$a(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$i, _hoisted_4$6);
+  return openBlock(), createElementBlock("svg", _hoisted_1$i, _hoisted_4$8);
 }
 var __unplugin_components_0$4 = { name: "ep-edit", render: render$a };
 var eventEditor_vue_vue_type_style_index_0_lang = "";
@@ -23728,6 +23537,8 @@ const _sfc_main$7 = {
 };
 const _hoisted_1$h = /* @__PURE__ */ createElementVNode("span", null, "\u7F16\u5199\u4EE3\u7801", -1);
 const _hoisted_2$h = { class: "dialog-footer" };
+const _hoisted_3$e = /* @__PURE__ */ createTextVNode("\u786E\u5B9A");
+const _hoisted_4$7 = /* @__PURE__ */ createTextVNode("\u5173\u95ED");
 function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_i_ep_edit = __unplugin_components_0$4;
   const _component_el_icon = resolveComponent("el-icon");
@@ -23776,7 +23587,7 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
             onClick: $setup.handleSave
           }, {
             default: withCtx(() => [
-              createTextVNode("\u786E\u5B9A")
+              _hoisted_3$e
             ]),
             _: 1
           }, 8, ["onClick"]),
@@ -23785,7 +23596,7 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
             onClick: _cache[1] || (_cache[1] = ($event) => $setup.dialogCode = false)
           }, {
             default: withCtx(() => [
-              createTextVNode("\u5173\u95ED")
+              _hoisted_4$7
             ]),
             _: 1
           })
@@ -23814,6 +23625,7 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
 }
 var __unplugin_components_2$3 = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$7]]);
 const _hoisted_1$g = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -23830,6 +23642,7 @@ function render$9(_ctx, _cache) {
 }
 var __unplugin_components_2$2 = { name: "ep-minus", render: render$9 };
 const _hoisted_1$f = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -23846,6 +23659,7 @@ function render$8(_ctx, _cache) {
 }
 var __unplugin_components_1$3 = { name: "ep-operation", render: render$8 };
 const _hoisted_1$e = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -23858,17 +23672,17 @@ const _hoisted_3$b = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M480 672V352a32 32 0 1 1 64 0v320a32 32 0 0 1-64 0z"
 }, null, -1);
-const _hoisted_4$5 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_4$6 = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768zm0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896z"
 }, null, -1);
-const _hoisted_5$3 = [
+const _hoisted_5$5 = [
   _hoisted_2$e,
   _hoisted_3$b,
-  _hoisted_4$5
+  _hoisted_4$6
 ];
 function render$7(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$e, _hoisted_5$3);
+  return openBlock(), createElementBlock("svg", _hoisted_1$e, _hoisted_5$5);
 }
 var __unplugin_components_0$3 = { name: "ep-circle-plus", render: render$7 };
 var vuedraggable_umd = { exports: {} };
@@ -29617,9 +29431,11 @@ const _sfc_main$6 = {
     };
   }
 };
-const _hoisted_1$d = /* @__PURE__ */ createElementVNode("span", null, "\u9009\u9879\u8BBE\u7F6E", -1);
-const _hoisted_2$d = /* @__PURE__ */ createElementVNode("span", null, "\u6DFB\u52A0\u9009\u9879", -1);
-const _hoisted_3$a = { class: "dialog-footer" };
+const _hoisted_1$d = /* @__PURE__ */ createTextVNode("\u9009\u9879");
+const _hoisted_2$d = /* @__PURE__ */ createElementVNode("span", null, "\u9009\u9879\u8BBE\u7F6E", -1);
+const _hoisted_3$a = /* @__PURE__ */ createElementVNode("span", null, "\u6DFB\u52A0\u9009\u9879", -1);
+const _hoisted_4$5 = { class: "dialog-footer" };
+const _hoisted_5$4 = /* @__PURE__ */ createTextVNode("\u4FDD\u5B58");
 function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_divider = resolveComponent("el-divider");
   const _component_i_ep_circle_plus = __unplugin_components_0$3;
@@ -29637,7 +29453,7 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(Fragment, null, [
     createVNode(_component_el_divider, null, {
       default: withCtx(() => [
-        createTextVNode("\u9009\u9879")
+        _hoisted_1$d
       ]),
       _: 1
     }),
@@ -29654,7 +29470,7 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
           ]),
           _: 1
         }),
-        _hoisted_1$d
+        _hoisted_2$d
       ]),
       _: 1
     })) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
@@ -29743,7 +29559,7 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
             ]),
             _: 1
           }),
-          _hoisted_2$d
+          _hoisted_3$a
         ]),
         _: 1
       }, 8, ["onClick"])
@@ -29758,13 +29574,13 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
       "destroy-on-close": ""
     }, {
       footer: withCtx(() => [
-        createElementVNode("span", _hoisted_3$a, [
+        createElementVNode("span", _hoisted_4$5, [
           createVNode(_component_el_button, {
             type: "primary",
             onClick: $setup.handleSave
           }, {
             default: withCtx(() => [
-              createTextVNode("\u4FDD\u5B58")
+              _hoisted_5$4
             ]),
             _: 1
           }, 8, ["onClick"])
@@ -29784,6 +29600,7 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
 }
 var __unplugin_components_1$2 = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$6]]);
 const _hoisted_1$c = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -29932,11 +29749,25 @@ const _sfc_main$5 = {
 };
 const _hoisted_1$b = { class: "setting-panel-container" };
 const _hoisted_2$b = /* @__PURE__ */ createElementVNode("span", null, "\u7EC4\u4EF6\u5C5E\u6027", -1);
-const _hoisted_3$8 = {
+const _hoisted_3$8 = /* @__PURE__ */ createTextVNode("\u4E2A\u5B57\u7B26");
+const _hoisted_4$4 = /* @__PURE__ */ createTextVNode("\u52A8\u6001\u6570\u636E");
+const _hoisted_5$3 = /* @__PURE__ */ createTextVNode("\u9759\u6001\u6570\u636E");
+const _hoisted_6$3 = /* @__PURE__ */ createTextVNode("default");
+const _hoisted_7$2 = /* @__PURE__ */ createTextVNode("right");
+const _hoisted_8$2 = /* @__PURE__ */ createTextVNode("click");
+const _hoisted_9$2 = /* @__PURE__ */ createTextVNode("hover");
+const _hoisted_10$2 = {
   key: 0,
   class: "label-switch"
 };
-const _hoisted_4$4 = /* @__PURE__ */ createElementVNode("span", null, "\u8868\u5355\u5C5E\u6027", -1);
+const _hoisted_11$1 = /* @__PURE__ */ createTextVNode("\u4E8B\u4EF6\u5C5E\u6027");
+const _hoisted_12$1 = /* @__PURE__ */ createElementVNode("span", null, "\u8868\u5355\u5C5E\u6027", -1);
+const _hoisted_13$1 = /* @__PURE__ */ createTextVNode("large");
+const _hoisted_14$1 = /* @__PURE__ */ createTextVNode("default");
+const _hoisted_15 = /* @__PURE__ */ createTextVNode("small");
+const _hoisted_16 = /* @__PURE__ */ createTextVNode("left");
+const _hoisted_17 = /* @__PURE__ */ createTextVNode("right");
+const _hoisted_18 = /* @__PURE__ */ createTextVNode("top");
 function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_i_ep_link = __unplugin_components_0$2;
   const _component_el_icon = resolveComponent("el-icon");
@@ -30229,7 +30060,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               placeholder: "\u6700\u5927\u5B57\u7B26\u957F\u5EA6"
                             }, {
                               append: withCtx(() => [
-                                createTextVNode("\u4E2A\u5B57\u7B26")
+                                _hoisted_3$8
                               ]),
                               _: 1
                             }, 8, ["modelValue"])
@@ -30324,13 +30155,13 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "dynamic" }, {
                                   default: withCtx(() => [
-                                    createTextVNode("\u52A8\u6001\u6570\u636E")
+                                    _hoisted_4$4
                                   ]),
                                   _: 1
                                 }),
                                 createVNode(_component_el_radio_button, { label: "static" }, {
                                   default: withCtx(() => [
-                                    createTextVNode("\u9759\u6001\u6570\u636E")
+                                    _hoisted_5$3
                                   ]),
                                   _: 1
                                 })
@@ -30370,7 +30201,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "" }, {
                                   default: withCtx(() => [
-                                    createTextVNode("default")
+                                    _hoisted_6$3
                                   ]),
                                   _: 1
                                 }),
@@ -30382,7 +30213,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                                   default: withCtx(() => [
                                     createVNode(_component_el_radio_button, { label: "right" }, {
                                       default: withCtx(() => [
-                                        createTextVNode("right")
+                                        _hoisted_7$2
                                       ]),
                                       _: 1
                                     })
@@ -30452,13 +30283,13 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "click" }, {
                                   default: withCtx(() => [
-                                    createTextVNode("click")
+                                    _hoisted_8$2
                                   ]),
                                   _: 1
                                 }),
                                 createVNode(_component_el_radio_button, { label: "hover" }, {
                                   default: withCtx(() => [
-                                    createTextVNode("hover")
+                                    _hoisted_9$2
                                   ]),
                                   _: 1
                                 })
@@ -30664,7 +30495,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               "onUpdate:modelValue": _cache[41] || (_cache[41] = ($event) => $setup.fieldConfig.required = $event),
                               disabled: $setup.isUseTemplate || $setup.isDisabled
                             }, null, 8, ["modelValue", "disabled"]),
-                            $setup.isDisabled ? (openBlock(), createElementBlock("span", _hoisted_3$8, "(\u52FE\u9009\u540E\u53EF\u4F5C\u4E3A\u6D41\u7A0B\u6761\u4EF6)")) : createCommentVNode("", true)
+                            $setup.isDisabled ? (openBlock(), createElementBlock("span", _hoisted_10$2, "(\u52FE\u9009\u540E\u53EF\u4F5C\u4E3A\u6D41\u7A0B\u6761\u4EF6)")) : createCommentVNode("", true)
                           ]),
                           _: 1
                         })) : createCommentVNode("", true),
@@ -30684,7 +30515,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                         $setup.fieldEvents !== void 0 ? (openBlock(), createElementBlock(Fragment, { key: 36 }, [
                           createVNode(_component_el_divider, null, {
                             default: withCtx(() => [
-                              createTextVNode("\u4E8B\u4EF6\u5C5E\u6027")
+                              _hoisted_11$1
                             ]),
                             _: 1
                           }),
@@ -30735,7 +30566,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                       ]),
                       _: 1
                     }),
-                    _hoisted_4$4
+                    _hoisted_12$1
                   ]),
                   default: withCtx(() => [
                     createVNode(_component_el_form, {
@@ -30755,19 +30586,19 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "large" }, {
                                   default: withCtx(() => [
-                                    createTextVNode("large")
+                                    _hoisted_13$1
                                   ]),
                                   _: 1
                                 }),
                                 createVNode(_component_el_radio_button, { label: "default" }, {
                                   default: withCtx(() => [
-                                    createTextVNode("default")
+                                    _hoisted_14$1
                                   ]),
                                   _: 1
                                 }),
                                 createVNode(_component_el_radio_button, { label: "small" }, {
                                   default: withCtx(() => [
-                                    createTextVNode("small")
+                                    _hoisted_15
                                   ]),
                                   _: 1
                                 })
@@ -30798,13 +30629,13 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "left" }, {
                                   default: withCtx(() => [
-                                    createTextVNode("left")
+                                    _hoisted_16
                                   ]),
                                   _: 1
                                 }),
                                 createVNode(_component_el_radio_button, { label: "right" }, {
                                   default: withCtx(() => [
-                                    createTextVNode("right")
+                                    _hoisted_17
                                   ]),
                                   _: 1
                                 }),
@@ -30816,7 +30647,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                                   default: withCtx(() => [
                                     createVNode(_component_el_radio_button, { label: "top" }, {
                                       default: withCtx(() => [
-                                        createTextVNode("top")
+                                        _hoisted_18
                                       ]),
                                       _: 1
                                     })
@@ -31079,6 +30910,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
 }
 var __unplugin_components_6 = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$4]]);
 const _hoisted_1$9 = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -31095,6 +30927,7 @@ function render$5(_ctx, _cache) {
 }
 var __unplugin_components_4 = { name: "ep-view", render: render$5 };
 const _hoisted_1$8 = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -31111,6 +30944,7 @@ function render$4(_ctx, _cache) {
 }
 var __unplugin_components_3 = { name: "ep-iphone", render: render$4 };
 const _hoisted_1$7 = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -31127,6 +30961,7 @@ function render$3(_ctx, _cache) {
 }
 var __unplugin_components_2$1 = { name: "ep-cellphone", render: render$3 };
 const _hoisted_1$6 = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -31143,6 +30978,7 @@ function render$2(_ctx, _cache) {
 }
 var __unplugin_components_1$1 = { name: "ep-monitor", render: render$2 };
 const _hoisted_1$5 = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -31201,6 +31037,7 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
 }
 var __unplugin_components_1 = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$3], ["__scopeId", "data-v-686b40d9"]]);
 const _hoisted_1$3 = {
+  preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
   width: "1.2em",
   height: "1.2em"
@@ -31660,6 +31497,7 @@ const _hoisted_6$1 = ["src"];
 const _hoisted_7$1 = ["src"];
 const _hoisted_8$1 = { class: "bottom clear-fix" };
 const _hoisted_9$1 = { class: "ft-title" };
+const _hoisted_10$1 = /* @__PURE__ */ createTextVNode(" \u70B9\u51FB\u4F7F\u7528\u6A21\u677F ");
 function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_i_ep_set_up = __unplugin_components_0$1;
   const _component_el_icon = resolveComponent("el-icon");
@@ -31820,7 +31658,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
                               onClick: ($event) => $setup.loadFormTemplate(ft.json)
                             }, {
                               default: withCtx(() => [
-                                createTextVNode(" \u70B9\u51FB\u4F7F\u7528\u6A21\u677F ")
+                                _hoisted_10$1
                               ]),
                               _: 2
                             }, 1032, ["onClick"])
@@ -32021,10 +31859,10 @@ const _sfc_main$1 = {
     };
     const localFormTemplates = ref([]);
     const getFormTemplates = computed(() => {
-      if (!props2.formTemplates) {
-        return localFormTemplates.value;
+      if (props2.formTemplates && props2.formTemplates.length > 0) {
+        return props2.formTemplates;
       }
-      return props2.formTemplates;
+      return localFormTemplates.value;
     });
     const changeFormTemplates = (data) => {
       console.log("data :>> ", data);
@@ -32092,7 +31930,11 @@ const _hoisted_6 = /* @__PURE__ */ createElementVNode("span", null, "\u5BFC\u51F
 const _hoisted_7 = /* @__PURE__ */ createElementVNode("span", null, "\u9884\u89C8", -1);
 const _hoisted_8 = /* @__PURE__ */ createElementVNode("span", null, "\u6E05\u7A7A", -1);
 const _hoisted_9 = { class: "dialog-footer" };
-const _hoisted_10 = { class: "dialog-footer" };
+const _hoisted_10 = /* @__PURE__ */ createTextVNode("\u590D\u5236JSON");
+const _hoisted_11 = /* @__PURE__ */ createTextVNode("\u5173\u95ED");
+const _hoisted_12 = { class: "dialog-footer" };
+const _hoisted_13 = /* @__PURE__ */ createTextVNode("\u91CD\u7F6E");
+const _hoisted_14 = /* @__PURE__ */ createTextVNode("\u63D0\u4EA4");
 function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_widget_panel = __unplugin_components_0;
   const _component_el_aside = resolveComponent("el-aside");
@@ -32318,7 +32160,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
               onClick: $setup.handleCopyJSON
             }, {
               default: withCtx(() => [
-                createTextVNode("\u590D\u5236JSON")
+                _hoisted_10
               ]),
               _: 1
             }, 8, ["onClick"]),
@@ -32327,7 +32169,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
               onClick: _cache[5] || (_cache[5] = ($event) => $setup.dialogJSON = false)
             }, {
               default: withCtx(() => [
-                createTextVNode("\u5173\u95ED")
+                _hoisted_11
               ]),
               _: 1
             })
@@ -32353,7 +32195,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
         "destroy-on-close": ""
       }, {
         footer: withCtx(() => [
-          createElementVNode("span", _hoisted_10, [
+          createElementVNode("span", _hoisted_12, [
             createVNode(_component_el_switch, {
               modelValue: $setup.isH5,
               "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => $setup.isH5 = $event),
@@ -32362,7 +32204,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
             }, null, 8, ["modelValue"]),
             createVNode(_component_el_button, { onClick: $setup.resetPreview }, {
               default: withCtx(() => [
-                createTextVNode("\u91CD\u7F6E")
+                _hoisted_13
               ]),
               _: 1
             }, 8, ["onClick"]),
@@ -32371,7 +32213,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
               onClick: $setup.submitPreview
             }, {
               default: withCtx(() => [
-                createTextVNode("\u63D0\u4EA4")
+                _hoisted_14
               ]),
               _: 1
             }, 8, ["onClick"])

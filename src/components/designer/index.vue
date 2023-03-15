@@ -353,10 +353,10 @@ export default {
     /** 模板数据 */
     const localFormTemplates = ref([])
     const getFormTemplates = computed(() => {
-      if (!props.formTemplates) {
-        return localFormTemplates.value
+      if (props.formTemplates && props.formTemplates.length > 0) {
+        return props.formTemplates
       }
-      return props.formTemplates
+      return localFormTemplates.value
     })
 
     /** 载入模板后触发事件 */
