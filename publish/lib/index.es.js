@@ -31859,7 +31859,7 @@ const _sfc_main$1 = {
     };
     const localFormTemplates = ref([]);
     const getFormTemplates = computed(() => {
-      if (props2.formTemplates && props2.formTemplates.length > 0) {
+      if (props2.formTemplates) {
         return props2.formTemplates;
       }
       return localFormTemplates.value;
