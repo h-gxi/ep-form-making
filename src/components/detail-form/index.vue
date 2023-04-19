@@ -4,12 +4,13 @@
       v-for="(item, index) in detailCells"
       :key="index"
       class="detail-cell"
+      :class="cellClass"
       :style="cellStype"
     >
-      <div class="detail-cell__title" :style="labelStyle">
+      <div :class="h5 ? 'detail-cell__title_h5':'detail-cell__title'" :style="labelStyle">
         {{ item.title }}
       </div>
-      <div class="detail-cell__value">
+      <div :class="h5 ? 'detail-cell__value_h5':'detail-cell__value'">
         {{ item.value }}
       </div>
     </div>
@@ -62,6 +63,11 @@ export default {
     labelWidth: {
       type: [String, Number],
       default: null
+    },
+    /** 附加样式 */
+    cellClass: {
+      type: String,
+      default: ''
     }
   },
   setup(props) {
@@ -190,6 +196,27 @@ export default {
     position: relative;
     font-size: 14px;
     min-width: 0;
+  }
+
+  .detail-cell__title_h5 {
+    font-size: 14px;
+    color: #727484;
+    height: 26px;
+    line-height: 26px;
+    flex: 1;
+  }
+
+  .detail-cell__value_h5 {
+    font-size: 14px;
+    color: #727484;
+    height: 26px;
+    line-height: 26px;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    text-align: right;
+    vertical-align: middle;
+    word-wrap: break-word;
   }
 }
 </style>
