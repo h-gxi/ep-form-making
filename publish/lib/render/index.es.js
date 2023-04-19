@@ -53,7 +53,7 @@ const _sfc_main$e = {
   }
 };
 const _hoisted_1$4 = { class: "widget-form-item-container" };
-const _hoisted_2$3 = {
+const _hoisted_2$2 = {
   key: 2,
   class: "drag-handler"
 };
@@ -86,7 +86,7 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       _: 3
     }, 8, ["label", "rules", "prop", "class"])),
-    $props.designer && $props.selected ? (openBlock(), createElementBlock("div", _hoisted_2$3, [
+    $props.designer && $props.selected ? (openBlock(), createElementBlock("div", _hoisted_2$2, [
       createVNode(_component_el_icon, { class: "m-icon" }, {
         default: withCtx(() => [
           createVNode(_component_i_ep_rank)
@@ -594,7 +594,7 @@ const _hoisted_1$3 = /* @__PURE__ */ createElementVNode("div", { class: "ep-uplo
   /* @__PURE__ */ createTextVNode(" \u5C06\u6587\u4EF6\u62D6\u5230\u6B64\u5904\uFF0C\u6216 "),
   /* @__PURE__ */ createElementVNode("em", null, "\u70B9\u51FB\u4E0A\u4F20")
 ], -1);
-const _hoisted_2$2 = {
+const _hoisted_2$1 = {
   key: 0,
   class: "ep-upload__tip"
 };
@@ -622,7 +622,7 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
         limit: _ctx.item.options && _ctx.item.options.limit
       }, {
         tip: withCtx(() => [
-          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_2$2, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
+          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_2$1, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
         ]),
         default: withCtx(() => [
           createVNode(_component_el_icon, { class: "ep-icon--upload" }, {
@@ -747,7 +747,7 @@ const _sfc_main$9 = {
   }
 };
 const _hoisted_1$2 = ["src"];
-const _hoisted_2$1 = {
+const _hoisted_2 = {
   key: 0,
   class: "ep-upload-list__iitem-info"
 };
@@ -802,7 +802,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
             src: file.url,
             alt: ""
           }, null, 8, _hoisted_1$2),
-          file.status === "uploading" ? (openBlock(), createElementBlock("div", _hoisted_2$1, [
+          file.status === "uploading" ? (openBlock(), createElementBlock("div", _hoisted_2, [
             file.status === "uploading" ? (openBlock(), createBlock(_component_el_progress, {
               key: 0,
               type: "circle",
@@ -1863,7 +1863,7 @@ const _sfc_main$1 = {
     const locale = computed(() => props2.language === "zh-cn" ? zhCn : en);
     const labelPosition = computed(() => {
       const positon = props2.jsonObject.formConfig && props2.jsonObject.formConfig.labelPosition || "left";
-      if (props2.h5 && positon === "top") {
+      if (props2.h5) {
         return "left";
       }
       return positon;
@@ -2031,6 +2031,10 @@ const _sfc_main = {
     labelWidth: {
       type: [String, Number],
       default: null
+    },
+    cellClass: {
+      type: String,
+      default: ""
     }
   },
   setup(props2) {
@@ -2122,25 +2126,26 @@ const _sfc_main = {
   }
 };
 const _hoisted_1 = { class: "detail-form-container" };
-const _hoisted_2 = { class: "detail-cell__value" };
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("div", _hoisted_1, [
     (openBlock(true), createElementBlock(Fragment, null, renderList($setup.detailCells, (item, index2) => {
       return openBlock(), createElementBlock("div", {
         key: index2,
-        class: "detail-cell",
+        class: normalizeClass(["detail-cell", $props.cellClass]),
         style: normalizeStyle($setup.cellStype)
       }, [
         createElementVNode("div", {
-          class: "detail-cell__title",
+          class: normalizeClass($props.h5 ? "detail-cell__title_h5" : "detail-cell__title"),
           style: normalizeStyle($setup.labelStyle)
-        }, toDisplayString(item.title), 5),
-        createElementVNode("div", _hoisted_2, toDisplayString(item.value), 1)
-      ], 4);
+        }, toDisplayString(item.title), 7),
+        createElementVNode("div", {
+          class: normalizeClass($props.h5 ? "detail-cell__value_h5" : "detail-cell__value")
+        }, toDisplayString(item.value), 3)
+      ], 6);
     }), 128))
   ]);
 }
-var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-b4960e30"]]);
+var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-0629a3c3"]]);
 var index$2 = "";
 var index$1 = "";
 var index = "";

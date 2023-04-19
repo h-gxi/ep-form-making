@@ -10,12 +10,12 @@ const _hoisted_1$t = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$s = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$r = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32V256zm448-64v-64H416v64h192zM224 896h576V256H224v640zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32zm192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32z"
 }, null, -1);
 const _hoisted_3$n = [
-  _hoisted_2$s
+  _hoisted_2$r
 ];
 function render$g(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$t, _hoisted_3$n);
@@ -27,12 +27,12 @@ const _hoisted_1$s = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$r = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$q = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "m186.496 544l41.408 41.344a32 32 0 1 1-45.248 45.312l-96-96a32 32 0 0 1 0-45.312l96-96a32 32 0 1 1 45.248 45.312L186.496 480h290.816V186.432l-41.472 41.472a32 32 0 1 1-45.248-45.184l96-96.128a32 32 0 0 1 45.312 0l96 96.064a32 32 0 0 1-45.248 45.184l-41.344-41.28V480H832l-41.344-41.344a32 32 0 0 1 45.248-45.312l96 96a32 32 0 0 1 0 45.312l-96 96a32 32 0 0 1-45.248-45.312L832 544H541.312v293.44l41.344-41.28a32 32 0 1 1 45.248 45.248l-96 96a32 32 0 0 1-45.312 0l-96-96a32 32 0 1 1 45.312-45.248l41.408 41.408V544H186.496z"
 }, null, -1);
 const _hoisted_3$m = [
-  _hoisted_2$r
+  _hoisted_2$q
 ];
 function render$f(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$s, _hoisted_3$m);
@@ -87,7 +87,7 @@ const _sfc_main$m = {
   }
 };
 const _hoisted_1$r = { class: "widget-form-item-container" };
-const _hoisted_2$q = {
+const _hoisted_2$p = {
   key: 2,
   class: "drag-handler"
 };
@@ -120,7 +120,7 @@ function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       _: 3
     }, 8, ["label", "rules", "prop", "class"])),
-    $props.designer && $props.selected ? (openBlock(), createElementBlock("div", _hoisted_2$q, [
+    $props.designer && $props.selected ? (openBlock(), createElementBlock("div", _hoisted_2$p, [
       createVNode(_component_el_icon, { class: "m-icon" }, {
         default: withCtx(() => [
           createVNode(_component_i_ep_rank)
@@ -611,12 +611,12 @@ const _hoisted_1$q = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$p = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$o = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M544 864V672h128L512 480L352 672h128v192H320v-1.6c-5.376.32-10.496 1.6-16 1.6A240 240 0 0 1 64 624c0-123.136 93.12-223.488 212.608-237.248A239.808 239.808 0 0 1 512 192a239.872 239.872 0 0 1 235.456 194.752c119.488 13.76 212.48 114.112 212.48 237.248a240 240 0 0 1-240 240c-5.376 0-10.56-1.28-16-1.6v1.6H544z"
 }, null, -1);
 const _hoisted_3$k = [
-  _hoisted_2$p
+  _hoisted_2$o
 ];
 function render$e(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$q, _hoisted_3$k);
@@ -645,7 +645,7 @@ const _hoisted_1$p = /* @__PURE__ */ createElementVNode("div", { class: "ep-uplo
   /* @__PURE__ */ createTextVNode(" \u5C06\u6587\u4EF6\u62D6\u5230\u6B64\u5904\uFF0C\u6216 "),
   /* @__PURE__ */ createElementVNode("em", null, "\u70B9\u51FB\u4E0A\u4F20")
 ], -1);
-const _hoisted_2$o = {
+const _hoisted_2$n = {
   key: 0,
   class: "ep-upload__tip"
 };
@@ -673,7 +673,7 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
         limit: _ctx.item.options && _ctx.item.options.limit
       }, {
         tip: withCtx(() => [
-          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_2$o, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
+          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_2$n, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
         ]),
         default: withCtx(() => [
           createVNode(_component_el_icon, { class: "ep-icon--upload" }, {
@@ -701,12 +701,12 @@ const _hoisted_1$o = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$n = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$m = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "m795.904 750.72l124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704a352 352 0 0 0 0 704zm-32-384v-96a32 32 0 0 1 64 0v96h96a32 32 0 0 1 0 64h-96v96a32 32 0 0 1-64 0v-96h-96a32 32 0 0 1 0-64h96z"
 }, null, -1);
 const _hoisted_3$j = [
-  _hoisted_2$n
+  _hoisted_2$m
 ];
 function render$d(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$o, _hoisted_3$j);
@@ -718,12 +718,12 @@ const _hoisted_1$n = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$m = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$l = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M480 480V128a32 32 0 0 1 64 0v352h352a32 32 0 1 1 0 64H544v352a32 32 0 1 1-64 0V544H128a32 32 0 0 1 0-64h352z"
 }, null, -1);
 const _hoisted_3$i = [
-  _hoisted_2$m
+  _hoisted_2$l
 ];
 function render$c(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$n, _hoisted_3$i);
@@ -832,7 +832,7 @@ const _sfc_main$h = {
   }
 };
 const _hoisted_1$m = ["src"];
-const _hoisted_2$l = {
+const _hoisted_2$k = {
   key: 0,
   class: "ep-upload-list__iitem-info"
 };
@@ -887,7 +887,7 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
             src: file.url,
             alt: ""
           }, null, 8, _hoisted_1$m),
-          file.status === "uploading" ? (openBlock(), createElementBlock("div", _hoisted_2$l, [
+          file.status === "uploading" ? (openBlock(), createElementBlock("div", _hoisted_2$k, [
             file.status === "uploading" ? (openBlock(), createBlock(_component_el_progress, {
               key: 0,
               type: "circle",
@@ -1948,7 +1948,7 @@ const _sfc_main$9 = {
     const locale = computed(() => props2.language === "zh-cn" ? zhCn : en);
     const labelPosition = computed(() => {
       const positon = props2.jsonObject.formConfig && props2.jsonObject.formConfig.labelPosition || "left";
-      if (props2.h5 && positon === "top") {
+      if (props2.h5) {
         return "left";
       }
       return positon;
@@ -23436,13 +23436,13 @@ const _sfc_main$8 = {
   }
 };
 const _hoisted_1$k = { class: "ace-container" };
-const _hoisted_2$k = {
+const _hoisted_2$j = {
   ref: "editorform",
   class: "ace-editor"
 };
 function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("div", _hoisted_1$k, [
-    createElementVNode("div", _hoisted_2$k, null, 512)
+    createElementVNode("div", _hoisted_2$j, null, 512)
   ]);
 }
 var __unplugin_components_8 = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$8], ["__scopeId", "data-v-1419c532"]]);
@@ -23452,12 +23452,12 @@ const _hoisted_1$j = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$j = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$i = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M600.704 64a32 32 0 0 1 30.464 22.208l35.2 109.376c14.784 7.232 28.928 15.36 42.432 24.512l112.384-24.192a32 32 0 0 1 34.432 15.36L944.32 364.8a32 32 0 0 1-4.032 37.504l-77.12 85.12a357.12 357.12 0 0 1 0 49.024l77.12 85.248a32 32 0 0 1 4.032 37.504l-88.704 153.6a32 32 0 0 1-34.432 15.296L708.8 803.904c-13.44 9.088-27.648 17.28-42.368 24.512l-35.264 109.376A32 32 0 0 1 600.704 960H423.296a32 32 0 0 1-30.464-22.208L357.696 828.48a351.616 351.616 0 0 1-42.56-24.64l-112.32 24.256a32 32 0 0 1-34.432-15.36L79.68 659.2a32 32 0 0 1 4.032-37.504l77.12-85.248a357.12 357.12 0 0 1 0-48.896l-77.12-85.248A32 32 0 0 1 79.68 364.8l88.704-153.6a32 32 0 0 1 34.432-15.296l112.32 24.256c13.568-9.152 27.776-17.408 42.56-24.64l35.2-109.312A32 32 0 0 1 423.232 64H600.64zm-23.424 64H446.72l-36.352 113.088l-24.512 11.968a294.113 294.113 0 0 0-34.816 20.096l-22.656 15.36l-116.224-25.088l-65.28 113.152l79.68 88.192l-1.92 27.136a293.12 293.12 0 0 0 0 40.192l1.92 27.136l-79.808 88.192l65.344 113.152l116.224-25.024l22.656 15.296a294.113 294.113 0 0 0 34.816 20.096l24.512 11.968L446.72 896h130.688l36.48-113.152l24.448-11.904a288.282 288.282 0 0 0 34.752-20.096l22.592-15.296l116.288 25.024l65.28-113.152l-79.744-88.192l1.92-27.136a293.12 293.12 0 0 0 0-40.256l-1.92-27.136l79.808-88.128l-65.344-113.152l-116.288 24.96l-22.592-15.232a287.616 287.616 0 0 0-34.752-20.096l-24.448-11.904L577.344 128zM512 320a192 192 0 1 1 0 384a192 192 0 0 1 0-384zm0 64a128 128 0 1 0 0 256a128 128 0 0 0 0-256z"
 }, null, -1);
 const _hoisted_3$g = [
-  _hoisted_2$j
+  _hoisted_2$i
 ];
 function render$b(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$j, _hoisted_3$g);
@@ -23469,7 +23469,7 @@ const _hoisted_1$i = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$i = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$h = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M832 512a32 32 0 1 1 64 0v352a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32h352a32 32 0 0 1 0 64H192v640h640V512z"
 }, null, -1);
@@ -23478,7 +23478,7 @@ const _hoisted_3$f = /* @__PURE__ */ createElementVNode("path", {
   d: "m469.952 554.24l52.8-7.552L847.104 222.4a32 32 0 1 0-45.248-45.248L477.44 501.44l-7.552 52.8zm422.4-422.4a96 96 0 0 1 0 135.808l-331.84 331.84a32 32 0 0 1-18.112 9.088L436.8 623.68a32 32 0 0 1-36.224-36.224l15.104-105.6a32 32 0 0 1 9.024-18.112l331.904-331.84a96 96 0 0 1 135.744 0z"
 }, null, -1);
 const _hoisted_4$8 = [
-  _hoisted_2$i,
+  _hoisted_2$h,
   _hoisted_3$f
 ];
 function render$a(_ctx, _cache) {
@@ -23536,7 +23536,7 @@ const _sfc_main$7 = {
   }
 };
 const _hoisted_1$h = /* @__PURE__ */ createElementVNode("span", null, "\u7F16\u5199\u4EE3\u7801", -1);
-const _hoisted_2$h = { class: "dialog-footer" };
+const _hoisted_2$g = { class: "dialog-footer" };
 const _hoisted_3$e = /* @__PURE__ */ createTextVNode("\u786E\u5B9A");
 const _hoisted_4$7 = /* @__PURE__ */ createTextVNode("\u5173\u95ED");
 function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
@@ -23581,7 +23581,7 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
       "destroy-on-close": ""
     }, {
       footer: withCtx(() => [
-        createElementVNode("span", _hoisted_2$h, [
+        createElementVNode("span", _hoisted_2$g, [
           createVNode(_component_el_button, {
             type: "primary",
             onClick: $setup.handleSave
@@ -23630,12 +23630,12 @@ const _hoisted_1$g = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$g = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$f = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M128 544h768a32 32 0 1 0 0-64H128a32 32 0 0 0 0 64z"
 }, null, -1);
 const _hoisted_3$d = [
-  _hoisted_2$g
+  _hoisted_2$f
 ];
 function render$9(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$g, _hoisted_3$d);
@@ -23647,12 +23647,12 @@ const _hoisted_1$f = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$f = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$e = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M389.44 768a96.064 96.064 0 0 1 181.12 0H896v64H570.56a96.064 96.064 0 0 1-181.12 0H128v-64h261.44zm192-288a96.064 96.064 0 0 1 181.12 0H896v64H762.56a96.064 96.064 0 0 1-181.12 0H128v-64h453.44zm-320-288a96.064 96.064 0 0 1 181.12 0H896v64H442.56a96.064 96.064 0 0 1-181.12 0H128v-64h133.44z"
 }, null, -1);
 const _hoisted_3$c = [
-  _hoisted_2$f
+  _hoisted_2$e
 ];
 function render$8(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$f, _hoisted_3$c);
@@ -23664,7 +23664,7 @@ const _hoisted_1$e = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$e = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$d = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M352 480h320a32 32 0 1 1 0 64H352a32 32 0 0 1 0-64z"
 }, null, -1);
@@ -23677,7 +23677,7 @@ const _hoisted_4$6 = /* @__PURE__ */ createElementVNode("path", {
   d: "M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768zm0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896z"
 }, null, -1);
 const _hoisted_5$5 = [
-  _hoisted_2$e,
+  _hoisted_2$d,
   _hoisted_3$b,
   _hoisted_4$6
 ];
@@ -29432,7 +29432,7 @@ const _sfc_main$6 = {
   }
 };
 const _hoisted_1$d = /* @__PURE__ */ createTextVNode("\u9009\u9879");
-const _hoisted_2$d = /* @__PURE__ */ createElementVNode("span", null, "\u9009\u9879\u8BBE\u7F6E", -1);
+const _hoisted_2$c = /* @__PURE__ */ createElementVNode("span", null, "\u9009\u9879\u8BBE\u7F6E", -1);
 const _hoisted_3$a = /* @__PURE__ */ createElementVNode("span", null, "\u6DFB\u52A0\u9009\u9879", -1);
 const _hoisted_4$5 = { class: "dialog-footer" };
 const _hoisted_5$4 = /* @__PURE__ */ createTextVNode("\u4FDD\u5B58");
@@ -29470,7 +29470,7 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
           ]),
           _: 1
         }),
-        _hoisted_2$d
+        _hoisted_2$c
       ]),
       _: 1
     })) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
@@ -29605,12 +29605,12 @@ const _hoisted_1$c = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$c = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$b = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M715.648 625.152L670.4 579.904l90.496-90.56c75.008-74.944 85.12-186.368 22.656-248.896c-62.528-62.464-173.952-52.352-248.96 22.656L444.16 353.6l-45.248-45.248l90.496-90.496c100.032-99.968 251.968-110.08 339.456-22.656c87.488 87.488 77.312 239.424-22.656 339.456l-90.496 90.496zm-90.496 90.496l-90.496 90.496C434.624 906.112 282.688 916.224 195.2 828.8c-87.488-87.488-77.312-239.424 22.656-339.456l90.496-90.496l45.248 45.248l-90.496 90.56c-75.008 74.944-85.12 186.368-22.656 248.896c62.528 62.464 173.952 52.352 248.96-22.656l90.496-90.496l45.248 45.248zm0-362.048l45.248 45.248L398.848 670.4L353.6 625.152L625.152 353.6z"
 }, null, -1);
 const _hoisted_3$9 = [
-  _hoisted_2$c
+  _hoisted_2$b
 ];
 function render$6(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$c, _hoisted_3$9);
@@ -29748,7 +29748,7 @@ const _sfc_main$5 = {
   }
 };
 const _hoisted_1$b = { class: "setting-panel-container" };
-const _hoisted_2$b = /* @__PURE__ */ createElementVNode("span", null, "\u7EC4\u4EF6\u5C5E\u6027", -1);
+const _hoisted_2$a = /* @__PURE__ */ createElementVNode("span", null, "\u7EC4\u4EF6\u5C5E\u6027", -1);
 const _hoisted_3$8 = /* @__PURE__ */ createTextVNode("\u4E2A\u5B57\u7B26");
 const _hoisted_4$4 = /* @__PURE__ */ createTextVNode("\u52A8\u6001\u6570\u636E");
 const _hoisted_5$3 = /* @__PURE__ */ createTextVNode("\u9759\u6001\u6570\u636E");
@@ -29814,7 +29814,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                       ]),
                       _: 1
                     }),
-                    _hoisted_2$b
+                    _hoisted_2$a
                   ]),
                   default: withCtx(() => [
                     $props.selected.id ? (openBlock(), createBlock(_component_el_form, {
@@ -30639,18 +30639,9 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                                   ]),
                                   _: 1
                                 }),
-                                createVNode(_component_el_tooltip, {
-                                  effect: "light",
-                                  content: "H5\u8868\u5355\u4E2D\u5BF9\u5E94\u5DE6\u5BF9\u9F50\u65B9\u5F0F",
-                                  placement: "bottom-end"
-                                }, {
+                                createVNode(_component_el_radio_button, { label: "top" }, {
                                   default: withCtx(() => [
-                                    createVNode(_component_el_radio_button, { label: "top" }, {
-                                      default: withCtx(() => [
-                                        _hoisted_18
-                                      ]),
-                                      _: 1
-                                    })
+                                    _hoisted_18
                                   ]),
                                   _: 1
                                 })
@@ -30836,7 +30827,7 @@ const _sfc_main$4 = {
   }
 };
 const _hoisted_1$a = { class: "widget-form-container" };
-const _hoisted_2$a = {
+const _hoisted_2$9 = {
   key: 0,
   class: "form-empty"
 };
@@ -30899,7 +30890,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
               ]),
               _: 1
             }, 8, ["model", "style", "label-position", "label-width", "size"]),
-            $props.list.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_2$a, "\u4ECE\u5DE6\u4FA7\u62D6\u62FD\u6216\u70B9\u51FB\u6765\u6DFB\u52A0\u5B57\u6BB5")) : createCommentVNode("", true)
+            $props.list.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_2$9, "\u4ECE\u5DE6\u4FA7\u62D6\u62FD\u6216\u70B9\u51FB\u6765\u6DFB\u52A0\u5B57\u6BB5")) : createCommentVNode("", true)
           ]),
           _: 1
         }, 8, ["style"])
@@ -30915,12 +30906,12 @@ const _hoisted_1$9 = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$9 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$8 = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M512 160c320 0 512 352 512 352S832 864 512 864S0 512 0 512s192-352 512-352zm0 64c-225.28 0-384.128 208.064-436.8 288c52.608 79.872 211.456 288 436.8 288c225.28 0 384.128-208.064 436.8-288c-52.608-79.872-211.456-288-436.8-288zm0 64a224 224 0 1 1 0 448a224 224 0 0 1 0-448zm0 64a160.192 160.192 0 0 0-160 160c0 88.192 71.744 160 160 160s160-71.808 160-160s-71.744-160-160-160z"
 }, null, -1);
 const _hoisted_3$7 = [
-  _hoisted_2$9
+  _hoisted_2$8
 ];
 function render$5(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$9, _hoisted_3$7);
@@ -30932,12 +30923,12 @@ const _hoisted_1$8 = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$8 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$7 = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M224 768v96.064a64 64 0 0 0 64 64h448a64 64 0 0 0 64-64V768H224zm0-64h576V160a64 64 0 0 0-64-64H288a64 64 0 0 0-64 64v544zm32 288a96 96 0 0 1-96-96V128a96 96 0 0 1 96-96h512a96 96 0 0 1 96 96v768a96 96 0 0 1-96 96H256zm304-144a48 48 0 1 1-96 0a48 48 0 0 1 96 0z"
 }, null, -1);
 const _hoisted_3$6 = [
-  _hoisted_2$8
+  _hoisted_2$7
 ];
 function render$4(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$8, _hoisted_3$6);
@@ -30949,12 +30940,12 @@ const _hoisted_1$7 = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$7 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$6 = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M256 128a64 64 0 0 0-64 64v640a64 64 0 0 0 64 64h512a64 64 0 0 0 64-64V192a64 64 0 0 0-64-64H256zm0-64h512a128 128 0 0 1 128 128v640a128 128 0 0 1-128 128H256a128 128 0 0 1-128-128V192A128 128 0 0 1 256 64zm128 128h256a32 32 0 1 1 0 64H384a32 32 0 0 1 0-64zm128 640a64 64 0 1 1 0-128a64 64 0 0 1 0 128z"
 }, null, -1);
 const _hoisted_3$5 = [
-  _hoisted_2$7
+  _hoisted_2$6
 ];
 function render$3(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$7, _hoisted_3$5);
@@ -30966,12 +30957,12 @@ const _hoisted_1$6 = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$6 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$5 = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M544 768v128h192a32 32 0 1 1 0 64H288a32 32 0 1 1 0-64h192V768H192A128 128 0 0 1 64 640V256a128 128 0 0 1 128-128h640a128 128 0 0 1 128 128v384a128 128 0 0 1-128 128H544zM192 192a64 64 0 0 0-64 64v384a64 64 0 0 0 64 64h640a64 64 0 0 0 64-64V256a64 64 0 0 0-64-64H192z"
 }, null, -1);
 const _hoisted_3$4 = [
-  _hoisted_2$6
+  _hoisted_2$5
 ];
 function render$2(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$6, _hoisted_3$4);
@@ -30983,7 +30974,7 @@ const _hoisted_1$5 = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$5 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$4 = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M640 608h-64V416h64v192zm0 160v160a32 32 0 0 1-32 32H416a32 32 0 0 1-32-32V768h64v128h128V768h64zM384 608V416h64v192h-64zm256-352h-64V128H448v128h-64V96a32 32 0 0 1 32-32h192a32 32 0 0 1 32 32v160z"
 }, null, -1);
@@ -30992,7 +30983,7 @@ const _hoisted_3$3 = /* @__PURE__ */ createElementVNode("path", {
   d: "m220.8 256l-71.232 80l71.168 80H768V256H220.8zm-14.4-64H800a32 32 0 0 1 32 32v224a32 32 0 0 1-32 32H206.4a32 32 0 0 1-23.936-10.752l-99.584-112a32 32 0 0 1 0-42.496l99.584-112A32 32 0 0 1 206.4 192zm678.784 496l-71.104 80H266.816V608h547.2l71.168 80zm-56.768-144H234.88a32 32 0 0 0-32 32v224a32 32 0 0 0 32 32h593.6a32 32 0 0 0 23.936-10.752l99.584-112a32 32 0 0 0 0-42.496l-99.584-112A32 32 0 0 0 828.48 544z"
 }, null, -1);
 const _hoisted_4$3 = [
-  _hoisted_2$5,
+  _hoisted_2$4,
   _hoisted_3$3
 ];
 function render$1(_ctx, _cache) {
@@ -31026,13 +31017,13 @@ const _hoisted_1$4 = {
   class: "svg-icon",
   "aria-hidden": "true"
 };
-const _hoisted_2$4 = ["xlink:href", "fill"];
+const _hoisted_2$3 = ["xlink:href", "fill"];
 function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("svg", _hoisted_1$4, [
     createElementVNode("use", {
       "xlink:href": $setup.symbolId,
       fill: $props.color
-    }, null, 8, _hoisted_2$4)
+    }, null, 8, _hoisted_2$3)
   ]);
 }
 var __unplugin_components_1 = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$3], ["__scopeId", "data-v-686b40d9"]]);
@@ -31042,7 +31033,7 @@ const _hoisted_1$3 = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$3 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$2 = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M224 160a64 64 0 0 0-64 64v576a64 64 0 0 0 64 64h576a64 64 0 0 0 64-64V224a64 64 0 0 0-64-64H224zm0-64h576a128 128 0 0 1 128 128v576a128 128 0 0 1-128 128H224A128 128 0 0 1 96 800V224A128 128 0 0 1 224 96z"
 }, null, -1);
@@ -31059,7 +31050,7 @@ const _hoisted_5$2 = /* @__PURE__ */ createElementVNode("path", {
   d: "M288 640h256q32 0 32 32t-32 32H288q-32 0-32-32t32-32z"
 }, null, -1);
 const _hoisted_6$2 = [
-  _hoisted_2$3,
+  _hoisted_2$2,
   _hoisted_3$2,
   _hoisted_4$2,
   _hoisted_5$2
@@ -31489,7 +31480,7 @@ const _sfc_main$2 = {
   }
 };
 const _hoisted_1$2 = { class: "widget-panel-container" };
-const _hoisted_2$2 = /* @__PURE__ */ createElementVNode("span", null, "\u7EC4\u4EF6\u5E93", -1);
+const _hoisted_2$1 = /* @__PURE__ */ createElementVNode("span", null, "\u7EC4\u4EF6\u5E93", -1);
 const _hoisted_3$1 = ["title", "onDblclick"];
 const _hoisted_4$1 = ["title", "onDblclick"];
 const _hoisted_5$1 = /* @__PURE__ */ createElementVNode("span", null, "\u8868\u5355\u6A21\u677F", -1);
@@ -31533,7 +31524,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
                       ]),
                       _: 1
                     }),
-                    _hoisted_2$2
+                    _hoisted_2$1
                   ]),
                   default: withCtx(() => [
                     createVNode(_component_el_collapse, {
@@ -31922,7 +31913,7 @@ const _sfc_main$1 = {
   }
 };
 const _hoisted_1$1 = { class: "left-toolbar" };
-const _hoisted_2$1 = /* @__PURE__ */ createElementVNode("span", null, "PC", -1);
+const _hoisted_2 = /* @__PURE__ */ createElementVNode("span", null, "PC", -1);
 const _hoisted_3 = /* @__PURE__ */ createElementVNode("span", null, "Pad", -1);
 const _hoisted_4 = /* @__PURE__ */ createElementVNode("span", null, "H5", -1);
 const _hoisted_5 = { class: "right-toolbar" };
@@ -32002,7 +31993,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
                                       ]),
                                       _: 1
                                     }),
-                                    _hoisted_2$1
+                                    _hoisted_2
                                   ]),
                                   _: 1
                                 }, 8, ["type"]),
@@ -32275,6 +32266,10 @@ const _sfc_main = {
     labelWidth: {
       type: [String, Number],
       default: null
+    },
+    cellClass: {
+      type: String,
+      default: ""
     }
   },
   setup(props2) {
@@ -32366,25 +32361,26 @@ const _sfc_main = {
   }
 };
 const _hoisted_1 = { class: "detail-form-container" };
-const _hoisted_2 = { class: "detail-cell__value" };
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("div", _hoisted_1, [
     (openBlock(true), createElementBlock(Fragment, null, renderList($setup.detailCells, (item, index2) => {
       return openBlock(), createElementBlock("div", {
         key: index2,
-        class: "detail-cell",
+        class: normalizeClass(["detail-cell", $props.cellClass]),
         style: normalizeStyle($setup.cellStype)
       }, [
         createElementVNode("div", {
-          class: "detail-cell__title",
+          class: normalizeClass($props.h5 ? "detail-cell__title_h5" : "detail-cell__title"),
           style: normalizeStyle($setup.labelStyle)
-        }, toDisplayString(item.title), 5),
-        createElementVNode("div", _hoisted_2, toDisplayString(item.value), 1)
-      ], 4);
+        }, toDisplayString(item.title), 7),
+        createElementVNode("div", {
+          class: normalizeClass($props.h5 ? "detail-cell__value_h5" : "detail-cell__value")
+        }, toDisplayString(item.value), 3)
+      ], 6);
     }), 128))
   ]);
 }
-var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-b4960e30"]]);
+var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-0629a3c3"]]);
 const duration = 2500;
 function useMessage() {
   const message = (message2, type, onClose) => {
