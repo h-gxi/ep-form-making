@@ -186,6 +186,11 @@ props: {
     labelWidth: {
       type: [String, Number],
       default: null
+    },
+    /** 附加样式 */
+    cellClass: {
+      type: String,
+      default: ''
     }
   }
 ```
