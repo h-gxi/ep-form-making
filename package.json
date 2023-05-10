@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "axios": "^0.27.2",
-    "element-plus": "^2.2.2",
+    "element-plus": "^2.3.4",
     "lodash": "^4.17.21",
     "moment": "^2.29.3",
     "sortablejs": "1.14.0",
@@ -37,8 +37,8 @@
     "vite": "^2.9.9",
     "vite-plugin-svg-icons": "^2.0.1",
     "vite-ssg": "^0.20.0",
-    "vue-loader-v16": "^16.0.0-beta.5.4",
-    "vue-eslint-parser": "^7.6.0"
+    "vue-eslint-parser": "^7.6.0",
+    "vue-loader-v16": "^16.0.0-beta.5.4"
   },
   "license": "MIT"
 }
