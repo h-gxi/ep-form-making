@@ -43,7 +43,7 @@
       />
     </el-select>
   </widget-form-item>
-  <van-popup v-model:show="showPicker" position="bottom">
+  <van-popup v-model:show="showPicker" round position="bottom">
     <van-picker
       :columns="optionItems"
       :columns-field-names="customFieldName"

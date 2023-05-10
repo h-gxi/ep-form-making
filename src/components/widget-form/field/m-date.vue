@@ -39,7 +39,7 @@
       @blur="handleBlurEvent"
     />
   </widget-form-item>
-  <van-popup v-model:show="showPicker" position="bottom">
+  <van-popup v-model:show="showPicker" round position="bottom">
     <van-picker
       v-if="type==='datetime'"
       ref="fieldRef"
