@@ -335,7 +335,7 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_el_cascader, {
-          ref: $setup.fieldRef,
+          ref: "fieldRef",
           modelValue: _ctx.fieldModel,
           "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
           style: { "flex": "1" },
@@ -353,11 +353,12 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
     createVNode(_component_van_popup, {
       show: $setup.showPicker,
       "onUpdate:show": _cache[4] || (_cache[4] = ($event) => $setup.showPicker = $event),
+      round: "",
       position: "bottom"
     }, {
       default: withCtx(() => [
         createVNode(_component_van_cascader, {
-          ref: $setup.fieldRef,
+          ref: "fieldRef",
           modelValue: $setup.cascaderValue,
           "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $setup.cascaderValue = $event),
           title: "\u8BF7\u9009\u62E9\u6240\u5728\u5730\u533A",
@@ -405,7 +406,7 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     input: withCtx(() => [
       createVNode(_component_van_checkbox_group, {
-        ref: $setup.fieldRef,
+        ref: "fieldRef",
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled,
@@ -441,7 +442,7 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_checkbox_group, {
-        ref: $setup.fieldRef,
+        ref: "fieldRef",
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled
@@ -484,6 +485,183 @@ var __glob_0_1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProp
   __proto__: null,
   "default": mCheckbox
 }, Symbol.toStringTag, { value: "Module" }));
+function dateTimeFormat(time) {
+  const format = "{y}-{m}-{d} {h}:{i}";
+  let date = null;
+  if (typeof time === "string") {
+    time = parseInt(time);
+  }
+  date = new Date(time);
+  const formatObj = {
+    y: date.getFullYear(),
+    m: date.getMonth() + 1,
+    d: date.getDate(),
+    h: date.getHours(),
+    i: date.getMinutes()
+  };
+  const strTime = format.replace(/{(y|m|d|h|i)+}/g, (result, key) => {
+    let value = formatObj[key];
+    if (result.length > 0 && value < 10) {
+      value = "0" + value;
+    }
+    return value;
+  });
+  return strTime;
+}
+const formatAllDatechange = ref("");
+const formatAllDate = ref(dateTimeFormat(new Date().getTime()));
+const initDate = () => {
+  formatAllDate.value = dateTimeFormat(new Date().getTime());
+};
+let arrdate = reactive([]);
+let formatArr = reactive([]);
+const hourarr = reactive([]);
+const minarr = reactive([]);
+const columns = ref([]);
+function getYear(type, dates) {
+  var dd = new Date();
+  var n = dates || 0;
+  var year = dd.getFullYear() + Number(n);
+  if (type === "s") {
+    return year + "-01-01";
+  }
+  if (type === "e") {
+    return year + "-12-31";
+  }
+  if (!type) {
+    return year + "-01-01/" + year + "-12-31";
+  }
+  return "";
+}
+function getchooseDay(begin, end) {
+  var beginTime = begin.split("-");
+  var endTime = end.split("-");
+  var beginDay = new Date();
+  beginDay.setUTCFullYear(beginTime[0], beginTime[1] - 1, beginTime[2]);
+  var endDay = new Date();
+  endDay.setUTCFullYear(endTime[0], endTime[1] - 1, endTime[2]);
+  var unixDb = beginDay.getTime();
+  var unixDe = endDay.getTime();
+  const arrDate = [];
+  for (var k = unixDb; k <= unixDe; ) {
+    arrDate.push(moment(parseInt(k)).format("YYYY-MM-DD"));
+    k = k + 24 * 60 * 60 * 1e3;
+  }
+  return arrDate;
+}
+const dateFormat = (value) => {
+  const d = new Date(value);
+  const year = d.getFullYear();
+  const current = new Date().getFullYear();
+  const month = d.getMonth() > 8 ? d.getMonth() + 1 : "0" + (d.getMonth() + 1);
+  const day = d.getDate() > 9 ? d.getDate() : "0" + d.getDate();
+  const date = month + "\u6708" + day + "\u65E5" + getdaytext(d.getDay());
+  let time = "";
+  if (year !== current) {
+    time = year + "\u5E74" + date;
+  } else {
+    time = date;
+  }
+  return time;
+};
+const getdaytext = (weekNum) => {
+  let week = "";
+  switch (weekNum) {
+    case 0:
+      week = "\u5468\u65E5";
+      break;
+    case 1:
+      week = "\u5468\u4E00";
+      break;
+    case 2:
+      week = "\u5468\u4E8C";
+      break;
+    case 3:
+      week = "\u5468\u4E09";
+      break;
+    case 4:
+      week = "\u5468\u56DB";
+      break;
+    case 5:
+      week = "\u5468\u4E94";
+      break;
+    case 6:
+      week = "\u5468\u516D";
+      break;
+  }
+  return week;
+};
+const getcolumnsDate = () => {
+  arrdate = getchooseDay(getYear("s", -1), getYear("e", 1));
+  formatArr = arrdate.map((it) => {
+    return dateFormat(it);
+  });
+  const time = dateTimeFormat(new Date().getTime());
+  const index2 = currentIndexs(1, time);
+  formatArr[index2] = formatArr[index2].toString().split("\u5468")[0] + "\u4ECA\u5929";
+  for (let i = 0; i < 24; i++) {
+    hourarr.push(i > 9 ? i.toString() + "\u65F6" : "0" + i + "\u65F6");
+  }
+  for (let i = 0; i < 60; i++) {
+    minarr.push(i > 9 ? i.toString() + "\u5206" : "0" + i + "\u5206");
+  }
+  const columnsDate = [
+    {
+      values: formatArr,
+      className: "dateTime",
+      defaultIndex: currentIndexs(1, formatAllDate.value)
+    },
+    {
+      values: hourarr,
+      className: "hourarr",
+      defaultIndex: currentIndexs(2, formatAllDate.value)
+    },
+    {
+      values: minarr,
+      className: "minarr",
+      defaultIndex: currentIndexs(3, formatAllDate.value)
+    }
+  ];
+  return columnsDate;
+};
+const currentIndexs = (column, value) => {
+  let index2 = 0;
+  const timeArr = value.replace(" ", ":").split(":");
+  if (column === 1) {
+    index2 = arrdate.map((item) => item).indexOf(timeArr[0]);
+  } else if (column === 2) {
+    index2 = hourarr.map((item) => item).indexOf(timeArr[1] + "\u65F6");
+  } else {
+    index2 = minarr.map((item) => item).indexOf(timeArr[2] + "\u5206");
+  }
+  return index2;
+};
+const onChangeDate = (value) => {
+  let currentyear = "";
+  let currentmonth = "";
+  let currentday = "";
+  const currenthour = value[1].replace("\u65F6", "");
+  const cirremtminutes = value[2].replace("\u5206", "");
+  const type = isNaN(value[0].substr(0, 4));
+  if (type) {
+    currentyear = new Date().getFullYear();
+    currentmonth = value[0].substr(0, 2);
+    currentday = value[0].substr(3, 2);
+  } else {
+    currentyear = value[0].substr(0, 4);
+    currentmonth = value[0].substr(5, 2);
+    currentday = value[0].substr(8, 2);
+  }
+  const currentminhou = currentyear + "-" + currentmonth + "-" + currentday + " " + currenthour + ":" + cirremtminutes;
+  formatAllDatechange.value = currentminhou;
+};
+const confirmchooseTime = () => {
+  if (!formatAllDatechange.value) {
+    formatAllDate.value = dateTimeFormat(new Date().getTime());
+  } else {
+    formatAllDate.value = formatAllDatechange.value;
+  }
+};
 const _sfc_main$j = {
   name: "MDate",
   props,
@@ -491,7 +669,6 @@ const _sfc_main$j = {
   setup(props2, { emit }) {
     const fieldRef = ref(null);
     const showPicker = ref(false);
-    const currentDate = ref(new Date());
     const type = computed(() => props2.item.options.type || "datetime");
     const autowidth = computed(() => {
       if (props2.item.options.autowidth === void 0) {
@@ -510,6 +687,10 @@ const _sfc_main$j = {
     });
     const onShowPicker = () => {
       if (!props2.item.options.readonly && !props2.item.options.disabled) {
+        initDate();
+        if (type.value === "datetime") {
+          columns.value = getcolumnsDate();
+        }
         showPicker.value = true;
       }
     };
@@ -517,15 +698,23 @@ const _sfc_main$j = {
       emit("update:modelValue", moment(val).format(format.value));
       showPicker.value = false;
     };
+    const onConfirm2 = () => {
+      confirmchooseTime();
+      emit("update:modelValue", moment(formatAllDate.value).format(format.value));
+      showPicker.value = false;
+    };
     return {
       fieldRef,
       showPicker,
-      currentDate,
+      formatAllDate,
       type,
       autowidth,
       format,
+      columns,
       onShowPicker,
       onConfirm,
+      onConfirm2,
+      onChangeDate,
       ...init(props2, emit)
     };
   }
@@ -534,6 +723,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_field = resolveComponent("van-field");
   const _component_el_date_picker = resolveComponent("el-date-picker");
   const _component_widget_form_item = __unplugin_components_0$7;
+  const _component_van_picker = resolveComponent("van-picker");
   const _component_van_datetime_picker = resolveComponent("van-datetime-picker");
   const _component_van_popup = resolveComponent("van-popup");
   return openBlock(), createElementBlock(Fragment, null, [
@@ -562,7 +752,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_el_date_picker, {
-          ref: $setup.fieldRef,
+          ref: "fieldRef",
           modelValue: _ctx.fieldModel,
           "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
           type: $setup.type,
@@ -582,19 +772,27 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["designer", "rules", "prop", "label", "selected", "index"])),
     createVNode(_component_van_popup, {
       show: $setup.showPicker,
-      "onUpdate:show": _cache[4] || (_cache[4] = ($event) => $setup.showPicker = $event),
+      "onUpdate:show": _cache[5] || (_cache[5] = ($event) => $setup.showPicker = $event),
+      round: "",
       position: "bottom"
     }, {
       default: withCtx(() => [
-        createVNode(_component_van_datetime_picker, {
-          ref: $setup.fieldRef,
-          modelValue: $setup.currentDate,
-          "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $setup.currentDate = $event),
+        $setup.type === "datetime" ? (openBlock(), createBlock(_component_van_picker, {
+          key: 0,
+          ref: "fieldRef",
+          columns: $setup.columns,
+          onConfirm: $setup.onConfirm2,
+          onCancel: _cache[2] || (_cache[2] = ($event) => $setup.showPicker = false),
+          onChange: $setup.onChangeDate
+        }, null, 8, ["columns", "onConfirm", "onChange"])) : (openBlock(), createBlock(_component_van_datetime_picker, {
+          key: 1,
+          ref: "fieldRef",
+          modelValue: $setup.formatAllDate,
+          "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $setup.formatAllDate = $event),
           type: $setup.type,
-          title: "\u9009\u62E9\u65E5\u671F",
           onConfirm: $setup.onConfirm,
-          onCancel: _cache[3] || (_cache[3] = ($event) => $setup.showPicker = false)
-        }, null, 8, ["modelValue", "type", "onConfirm"])
+          onCancel: _cache[4] || (_cache[4] = ($event) => $setup.showPicker = false)
+        }, null, 8, ["modelValue", "type", "onConfirm"]))
       ]),
       _: 1
     }, 8, ["show"])
@@ -664,7 +862,7 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_upload, {
-        ref: $setup.fieldRef,
+        ref: "fieldRef",
         style: normalizeStyle({ width: $setup.autowidth ? "100%" : "" }),
         "show-file-list": true,
         action: _ctx.item.options && _ctx.item.options.action,
@@ -866,7 +1064,7 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_upload, {
-        ref: $setup.fieldRef,
+        ref: "fieldRef",
         "file-list": $setup.fileList,
         "onUpdate:file-list": _cache[0] || (_cache[0] = ($event) => $setup.fileList = $event),
         "list-type": "picture-card",
@@ -957,7 +1155,7 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index"]);
 }
-var mImgupload = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$h], ["__scopeId", "data-v-07881f3a"]]);
+var mImgupload = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$h], ["__scopeId", "data-v-786cfe6a"]]);
 var __glob_0_4 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mImgupload
@@ -1003,7 +1201,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_widget_form_item = __unplugin_components_0$7;
   return _ctx.h5 ? (openBlock(), createBlock(_component_van_field, {
     key: 0,
-    ref: $setup.fieldRef,
+    ref: "fieldRef",
     modelValue: _ctx.fieldModel,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.fieldModel = $event),
     type: _ctx.item.options && _ctx.item.options.type,
@@ -1036,7 +1234,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       (openBlock(), createBlock(_component_el_input, {
-        ref: $setup.fieldRef,
+        ref: "fieldRef",
         key: _ctx.item.options.type,
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.fieldModel = $event),
@@ -1093,7 +1291,7 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     input: withCtx(() => [
       createVNode(_component_van_stepper, {
-        ref: $setup.fieldRef,
+        ref: "fieldRef",
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled,
@@ -1121,7 +1319,7 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_input_number, {
-        ref: $setup.fieldRef,
+        ref: "fieldRef",
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled,
@@ -1173,7 +1371,7 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     input: withCtx(() => [
       createVNode(_component_van_radio_group, {
-        ref: $setup.fieldRef,
+        ref: "fieldRef",
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled,
@@ -1209,7 +1407,7 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_radio_group, {
-        ref: $setup.fieldRef,
+        ref: "fieldRef",
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
         disabled: _ctx.item.options && _ctx.item.options.disabled
@@ -1340,7 +1538,7 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(Fragment, null, [
     _ctx.h5 ? (openBlock(), createBlock(_component_van_field, {
       key: 0,
-      ref: $setup.fieldRef,
+      ref: "fieldRef",
       modelValue: $setup.valueTxt,
       "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $setup.valueTxt = $event),
       "is-link": "",
@@ -1365,7 +1563,7 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_el_select, {
-          ref: $setup.fieldRef,
+          ref: "fieldRef",
           modelValue: _ctx.fieldModel,
           "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
           "value-key": "value",
@@ -1393,6 +1591,7 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
     createVNode(_component_van_popup, {
       show: $setup.showPicker,
       "onUpdate:show": _cache[3] || (_cache[3] = ($event) => $setup.showPicker = $event),
+      round: "",
       position: "bottom"
     }, {
       default: withCtx(() => [
@@ -1466,7 +1665,7 @@ function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_widget_form_item = __unplugin_components_0$7;
   return _ctx.h5 ? (openBlock(), createBlock(_component_van_field, {
     key: 0,
-    ref: $setup.fieldRef,
+    ref: "fieldRef",
     modelValue: _ctx.fieldModel,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.fieldModel = $event),
     type: "textarea",
@@ -1494,7 +1693,7 @@ function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
   }, {
     default: withCtx(() => [
       createVNode(_component_el_input, {
-        ref: $setup.fieldRef,
+        ref: "fieldRef",
         modelValue: _ctx.fieldModel,
         "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
         type: "textarea",
@@ -1582,7 +1781,7 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_el_time_picker, {
-          ref: $setup.fieldRef,
+          ref: "fieldRef",
           modelValue: _ctx.fieldModel,
           "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => _ctx.fieldModel = $event),
           style: normalizeStyle([{ "display": "inline-flex" }, { width: $setup.autowidth ? "100%" : "220px" }]),
@@ -1602,11 +1801,12 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
     createVNode(_component_van_popup, {
       show: $setup.showPicker,
       "onUpdate:show": _cache[5] || (_cache[5] = ($event) => $setup.showPicker = $event),
+      round: "",
       position: "bottom"
     }, {
       default: withCtx(() => [
         createVNode(_component_van_datetime_picker, {
-          ref: $setup.fieldRef,
+          ref: "fieldRef",
           modelValue: _ctx.fieldModel,
           "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.fieldModel = $event),
           type: "time",
@@ -1632,7 +1832,7 @@ for (const path in modules) {
   const cname = modules[path].default.name;
   comps[cname] = modules[path].default;
 }
-/*! Element Plus v2.2.14 */
+/*! Element Plus v2.3.4 */
 var zhCn = {
   name: "zh-cn",
   el: {
@@ -1710,6 +1910,12 @@ var zhCn = {
       pagesize: "\u6761/\u9875",
       total: "\u5171 {total} \u6761",
       pageClassifier: "\u9875",
+      page: "\u9875",
+      prev: "\u4E0A\u4E00\u9875",
+      next: "\u4E0B\u4E00\u9875",
+      currentPage: "\u7B2C {pager} \u9875",
+      prevPages: "\u5411\u524D {pager} \u9875",
+      nextPages: "\u5411\u540E {pager} \u9875",
       deprecationWarning: "\u4F60\u4F7F\u7528\u4E86\u4E00\u4E9B\u5DF2\u88AB\u5E9F\u5F03\u7684\u7528\u6CD5\uFF0C\u8BF7\u53C2\u8003 el-pagination \u7684\u5B98\u65B9\u6587\u6863"
     },
     messagebox: {
@@ -1754,7 +1960,7 @@ var zhCn = {
     }
   }
 };
-/*! Element Plus v2.2.14 */
+/*! Element Plus v2.3.4 */
 var en = {
   name: "en",
   el: {
@@ -1855,6 +2061,12 @@ var en = {
       pagesize: "/page",
       total: "Total {total}",
       pageClassifier: "",
+      page: "Page",
+      prev: "Go to previous page",
+      next: "Go to next page",
+      currentPage: "page {pager}",
+      prevPages: "Previous {pager} pages",
+      nextPages: "Next {pager} pages",
       deprecationWarning: "Deprecated usages detected, please refer to the el-pagination documentation for more details"
     },
     dialog: {
