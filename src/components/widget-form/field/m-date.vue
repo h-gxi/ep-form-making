@@ -40,11 +40,19 @@
     />
   </widget-form-item>
   <van-popup v-model:show="showPicker" position="bottom">
-    <van-datetime-picker
+    <van-picker
+      v-if="type==='datetime'"
       ref="fieldRef"
-      v-model="currentDate"
+      :columns="columns"
+      @confirm="onConfirm2"
+      @cancel="showPicker = false"
+      @change="onChangeDate"
+    />
+    <van-datetime-picker
+      v-else
+      ref="fieldRef"
+      v-model="formatAllDate"
       :type="type"
-      title="选择日期"
       @confirm="onConfirm"
       @cancel="showPicker = false"
     />
@@ -56,6 +64,14 @@ import { computed, ref } from 'vue'
 import props from './props'
 import field from './field'
 import moment from 'moment'
+import {
+  columns,
+  formatAllDate,
+  initDate,
+  getcolumnsDate,
+  onChangeDate,
+  confirmchooseTime
+} from './m-date'
 
 export default {
   name: 'MDate',
@@ -64,7 +80,7 @@ export default {
   setup(props, { emit }) {
     const fieldRef = ref(null)
     const showPicker = ref(false)
-    const currentDate = ref(new Date())
+    // const currentDate = ref(new Date())
 
     const type = computed(() => props.item.options.type || 'datetime')
     const autowidth = computed(() => {
@@ -83,26 +99,41 @@ export default {
       }
       return 'YYYY-MM-DD'
     })
-
     const onShowPicker = () => {
       if (!props.item.options.readonly &&
       !props.item.options.disabled) {
+        initDate()
+        // H5 datetime 仿企业微信
+        if (type.value === 'datetime') {
+          columns.value = getcolumnsDate()
+        }
         showPicker.value = true
       }
     }
+
     const onConfirm = (val) => {
       emit('update:modelValue', moment(val).format(format.value))
       showPicker.value = false
     }
+
+    const onConfirm2 = () => {
+      confirmchooseTime()
+      emit('update:modelValue', moment(formatAllDate.value).format(format.value))
+      showPicker.value = false
+    }
+
     return {
       fieldRef,
       showPicker,
-      currentDate,
+      formatAllDate,
       type,
       autowidth,
       format,
+      columns,
       onShowPicker,
       onConfirm,
+      onConfirm2,
+      onChangeDate,
       ...field(props, emit)
     }
   }
