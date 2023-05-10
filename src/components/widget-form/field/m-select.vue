@@ -1,7 +1,7 @@
 <template>
   <van-field
     v-if="h5"
-    :ref="fieldRef"
+    ref="fieldRef"
     v-model="valueTxt"
     is-link
     readonly
@@ -25,7 +25,7 @@
     :index="index"
   >
     <el-select
-      :ref="fieldRef"
+      ref="fieldRef"
       v-model="fieldModel"
       value-key="value"
       style="flex:1"

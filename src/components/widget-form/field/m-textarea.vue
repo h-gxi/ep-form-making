@@ -1,7 +1,7 @@
 <template>
   <van-field
     v-if="h5"
-    :ref="fieldRef"
+    ref="fieldRef"
     v-model="fieldModel"
     type="textarea"
     :name="item.options && item.options.name"
@@ -28,7 +28,7 @@
     :index="index"
   >
     <el-input
-      :ref="fieldRef"
+      ref="fieldRef"
       v-model="fieldModel"
       type="textarea"
       :disabled="item.options && item.options.disabled"

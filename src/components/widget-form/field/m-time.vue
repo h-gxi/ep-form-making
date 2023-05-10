@@ -22,7 +22,7 @@
     :index="index"
   >
     <el-time-picker
-      :ref="fieldRef"
+      ref="fieldRef"
       v-model="fieldModel"
       style="display: inline-flex;"
       :style="{width: autowidth ? '100%': '220px'}"
@@ -39,7 +39,7 @@
   </widget-form-item>
   <van-popup v-model:show="showPicker" position="bottom">
     <van-datetime-picker
-      :ref="fieldRef"
+      ref="fieldRef"
       v-model="fieldModel"
       type="time"
       title="选择时间"

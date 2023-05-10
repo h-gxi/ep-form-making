@@ -8,7 +8,7 @@
   >
     <template #input>
       <van-stepper
-        :ref="fieldRef"
+        ref="fieldRef"
         v-model="fieldModel"
         :disabled="item.options && item.options.disabled"
         :disable-plus="designer || item.options && item.options.readonly"
@@ -34,7 +34,7 @@
     :index="index"
   >
     <el-input-number
-      :ref="fieldRef"
+      ref="fieldRef"
       v-model="fieldModel"
       :disabled="item.options && item.options.disabled"
       :readonly="designer || item.options && item.options.readonly"

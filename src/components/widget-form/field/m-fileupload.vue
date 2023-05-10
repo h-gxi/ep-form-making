@@ -8,7 +8,7 @@
     :index="index"
   >
     <el-upload
-      :ref="fieldRef"
+      ref="fieldRef"
       :style="{width: autowidth ? '100%': ''}"
       :show-file-list="true"
       :action="item.options && item.options.action"

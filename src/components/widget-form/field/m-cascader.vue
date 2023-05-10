@@ -22,7 +22,7 @@
     :index="index"
   >
     <el-cascader
-      :ref="fieldRef"
+      ref="fieldRef"
       v-model="fieldModel"
       style="flex:1"
       :options="item.options.optionItems"
@@ -36,7 +36,7 @@
   </widget-form-item>
   <van-popup v-model:show="showPicker" position="bottom">
     <van-cascader
-      :ref="fieldRef"
+      ref="fieldRef"
       v-model="cascaderValue"
       title="请选择所在地区"
       :options="item.options.optionItems"

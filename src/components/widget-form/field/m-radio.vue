@@ -8,7 +8,7 @@
   >
     <template #input>
       <van-radio-group
-        :ref="fieldRef"
+        ref="fieldRef"
         v-model="fieldModel"
         :disabled="item.options && item.options.disabled"
         :direction="item.options && item.options.horizontal? 'horizontal':'vertical'"
@@ -35,7 +35,7 @@
     :index="index"
   >
     <el-radio-group
-      :ref="fieldRef"
+      ref="fieldRef"
       v-model="fieldModel"
       :disabled="item.options && item.options.disabled"
     >

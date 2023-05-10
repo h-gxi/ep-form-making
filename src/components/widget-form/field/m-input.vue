@@ -1,7 +1,7 @@
 <template>
   <van-field
     v-if="h5"
-    :ref="fieldRef"
+    ref="fieldRef"
     v-model="fieldModel"
     :type="item.options && item.options.type"
     :name="item.options && item.options.name"
@@ -30,7 +30,7 @@
     :index="index"
   >
     <el-input
-      :ref="fieldRef"
+      ref="fieldRef"
       :key="item.options.type"
       v-model="fieldModel"
       :type="item.options && item.options.type"

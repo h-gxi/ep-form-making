@@ -23,7 +23,7 @@
     :index="index"
   >
     <el-date-picker
-      :ref="fieldRef"
+      ref="fieldRef"
       v-model="fieldModel"
       :type="type"
       style="display: inline-flex;"
@@ -41,7 +41,7 @@
   </widget-form-item>
   <van-popup v-model:show="showPicker" position="bottom">
     <van-datetime-picker
-      :ref="fieldRef"
+      ref="fieldRef"
       v-model="currentDate"
       :type="type"
       title="选择日期"

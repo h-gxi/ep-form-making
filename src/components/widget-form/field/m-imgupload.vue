@@ -8,7 +8,7 @@
     :index="index"
   >
     <el-upload
-      :ref="fieldRef"
+      ref="fieldRef"
       v-model:file-list="fileList"
       list-type="picture-card"
       :style="{width: autowidth ? '100%': ''}"
