@@ -2,7 +2,6 @@ import _ from "lodash";
 import { inject, resolveComponent, openBlock, createElementBlock, normalizeClass, withModifiers, renderSlot, createBlock, withCtx, createVNode, createCommentVNode, computed, watch, reactive, ref, Fragment, renderList, normalizeStyle, createTextVNode, toDisplayString, createElementVNode, getCurrentInstance, createSlots, resolveDynamicComponent, onMounted } from "vue";
 import moment from "moment";
 import axios from "axios";
-import ElementPlus from "element-plus";
 import { Form, Field, CellGroup, Radio, RadioGroup, Checkbox, CheckboxGroup, Stepper, Cascader, Popup, Picker, DatetimePicker } from "vant";
 var index_vue_vue_type_style_index_0_lang$1 = "";
 var _export_sfc = (sfc, props2) => {
@@ -2358,11 +2357,9 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   ]);
 }
 var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-0629a3c3"]]);
-var index$2 = "";
 var index$1 = "";
 var index = "";
 const install = function(app) {
-  app.use(ElementPlus);
   app.use(Form);
   app.use(Field);
   app.use(CellGroup);

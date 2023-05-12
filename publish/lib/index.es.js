@@ -2,7 +2,7 @@ import _ from "lodash";
 import require$$0, { openBlock, createElementBlock, createElementVNode, inject, resolveComponent, normalizeClass, withModifiers, renderSlot, createBlock, withCtx, createVNode, createCommentVNode, computed, watch, reactive, ref, Fragment, renderList, normalizeStyle, createTextVNode, toDisplayString, getCurrentInstance, createSlots, resolveDynamicComponent, onMounted, onBeforeUnmount, mergeProps, provide, toRefs, nextTick, onUnmounted, withDirectives, vShow } from "vue";
 import moment from "moment";
 import axios from "axios";
-import ElementPlus, { ElMessageBox, ElMessage } from "element-plus";
+import { ElMessageBox, ElMessage } from "element-plus";
 import { Form, Field, CellGroup, Radio, RadioGroup, Checkbox, CheckboxGroup, Stepper, Cascader, Popup, Picker, DatetimePicker } from "vant";
 const _hoisted_1$t = {
   preserveAspectRatio: "xMidYMid meet",
@@ -24219,7 +24219,7 @@ function lastChild(el, selector) {
   }
   return last || null;
 }
-function index$3(el, selector) {
+function index$2(el, selector) {
   var index2 = 0;
   if (!el || !el.parentNode) {
     return -1;
@@ -24827,8 +24827,8 @@ Sortable.prototype = {
     if (lastDownEl === target) {
       return;
     }
-    oldIndex = index$3(target);
-    oldDraggableIndex = index$3(target, options.draggable);
+    oldIndex = index$2(target);
+    oldDraggableIndex = index$2(target, options.draggable);
     if (typeof filter === "function") {
       if (filter.call(this, evt, target, this)) {
         _dispatchEvent({
@@ -25250,8 +25250,8 @@ Sortable.prototype = {
       return completedFired = true;
     }
     function changed() {
-      newIndex = index$3(dragEl);
-      newDraggableIndex = index$3(dragEl, options.draggable);
+      newIndex = index$2(dragEl);
+      newDraggableIndex = index$2(dragEl, options.draggable);
       _dispatchEvent({
         sortable: _this,
         name: "change",
@@ -25335,7 +25335,7 @@ Sortable.prototype = {
         direction = _getSwapDirection(evt, target, targetRect, vertical, differentRowCol ? 1 : options.swapThreshold, options.invertedSwapThreshold == null ? options.swapThreshold : options.invertedSwapThreshold, isCircumstantialInvert, lastTarget === target);
         var sibling;
         if (direction !== 0) {
-          var dragIndex = index$3(dragEl);
+          var dragIndex = index$2(dragEl);
           do {
             dragIndex -= direction;
             sibling = parentEl.children[dragIndex];
@@ -25397,14 +25397,14 @@ Sortable.prototype = {
   },
   _onDrop: function _onDrop(evt) {
     var el = this.el, options = this.options;
-    newIndex = index$3(dragEl);
-    newDraggableIndex = index$3(dragEl, options.draggable);
+    newIndex = index$2(dragEl);
+    newDraggableIndex = index$2(dragEl, options.draggable);
     pluginEvent2("drop", this, {
       evt
     });
     parentEl = dragEl && dragEl.parentNode;
-    newIndex = index$3(dragEl);
-    newDraggableIndex = index$3(dragEl, options.draggable);
+    newIndex = index$2(dragEl);
+    newDraggableIndex = index$2(dragEl, options.draggable);
     if (Sortable.eventCanceled) {
       this._nulling();
       return;
@@ -25725,7 +25725,7 @@ function _getSwapDirection(evt, target, targetRect, vertical, swapThreshold, inv
   return 0;
 }
 function _getInsertDirection(target) {
-  if (index$3(dragEl) < index$3(target)) {
+  if (index$2(dragEl) < index$2(target)) {
     return 1;
   } else {
     return -1;
@@ -25773,7 +25773,7 @@ Sortable.utils = {
   closest,
   toggleClass,
   clone,
-  index: index$3,
+  index: index$2,
   nextTick: _nextTick,
   cancelNextTick: _cancelNextTick,
   detectDirection: _detectDirection,
@@ -32629,33 +32629,9 @@ function useMessage() {
   };
   return { success, warning, error, confirm };
 }
-var index$2 = "";
 var index$1 = "";
 var index = "";
-if (typeof window !== "undefined") {
-  let loadSvg = function() {
-    var body = document.body;
-    var svgDom = document.getElementById("__svg__icons__dom__");
-    if (!svgDom) {
-      svgDom = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svgDom.style.position = "absolute";
-      svgDom.style.width = "0";
-      svgDom.style.height = "0";
-      svgDom.id = "__svg__icons__dom__";
-      svgDom.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-      svgDom.setAttribute("xmlns:link", "http://www.w3.org/1999/xlink");
-    }
-    svgDom.innerHTML = '<symbol class="icon" viewBox="0 0 1024 1024"  id="icon-cascader-field"><path d="M661.377 411.07v64.595H314.175v395.654H871.32V475.665h-48.447V411.07h48.447c35.675 0 64.595 28.92 64.595 64.595v395.654c0 35.675-28.92 64.595-64.595 64.595H314.175c-35.675 0-64.6-28.92-64.6-64.595V475.665c0-35.675 28.925-64.595 64.6-64.595h347.202zm48.448-322.984c35.675 0 64.6 28.92 64.6 64.595v403.73c0 35.676-28.925 64.595-64.6 64.595H362.623v-64.594h347.202V152.68H152.68v403.73h48.447v64.595H152.68c-35.675 0-64.595-28.92-64.595-64.594V152.68c0-35.675 28.92-64.595 64.595-64.595h557.144z" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-checkbox-field"><path d="M897.94 896.77c6.259-6.278 10.257-14.835 10.257-24.531V147.672c0-9.118-3.998-18.235-10.257-24.533-6.277-6.258-14.815-9.696-24.51-9.696H149.644c-9.688 0-18.236 3.437-24.503 9.696-6.268 6.297-9.687 15.414-9.687 24.533V872.24c0 9.696 3.42 18.253 9.687 24.53 6.267 6.278 14.815 10.276 24.503 10.276h723.784c9.697 0 18.234-3.998 24.511-10.276zM149.645 61.52h723.784c23.933 0 45.586 9.697 60.98 25.111 15.397 15.974 25.073 37.666 25.073 61.04v724.567c0 23.97-9.676 45.643-25.073 61.056-15.394 15.396-37.047 25.093-60.98 25.093H149.645c-23.364 0-45.017-9.697-60.972-25.093-15.396-15.414-25.082-37.087-25.082-61.056V147.672c0-23.374 9.686-45.065 25.082-61.039 15.955-15.415 37.608-25.112 60.972-25.112z" /><path d="M417.42 698.27a23.556 23.556 0 0 1-16.668-6.9L259.5 550.12c-9.173-9.15-9.173-24.095 0-33.291 9.17-9.147 24.115-9.147 33.288 0l124.583 124.607 312.895-312.917c9.194-9.172 24.14-9.172 33.288 0 9.196 9.172 9.196 24.116 0 33.29L433.992 691.37c-4.618 4.645-10.643 6.9-16.666 6.9h.093z" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-date-field"><defs><style>@font-face{font-family:feedback-iconfont;src:url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff2?t=1630033759944) format("woff2"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff?t=1630033759944) format("woff"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.ttf?t=1630033759944) format("truetype")}</style></defs><path d="M339.196 811.5h61.399V467.667h-45.68c-1.965 10.484-6.14 19.325-12.526 26.524-6.385 7.207-14.084 13.102-23.086 17.683-9.01 4.59-19.08 7.86-30.208 9.824-11.135 1.965-22.594 2.947-34.383 2.947v44.207h84.484v242.646zm177.809-112.974c.322 18.012 3.109 34.383 8.35 49.118 5.234 14.735 12.848 27.346 22.84 37.821 9.985 10.484 22.426 18.589 37.33 24.315 14.897 5.725 32.334 8.595 52.311 8.595 16.37 0 31.927-2.455 46.663-7.368 14.735-4.912 27.668-11.865 38.805-20.874 11.128-9.003 19.97-19.97 26.524-32.91 6.546-12.932 9.823-27.583 9.823-43.961 0-22.264-5.487-41.175-16.454-56.731-10.975-15.55-26.279-25.297-45.926-29.227v-.982c16.7-5.895 28.98-15.304 36.839-28.244 7.859-12.932 11.788-28.075 11.788-45.434 0-15.058-3.116-28.404-9.331-40.032-6.225-11.62-14.49-21.198-24.805-28.735-10.315-7.528-21.942-13.262-34.875-17.191-12.94-3.93-26.116-5.894-39.54-5.894-17.362 0-32.91 2.947-46.664 8.841-13.752 5.894-25.465 14.084-35.12 24.56-9.662 10.483-17.275 22.84-22.839 37.084-5.572 14.244-8.68 29.717-9.333 46.417h55.996c-.33-8.842.653-17.437 2.947-25.787 2.287-8.35 5.81-15.88 10.56-22.595 4.743-6.707 10.723-12.034 17.929-15.963 7.199-3.93 15.718-5.895 25.541-5.895 15.718 0 28.566 4.421 38.56 13.263 9.984 8.842 14.98 20.63 14.98 35.366 0 10.484-2.21 19.325-6.63 26.524-4.42 7.206-10.237 12.855-17.436 16.946-7.207 4.098-15.396 6.962-24.56 8.596a129.354 129.354 0 0 1-27.506 1.965v41.75c11.128-.32 22.018 0 32.664.983 10.637.982 20.215 3.522 28.734 7.613 8.511 4.099 15.388 10.07 20.63 17.929 5.233 7.86 7.86 18.504 7.86 31.927 0 19.647-6.31 34.797-18.912 45.433-12.609 10.646-28.243 15.965-46.908 15.965-21.942 0-38.396-6.953-49.364-20.875-10.975-13.915-16.133-31.352-15.473-52.31h-55.998z" /><path d="M838.026 126.409H778.58V79.238c0-6.723-5.642-12.254-12.603-12.254h-34.219c-7.118 0-12.602 5.486-12.602 12.254v47.171H303.182V79.238c0-6.723-5.642-12.254-12.602-12.254h-34.22c-7.118 0-12.602 5.486-12.602 12.254v47.171h-59.446c-65.738 0-118.829 53.169-118.829 118.756v594.434c0 65.449 53.201 118.756 118.829 118.756h653.715c65.739 0 118.829-53.169 118.829-118.756V245.165c-.001-65.449-53.203-118.756-118.83-118.756zM897.43 839.6c0 32.806-26.523 59.332-59.403 59.332H184.311c-32.757 0-59.403-26.652-59.403-59.332V364.108h772.521V839.6zm0-534.917H124.908v-59.518c0-32.806 26.523-59.332 59.403-59.332h59.446v47.172c0 6.723 5.642 12.254 12.602 12.254h34.22c7.118 0 12.602-5.486 12.602-12.254v-47.172h415.973v47.172c0 6.723 5.643 12.254 12.602 12.254h34.22c7.119 0 12.602-5.486 12.602-12.254v-47.172h59.446c32.757 0 59.403 26.652 59.403 59.332v59.518z" /></symbol><symbol class="icon" viewBox="0 0 1194 1024"  id="icon-divider"><defs><style>@font-face{font-family:feedback-iconfont;src:url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff2?t=1630033759944) format("woff2"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff?t=1630033759944) format("woff"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.ttf?t=1630033759944) format("truetype")}</style></defs><path d="M1152 469.333H42.667a42.667 42.667 0 0 0 0 85.334H1152a42.667 42.667 0 0 0 0-85.334zm-1109.333-384h256a42.667 42.667 0 0 0 42.666-42.666A42.667 42.667 0 0 0 298.667 0h-256A42.667 42.667 0 0 0 0 42.667a42.667 42.667 0 0 0 42.667 42.666zM128 938.667H42.667a42.667 42.667 0 0 0 0 85.333H128a42.667 42.667 0 0 0 0-85.333zM469.333 85.333h256A42.667 42.667 0 0 0 768 42.667 42.667 42.667 0 0 0 725.333 0h-256a42.667 42.667 0 0 0-42.666 42.667 42.667 42.667 0 0 0 42.666 42.666zM384 938.667h-85.333a42.667 42.667 0 0 0 0 85.333H384a42.667 42.667 0 0 0 0-85.333zm256 0h-85.333a42.667 42.667 0 0 0 0 85.333H640a42.667 42.667 0 0 0 0-85.333zm256 0h-85.333a42.667 42.667 0 0 0 0 85.333H896a42.667 42.667 0 0 0 0-85.333zm256 0h-85.333a42.667 42.667 0 0 0 0 85.333H1152a42.667 42.667 0 0 0 0-85.333zM896 85.333h256a42.667 42.667 0 0 0 42.667-42.666A42.667 42.667 0 0 0 1152 0H896a42.667 42.667 0 0 0-42.667 42.667A42.667 42.667 0 0 0 896 85.333z" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-fileupload"><defs><style>@font-face{font-family:feedback-iconfont;src:url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff2?t=1630033759944) format("woff2"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff?t=1630033759944) format("woff"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.ttf?t=1630033759944) format("truetype")}</style></defs><path d="M884.2 909.6H126.8c-38.6 0-70-31.4-70-70v-635c0-38.6 31.4-70 70-70h328.6c38.6 0 70 31.4 70 70 0 11-9 20-20 20s-20-9-20-20c0-16.6-13.4-30-30-30H126.8c-16.6 0-30 13.4-30 30v635c0 16.6 13.4 30 30 30h757.4c11 0 20 9 20 20s-8.8 20-20 20z" fill="#262435" /><path d="M884.2 909.6c-11 0-20-9-20-20s9-20 20-20c16.6 0 30-13.4 30-30V428.2c0-16.6-13.4-30-30-30H292.6c-16.6 0-30 13.4-30 30v268.6c0 11-9 20-20 20s-20-9-20-20V428.2c0-38.6 31.4-70 70-70h591.6c38.6 0 70 31.4 70 70v411.4c0 38.6-31.4 70-70 70zM734 295H555.8c-38.6 0-70-31.4-70-70v-10.4c0-11 9-20 20-20s20 9 20 20V225c0 16.6 13.4 30 30 30H734c11 0 20 9 20 20s-9 20-20 20z" fill="#262435" /><path d="M192.8 909.6H177c-11 0-20-9-20-20s9-20 20-20h15.8c16.6 0 30-13.4 30-30V671c0-11 9-20 20-20s20 9 20 20v168.6c-.2 38.6-31.4 70-70 70zM818 398.4c-11 0-20-9-20-20v-53.2c0-16.6-13.4-30-30-30h-90.4c-11 0-20-9-20-20s9-20 20-20H768c38.6 0 70 31.4 70 70v53.2c0 11-9 20-20 20zM598.2 764.6c-11 0-20-9-20-20V532.4c0-11 9-20 20-20s20 9 20 20v212.2c0 11-9 20-20 20z" fill="#262435" /><path d="M683.8 638c-5.2 0-10.2-2-14.2-5.8L584 546.6c-7.8-7.8-7.8-20.4 0-28.2 7.8-7.8 20.4-7.8 28.2 0L698 604c7.8 7.8 7.8 20.4 0 28.2-4 4-9 5.8-14.2 5.8z" fill="#262435" /><path d="M512.4 638c-5.2 0-10.2-2-14.2-5.8-7.8-7.8-7.8-20.4 0-28.2l85.8-85.8c7.8-7.8 20.4-7.8 28.2 0 7.8 7.8 7.8 20.4 0 28.2l-85.8 85.8c-3.8 4-8.8 5.8-14 5.8z" fill="#262435" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-grid"><defs><style>@font-face{font-family:feedback-iconfont;src:url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff2?t=1630033759944) format("woff2"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff?t=1630033759944) format("woff"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.ttf?t=1630033759944) format("truetype")}</style></defs><path d="M794.17 147.91c45.16.2 81.71 36.76 81.92 81.92v564.34c-.2 45.16-36.76 81.71-81.92 81.92H229.83c-45.16-.2-81.71-36.76-81.92-81.92V229.83c.2-45.16 36.76-81.71 81.92-81.92h564.34m0-45.51H229.83c-70.09 0-127.43 57.34-127.43 127.43v564.34c0 70.08 57.34 127.43 127.43 127.43h564.34c70.08 0 127.43-57.34 127.43-127.43V229.83c0-70.09-57.34-127.43-127.43-127.43zm0 0" /><path d="M489.74 105.55h44.52v813.89h-44.52z" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-imgupload"><defs><style>@font-face{font-family:feedback-iconfont;src:url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff2?t=1630033759944) format("woff2"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff?t=1630033759944) format("woff"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.ttf?t=1630033759944) format("truetype")}</style></defs><path d="M640 864H192c-53 0-96-43.1-96-96V128.1c0-53 43.1-96 96-96h640c53 0 96 43.1 96 96v448c0 17.7-14.3 32-32 32s-32-14.3-32-32v-448c0-17.7-14.4-32-32-32H192c-17.7 0-32 14.4-32 32V768c0 17.7 14.4 32 32 32h448c17.7 0 32 14.3 32 32s-14.3 32-32 32z" /><path d="M128 672c-8.2 0-16.4-3.1-22.6-9.4-12.5-12.5-12.5-32.8 0-45.3L264.8 458c29.2-29.2 73.7-36.5 110.7-18l173.6 86.8c12.3 6.2 27.1 3.8 36.8-6l287.4-287.4c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3L631.2 566.1c-29.2 29.2-73.7 36.5-110.7 18l-173.6-86.8c-12.3-6.2-27.1-3.8-36.8 6L150.6 662.6c-6.2 6.3-14.4 9.4-22.6 9.4zM384 352c-52.9 0-96-43.1-96-96s43.1-96 96-96 96 43.1 96 96-43.1 96-96 96zm0-128c-17.6 0-32 14.4-32 32s14.4 32 32 32 32-14.4 32-32-14.4-32-32-32zM768 864c-17.7 0-32-14.3-32-32V640c0-17.7 14.3-32 32-32s32 14.3 32 32v192c0 17.7-14.3 32-32 32z" /><path d="M896 736c-7.9 0-15.7-2.9-21.9-8.7L768 627.7l-106.1 99.7c-12.9 12.1-33.1 11.5-45.2-1.4-12.1-12.9-11.5-33.1 1.4-45.2l112.2-105.4c9.2-11.3 23-17.9 37.7-17.9s28.5 6.6 37.7 17.9l112.2 105.4c12.9 12.1 13.5 32.4 1.4 45.2-6.3 6.6-14.8 10-23.3 10z" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-input-field"><path d="M896 224H128c-35.2 0-64 28.8-64 64v448c0 35.2 28.8 64 64 64h768c35.2 0 64-28.8 64-64V288c0-35.2-28.8-64-64-64zm0 480c0 19.2-12.8 32-32 32H160c-19.2 0-32-12.8-32-32V320c0-19.2 12.8-32 32-32h704c19.2 0 32 12.8 32 32v384z" /><path d="M224 352c-19.2 0-32 12.8-32 32v256c0 16 12.8 32 32 32s32-12.8 32-32V384c0-16-12.8-32-32-32z" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-number-field"><defs><style>@font-face{font-family:feedback-iconfont;src:url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff2?t=1630033759944) format("woff2"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff?t=1630033759944) format("woff"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.ttf?t=1630033759944) format("truetype")}</style></defs><path d="m801.207 662.22.793.78-267.383 267.617c-12.47 12.523-32.732 12.532-45.234.04-.007-.006-.014-.013 0-.04L222 663c24.7-24.722 64.611-24.987 89.637-.78l.793.78L512 862.745 711.57 663c24.7-24.722 64.61-24.987 89.637-.78zM489.383 93.342c12.377-12.367 32.359-12.482 44.858-.332l.376.372L802 361l-.04.04c-24.722 24.7-64.633 24.93-89.637.702l-.753-.742L512 161.255 312.39 361.04c-24.721 24.7-64.632 24.93-89.637.702L222 361 489.383 93.383c-.014-.027-.007-.034 0-.04z" fill-opacity=".65" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-radio-field"><path d="M512 65.983C266.08 65.983 65.983 266.08 65.983 512c0 245.952 200.065 446.017 446.017 446.017S958.017 757.952 958.017 512c0-245.92-200.065-446.017-446.017-446.017zm0 828.034c-210.656 0-382.017-171.392-382.017-382.017 0-210.656 171.36-382.017 382.017-382.017 210.625 0 382.017 171.36 382.017 382.017 0 210.625-171.392 382.017-382.017 382.017zM512 352C423.776 352 352 423.776 352 512s71.774 160 160 160 160-71.774 160-160-71.776-160-160-160z" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-select-field"><path d="M374.784 649.515a32 32 0 0 1 3.072 41.685l-3.115 3.584L225.28 843.947a32 32 0 0 1-37.845 5.504l-3.968-2.56-85.334-64a32 32 0 0 1 34.432-53.76l3.968 2.56 63.147 47.36 129.835-129.622a32 32 0 0 1 45.269.043zm531.37 75.818a32 32 0 0 1 4.31 63.702l-4.31.298h-448a32 32 0 0 1-4.351-63.744l4.352-.256h448zm.513-256a32 32 0 0 1 4.352 63.702l-4.352.298h-448a32 32 0 0 1-4.352-63.701l4.352-.299h448zm-531.84-331.776a32 32 0 0 1 2.986 41.686l-3.114 3.584-149.846 149.205a32 32 0 0 1-37.888 5.419l-3.925-2.56-84.907-64a32 32 0 0 1 34.518-53.675l3.968 2.56 62.72 47.275L329.6 137.472a32 32 0 0 1 45.227.085zm531.328 75.819a32 32 0 0 1 4.309 63.701l-4.31.299H459.35a32 32 0 0 1-4.352-63.744l4.352-.256h446.806z" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-text-field"><path d="M213.333 160c-4.821 0-9.472.64-13.824 1.792a32 32 0 0 1-16.554-61.824C192.683 97.408 202.88 96 213.333 96h33.195a32 32 0 0 1 0 64h-33.195zm133.931-32a32 32 0 0 1 32-32h66.347a32 32 0 1 1 0 64h-66.304a32 32 0 0 1-32-32zm199.125 0a32 32 0 0 1 32-32h66.347a32 32 0 0 1 0 64h-66.347a32 32 0 0 1-32-32zm199.083 0a32 32 0 0 1 32-32h33.195c10.453 0 20.65 1.365 30.378 3.968a32 32 0 1 1-16.554 61.867A53.419 53.419 0 0 0 810.667 160h-33.195a32 32 0 0 1-32-32zm-606.293 32.341a32 32 0 0 1 22.613 39.168A53.461 53.461 0 0 0 160 213.333v33.195a32 32 0 0 1-64 0v-33.195c0-10.453 1.365-20.65 3.968-30.378a32 32 0 0 1 39.168-22.614zm745.685 0a32 32 0 0 1 39.168 22.614c2.56 9.728 3.968 19.925 3.968 30.378v33.195a32 32 0 0 1-64 0v-33.195c0-4.821-.64-9.472-1.792-13.824a32 32 0 0 1 22.613-39.168zM128 347.221a32 32 0 0 1 32 32v66.39a32 32 0 1 1-64 0v-66.304a32 32 0 0 1 32-32zm768 0a32 32 0 0 1 32 32v66.39a32 32 0 1 1-64 0v-66.304a32 32 0 0 1 32-32zM128 546.432a32 32 0 0 1 32 32v66.347a32 32 0 0 1-64 0v-66.347a32 32 0 0 1 32-32zm768 0a32 32 0 0 1 32 32v66.347a32 32 0 0 1-64 0v-66.347a32 32 0 0 1 32-32zm0 199.083a32 32 0 0 1 32 32v33.152c0 10.453-1.365 20.65-3.968 30.378a32 32 0 1 1-61.867-16.554c1.195-4.352 1.835-8.96 1.835-13.824v-33.195a32 32 0 0 1 32-32zm-768 0a32 32 0 0 1 32 32v33.152c0 4.821.64 9.472 1.792 13.824a32 32 0 0 1-61.824 16.512A117.461 117.461 0 0 1 96 810.667v-33.195a32 32 0 0 1 32-32zm32.341 139.392a32 32 0 0 1 39.168-22.656 53.814 53.814 0 0 0 13.824 1.792h33.195a32 32 0 0 1 0 64h-33.195c-10.453 0-20.65-1.366-30.378-3.968a32 32 0 0 1-22.614-39.168zm703.318 0a32 32 0 0 1-22.614 39.168c-9.728 2.56-19.925 3.968-30.378 3.968h-33.195a32 32 0 0 1 0-64h33.195c4.821 0 9.472-.64 13.824-1.792a32 32 0 0 1 39.168 22.613zM347.307 896a32 32 0 0 1 32-32h66.346a32 32 0 1 1 0 64h-66.346a32 32 0 0 1-32-32zm199.125 0a32 32 0 0 1 32-32h66.347a32 32 0 0 1 0 64h-66.347a32 32 0 0 1-32-32zM341.333 352a32 32 0 0 0 0 64H480v266.667a32 32 0 0 0 64 0V416h138.667a32 32 0 0 0 0-64H341.333z" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-textarea-field"><path d="M896.4 173.1H128.9c-35.2 0-49 13.8-49 49v575.6c0 35.2 13.8 49 49 49h767.5c35.2 0 49-13.8 49-49V222.1c0-35.2-13.8-49-49-49zm0 592.6c0 16-12.8 32-32 32H160.9c-19.2 0-32-12.8-32-32V254.1c0-16 12.8-32 32-32h703.5c19.2 0 32 12.8 32 32v511.6z" /><path d="M710.2 766.7h141.5c8.1 0 14.7-6.6 14.7-14.7V610.4c0-1.3-1.6-2-2.6-1.1L709.1 764.1c-1 1-.3 2.6 1.1 2.6zm-503-172.4h-13.5c-10 0-18.2-8.2-18.2-18.2V291.8c0-10.2 8.4-18.6 18.6-18.6h12.8c10.2 0 18.6 8.4 18.6 18.6v284.3c-.1 10-8.3 18.2-18.3 18.2z" /></symbol><symbol class="icon" viewBox="0 0 1024 1024"  id="icon-time-field"><defs><style>@font-face{font-family:feedback-iconfont;src:url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff2?t=1630033759944) format("woff2"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.woff?t=1630033759944) format("woff"),url(//at.alicdn.com/t/font_1031158_u69w8yhxdu.ttf?t=1630033759944) format("truetype")}</style></defs><path d="M942.4 476.8c-16-209.6-185.6-379.2-395.2-395.2-265.6-20.8-486.4 200-465.6 465.6 16 209.6 185.6 379.2 395.2 395.2 265.6 20.8 486.4-200 465.6-465.6zm-64 73.6c-17.6 172.8-156.8 312-328 328-233.6 22.4-427.2-171.2-404.8-404.8 17.6-172.8 156.8-312 328-328 233.6-22.4 427.2 171.2 404.8 404.8z" /><path d="M544 483.2V241.6c0-14.4-8-27.2-20.8-32-22.4-6.4-43.2 9.6-43.2 30.4v262.4c0 1.6 0 1.6 1.6 3.2 0 1.6 0 1.6 1.6 3.2 0 1.6 1.6 1.6 1.6 3.2s0 1.6 1.6 3.2 3.2 3.2 3.2 4.8L624 654.4c9.6 9.6 25.6 14.4 38.4 6.4 20.8-11.2 24-36.8 8-51.2L544 483.2z" /></symbol>';
-    body.insertBefore(svgDom, body.lastChild);
-  };
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", loadSvg);
-  } else {
-    loadSvg();
-  }
-}
 const install = function(app) {
-  app.use(ElementPlus);
   app.use(Form);
   app.use(Field);
   app.use(CellGroup);

@@ -4,8 +4,8 @@ import DetailForm from '@/components/detail-form/index.vue'
 import useMessage from '@/composables/message'
 
 // element plus
-import ElementPlus from 'element-plus'
-import 'element-plus/dist/index.css'
+// import ElementPlus from 'element-plus'
+// import 'element-plus/dist/index.css'
 // vant3
 import { Form, Field, CellGroup,
   Radio, RadioGroup, Checkbox, CheckboxGroup,
@@ -15,10 +15,10 @@ import { Form, Field, CellGroup,
 import 'vant/lib/index.css'
 
 import '@/styles/index.scss'
-import 'virtual:svg-icons-register'
+// import 'virtual:svg-icons-register'
 
 const install = function(app) {
-  app.use(ElementPlus)
+  // app.use(ElementPlus)
   app.use(Form)
   app.use(Field)
   app.use(CellGroup)
