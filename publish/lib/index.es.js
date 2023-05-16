@@ -322,9 +322,10 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
       disabled: _ctx.item.options && _ctx.item.options.disabled,
       placeholder: _ctx.item.options && _ctx.item.options.placeholder,
       clearable: _ctx.item.options && _ctx.item.options.clearable,
+      required: _ctx.item.options && _ctx.item.options.required,
       rules: _ctx.rules,
       onClick: $setup.onShowPicker
-    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "clearable", "rules", "onClick"])) : (openBlock(), createBlock(_component_widget_form_item, {
+    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "clearable", "required", "rules", "onClick"])) : (openBlock(), createBlock(_component_widget_form_item, {
       key: 1,
       designer: _ctx.designer,
       rules: _ctx.rules,
@@ -401,6 +402,7 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
     key: 0,
     name: _ctx.item.options && _ctx.item.options.name,
     label: _ctx.item.options && _ctx.item.options.label,
+    required: _ctx.item.options && _ctx.item.options.required,
     rules: _ctx.rules,
     autocomplete: "off"
   }, {
@@ -431,7 +433,7 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["modelValue", "disabled", "direction"])
     ]),
     _: 1
-  }, 8, ["name", "label", "rules"])) : (openBlock(), createBlock(_component_widget_form_item, {
+  }, 8, ["name", "label", "required", "rules"])) : (openBlock(), createBlock(_component_widget_form_item, {
     key: 1,
     designer: _ctx.designer,
     rules: _ctx.rules,
@@ -737,11 +739,12 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
       label: _ctx.item.options && _ctx.item.options.label,
       disabled: _ctx.item.options && _ctx.item.options.disabled,
       placeholder: _ctx.item.options && _ctx.item.options.placeholder,
+      required: _ctx.item.options && _ctx.item.options.required,
       rules: _ctx.rules,
       onClick: $setup.onShowPicker,
       onFocus: _ctx.handleFocusEvent,
       onBlur: _ctx.handleBlurEvent
-    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "rules", "onClick", "onFocus", "onBlur"])) : (openBlock(), createBlock(_component_widget_form_item, {
+    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "required", "rules", "onClick", "onFocus", "onBlur"])) : (openBlock(), createBlock(_component_widget_form_item, {
       key: 1,
       designer: _ctx.designer,
       rules: _ctx.rules,
@@ -1212,6 +1215,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     placeholder: _ctx.item.options && _ctx.item.options.placeholder,
     clearable: _ctx.item.options && _ctx.item.options.clearable,
     maxlength: _ctx.item.options && _ctx.item.options.maxlength || null,
+    required: _ctx.item.options && _ctx.item.options.required,
     rules: _ctx.rules,
     autocomplete: "off",
     onFocus: _ctx.handleFocusEvent,
@@ -1223,7 +1227,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
         createTextVNode(toDisplayString($setup.append), 1)
       ])
     } : void 0
-  ]), 1032, ["modelValue", "type", "name", "label", "disabled", "readonly", "placeholder", "clearable", "maxlength", "rules", "onFocus"])) : (openBlock(), createBlock(_component_widget_form_item, {
+  ]), 1032, ["modelValue", "type", "name", "label", "disabled", "readonly", "placeholder", "clearable", "maxlength", "required", "rules", "onFocus"])) : (openBlock(), createBlock(_component_widget_form_item, {
     key: 1,
     designer: _ctx.designer,
     rules: _ctx.rules,
@@ -1286,6 +1290,7 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
     key: 0,
     name: _ctx.item.options && _ctx.item.options.name,
     label: _ctx.item.options && _ctx.item.options.label,
+    required: _ctx.item.options && _ctx.item.options.required,
     rules: _ctx.rules,
     autocomplete: "off"
   }, {
@@ -1308,7 +1313,7 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
       }, null, 8, ["modelValue", "disabled", "disable-plus", "disable-minus", "disable-input", "placeholder", "min", "max", "step", "decimal-length", "integer", "theme"])
     ]),
     _: 1
-  }, 8, ["name", "label", "rules"])) : (openBlock(), createBlock(_component_widget_form_item, {
+  }, 8, ["name", "label", "required", "rules"])) : (openBlock(), createBlock(_component_widget_form_item, {
     key: 1,
     designer: _ctx.designer,
     rules: _ctx.rules,
@@ -1366,6 +1371,7 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
     key: 0,
     name: _ctx.item.options && _ctx.item.options.name,
     label: _ctx.item.options && _ctx.item.options.label,
+    required: _ctx.item.options && _ctx.item.options.required,
     rules: _ctx.rules,
     autocomplete: "off"
   }, {
@@ -1396,7 +1402,7 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["modelValue", "disabled", "direction"])
     ]),
     _: 1
-  }, 8, ["name", "label", "rules"])) : (openBlock(), createBlock(_component_widget_form_item, {
+  }, 8, ["name", "label", "required", "rules"])) : (openBlock(), createBlock(_component_widget_form_item, {
     key: 1,
     designer: _ctx.designer,
     rules: _ctx.rules,
@@ -1548,11 +1554,12 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
       disabled: _ctx.item.options && _ctx.item.options.disabled,
       placeholder: _ctx.item.options && _ctx.item.options.placeholder,
       clearable: _ctx.item.options && _ctx.item.options.clearable,
+      required: _ctx.item.options && _ctx.item.options.required,
       rules: _ctx.rules,
       onClick: $setup.onShowPicker,
       onFocus: _ctx.handleFocusEvent,
       onBlur: _ctx.handleBlurEvent
-    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "clearable", "rules", "onClick", "onFocus", "onBlur"])) : (openBlock(), createBlock(_component_widget_form_item, {
+    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "clearable", "required", "rules", "onClick", "onFocus", "onBlur"])) : (openBlock(), createBlock(_component_widget_form_item, {
       key: 1,
       designer: _ctx.designer,
       rules: _ctx.rules,
@@ -1678,11 +1685,12 @@ function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
     rows: _ctx.item.options && _ctx.item.options.rows,
     "show-word-limit": _ctx.item.options && _ctx.item.options.showWordLimit || true,
     autosize: true,
+    required: _ctx.item.options && _ctx.item.options.required,
     rules: _ctx.rules,
     autocomplete: "off",
     onFocus: _ctx.handleFocusEvent,
     onBlur: _ctx.handleBlurEvent
-  }, null, 8, ["modelValue", "name", "label", "disabled", "readonly", "placeholder", "maxlength", "rows", "show-word-limit", "rules", "onFocus", "onBlur"])) : (openBlock(), createBlock(_component_widget_form_item, {
+  }, null, 8, ["modelValue", "name", "label", "disabled", "readonly", "placeholder", "maxlength", "rows", "show-word-limit", "required", "rules", "onFocus", "onBlur"])) : (openBlock(), createBlock(_component_widget_form_item, {
     key: 1,
     designer: _ctx.designer,
     rules: _ctx.rules,
@@ -1768,9 +1776,10 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
       disabled: _ctx.item.options && _ctx.item.options.disabled,
       placeholder: _ctx.item.options && _ctx.item.options.placeholder,
       clearable: _ctx.item.options && _ctx.item.options.clearable,
+      required: _ctx.item.options && _ctx.item.options.required,
       rules: _ctx.rules,
       onClick: $setup.onShowPicker
-    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "clearable", "rules", "onClick"])) : (openBlock(), createBlock(_component_widget_form_item, {
+    }, null, 8, ["modelValue", "name", "label", "disabled", "placeholder", "clearable", "required", "rules", "onClick"])) : (openBlock(), createBlock(_component_widget_form_item, {
       key: 1,
       designer: _ctx.designer,
       rules: _ctx.rules,
