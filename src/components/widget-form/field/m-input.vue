@@ -11,6 +11,7 @@
     :placeholder="item.options && item.options.placeholder"
     :clearable="item.options && item.options.clearable"
     :maxlength="item.options && item.options.maxlength || null"
+    :required="item.options && item.options.required"
     :rules="rules"
     autocomplete="off"
     @focus="handleFocusEvent"

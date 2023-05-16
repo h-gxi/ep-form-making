@@ -3,6 +3,7 @@
     v-if="h5"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
+    :required="item.options && item.options.required"
     :rules="rules"
     autocomplete="off"
   >

@@ -13,6 +13,7 @@
     :rows="item.options && item.options.rows"
     :show-word-limit="item.options && item.options.showWordLimit || true"
     :autosize="true"
+    :required="item.options && item.options.required"
     :rules="rules"
     autocomplete="off"
     @focus="handleFocusEvent"

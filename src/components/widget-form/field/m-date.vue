@@ -8,6 +8,7 @@
     :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
     :placeholder="item.options && item.options.placeholder"
+    :required="item.options && item.options.required"
     :rules="rules"
     @click="onShowPicker"
     @focus="handleFocusEvent"
