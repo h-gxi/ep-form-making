@@ -7,6 +7,10 @@
         :label-width="labelWidth"
         :label-align="labelPosition"
         :input-align="inputPosition"
+        error-message-align="right"
+        validate-first
+        scroll-to-error
+        show-error
       >
         <van-cell-group inset>
           <template

@@ -10,7 +10,6 @@
     :placeholder="item.options && item.options.placeholder"
     :required="item.options && item.options.required"
     :rules="rules"
-    error-message-align="right"
     @click="onShowPicker"
     @focus="handleFocusEvent"
     @blur="handleBlurEvent"

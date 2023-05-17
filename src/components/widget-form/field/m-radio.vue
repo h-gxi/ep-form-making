@@ -5,7 +5,6 @@
     :label="item.options && item.options.label"
     :required="item.options && item.options.required"
     :rules="rules"
-    error-message-align="right"
     autocomplete="off"
   >
     <template #input>

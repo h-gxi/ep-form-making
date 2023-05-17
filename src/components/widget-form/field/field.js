@@ -26,7 +26,7 @@ const init = (props, emit) => {
   /** 校验规则 */
   let rules = reactive([{
     required: props.item.options.required,
-    message: props.item.options.requiredMessage,
+    message: props.h5 ? '' : props.item.options.requiredMessage,
     trigger: 'change'
   }])
 
