@@ -44,6 +44,7 @@
     <van-picker
       v-if="type==='datetime'"
       ref="fieldRef"
+      :title="item.options.label"
       :columns="columns"
       @confirm="onConfirm2"
       @cancel="showPicker = false"
@@ -53,6 +54,7 @@
       v-else
       ref="fieldRef"
       v-model="formatAllDate"
+      :title="item.options.label"
       :type="type"
       @confirm="onConfirm"
       @cancel="showPicker = false"

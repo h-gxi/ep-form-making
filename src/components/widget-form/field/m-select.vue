@@ -48,6 +48,7 @@
     <van-picker
       :columns="optionItems"
       :columns-field-names="customFieldName"
+      :title="item.options.label"
       @confirm="onConfirm"
       @cancel="showPicker = false"
     />

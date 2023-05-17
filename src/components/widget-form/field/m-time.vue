@@ -43,7 +43,7 @@
       ref="fieldRef"
       v-model="fieldModel"
       type="time"
-      title="选择时间"
+      :title="item.options.label"
       @confirm="showPicker = false"
       @cancel="showPicker = false"
       @focus="handleFocusEvent"
