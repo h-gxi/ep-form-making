@@ -783,19 +783,21 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
         $setup.type === "datetime" ? (openBlock(), createBlock(_component_van_picker, {
           key: 0,
           ref: "fieldRef",
+          title: _ctx.item.options.label,
           columns: $setup.columns,
           onConfirm: $setup.onConfirm2,
           onCancel: _cache[2] || (_cache[2] = ($event) => $setup.showPicker = false),
           onChange: $setup.onChangeDate
-        }, null, 8, ["columns", "onConfirm", "onChange"])) : (openBlock(), createBlock(_component_van_datetime_picker, {
+        }, null, 8, ["title", "columns", "onConfirm", "onChange"])) : (openBlock(), createBlock(_component_van_datetime_picker, {
           key: 1,
           ref: "fieldRef",
           modelValue: $setup.formatAllDate,
           "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $setup.formatAllDate = $event),
+          title: _ctx.item.options.label,
           type: $setup.type,
           onConfirm: $setup.onConfirm,
           onCancel: _cache[4] || (_cache[4] = ($event) => $setup.showPicker = false)
-        }, null, 8, ["modelValue", "type", "onConfirm"]))
+        }, null, 8, ["modelValue", "title", "type", "onConfirm"]))
       ]),
       _: 1
     }, 8, ["show"])
@@ -1605,9 +1607,10 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
         createVNode(_component_van_picker, {
           columns: $setup.optionItems,
           "columns-field-names": $setup.customFieldName,
+          title: _ctx.item.options.label,
           onConfirm: $setup.onConfirm,
           onCancel: _cache[2] || (_cache[2] = ($event) => $setup.showPicker = false)
-        }, null, 8, ["columns", "columns-field-names", "onConfirm"])
+        }, null, 8, ["columns", "columns-field-names", "title", "onConfirm"])
       ]),
       _: 1
     }, 8, ["show"])
@@ -1819,12 +1822,12 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
           modelValue: _ctx.fieldModel,
           "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => _ctx.fieldModel = $event),
           type: "time",
-          title: "\u9009\u62E9\u65F6\u95F4",
+          title: _ctx.item.options.label,
           onConfirm: _cache[3] || (_cache[3] = ($event) => $setup.showPicker = false),
           onCancel: _cache[4] || (_cache[4] = ($event) => $setup.showPicker = false),
           onFocus: _ctx.handleFocusEvent,
           onBlur: _ctx.handleBlurEvent
-        }, null, 8, ["modelValue", "onFocus", "onBlur"])
+        }, null, 8, ["modelValue", "title", "onFocus", "onBlur"])
       ]),
       _: 1
     }, 8, ["show"])
