@@ -154,7 +154,7 @@ const init = (props2, emit) => {
   }, { immediate: true });
   let rules = reactive([{
     required: props2.item.options.required,
-    message: props2.item.options.requiredMessage,
+    message: props2.h5 ? "" : props2.item.options.requiredMessage,
     trigger: "change"
   }]);
   const events = computed(() => props2.item.events);
@@ -2160,7 +2160,11 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
           ref: "widgetFormRef",
           "label-width": $setup.labelWidth,
           "label-align": $setup.labelPosition,
-          "input-align": $setup.inputPosition
+          "input-align": $setup.inputPosition,
+          "error-message-align": "right",
+          "validate-first": "",
+          "scroll-to-error": "",
+          "show-error": ""
         }, {
           default: withCtx(() => [
             createVNode(_component_van_cell_group, { inset: "" }, {
