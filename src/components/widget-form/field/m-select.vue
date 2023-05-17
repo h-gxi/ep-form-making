@@ -12,6 +12,7 @@
     :clearable="item.options && item.options.clearable"
     :required="item.options && item.options.required"
     :rules="rules"
+    error-message-align="right"
     @click="onShowPicker"
     @focus="handleFocusEvent"
     @blur="handleBlurEvent"
