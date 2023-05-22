@@ -2,7 +2,7 @@
   <div class="widget-form-item-container">
     <div
       v-if="type==='text'"
-      :class="{'selected': designer && selected}"
+      :class="{'selected2': designer && selected}"
       @click.stop="designer && setSelected && setSelected(index)"
     >
       <slot />
@@ -108,6 +108,11 @@ export default {
 
   .el-form-item.selected {
     outline: 2px solid #409eff;
+  }
+  .selected2 {
+    outline: 2px solid #409eff;
+    height: 32px;
+    margin-bottom: 18px;
   }
 }
 </style>

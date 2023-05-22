@@ -15,7 +15,7 @@
         marginBottom: item.options.bottom,
       }"
     >
-      {{ fieldModel }}
+      {{ item.options.defaultValue }}
     </div>
   </widget-form-item>
 </template>

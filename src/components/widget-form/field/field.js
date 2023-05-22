@@ -33,7 +33,7 @@ const init = (props, emit) => {
   /**
    * 表单组件事件处理
    */
-  const events = computed(() => props.item.events)
+  const events = computed(() => props.item.events || {})
   const { onChange, onFocus, onBlur, onValidate } = events.value
 
   if (onValidate) {
