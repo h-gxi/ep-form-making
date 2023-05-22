@@ -20,7 +20,7 @@
             >
               <el-form-item label="组件名称" prop="name">
                 <el-tooltip effect="light" :content="nameTipMsg" placement="bottom">
-                  <el-input v-model="fieldConfig.name" :disabled="isNameReadonly" />
+                  <el-input v-model="fieldConfig.name" :disabled="isNameReadonly || fieldConfig.nameReadonly" />
                 </el-tooltip>
               </el-form-item>
               <el-form-item v-if="settingConfig.flex" label="组件宽度">
@@ -448,19 +448,18 @@ export default {
 
     const nameTipMsg = computed(() => {
       if (props.nameReadonly) {
-        return '已禁止修改组件名称！'
+        return '已禁止修改组件名称'
       }
-      const { useTemplate } = props.formConfig
-      if (useTemplate) {
-        return '模板禁止修改组件名称！'
+      if (isNameReadonly.value || fieldConfig.value.nameReadonly) {
+        return '使用模板或自定义组件时禁止修改'
       }
-      return '组件名称必须唯一名称！'
+      return '组件名称必须唯一名称'
     })
 
     const handleChange = () => {
       if (!fieldConfig.value.name) {
         fieldConfig.value.name = props.selected.id
-        proxy.$message.error('组件名称不能为空.')
+        proxy.$message.error('组件名称不能为空')
       }
     }
 

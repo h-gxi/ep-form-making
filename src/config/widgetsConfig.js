@@ -198,6 +198,7 @@ export const basicFields = [
       readonly: false,
       clearable: false,
       editable: true, // 文本框可输入
+      nameReadonly: false, // name字段不可修改
       required: false,
       requiredMessage: '不能为空！'
     },
