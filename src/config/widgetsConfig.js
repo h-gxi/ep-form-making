@@ -111,7 +111,7 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      // defaultValue: [],
+      defaultValue: [],
       optionItems: [
         { label: 'checkbox 1', value: '1' },
         { label: 'checkbox 2', value: '2' },

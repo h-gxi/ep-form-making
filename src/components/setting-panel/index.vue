@@ -85,6 +85,20 @@
                     {{ r.label }}
                   </el-radio>
                 </el-radio-group>
+                <el-checkbox-group
+                  v-else-if="selected.type==='checkbox'"
+                  v-model="fieldConfig.defaultValue"
+                >
+                  <el-checkbox
+                    v-for="(r, i) in fieldConfig.optionItems"
+                    :key="i"
+                    :label="r.value"
+                    :disabled="r.disabled"
+                    :style="{width: '100%'}"
+                  >
+                    {{ r.label }}
+                  </el-checkbox>
+                </el-checkbox-group>
                 <el-time-picker
                   v-else-if="selected.type==='time'"
                   v-model="fieldConfig.defaultValue"

@@ -32,7 +32,7 @@ export default {
   /** 组件绑定值 */
   modelValue: {
     type: [String, Number, Array, Date],
-    default: ''
+    default: null
   },
   /** 表单数据，表单组件中使用 */
   formData: {
