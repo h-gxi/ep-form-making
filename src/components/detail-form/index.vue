@@ -114,31 +114,42 @@ export default {
     const detailCells = computed(() => {
       const list = []
       props.widgetList.forEach(item => {
-        const { name, label: title } = item.options
-        const obj = {
-          name,
-          title,
-          value: props.formData[name]
+        // 处理card
+        if (item.type === 'card') {
+          item.components.forEach(e => {
+            list.push(addItem(e))
+          })
+        } else {
+          list.push(addItem(item))
         }
-        // 处理m-select
-        if (item.type === 'select') {
-          const { optionItems, _optionItems } = item.options
-          if (_optionItems) {
-            const first = _optionItems.find(m => String(m.value) === String(obj.value))
-            if (first) {
-              obj.value = first.label
-            }
-          } else {
-            const first = optionItems.find(m => String(m.value) === String(obj.value))
-            if (first) {
-              obj.value = first.label
-            }
-          }
-        }
-        list.push(obj)
       })
       return list
     })
+
+    const addItem = (item) => {
+      const { name, label: title } = item.options
+      const obj = {
+        name,
+        title,
+        value: props.formData[name]
+      }
+      // 处理m-select
+      if (item.type === 'select') {
+        const { optionItems, _optionItems } = item.options
+        if (_optionItems) {
+          const first = _optionItems.find(m => String(m.value) === String(obj.value))
+          if (first) {
+            obj.value = first.label
+          }
+        } else {
+          const first = optionItems.find(m => String(m.value) === String(obj.value))
+          if (first) {
+            obj.value = first.label
+          }
+        }
+      }
+      return obj
+    }
 
     onMounted(() => {
       props.widgetList.forEach(item => {

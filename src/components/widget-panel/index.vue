@@ -26,7 +26,7 @@
                   </template>
                 </draggable>
               </el-collapse-item>
-              <el-collapse-item v-if="complexFieldsFilter.length>0" name="2" title="高级字段">
+              <el-collapse-item v-if="complexFieldsFilter.length>0" name="2" title="自定义组件">
                 <draggable
                   tag="ul"
                   :list="complexFieldsFilter"
@@ -157,13 +157,20 @@ export default {
       }
       const newWidget = _.cloneDeep(origin)
       newWidget.id = newWidget.type.replace(/-/g, '') + generateId()
-      if (origin.type === 'grid') {
-        console.log('grid :>> ')
+      if (newWidget.type === 'card') { // 自定义组件
+        newWidget.components.forEach(item => {
+          item.id = item.type.replace(/-/g, '') + generateId()
+          item.options.isReadonly = true // 自定义组件禁止修改
+          item.options.label = item.options.label || item.name || item.type.toLowerCase()
+        })
       } else {
-        newWidget.options.name = newWidget.id
-        newWidget.options.label = newWidget.options.label || newWidget.name || newWidget.type.toLowerCase()
+        if (origin.type === 'grid') {
+          console.log('grid :>> ')
+        } else {
+          newWidget.options.name = newWidget.id
+          newWidget.options.label = newWidget.options.label || newWidget.name || newWidget.type.toLowerCase()
+        }
       }
-      console.log('id :>> ', newWidget.id)
       return newWidget
     }
 

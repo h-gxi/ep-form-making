@@ -20,7 +20,7 @@
             >
               <el-form-item label="组件名称" prop="name">
                 <el-tooltip effect="light" :content="nameTipMsg" placement="bottom">
-                  <el-input v-model="fieldConfig.name" :disabled="isNameReadonly || fieldConfig.nameReadonly" />
+                  <el-input v-model="fieldConfig.name" :disabled="isNameReadonly || fieldConfig.isReadonly" />
                 </el-tooltip>
               </el-form-item>
               <el-form-item v-if="settingConfig.flex" label="组件宽度">
@@ -261,7 +261,7 @@
               </el-form-item>
 
               <el-form-item v-if="fieldConfig.required!==undefined" label="必填字段">
-                <el-switch v-model="fieldConfig.required" :disabled="isUseTemplate || isDisabled" />
+                <el-switch v-model="fieldConfig.required" :disabled="isUseTemplate || fieldConfig.isReadonly || isDisabled" />
                 <span v-if="isDisabled" class="label-switch">(勾选后可作为流程条件)</span>
               </el-form-item>
               <el-form-item v-if="fieldConfig.required!==undefined" label="校验提示">
@@ -450,7 +450,7 @@ export default {
       if (props.nameReadonly) {
         return '已禁止修改组件名称'
       }
-      if (isNameReadonly.value || fieldConfig.value.nameReadonly) {
+      if (isNameReadonly.value || fieldConfig.value.isReadonly) {
         return '使用模板或自定义组件时禁止修改'
       }
       return '组件名称必须唯一名称'

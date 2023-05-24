@@ -265,23 +265,33 @@ export default {
       layoutType.value = newType
     }
 
-    const onChangeWidgetList = (type, index) => {
-      if (type === 'push' || type === 'selected') {
-        state.selected = state.widgetList[index]
-      }
-      if (type === 'remove') {
-        if (state.formConfig.useTemplate) {
-          proxy.$message.error('使用模板时禁止修改表单组件.')
-          return false
+    const onChangeWidgetList = (type, index, cardIndex) => {
+      if (cardIndex > -1) {
+        if (type === 'selected') {
+          const { components } = state.widgetList[cardIndex]
+          if (components) {
+            state.selected = components[index]
+          }
         }
-        const field = state.widgetList[index]
-        if (props.usedConditionIds && props.usedConditionIds.includes(field.id)) {
-          proxy.$message.error('该组件已作为流程判断条件，无法删除.')
-          return false
+      } else {
+        if (type === 'push' || type === 'selected') {
+          state.selected = state.widgetList[index]
         }
-        state.widgetList.splice(index, 1)
-        state.selected = state.widgetList[state.widgetList.length - 1] || {}
+        if (type === 'remove') {
+          if (state.formConfig.useTemplate) {
+            proxy.$message.error('使用模板时禁止修改表单组件.')
+            return false
+          }
+          const field = state.widgetList[index]
+          if (props.usedConditionIds && props.usedConditionIds.includes(field.id)) {
+            proxy.$message.error('该组件已作为流程判断条件，无法删除.')
+            return false
+          }
+          state.widgetList.splice(index, 1)
+          state.selected = state.widgetList[state.widgetList.length - 1] || {}
+        }
       }
+
       console.log('state :>> ', state)
     }
 

@@ -4,6 +4,7 @@
     :type="item.type"
     :selected="selected"
     :index="index"
+    :card-index="cardIndex"
   >
     <div
       :style="{

@@ -34,6 +34,7 @@
     :label="item.options.label"
     :selected="selected"
     :index="index"
+    :card-index="cardIndex"
   >
     <el-checkbox-group
       ref="fieldRef"

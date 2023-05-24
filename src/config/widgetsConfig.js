@@ -198,7 +198,6 @@ export const basicFields = [
       readonly: false,
       clearable: false,
       editable: true, // 文本框可输入
-      nameReadonly: false, // name字段不可修改
       required: false,
       requiredMessage: '不能为空！'
     },
@@ -309,5 +308,86 @@ export const complexFields = [
       onSuccess: '',
       onRemove: ''
     }
+  },
+  {
+    type: 'card',
+    name: '请假组件',
+    icon: 'leave',
+    options: {
+      name: 'leave',
+      width: 100,
+      isReadonly: true // 自定义组件禁止修改
+    },
+    components: [
+      // {
+      //   type: 'select',
+      //   name: '选择器',
+      //   icon: 'select-field',
+      //   options: {
+      //     name: 'Type',
+      //     label: '请假类型',
+      //     width: 100,
+      //     defaultValue: null,
+      //     optionItems: [{ label: '年假', value: '1' }, { label: '事假', value: '2' }, { label: '病假', value: '3' }, { label: '调休假', value: 4 }, { label: '婚假', value: 5 }, { label: '丧假', value: 6 }, { label: '产假', value: 7 }, { label: '陪产假', value: 8 }, { label: '产检假', value: 9 }, { label: '哺乳假', value: 10 }, { label: '陪考假', value: 11 }, { label: '其他', value: 12 }],
+      //     source: 'static',
+      //     action: '/api/basic/approval/leave-types',
+      //     placeholder: '请选择',
+      //     isReadonly: true, // 自定义组件禁止修改
+      //     required: true,
+      //     requiredMessage: '请选择请假类型'
+      //   },
+      //   events: {
+      //     onChange: '',
+      //     onFocus: '',
+      //     onBlur: ''
+      //   }
+      // },
+      {
+        type: 'date',
+        name: '日期选择',
+        icon: 'date-field',
+        options: {
+          name: 'BTime',
+          label: '开始时间',
+          width: 100,
+          defaultValue: null,
+          type: 'datetime',
+          format: '',
+          placeholder: '请选择',
+          isReadonly: true, // 自定义组件禁止修改
+          required: true,
+          requiredMessage: '请选择开始时间'
+        },
+        events: {
+          onChange: '',
+          onFocus: '',
+          onBlur: '',
+          onValidate: "const { BTime, ETime } = formData;\r\nif(BTime && ETime) {\r\n  const startTime = new Date(BTime); // 开始时间\r\n  const endTime = new Date(ETime); // 结束时间\r\n  if(startTime >= endTime) {\r\n    callback('开始时间不能大于结束时间')\r\n  }\r\n}\r\ncallback()"
+        }
+      },
+      {
+        type: 'date',
+        name: '日期选择',
+        icon: 'date-field',
+        options: {
+          name: 'ETime',
+          label: '结束时间',
+          width: 100,
+          defaultValue: null,
+          type: 'datetime',
+          format: '',
+          placeholder: '请选择',
+          isReadonly: true, // 自定义组件禁止修改
+          required: true,
+          requiredMessage: '请选择结束时间'
+        },
+        events: {
+          onChange: '',
+          onFocus: '',
+          onBlur: '',
+          onValidate: ''
+        }
+      }
+    ]
   }
 ]

@@ -22,6 +22,7 @@
     :label="item.options.label"
     :selected="selected"
     :index="index"
+    :card-index="cardIndex"
   >
     <el-date-picker
       ref="fieldRef"

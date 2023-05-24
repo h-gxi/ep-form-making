@@ -14,6 +14,11 @@ export default {
     type: Number,
     default: 0
   },
+  /** card索引位置 */
+  cardIndex: {
+    type: Number,
+    default: -1
+  },
   /** 是否当前选中项 */
   selected: {
     type: Boolean,

@@ -17,13 +17,36 @@
             v-for="(widget,index) in jsonObject.widgetList"
             :key="index"
           >
+            <div v-if="widget.type==='card'">
+              <component
+                :is="`m-${widget.type}`"
+                v-slot="{components}"
+                :form-data="formModel"
+                :item="widget"
+                :index="index"
+                :h5="true"
+              >
+                <div v-for="(row,i) in components" :key="i" style="width: 100%;">
+                  <component
+                    :is="`m-${row.type}`"
+                    v-model="formModel[row.options.name]"
+                    :form-data="formModel"
+                    :item="row"
+                    :index="i"
+                    :card-index="index"
+                    :h5="true"
+                  />
+                </div>
+              </component>
+            </div>
             <component
               :is="`m-${widget.type}`"
+              v-else
               v-model="formModel[widget.options.name]"
               :form-data="formModel"
               :item="widget"
               :index="index"
-              :h5="h5"
+              :h5="true"
             />
           </template>
         </van-cell-group>
@@ -45,8 +68,29 @@
           :key="index"
           :style="itemStype(widget.options.width)"
         >
+          <div v-if="widget.type==='card'">
+            <component
+              :is="`m-${widget.type}`"
+              v-slot="{components}"
+              :form-data="formModel"
+              :item="widget"
+              :index="index"
+            >
+              <div v-for="(row,i) in components" :key="i" style="width: 100%;">
+                <component
+                  :is="`m-${row.type}`"
+                  v-model="formModel[row.options.name]"
+                  :form-data="formModel"
+                  :item="row"
+                  :index="i"
+                  :card-index="index"
+                />
+              </div>
+            </component>
+          </div>
           <component
             :is="`m-${widget.type}`"
+            v-else
             v-model="formModel[widget.options.name]"
             :form-data="formModel"
             :item="widget"

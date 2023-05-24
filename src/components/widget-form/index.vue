@@ -27,7 +27,32 @@
             @update="onDragUpdate"
           >
             <template #item="{ element: widget, index }">
-              <div :style="itemStype(widget.options.width)">
+              <div v-if="widget.type==='card'" :style="itemStype(widget.options.width)">
+                <component
+                  :is="`m-${widget.type}`"
+                  v-slot="{components}"
+                  v-model="formModel[widget.options.name]"
+                  :form-data="formModel"
+                  :item="widget"
+                  :index="index"
+                  :selected="selected.id===widget.id"
+                  :designer="true"
+                >
+                  <div v-for="(row,i) in components" :key="i" style="width: 100%;">
+                    <component
+                      :is="`m-${row.type}`"
+                      v-model="formModel[row.options.name]"
+                      :form-data="formModel"
+                      :item="row"
+                      :index="i"
+                      :card-index="index"
+                      :selected="selected.id===row.id"
+                      :designer="true"
+                    />
+                  </div>
+                </component>
+              </div>
+              <div v-else :style="itemStype(widget.options.width)">
                 <component
                   :is="`m-${widget.type}`"
                   v-model="formModel[widget.options.name]"
@@ -156,9 +181,19 @@ export default {
     }
 
     /** 选中组件时触发 */
-    const setSelected = (n) => {
-      if (props.list[n] !== props.selected) {
-        props.changeFunc && props.changeFunc('selected', n)
+    const setSelected = (n, cardIndex) => {
+      // 自定义组件中字段
+      if (cardIndex > -1) {
+        const obj = props.list[cardIndex]
+        if (obj.components) {
+          if (obj.components[n] !== props.selected) {
+            props.changeFunc && props.changeFunc('selected', n, cardIndex)
+          }
+        }
+      } else {
+        if (props.list[n] !== props.selected) {
+          props.changeFunc && props.changeFunc('selected', n, cardIndex)
+        }
       }
     }
     /** 移除组件时触发 */

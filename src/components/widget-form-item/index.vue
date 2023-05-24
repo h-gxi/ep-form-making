@@ -1,9 +1,9 @@
 <template>
   <div class="widget-form-item-container">
     <div
-      v-if="type==='text'"
-      :class="{'selected2': designer && selected}"
-      @click.stop="designer && setSelected && setSelected(index)"
+      v-if="type==='card' || type==='text'"
+      :class="[{'selected': designer && selected, 'card':designer}, 'form-item']"
+      @click="designer && setSelected && setSelected(index, cardIndex)"
     >
       <slot />
     </div>
@@ -13,15 +13,15 @@
       :rules="rules"
       :prop="prop"
       :class="{'selected': designer && selected}"
-      @click.stop="designer && setSelected && setSelected(index)"
+      @click.stop="designer && setSelected && setSelected(index, cardIndex)"
     >
       <slot />
     </el-form-item>
 
-    <div v-if="designer && selected" class="drag-handler">
+    <div v-if="designer && selected && cardIndex<0" class="drag-handler">
       <el-icon class="m-icon"><i-ep-rank /></el-icon>
     </div>
-    <div v-if="designer && selected" class="drag-action">
+    <div v-if="designer && selected && cardIndex<0" class="drag-action">
       <el-icon class="m-icon"><i-ep-delete @click.stop="remove && remove(index)" /></el-icon>
     </div>
   </div>
@@ -60,6 +60,11 @@ export default {
     index: {
       type: Number,
       default: 0
+    },
+    /** card索引位置 */
+    cardIndex: {
+      type: Number,
+      default: -1
     },
     /** 设计器中展示 */
     designer: {
@@ -106,13 +111,20 @@ export default {
     cursor: pointer;
   }
 
-  .el-form-item.selected {
+  .selected {
     outline: 2px solid #409eff;
   }
-  .selected2 {
-    outline: 2px solid #409eff;
-    height: 32px;
+  .form-item {
+    min-height: 32px;
     margin-bottom: 18px;
+  }
+  .card {
+    outline: 1px dashed #999;
+    padding: 10px 0;
+
+    &.selected {
+      outline: 2px solid #409eff;
+    }
   }
 }
 </style>

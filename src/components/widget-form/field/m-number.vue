@@ -33,6 +33,7 @@
     :label="item.options.label"
     :selected="selected"
     :index="index"
+    :card-index="cardIndex"
   >
     <el-input-number
       ref="fieldRef"
