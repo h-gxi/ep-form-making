@@ -140,6 +140,10 @@ export default {
     })
     const complexFieldsFilter = complexFields.filter(m => {
       if (props.hideFields) {
+        // 过滤自定义组件
+        if (m.type === 'card') {
+          return !props.hideFields.includes(m.options.name)
+        }
         return !props.hideFields.includes(m.type)
       }
       return true
