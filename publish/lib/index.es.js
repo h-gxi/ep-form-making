@@ -1,5 +1,5 @@
 import _ from "lodash";
-import require$$0, { openBlock, createElementBlock, createElementVNode, inject, resolveComponent, normalizeClass, withModifiers, renderSlot, createBlock, withCtx, createVNode, createCommentVNode, computed, watch, reactive, ref, Fragment, renderList, normalizeStyle, createTextVNode, toDisplayString, getCurrentInstance, createSlots, resolveDynamicComponent, onMounted, onBeforeUnmount, mergeProps, provide, toRefs, nextTick, onUnmounted, withDirectives, vShow } from "vue";
+import require$$0, { openBlock, createElementBlock, createElementVNode, inject, resolveComponent, normalizeClass, renderSlot, createBlock, withModifiers, withCtx, createVNode, createCommentVNode, computed, watch, reactive, ref, Fragment, renderList, normalizeStyle, createTextVNode, toDisplayString, getCurrentInstance, createSlots, resolveDynamicComponent, onMounted, onBeforeUnmount, mergeProps, provide, toRefs, nextTick, onUnmounted, withDirectives, vShow } from "vue";
 import moment from "moment";
 import axios from "axios";
 import { ElMessageBox, ElMessage } from "element-plus";
@@ -10,15 +10,15 @@ const _hoisted_1$t = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$r = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$s = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32V256zm448-64v-64H416v64h192zM224 896h576V256H224v640zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32zm192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32z"
 }, null, -1);
-const _hoisted_3$n = [
-  _hoisted_2$r
+const _hoisted_3$o = [
+  _hoisted_2$s
 ];
 function render$g(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$t, _hoisted_3$n);
+  return openBlock(), createElementBlock("svg", _hoisted_1$t, _hoisted_3$o);
 }
 var __unplugin_components_5 = { name: "ep-delete", render: render$g };
 const _hoisted_1$s = {
@@ -27,15 +27,15 @@ const _hoisted_1$s = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$q = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$r = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "m186.496 544l41.408 41.344a32 32 0 1 1-45.248 45.312l-96-96a32 32 0 0 1 0-45.312l96-96a32 32 0 1 1 45.248 45.312L186.496 480h290.816V186.432l-41.472 41.472a32 32 0 1 1-45.248-45.184l96-96.128a32 32 0 0 1 45.312 0l96 96.064a32 32 0 0 1-45.248 45.184l-41.344-41.28V480H832l-41.344-41.344a32 32 0 0 1 45.248-45.312l96 96a32 32 0 0 1 0 45.312l-96 96a32 32 0 0 1-45.248-45.312L832 544H541.312v293.44l41.344-41.28a32 32 0 1 1 45.248 45.248l-96 96a32 32 0 0 1-45.312 0l-96-96a32 32 0 1 1 45.312-45.248l41.408 41.408V544H186.496z"
 }, null, -1);
-const _hoisted_3$m = [
-  _hoisted_2$q
+const _hoisted_3$n = [
+  _hoisted_2$r
 ];
 function render$f(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$s, _hoisted_3$m);
+  return openBlock(), createElementBlock("svg", _hoisted_1$s, _hoisted_3$n);
 }
 var __unplugin_components_0$8 = { name: "ep-rank", render: render$f };
 var index_vue_vue_type_style_index_0_lang$5 = "";
@@ -46,7 +46,7 @@ var _export_sfc = (sfc, props2) => {
   }
   return target;
 };
-const _sfc_main$m = {
+const _sfc_main$n = {
   props: {
     type: {
       type: String,
@@ -72,6 +72,10 @@ const _sfc_main$m = {
       type: Number,
       default: 0
     },
+    cardIndex: {
+      type: Number,
+      default: -1
+    },
     designer: {
       type: Boolean,
       default: false
@@ -87,24 +91,24 @@ const _sfc_main$m = {
   }
 };
 const _hoisted_1$r = { class: "widget-form-item-container" };
-const _hoisted_2$p = {
+const _hoisted_2$q = {
   key: 2,
   class: "drag-handler"
 };
-const _hoisted_3$l = {
+const _hoisted_3$m = {
   key: 3,
   class: "drag-action"
 };
-function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_form_item = resolveComponent("el-form-item");
   const _component_i_ep_rank = __unplugin_components_0$8;
   const _component_el_icon = resolveComponent("el-icon");
   const _component_i_ep_delete = __unplugin_components_5;
   return openBlock(), createElementBlock("div", _hoisted_1$r, [
-    $props.type === "text" ? (openBlock(), createElementBlock("div", {
+    $props.type === "card" || $props.type === "text" ? (openBlock(), createElementBlock("div", {
       key: 0,
-      class: normalizeClass({ "selected": $props.designer && $props.selected }),
-      onClick: _cache[0] || (_cache[0] = withModifiers(($event) => $props.designer && $setup.setSelected && $setup.setSelected($props.index), ["stop"]))
+      class: normalizeClass([{ "selected": $props.designer && $props.selected, "card": $props.designer }, "form-item"]),
+      onClick: _cache[0] || (_cache[0] = ($event) => $props.designer && $setup.setSelected && $setup.setSelected($props.index, $props.cardIndex))
     }, [
       renderSlot(_ctx.$slots, "default")
     ], 2)) : (openBlock(), createBlock(_component_el_form_item, {
@@ -113,14 +117,14 @@ function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
       rules: $props.rules,
       prop: $props.prop,
       class: normalizeClass({ "selected": $props.designer && $props.selected }),
-      onClick: _cache[1] || (_cache[1] = withModifiers(($event) => $props.designer && $setup.setSelected && $setup.setSelected($props.index), ["stop"]))
+      onClick: _cache[1] || (_cache[1] = withModifiers(($event) => $props.designer && $setup.setSelected && $setup.setSelected($props.index, $props.cardIndex), ["stop"]))
     }, {
       default: withCtx(() => [
         renderSlot(_ctx.$slots, "default")
       ]),
       _: 3
     }, 8, ["label", "rules", "prop", "class"])),
-    $props.designer && $props.selected ? (openBlock(), createElementBlock("div", _hoisted_2$p, [
+    $props.designer && $props.selected && $props.cardIndex < 0 ? (openBlock(), createElementBlock("div", _hoisted_2$q, [
       createVNode(_component_el_icon, { class: "m-icon" }, {
         default: withCtx(() => [
           createVNode(_component_i_ep_rank)
@@ -128,7 +132,7 @@ function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
         _: 1
       })
     ])) : createCommentVNode("", true),
-    $props.designer && $props.selected ? (openBlock(), createElementBlock("div", _hoisted_3$l, [
+    $props.designer && $props.selected && $props.cardIndex < 0 ? (openBlock(), createElementBlock("div", _hoisted_3$m, [
       createVNode(_component_el_icon, { class: "m-icon" }, {
         default: withCtx(() => [
           createVNode(_component_i_ep_delete, {
@@ -140,7 +144,7 @@ function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
     ])) : createCommentVNode("", true)
   ]);
 }
-var __unplugin_components_0$7 = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$m]]);
+var __unplugin_components_0$7 = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["render", _sfc_render$n]]);
 var props = {
   h5: {
     type: Boolean,
@@ -154,6 +158,10 @@ var props = {
     type: Number,
     default: 0
   },
+  cardIndex: {
+    type: Number,
+    default: -1
+  },
   selected: {
     type: Boolean,
     default: false
@@ -164,7 +172,7 @@ var props = {
   },
   modelValue: {
     type: [String, Number, Array, Date],
-    default: ""
+    default: null
   },
   formData: {
     type: Object,
@@ -186,13 +194,16 @@ const init = (props2, emit) => {
     if (!props2.modelValue) {
       fieldModel.value = val;
     }
+    if (props2.designer) {
+      emit("update:modelValue", val);
+    }
   }, { immediate: true });
   let rules = reactive([{
     required: props2.item.options.required,
     message: props2.h5 ? "" : props2.item.options.requiredMessage,
     trigger: "change"
   }]);
-  const events = computed(() => props2.item.events);
+  const events = computed(() => props2.item.events || {});
   const { onChange, onFocus, onBlur, onValidate } = events.value;
   if (onValidate) {
     if (props2.h5) {
@@ -262,6 +273,36 @@ const init = (props2, emit) => {
     handleFocusEvent
   };
 };
+const _sfc_main$m = {
+  name: "MCard",
+  props,
+  emits: ["update:modelValue"],
+  setup(props2, { emit }) {
+    return init(props2, emit);
+  }
+};
+function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_widget_form_item = __unplugin_components_0$7;
+  return openBlock(), createBlock(_component_widget_form_item, {
+    designer: _ctx.designer,
+    type: _ctx.item.type,
+    selected: _ctx.selected,
+    index: _ctx.index,
+    "card-index": _ctx.cardIndex
+  }, {
+    default: withCtx(() => [
+      renderSlot(_ctx.$slots, "default", {
+        components: _ctx.item.components
+      })
+    ]),
+    _: 3
+  }, 8, ["designer", "type", "selected", "index", "card-index"]);
+}
+var mCard = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$m]]);
+var __glob_0_0 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  "default": mCard
+}, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$l = {
   name: "MCascader",
   props,
@@ -332,7 +373,8 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
       prop: _ctx.item.options.name,
       label: _ctx.item.options.label,
       selected: _ctx.selected,
-      index: _ctx.index
+      index: _ctx.index,
+      "card-index": _ctx.cardIndex
     }, {
       default: withCtx(() => [
         createVNode(_component_el_cascader, {
@@ -350,7 +392,7 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
         }, null, 8, ["modelValue", "options", "props", "disabled", "placeholder", "clearable", "onFocus", "onBlur"])
       ]),
       _: 1
-    }, 8, ["designer", "rules", "prop", "label", "selected", "index"])),
+    }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"])),
     createVNode(_component_van_popup, {
       show: $setup.showPicker,
       "onUpdate:show": _cache[4] || (_cache[4] = ($event) => $setup.showPicker = $event),
@@ -374,7 +416,7 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
   ], 64);
 }
 var mCascader = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["render", _sfc_render$l]]);
-var __glob_0_0 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var __glob_0_1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mCascader
 }, Symbol.toStringTag, { value: "Module" }));
@@ -440,7 +482,8 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
     prop: _ctx.item.options.name,
     label: _ctx.item.options.label,
     selected: _ctx.selected,
-    index: _ctx.index
+    index: _ctx.index,
+    "card-index": _ctx.cardIndex
   }, {
     default: withCtx(() => [
       createVNode(_component_el_checkbox_group, {
@@ -480,10 +523,10 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["modelValue", "disabled"])
     ]),
     _: 1
-  }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
+  }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]));
 }
 var mCheckbox = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$k]]);
-var __glob_0_1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var __glob_0_2 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mCheckbox
 }, Symbol.toStringTag, { value: "Module" }));
@@ -751,7 +794,8 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
       prop: _ctx.item.options.name,
       label: _ctx.item.options.label,
       selected: _ctx.selected,
-      index: _ctx.index
+      index: _ctx.index,
+      "card-index": _ctx.cardIndex
     }, {
       default: withCtx(() => [
         createVNode(_component_el_date_picker, {
@@ -772,7 +816,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
         }, null, 8, ["modelValue", "type", "style", "disabled", "readonly", "placeholder", "clearable", "format", "value-format", "editable", "onFocus", "onBlur"])
       ]),
       _: 1
-    }, 8, ["designer", "rules", "prop", "label", "selected", "index"])),
+    }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"])),
     createVNode(_component_van_popup, {
       show: $setup.showPicker,
       "onUpdate:show": _cache[5] || (_cache[5] = ($event) => $setup.showPicker = $event),
@@ -804,7 +848,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
   ], 64);
 }
 var mDate = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$j]]);
-var __glob_0_2 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var __glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mDate
 }, Symbol.toStringTag, { value: "Module" }));
@@ -814,15 +858,15 @@ const _hoisted_1$q = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$o = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$p = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M544 864V672h128L512 480L352 672h128v192H320v-1.6c-5.376.32-10.496 1.6-16 1.6A240 240 0 0 1 64 624c0-123.136 93.12-223.488 212.608-237.248A239.808 239.808 0 0 1 512 192a239.872 239.872 0 0 1 235.456 194.752c119.488 13.76 212.48 114.112 212.48 237.248a240 240 0 0 1-240 240c-5.376 0-10.56-1.28-16-1.6v1.6H544z"
 }, null, -1);
-const _hoisted_3$k = [
-  _hoisted_2$o
+const _hoisted_3$l = [
+  _hoisted_2$p
 ];
 function render$e(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$q, _hoisted_3$k);
+  return openBlock(), createElementBlock("svg", _hoisted_1$q, _hoisted_3$l);
 }
 var __unplugin_components_0$6 = { name: "ep-upload-filled", render: render$e };
 const _sfc_main$i = {
@@ -848,7 +892,7 @@ const _hoisted_1$p = /* @__PURE__ */ createElementVNode("div", { class: "ep-uplo
   /* @__PURE__ */ createTextVNode(" \u5C06\u6587\u4EF6\u62D6\u5230\u6B64\u5904\uFF0C\u6216 "),
   /* @__PURE__ */ createElementVNode("em", null, "\u70B9\u51FB\u4E0A\u4F20")
 ], -1);
-const _hoisted_2$n = {
+const _hoisted_2$o = {
   key: 0,
   class: "ep-upload__tip"
 };
@@ -863,7 +907,8 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
     prop: _ctx.item.options.name,
     label: _ctx.item.options.label,
     selected: _ctx.selected,
-    index: _ctx.index
+    index: _ctx.index,
+    "card-index": _ctx.cardIndex
   }, {
     default: withCtx(() => [
       createVNode(_component_el_upload, {
@@ -876,7 +921,7 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
         limit: _ctx.item.options && _ctx.item.options.limit
       }, {
         tip: withCtx(() => [
-          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_2$n, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
+          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_2$o, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
         ]),
         default: withCtx(() => [
           createVNode(_component_el_icon, { class: "ep-icon--upload" }, {
@@ -891,10 +936,10 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["style", "action", "disabled", "drag", "limit"])
     ]),
     _: 1
-  }, 8, ["designer", "rules", "prop", "label", "selected", "index"]);
+  }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]);
 }
 var mFileupload = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["render", _sfc_render$i]]);
-var __glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var __glob_0_4 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mFileupload
 }, Symbol.toStringTag, { value: "Module" }));
@@ -904,15 +949,15 @@ const _hoisted_1$o = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$m = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$n = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "m795.904 750.72l124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704a352 352 0 0 0 0 704zm-32-384v-96a32 32 0 0 1 64 0v96h96a32 32 0 0 1 0 64h-96v96a32 32 0 0 1-64 0v-96h-96a32 32 0 0 1 0-64h96z"
 }, null, -1);
-const _hoisted_3$j = [
-  _hoisted_2$m
+const _hoisted_3$k = [
+  _hoisted_2$n
 ];
 function render$d(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$o, _hoisted_3$j);
+  return openBlock(), createElementBlock("svg", _hoisted_1$o, _hoisted_3$k);
 }
 var __unplugin_components_1$4 = { name: "ep-zoom-in", render: render$d };
 const _hoisted_1$n = {
@@ -921,15 +966,15 @@ const _hoisted_1$n = {
   width: "1.2em",
   height: "1.2em"
 };
-const _hoisted_2$l = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$m = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
   d: "M480 480V128a32 32 0 0 1 64 0v352h352a32 32 0 1 1 0 64H544v352a32 32 0 1 1-64 0V544H128a32 32 0 0 1 0-64h352z"
 }, null, -1);
-const _hoisted_3$i = [
-  _hoisted_2$l
+const _hoisted_3$j = [
+  _hoisted_2$m
 ];
 function render$c(_ctx, _cache) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$n, _hoisted_3$i);
+  return openBlock(), createElementBlock("svg", _hoisted_1$n, _hoisted_3$j);
 }
 var __unplugin_components_0$5 = { name: "ep-plus", render: render$c };
 var mImgupload_vue_vue_type_style_index_0_scoped_true_lang = "";
@@ -1035,11 +1080,11 @@ const _sfc_main$h = {
   }
 };
 const _hoisted_1$m = ["src"];
-const _hoisted_2$k = {
+const _hoisted_2$l = {
   key: 0,
   class: "ep-upload-list__iitem-info"
 };
-const _hoisted_3$h = { key: 0 };
+const _hoisted_3$i = { key: 0 };
 const _hoisted_4$9 = { key: 1 };
 const _hoisted_5$6 = { key: 2 };
 const _hoisted_6$4 = { class: "ep-upload-list__item-actions" };
@@ -1065,7 +1110,8 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
     prop: _ctx.item.options.name,
     label: _ctx.item.options.label,
     selected: _ctx.selected,
-    index: _ctx.index
+    index: _ctx.index,
+    "card-index": _ctx.cardIndex
   }, {
     default: withCtx(() => [
       createVNode(_component_el_upload, {
@@ -1090,7 +1136,7 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
             src: file.url,
             alt: ""
           }, null, 8, _hoisted_1$m),
-          file.status === "uploading" ? (openBlock(), createElementBlock("div", _hoisted_2$k, [
+          file.status === "uploading" ? (openBlock(), createElementBlock("div", _hoisted_2$l, [
             file.status === "uploading" ? (openBlock(), createBlock(_component_el_progress, {
               key: 0,
               type: "circle",
@@ -1100,7 +1146,7 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
             }, {
               default: withCtx(({ percentage }) => [
                 createElementVNode("div", null, toDisplayString(file.progress === "warning" ? "0" : percentage) + "%", 1),
-                file.progress === "success" ? (openBlock(), createElementBlock("div", _hoisted_3$h, "\u4E0A\u4F20\u5B8C\u6210")) : file.progress === "warning" ? (openBlock(), createElementBlock("div", _hoisted_4$9, "\u4E0A\u4F20\u5931\u8D25\uFF01")) : (openBlock(), createElementBlock("div", _hoisted_5$6, "\u4E0A\u4F20\u4E2D..."))
+                file.progress === "success" ? (openBlock(), createElementBlock("div", _hoisted_3$i, "\u4E0A\u4F20\u5B8C\u6210")) : file.progress === "warning" ? (openBlock(), createElementBlock("div", _hoisted_4$9, "\u4E0A\u4F20\u5931\u8D25\uFF01")) : (openBlock(), createElementBlock("div", _hoisted_5$6, "\u4E0A\u4F20\u4E2D..."))
               ]),
               _: 2
             }, 1032, ["percentage", "status"])) : createCommentVNode("", true)
@@ -1158,10 +1204,10 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["modelValue"])
     ]),
     _: 1
-  }, 8, ["designer", "rules", "prop", "label", "selected", "index"]);
+  }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]);
 }
-var mImgupload = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$h], ["__scopeId", "data-v-786cfe6a"]]);
-var __glob_0_4 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var mImgupload = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$h], ["__scopeId", "data-v-1f347a82"]]);
+var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mImgupload
 }, Symbol.toStringTag, { value: "Module" }));
@@ -1236,7 +1282,8 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     prop: _ctx.item.options.name,
     label: _ctx.item.options.label,
     selected: _ctx.selected,
-    index: _ctx.index
+    index: _ctx.index,
+    "card-index": _ctx.cardIndex
   }, {
     default: withCtx(() => [
       (openBlock(), createBlock(_component_el_input, {
@@ -1264,10 +1311,10 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
       ]), 1032, ["modelValue", "type", "disabled", "readonly", "placeholder", "clearable", "maxlength", "min", "max", "onFocus"]))
     ]),
     _: 1
-  }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
+  }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]));
 }
 var mInput = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g]]);
-var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var __glob_0_6 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mInput
 }, Symbol.toStringTag, { value: "Module" }));
@@ -1322,7 +1369,8 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
     prop: _ctx.item.options.name,
     label: _ctx.item.options.label,
     selected: _ctx.selected,
-    index: _ctx.index
+    index: _ctx.index,
+    "card-index": _ctx.cardIndex
   }, {
     default: withCtx(() => [
       createVNode(_component_el_input_number, {
@@ -1342,10 +1390,10 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
       }, null, 8, ["modelValue", "disabled", "readonly", "placeholder", "min", "max", "step", "precision", "controls-position", "onFocus", "onBlur"])
     ]),
     _: 1
-  }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
+  }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]));
 }
 var mNumber = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["render", _sfc_render$f]]);
-var __glob_0_6 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var __glob_0_7 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mNumber
 }, Symbol.toStringTag, { value: "Module" }));
@@ -1411,7 +1459,8 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
     prop: _ctx.item.options.name,
     label: _ctx.item.options.label,
     selected: _ctx.selected,
-    index: _ctx.index
+    index: _ctx.index,
+    "card-index": _ctx.cardIndex
   }, {
     default: withCtx(() => [
       createVNode(_component_el_radio_group, {
@@ -1451,10 +1500,10 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["modelValue", "disabled"])
     ]),
     _: 1
-  }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
+  }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]));
 }
 var mRadio = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$e]]);
-var __glob_0_7 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var __glob_0_8 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mRadio
 }, Symbol.toStringTag, { value: "Module" }));
@@ -1568,7 +1617,8 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
       prop: _ctx.item.options.name,
       label: _ctx.item.options.label,
       selected: _ctx.selected,
-      index: _ctx.index
+      index: _ctx.index,
+      "card-index": _ctx.cardIndex
     }, {
       default: withCtx(() => [
         createVNode(_component_el_select, {
@@ -1596,7 +1646,7 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
         }, 8, ["modelValue", "disabled", "placeholder", "clearable", "onFocus", "onBlur"])
       ]),
       _: 1
-    }, 8, ["designer", "rules", "prop", "label", "selected", "index"])),
+    }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"])),
     createVNode(_component_van_popup, {
       show: $setup.showPicker,
       "onUpdate:show": _cache[3] || (_cache[3] = ($event) => $setup.showPicker = $event),
@@ -1617,7 +1667,7 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
   ], 64);
 }
 var mSelect = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$d]]);
-var __glob_0_8 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var __glob_0_9 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mSelect
 }, Symbol.toStringTag, { value: "Module" }));
@@ -1635,7 +1685,8 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
     designer: _ctx.designer,
     type: _ctx.item.type,
     selected: _ctx.selected,
-    index: _ctx.index
+    index: _ctx.index,
+    "card-index": _ctx.cardIndex
   }, {
     default: withCtx(() => [
       createElementVNode("div", {
@@ -1647,13 +1698,13 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
           marginTop: _ctx.item.options.top,
           marginBottom: _ctx.item.options.bottom
         })
-      }, toDisplayString(_ctx.fieldModel), 5)
+      }, toDisplayString(_ctx.item.options.defaultValue), 5)
     ]),
     _: 1
-  }, 8, ["designer", "type", "selected", "index"]);
+  }, 8, ["designer", "type", "selected", "index", "card-index"]);
 }
 var mText = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$c]]);
-var __glob_0_9 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var __glob_0_10 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mText
 }, Symbol.toStringTag, { value: "Module" }));
@@ -1700,7 +1751,8 @@ function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
     prop: _ctx.item.options.name,
     label: _ctx.item.options.label,
     selected: _ctx.selected,
-    index: _ctx.index
+    index: _ctx.index,
+    "card-index": _ctx.cardIndex
   }, {
     default: withCtx(() => [
       createVNode(_component_el_input, {
@@ -1720,10 +1772,10 @@ function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
       }, null, 8, ["modelValue", "disabled", "readonly", "placeholder", "maxlength", "rows", "show-word-limit", "autosize", "onFocus", "onBlur"])
     ]),
     _: 1
-  }, 8, ["designer", "rules", "prop", "label", "selected", "index"]));
+  }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]));
 }
 var mTextarea = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$b]]);
-var __glob_0_10 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var __glob_0_11 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mTextarea
 }, Symbol.toStringTag, { value: "Module" }));
@@ -1789,7 +1841,8 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
       prop: _ctx.item.options.name,
       label: _ctx.item.options.label,
       selected: _ctx.selected,
-      index: _ctx.index
+      index: _ctx.index,
+      "card-index": _ctx.cardIndex
     }, {
       default: withCtx(() => [
         createVNode(_component_el_time_picker, {
@@ -1809,7 +1862,7 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
         }, null, 8, ["modelValue", "style", "disabled", "readonly", "placeholder", "clearable", "format", "value-format", "editable", "onFocus", "onBlur"])
       ]),
       _: 1
-    }, 8, ["designer", "rules", "prop", "label", "selected", "index"])),
+    }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"])),
     createVNode(_component_van_popup, {
       show: $setup.showPicker,
       "onUpdate:show": _cache[5] || (_cache[5] = ($event) => $setup.showPicker = $event),
@@ -1834,12 +1887,12 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
   ], 64);
 }
 var mTime = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$a]]);
-var __glob_0_11 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+var __glob_0_12 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mTime
 }, Symbol.toStringTag, { value: "Module" }));
 const comps = {};
-const modules = { "./m-cascader.vue": __glob_0_0, "./m-checkbox.vue": __glob_0_1, "./m-date.vue": __glob_0_2, "./m-fileupload.vue": __glob_0_3, "./m-imgupload.vue": __glob_0_4, "./m-input.vue": __glob_0_5, "./m-number.vue": __glob_0_6, "./m-radio.vue": __glob_0_7, "./m-select.vue": __glob_0_8, "./m-text.vue": __glob_0_9, "./m-textarea.vue": __glob_0_10, "./m-time.vue": __glob_0_11 };
+const modules = { "./m-card.vue": __glob_0_0, "./m-cascader.vue": __glob_0_1, "./m-checkbox.vue": __glob_0_2, "./m-date.vue": __glob_0_3, "./m-fileupload.vue": __glob_0_4, "./m-imgupload.vue": __glob_0_5, "./m-input.vue": __glob_0_6, "./m-number.vue": __glob_0_7, "./m-radio.vue": __glob_0_8, "./m-select.vue": __glob_0_9, "./m-text.vue": __glob_0_10, "./m-textarea.vue": __glob_0_11, "./m-time.vue": __glob_0_12 };
 for (const path in modules) {
   const cname = modules[path].default.name;
   comps[cname] = modules[path].default;
@@ -2236,6 +2289,8 @@ const _sfc_main$9 = {
   }
 };
 const _hoisted_1$l = { class: "render-form-container" };
+const _hoisted_2$k = { key: 0 };
+const _hoisted_3$h = { key: 0 };
 function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_cell_group = resolveComponent("van-cell-group");
   const _component_van_form = resolveComponent("van-form");
@@ -2259,15 +2314,44 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
             createVNode(_component_van_cell_group, { inset: "" }, {
               default: withCtx(() => [
                 (openBlock(true), createElementBlock(Fragment, null, renderList($props.jsonObject.widgetList, (widget, index2) => {
-                  return openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
-                    key: index2,
-                    modelValue: $setup.formModel[widget.options.name],
-                    "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
-                    "form-data": $setup.formModel,
-                    item: widget,
-                    index: index2,
-                    h5: $props.h5
-                  }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index", "h5"]);
+                  return openBlock(), createElementBlock(Fragment, { key: index2 }, [
+                    widget.type === "card" ? (openBlock(), createElementBlock("div", _hoisted_2$k, [
+                      (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+                        "form-data": $setup.formModel,
+                        item: widget,
+                        index: index2,
+                        h5: true
+                      }, {
+                        default: withCtx(({ components }) => [
+                          (openBlock(true), createElementBlock(Fragment, null, renderList(components, (row, i) => {
+                            return openBlock(), createElementBlock("div", {
+                              key: i,
+                              style: { "width": "100%" }
+                            }, [
+                              (openBlock(), createBlock(resolveDynamicComponent(`m-${row.type}`), {
+                                modelValue: $setup.formModel[row.options.name],
+                                "onUpdate:modelValue": ($event) => $setup.formModel[row.options.name] = $event,
+                                "form-data": $setup.formModel,
+                                item: row,
+                                index: i,
+                                "card-index": index2,
+                                h5: true
+                              }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index", "card-index"]))
+                            ]);
+                          }), 128))
+                        ]),
+                        _: 2
+                      }, 1032, ["form-data", "item", "index"]))
+                    ])) : (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+                      key: 1,
+                      modelValue: $setup.formModel[widget.options.name],
+                      "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
+                      "form-data": $setup.formModel,
+                      item: widget,
+                      index: index2,
+                      h5: true
+                    }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index"]))
+                  ], 64);
                 }), 128))
               ]),
               _: 1
@@ -2291,7 +2375,33 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                 key: index2,
                 style: normalizeStyle($setup.itemStype(widget.options.width))
               }, [
-                (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+                widget.type === "card" ? (openBlock(), createElementBlock("div", _hoisted_3$h, [
+                  (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+                    "form-data": $setup.formModel,
+                    item: widget,
+                    index: index2
+                  }, {
+                    default: withCtx(({ components }) => [
+                      (openBlock(true), createElementBlock(Fragment, null, renderList(components, (row, i) => {
+                        return openBlock(), createElementBlock("div", {
+                          key: i,
+                          style: { "width": "100%" }
+                        }, [
+                          (openBlock(), createBlock(resolveDynamicComponent(`m-${row.type}`), {
+                            modelValue: $setup.formModel[row.options.name],
+                            "onUpdate:modelValue": ($event) => $setup.formModel[row.options.name] = $event,
+                            "form-data": $setup.formModel,
+                            item: row,
+                            index: i,
+                            "card-index": index2
+                          }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index", "card-index"]))
+                        ]);
+                      }), 128))
+                    ]),
+                    _: 2
+                  }, 1032, ["form-data", "item", "index"]))
+                ])) : (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+                  key: 1,
                   modelValue: $setup.formModel[widget.options.name],
                   "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
                   "form-data": $setup.formModel,
@@ -29912,18 +30022,17 @@ const _sfc_main$5 = {
     const isUseTemplate = computed(() => !!props2.formConfig.useTemplate);
     const nameTipMsg = computed(() => {
       if (props2.nameReadonly) {
-        return "\u5DF2\u7981\u6B62\u4FEE\u6539\u7EC4\u4EF6\u540D\u79F0\uFF01";
+        return "\u5DF2\u7981\u6B62\u4FEE\u6539\u7EC4\u4EF6\u540D\u79F0";
       }
-      const { useTemplate } = props2.formConfig;
-      if (useTemplate) {
-        return "\u6A21\u677F\u7981\u6B62\u4FEE\u6539\u7EC4\u4EF6\u540D\u79F0\uFF01";
+      if (isNameReadonly.value || fieldConfig.value.isReadonly) {
+        return "\u4F7F\u7528\u6A21\u677F\u6216\u81EA\u5B9A\u4E49\u7EC4\u4EF6\u65F6\u7981\u6B62\u4FEE\u6539";
       }
-      return "\u7EC4\u4EF6\u540D\u79F0\u5FC5\u987B\u552F\u4E00\u540D\u79F0\uFF01";
+      return "\u7EC4\u4EF6\u540D\u79F0\u5FC5\u987B\u552F\u4E00\u540D\u79F0";
     });
     const handleChange = () => {
       if (!fieldConfig.value.name) {
         fieldConfig.value.name = props2.selected.id;
-        proxy.$message.error("\u7EC4\u4EF6\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A.");
+        proxy.$message.error("\u7EC4\u4EF6\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A");
       }
     };
     watch(fieldConfig, (e) => {
@@ -30008,6 +30117,8 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_input_number = resolveComponent("el-input-number");
   const _component_el_radio = resolveComponent("el-radio");
   const _component_el_radio_group = resolveComponent("el-radio-group");
+  const _component_el_checkbox = resolveComponent("el-checkbox");
+  const _component_el_checkbox_group = resolveComponent("el-checkbox-group");
   const _component_el_time_picker = resolveComponent("el-time-picker");
   const _component_el_date_picker = resolveComponent("el-date-picker");
   const _component_el_radio_button = resolveComponent("el-radio-button");
@@ -30030,7 +30141,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
           default: withCtx(() => [
             createVNode(_component_el_tabs, {
               modelValue: $setup.rightTabs,
-              "onUpdate:modelValue": _cache[53] || (_cache[53] = ($event) => $setup.rightTabs = $event),
+              "onUpdate:modelValue": _cache[54] || (_cache[54] = ($event) => $setup.rightTabs = $event),
               stretch: ""
             }, {
               default: withCtx(() => [
@@ -30070,7 +30181,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                                 createVNode(_component_el_input, {
                                   modelValue: $setup.fieldConfig.name,
                                   "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $setup.fieldConfig.name = $event),
-                                  disabled: $setup.isNameReadonly
+                                  disabled: $setup.isNameReadonly || $setup.fieldConfig.isReadonly
                                 }, null, 8, ["modelValue", "disabled"])
                               ]),
                               _: 1
@@ -30219,35 +30330,56 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                                 }), 128))
                               ]),
                               _: 1
-                            }, 8, ["modelValue"])) : $props.selected.type === "time" ? (openBlock(), createBlock(_component_el_time_picker, {
+                            }, 8, ["modelValue"])) : $props.selected.type === "checkbox" ? (openBlock(), createBlock(_component_el_checkbox_group, {
                               key: 3,
                               modelValue: $setup.fieldConfig.defaultValue,
-                              "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => $setup.fieldConfig.defaultValue = $event),
-                              format: $setup.fieldConfig.format || "HH:mm:ss",
-                              "value-format": $setup.fieldConfig.format || "HH:mm:ss"
-                            }, null, 8, ["modelValue", "format", "value-format"])) : $props.selected.type === "date" ? (openBlock(), createBlock(_component_el_date_picker, {
+                              "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => $setup.fieldConfig.defaultValue = $event)
+                            }, {
+                              default: withCtx(() => [
+                                (openBlock(true), createElementBlock(Fragment, null, renderList($setup.fieldConfig.optionItems, (r, i) => {
+                                  return openBlock(), createBlock(_component_el_checkbox, {
+                                    key: i,
+                                    label: r.value,
+                                    disabled: r.disabled,
+                                    style: { width: "100%" }
+                                  }, {
+                                    default: withCtx(() => [
+                                      createTextVNode(toDisplayString(r.label), 1)
+                                    ]),
+                                    _: 2
+                                  }, 1032, ["label", "disabled"]);
+                                }), 128))
+                              ]),
+                              _: 1
+                            }, 8, ["modelValue"])) : $props.selected.type === "time" ? (openBlock(), createBlock(_component_el_time_picker, {
                               key: 4,
                               modelValue: $setup.fieldConfig.defaultValue,
                               "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => $setup.fieldConfig.defaultValue = $event),
+                              format: $setup.fieldConfig.format || "HH:mm:ss",
+                              "value-format": $setup.fieldConfig.format || "HH:mm:ss"
+                            }, null, 8, ["modelValue", "format", "value-format"])) : $props.selected.type === "date" ? (openBlock(), createBlock(_component_el_date_picker, {
+                              key: 5,
+                              modelValue: $setup.fieldConfig.defaultValue,
+                              "onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => $setup.fieldConfig.defaultValue = $event),
                               type: $setup.fieldConfig.type || "datetime",
                               format: $setup.format,
                               "value-format": $setup.format
                             }, null, 8, ["modelValue", "type", "format", "value-format"])) : $props.selected.type === "input" && $setup.fieldConfig.type === "number" ? (openBlock(), createBlock(_component_el_input_number, {
-                              key: 5,
+                              key: 6,
                               modelValue: $setup.inputNumberValue,
-                              "onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => $setup.inputNumberValue = $event),
+                              "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => $setup.inputNumberValue = $event),
                               min: $setup.fieldConfig.min,
                               max: $setup.fieldConfig.max
                             }, null, 8, ["modelValue", "min", "max"])) : $props.selected.type === "input" && $setup.fieldConfig.type === "text" ? (openBlock(), createBlock(_component_el_input, {
-                              key: 6,
+                              key: 7,
                               modelValue: $setup.fieldConfig.defaultValue,
-                              "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => $setup.fieldConfig.defaultValue = $event),
+                              "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $setup.fieldConfig.defaultValue = $event),
                               type: "text",
                               maxlength: $setup.fieldConfig.maxlength
                             }, null, 8, ["modelValue", "maxlength"])) : (openBlock(), createBlock(_component_el_input, {
-                              key: 7,
+                              key: 8,
                               modelValue: $setup.fieldConfig.defaultValue,
-                              "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $setup.fieldConfig.defaultValue = $event)
+                              "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => $setup.fieldConfig.defaultValue = $event)
                             }, null, 8, ["modelValue"]))
                           ]),
                           _: 1
@@ -30259,7 +30391,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.placeholder,
-                              "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => $setup.fieldConfig.placeholder = $event)
+                              "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => $setup.fieldConfig.placeholder = $event)
                             }, null, 8, ["modelValue"])
                           ]),
                           _: 1
@@ -30271,7 +30403,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.append,
-                              "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => $setup.fieldConfig.append = $event),
+                              "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => $setup.fieldConfig.append = $event),
                               placeholder: "\u8BF7\u8F93\u5165\u540E\u7F6E\u663E\u793A\u6587\u5B57"
                             }, null, 8, ["modelValue"])
                           ]),
@@ -30284,7 +30416,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.maxlength,
-                              "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => $setup.fieldConfig.maxlength = $event),
+                              "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => $setup.fieldConfig.maxlength = $event),
                               placeholder: "\u6700\u5927\u5B57\u7B26\u957F\u5EA6"
                             }, {
                               append: withCtx(() => [
@@ -30302,7 +30434,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.fieldConfig.rows,
-                              "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => $setup.fieldConfig.rows = $event),
+                              "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => $setup.fieldConfig.rows = $event),
                               min: 2,
                               max: 9,
                               "controls-position": "right"
@@ -30317,7 +30449,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.fieldConfig.precision,
-                              "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => $setup.fieldConfig.precision = $event),
+                              "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => $setup.fieldConfig.precision = $event),
                               min: 0,
                               max: 9,
                               "controls-position": "right"
@@ -30332,7 +30464,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.fieldConfig.step,
-                              "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => $setup.fieldConfig.step = $event),
+                              "onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => $setup.fieldConfig.step = $event),
                               min: 0,
                               max: 999999999,
                               precision: $setup.fieldConfig.precision,
@@ -30348,7 +30480,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.fieldConfig.min,
-                              "onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => $setup.fieldConfig.min = $event),
+                              "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => $setup.fieldConfig.min = $event),
                               min: 0,
                               max: $setup.fieldConfig.max,
                               "controls-position": "right"
@@ -30363,7 +30495,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.fieldConfig.max,
-                              "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => $setup.fieldConfig.max = $event),
+                              "onUpdate:modelValue": _cache[22] || (_cache[22] = ($event) => $setup.fieldConfig.max = $event),
                               min: $setup.fieldConfig.min,
                               max: 999999999,
                               "controls-position": "right"
@@ -30378,7 +30510,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
                               modelValue: $setup.fieldConfig.source,
-                              "onUpdate:modelValue": _cache[22] || (_cache[22] = ($event) => $setup.fieldConfig.source = $event)
+                              "onUpdate:modelValue": _cache[23] || (_cache[23] = ($event) => $setup.fieldConfig.source = $event)
                             }, {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "dynamic" }, {
@@ -30411,7 +30543,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.action,
-                              "onUpdate:modelValue": _cache[23] || (_cache[23] = ($event) => $setup.fieldConfig.action = $event),
+                              "onUpdate:modelValue": _cache[24] || (_cache[24] = ($event) => $setup.fieldConfig.action = $event),
                               placeholder: "\u83B7\u53D6\u6570\u636Eapi\u63A5\u53E3"
                             }, null, 8, ["modelValue"])
                           ]),
@@ -30424,7 +30556,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
                               modelValue: $setup.fieldConfig.controlsPosition,
-                              "onUpdate:modelValue": _cache[24] || (_cache[24] = ($event) => $setup.fieldConfig.controlsPosition = $event)
+                              "onUpdate:modelValue": _cache[25] || (_cache[25] = ($event) => $setup.fieldConfig.controlsPosition = $event)
                             }, {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "" }, {
@@ -30467,7 +30599,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_switch, {
                                   modelValue: $setup.fieldConfig.themeRound,
-                                  "onUpdate:modelValue": _cache[25] || (_cache[25] = ($event) => $setup.fieldConfig.themeRound = $event)
+                                  "onUpdate:modelValue": _cache[26] || (_cache[26] = ($event) => $setup.fieldConfig.themeRound = $event)
                                 }, null, 8, ["modelValue"])
                               ]),
                               _: 1
@@ -30482,7 +30614,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
                               modelValue: $setup.fieldConfig.showWordLimit,
-                              "onUpdate:modelValue": _cache[26] || (_cache[26] = ($event) => $setup.fieldConfig.showWordLimit = $event)
+                              "onUpdate:modelValue": _cache[27] || (_cache[27] = ($event) => $setup.fieldConfig.showWordLimit = $event)
                             }, null, 8, ["modelValue"])
                           ]),
                           _: 1
@@ -30494,7 +30626,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
                               modelValue: $setup.fieldConfig.horizontal,
-                              "onUpdate:modelValue": _cache[27] || (_cache[27] = ($event) => $setup.fieldConfig.horizontal = $event)
+                              "onUpdate:modelValue": _cache[28] || (_cache[28] = ($event) => $setup.fieldConfig.horizontal = $event)
                             }, null, 8, ["modelValue"])
                           ]),
                           _: 1
@@ -30506,7 +30638,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
                               modelValue: $setup.fieldConfig.expandTrigger,
-                              "onUpdate:modelValue": _cache[28] || (_cache[28] = ($event) => $setup.fieldConfig.expandTrigger = $event)
+                              "onUpdate:modelValue": _cache[29] || (_cache[29] = ($event) => $setup.fieldConfig.expandTrigger = $event)
                             }, {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "click" }, {
@@ -30534,7 +30666,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.size,
-                              "onUpdate:modelValue": _cache[29] || (_cache[29] = ($event) => $setup.fieldConfig.size = $event),
+                              "onUpdate:modelValue": _cache[30] || (_cache[30] = ($event) => $setup.fieldConfig.size = $event),
                               placeholder: "14px"
                             }, null, 8, ["modelValue"])
                           ]),
@@ -30547,7 +30679,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.color,
-                              "onUpdate:modelValue": _cache[30] || (_cache[30] = ($event) => $setup.fieldConfig.color = $event),
+                              "onUpdate:modelValue": _cache[31] || (_cache[31] = ($event) => $setup.fieldConfig.color = $event),
                               placeholder: "#303133"
                             }, null, 8, ["modelValue"])
                           ]),
@@ -30560,7 +30692,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.left,
-                              "onUpdate:modelValue": _cache[31] || (_cache[31] = ($event) => $setup.fieldConfig.left = $event),
+                              "onUpdate:modelValue": _cache[32] || (_cache[32] = ($event) => $setup.fieldConfig.left = $event),
                               placeholder: "5px"
                             }, null, 8, ["modelValue"])
                           ]),
@@ -30573,7 +30705,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.right,
-                              "onUpdate:modelValue": _cache[32] || (_cache[32] = ($event) => $setup.fieldConfig.right = $event),
+                              "onUpdate:modelValue": _cache[33] || (_cache[33] = ($event) => $setup.fieldConfig.right = $event),
                               placeholder: "5px"
                             }, null, 8, ["modelValue"])
                           ]),
@@ -30586,7 +30718,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.top,
-                              "onUpdate:modelValue": _cache[33] || (_cache[33] = ($event) => $setup.fieldConfig.top = $event),
+                              "onUpdate:modelValue": _cache[34] || (_cache[34] = ($event) => $setup.fieldConfig.top = $event),
                               placeholder: "5px"
                             }, null, 8, ["modelValue"])
                           ]),
@@ -30599,7 +30731,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.bottom,
-                              "onUpdate:modelValue": _cache[34] || (_cache[34] = ($event) => $setup.fieldConfig.bottom = $event),
+                              "onUpdate:modelValue": _cache[35] || (_cache[35] = ($event) => $setup.fieldConfig.bottom = $event),
                               placeholder: "18px"
                             }, null, 8, ["modelValue"])
                           ]),
@@ -30618,7 +30750,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_switch, {
                                   modelValue: $setup.fieldConfig.styleButton,
-                                  "onUpdate:modelValue": _cache[35] || (_cache[35] = ($event) => $setup.fieldConfig.styleButton = $event)
+                                  "onUpdate:modelValue": _cache[36] || (_cache[36] = ($event) => $setup.fieldConfig.styleButton = $event)
                                 }, null, 8, ["modelValue"])
                               ]),
                               _: 1
@@ -30639,7 +30771,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_switch, {
                                   modelValue: $setup.fieldConfig.autowidth,
-                                  "onUpdate:modelValue": _cache[36] || (_cache[36] = ($event) => $setup.fieldConfig.autowidth = $event)
+                                  "onUpdate:modelValue": _cache[37] || (_cache[37] = ($event) => $setup.fieldConfig.autowidth = $event)
                                 }, null, 8, ["modelValue"])
                               ]),
                               _: 1
@@ -30660,7 +30792,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_switch, {
                                   modelValue: $setup.fieldConfig.editable,
-                                  "onUpdate:modelValue": _cache[37] || (_cache[37] = ($event) => $setup.fieldConfig.editable = $event)
+                                  "onUpdate:modelValue": _cache[38] || (_cache[38] = ($event) => $setup.fieldConfig.editable = $event)
                                 }, null, 8, ["modelValue"])
                               ]),
                               _: 1
@@ -30681,7 +30813,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_switch, {
                                   modelValue: $setup.fieldConfig.clearable,
-                                  "onUpdate:modelValue": _cache[38] || (_cache[38] = ($event) => $setup.fieldConfig.clearable = $event)
+                                  "onUpdate:modelValue": _cache[39] || (_cache[39] = ($event) => $setup.fieldConfig.clearable = $event)
                                 }, null, 8, ["modelValue"])
                               ]),
                               _: 1
@@ -30696,7 +30828,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
                               modelValue: $setup.fieldConfig.readonly,
-                              "onUpdate:modelValue": _cache[39] || (_cache[39] = ($event) => $setup.fieldConfig.readonly = $event)
+                              "onUpdate:modelValue": _cache[40] || (_cache[40] = ($event) => $setup.fieldConfig.readonly = $event)
                             }, null, 8, ["modelValue"])
                           ]),
                           _: 1
@@ -30708,7 +30840,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
                               modelValue: $setup.fieldConfig.disabled,
-                              "onUpdate:modelValue": _cache[40] || (_cache[40] = ($event) => $setup.fieldConfig.disabled = $event)
+                              "onUpdate:modelValue": _cache[41] || (_cache[41] = ($event) => $setup.fieldConfig.disabled = $event)
                             }, null, 8, ["modelValue"])
                           ]),
                           _: 1
@@ -30720,8 +30852,8 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
                               modelValue: $setup.fieldConfig.required,
-                              "onUpdate:modelValue": _cache[41] || (_cache[41] = ($event) => $setup.fieldConfig.required = $event),
-                              disabled: $setup.isUseTemplate || $setup.isDisabled
+                              "onUpdate:modelValue": _cache[42] || (_cache[42] = ($event) => $setup.fieldConfig.required = $event),
+                              disabled: $setup.isUseTemplate || $setup.fieldConfig.isReadonly || $setup.isDisabled
                             }, null, 8, ["modelValue", "disabled"]),
                             $setup.isDisabled ? (openBlock(), createElementBlock("span", _hoisted_10$2, "(\u52FE\u9009\u540E\u53EF\u4F5C\u4E3A\u6D41\u7A0B\u6761\u4EF6)")) : createCommentVNode("", true)
                           ]),
@@ -30734,7 +30866,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.requiredMessage,
-                              "onUpdate:modelValue": _cache[42] || (_cache[42] = ($event) => $setup.fieldConfig.requiredMessage = $event),
+                              "onUpdate:modelValue": _cache[43] || (_cache[43] = ($event) => $setup.fieldConfig.requiredMessage = $event),
                               disabled: !$setup.fieldConfig.required
                             }, null, 8, ["modelValue", "disabled"])
                           ]),
@@ -30750,7 +30882,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           $setup.fieldEvents.onChange !== void 0 ? (openBlock(), createBlock(_component_event_editor, {
                             key: 0,
                             modelValue: $setup.fieldEvents.onChange,
-                            "onUpdate:modelValue": _cache[43] || (_cache[43] = ($event) => $setup.fieldEvents.onChange = $event),
+                            "onUpdate:modelValue": _cache[44] || (_cache[44] = ($event) => $setup.fieldEvents.onChange = $event),
                             name: $setup.fieldConfig.name,
                             "event-name": "onChange",
                             "event-params": ["value", "formData"]
@@ -30758,7 +30890,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           $setup.fieldEvents.onFocus !== void 0 ? (openBlock(), createBlock(_component_event_editor, {
                             key: 1,
                             modelValue: $setup.fieldEvents.onFocus,
-                            "onUpdate:modelValue": _cache[44] || (_cache[44] = ($event) => $setup.fieldEvents.onFocus = $event),
+                            "onUpdate:modelValue": _cache[45] || (_cache[45] = ($event) => $setup.fieldEvents.onFocus = $event),
                             name: $setup.fieldConfig.name,
                             "event-name": "onFocus",
                             "event-params": ["event"]
@@ -30766,7 +30898,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           $setup.fieldEvents.onBlur !== void 0 ? (openBlock(), createBlock(_component_event_editor, {
                             key: 2,
                             modelValue: $setup.fieldEvents.onBlur,
-                            "onUpdate:modelValue": _cache[45] || (_cache[45] = ($event) => $setup.fieldEvents.onBlur = $event),
+                            "onUpdate:modelValue": _cache[46] || (_cache[46] = ($event) => $setup.fieldEvents.onBlur = $event),
                             name: $setup.fieldConfig.name,
                             "event-name": "onBlur",
                             "event-params": ["event"]
@@ -30774,7 +30906,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           $setup.fieldEvents.onValidate !== void 0 ? (openBlock(), createBlock(_component_event_editor, {
                             key: 3,
                             modelValue: $setup.fieldEvents.onValidate,
-                            "onUpdate:modelValue": _cache[46] || (_cache[46] = ($event) => $setup.fieldEvents.onValidate = $event),
+                            "onUpdate:modelValue": _cache[47] || (_cache[47] = ($event) => $setup.fieldEvents.onValidate = $event),
                             name: $setup.fieldConfig.name,
                             "event-name": "onValidate",
                             "event-params": ["value", "formData", "callback"]
@@ -30808,7 +30940,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
                               modelValue: $setup.settingConfig.size,
-                              "onUpdate:modelValue": _cache[47] || (_cache[47] = ($event) => $setup.settingConfig.size = $event),
+                              "onUpdate:modelValue": _cache[48] || (_cache[48] = ($event) => $setup.settingConfig.size = $event),
                               label: "\u7EC4\u4EF6\u5C3A\u5BF8"
                             }, {
                               default: withCtx(() => [
@@ -30840,7 +30972,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.settingConfig.labelWidth,
-                              "onUpdate:modelValue": _cache[48] || (_cache[48] = ($event) => $setup.settingConfig.labelWidth = $event),
+                              "onUpdate:modelValue": _cache[49] || (_cache[49] = ($event) => $setup.settingConfig.labelWidth = $event),
                               min: 50,
                               max: 150
                             }, null, 8, ["modelValue"])
@@ -30851,7 +30983,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
                               modelValue: $setup.settingConfig.labelPosition,
-                              "onUpdate:modelValue": _cache[49] || (_cache[49] = ($event) => $setup.settingConfig.labelPosition = $event),
+                              "onUpdate:modelValue": _cache[50] || (_cache[50] = ($event) => $setup.settingConfig.labelPosition = $event),
                               label: "\u5BF9\u9F50\u65B9\u5F0F"
                             }, {
                               default: withCtx(() => [
@@ -30890,7 +31022,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_switch, {
                                   modelValue: $setup.settingConfig.flex,
-                                  "onUpdate:modelValue": _cache[50] || (_cache[50] = ($event) => $setup.settingConfig.flex = $event)
+                                  "onUpdate:modelValue": _cache[51] || (_cache[51] = ($event) => $setup.settingConfig.flex = $event)
                                 }, null, 8, ["modelValue"])
                               ]),
                               _: 1
@@ -30902,7 +31034,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.settingConfig.paddingLeft,
-                              "onUpdate:modelValue": _cache[51] || (_cache[51] = ($event) => $setup.settingConfig.paddingLeft = $event),
+                              "onUpdate:modelValue": _cache[52] || (_cache[52] = ($event) => $setup.settingConfig.paddingLeft = $event),
                               disabled: !$setup.settingConfig.flex,
                               min: 0,
                               max: 20
@@ -30914,7 +31046,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.settingConfig.paddingRight,
-                              "onUpdate:modelValue": _cache[52] || (_cache[52] = ($event) => $setup.settingConfig.paddingRight = $event),
+                              "onUpdate:modelValue": _cache[53] || (_cache[53] = ($event) => $setup.settingConfig.paddingRight = $event),
                               disabled: !$setup.settingConfig.flex,
                               min: 0,
                               max: 20
@@ -31027,9 +31159,18 @@ const _sfc_main$4 = {
     const onDragUpdate = () => {
       console.log("onDragUpdate");
     };
-    const setSelected = (n) => {
-      if (props2.list[n] !== props2.selected) {
-        props2.changeFunc && props2.changeFunc("selected", n);
+    const setSelected = (n, cardIndex) => {
+      if (cardIndex > -1) {
+        const obj = props2.list[cardIndex];
+        if (obj.components) {
+          if (obj.components[n] !== props2.selected) {
+            props2.changeFunc && props2.changeFunc("selected", n, cardIndex);
+          }
+        }
+      } else {
+        if (props2.list[n] !== props2.selected) {
+          props2.changeFunc && props2.changeFunc("selected", n, cardIndex);
+        }
       }
     };
     const remove = (n) => {
@@ -31099,7 +31240,42 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                   onUpdate: $setup.onDragUpdate
                 }), {
                   item: withCtx(({ element: widget, index: index2 }) => [
-                    createElementVNode("div", {
+                    widget.type === "card" ? (openBlock(), createElementBlock("div", {
+                      key: 0,
+                      style: normalizeStyle($setup.itemStype(widget.options.width))
+                    }, [
+                      (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
+                        modelValue: $setup.formModel[widget.options.name],
+                        "onUpdate:modelValue": ($event) => $setup.formModel[widget.options.name] = $event,
+                        "form-data": $setup.formModel,
+                        item: widget,
+                        index: index2,
+                        selected: $props.selected.id === widget.id,
+                        designer: true
+                      }, {
+                        default: withCtx(({ components }) => [
+                          (openBlock(true), createElementBlock(Fragment, null, renderList(components, (row, i) => {
+                            return openBlock(), createElementBlock("div", {
+                              key: i,
+                              style: { "width": "100%" }
+                            }, [
+                              (openBlock(), createBlock(resolveDynamicComponent(`m-${row.type}`), {
+                                modelValue: $setup.formModel[row.options.name],
+                                "onUpdate:modelValue": ($event) => $setup.formModel[row.options.name] = $event,
+                                "form-data": $setup.formModel,
+                                item: row,
+                                index: i,
+                                "card-index": index2,
+                                selected: $props.selected.id === row.id,
+                                designer: true
+                              }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index", "card-index", "selected"]))
+                            ]);
+                          }), 128))
+                        ]),
+                        _: 2
+                      }, 1032, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index", "selected"]))
+                    ], 4)) : (openBlock(), createElementBlock("div", {
+                      key: 1,
                       style: normalizeStyle($setup.itemStype(widget.options.width))
                     }, [
                       (openBlock(), createBlock(resolveDynamicComponent(`m-${widget.type}`), {
@@ -31111,7 +31287,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         selected: $props.selected.id === widget.id,
                         designer: true
                       }, null, 8, ["modelValue", "onUpdate:modelValue", "form-data", "item", "index", "selected"]))
-                    ], 4)
+                    ], 4))
                   ]),
                   _: 1
                 }, 16, ["class", "component-data", "list", "move", "disabled", "onAdd", "onUpdate"])
@@ -31400,6 +31576,7 @@ const basicFields = [
       name: "",
       label: "",
       width: 100,
+      defaultValue: [],
       optionItems: [
         { label: "checkbox 1", value: "1" },
         { label: "checkbox 2", value: "2" },
@@ -31591,6 +31768,64 @@ const complexFields = [
       onSuccess: "",
       onRemove: ""
     }
+  },
+  {
+    type: "card",
+    name: "\u8BF7\u5047\u7EC4\u4EF6",
+    icon: "leave",
+    options: {
+      name: "leave",
+      width: 100,
+      isReadonly: true
+    },
+    components: [
+      {
+        type: "date",
+        name: "\u65E5\u671F\u9009\u62E9",
+        icon: "date-field",
+        options: {
+          name: "BTime",
+          label: "\u5F00\u59CB\u65F6\u95F4",
+          width: 100,
+          defaultValue: null,
+          type: "datetime",
+          format: "",
+          placeholder: "\u8BF7\u9009\u62E9",
+          isReadonly: true,
+          required: true,
+          requiredMessage: "\u8BF7\u9009\u62E9\u5F00\u59CB\u65F6\u95F4"
+        },
+        events: {
+          onChange: "",
+          onFocus: "",
+          onBlur: "",
+          onValidate: "const { BTime, ETime } = formData;\r\nif(BTime && ETime) {\r\n  const startTime = new Date(BTime); // \u5F00\u59CB\u65F6\u95F4\r\n  const endTime = new Date(ETime); // \u7ED3\u675F\u65F6\u95F4\r\n  if(startTime >= endTime) {\r\n    callback('\u5F00\u59CB\u65F6\u95F4\u4E0D\u80FD\u5927\u4E8E\u7ED3\u675F\u65F6\u95F4')\r\n  }\r\n}\r\ncallback()"
+        }
+      },
+      {
+        type: "date",
+        name: "\u65E5\u671F\u9009\u62E9",
+        icon: "date-field",
+        options: {
+          name: "ETime",
+          label: "\u7ED3\u675F\u65F6\u95F4",
+          width: 100,
+          defaultValue: null,
+          type: "datetime",
+          format: "",
+          placeholder: "\u8BF7\u9009\u62E9",
+          isReadonly: true,
+          required: true,
+          requiredMessage: "\u8BF7\u9009\u62E9\u7ED3\u675F\u65F6\u95F4"
+        },
+        events: {
+          onChange: "",
+          onFocus: "",
+          onBlur: "",
+          onValidate: ""
+        }
+      }
+    ]
   }
 ];
 var index_vue_vue_type_style_index_0_lang$1 = "";
@@ -31659,13 +31894,20 @@ const _sfc_main$2 = {
       }
       const newWidget = _.cloneDeep(origin);
       newWidget.id = newWidget.type.replace(/-/g, "") + generateId();
-      if (origin.type === "grid") {
-        console.log("grid :>> ");
+      if (newWidget.type === "card") {
+        newWidget.components.forEach((item) => {
+          item.id = item.type.replace(/-/g, "") + generateId();
+          item.options.isReadonly = true;
+          item.options.label = item.options.label || item.name || item.type.toLowerCase();
+        });
       } else {
-        newWidget.options.name = newWidget.id;
-        newWidget.options.label = newWidget.options.label || newWidget.name || newWidget.type.toLowerCase();
+        if (origin.type === "grid") {
+          console.log("grid :>> ");
+        } else {
+          newWidget.options.name = newWidget.id;
+          newWidget.options.label = newWidget.options.label || newWidget.name || newWidget.type.toLowerCase();
+        }
       }
-      console.log("id :>> ", newWidget.id);
       return newWidget;
     };
     const addContainer = (env) => {
@@ -31793,7 +32035,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
                         $setup.complexFieldsFilter.length > 0 ? (openBlock(), createBlock(_component_el_collapse_item, {
                           key: 0,
                           name: "2",
-                          title: "\u9AD8\u7EA7\u5B57\u6BB5"
+                          title: "\u81EA\u5B9A\u4E49\u7EC4\u4EF6"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_draggable, {
@@ -31904,7 +32146,7 @@ var __unplugin_components_0 = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render
 const defaultFormConfig = {
   size: "default",
   labelWidth: 80,
-  labelPosition: "left",
+  labelPosition: "right",
   inputPosition: "right",
   flex: true,
   paddingLeft: 8,
@@ -32001,22 +32243,31 @@ const _sfc_main$1 = {
     const changeLayoutType = (newType) => {
       layoutType.value = newType;
     };
-    const onChangeWidgetList = (type, index2) => {
-      if (type === "push" || type === "selected") {
-        state.selected = state.widgetList[index2];
-      }
-      if (type === "remove") {
-        if (state.formConfig.useTemplate) {
-          proxy.$message.error("\u4F7F\u7528\u6A21\u677F\u65F6\u7981\u6B62\u4FEE\u6539\u8868\u5355\u7EC4\u4EF6.");
-          return false;
+    const onChangeWidgetList = (type, index2, cardIndex) => {
+      if (cardIndex > -1) {
+        if (type === "selected") {
+          const { components } = state.widgetList[cardIndex];
+          if (components) {
+            state.selected = components[index2];
+          }
         }
-        const field = state.widgetList[index2];
-        if (props2.usedConditionIds && props2.usedConditionIds.includes(field.id)) {
-          proxy.$message.error("\u8BE5\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
-          return false;
+      } else {
+        if (type === "push" || type === "selected") {
+          state.selected = state.widgetList[index2];
         }
-        state.widgetList.splice(index2, 1);
-        state.selected = state.widgetList[state.widgetList.length - 1] || {};
+        if (type === "remove") {
+          if (state.formConfig.useTemplate) {
+            proxy.$message.error("\u4F7F\u7528\u6A21\u677F\u65F6\u7981\u6B62\u4FEE\u6539\u8868\u5355\u7EC4\u4EF6.");
+            return false;
+          }
+          const field = state.widgetList[index2];
+          if (props2.usedConditionIds && props2.usedConditionIds.includes(field.id)) {
+            proxy.$message.error("\u8BE5\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
+            return false;
+          }
+          state.widgetList.splice(index2, 1);
+          state.selected = state.widgetList[state.widgetList.length - 1] || {};
+        }
       }
       console.log("state :>> ", state);
     };
@@ -32542,30 +32793,39 @@ const _sfc_main = {
     const detailCells = computed(() => {
       const list = [];
       props2.widgetList.forEach((item) => {
-        const { name, label: title } = item.options;
-        const obj = {
-          name,
-          title,
-          value: props2.formData[name]
-        };
-        if (item.type === "select") {
-          const { optionItems, _optionItems } = item.options;
-          if (_optionItems) {
-            const first = _optionItems.find((m) => String(m.value) === String(obj.value));
-            if (first) {
-              obj.value = first.label;
-            }
-          } else {
-            const first = optionItems.find((m) => String(m.value) === String(obj.value));
-            if (first) {
-              obj.value = first.label;
-            }
-          }
+        if (item.type === "card") {
+          item.components.forEach((e) => {
+            list.push(addItem(e));
+          });
+        } else {
+          list.push(addItem(item));
         }
-        list.push(obj);
       });
       return list;
     });
+    const addItem = (item) => {
+      const { name, label: title } = item.options;
+      const obj = {
+        name,
+        title,
+        value: props2.formData[name]
+      };
+      if (item.type === "select") {
+        const { optionItems, _optionItems } = item.options;
+        if (_optionItems) {
+          const first = _optionItems.find((m) => String(m.value) === String(obj.value));
+          if (first) {
+            obj.value = first.label;
+          }
+        } else {
+          const first = optionItems.find((m) => String(m.value) === String(obj.value));
+          if (first) {
+            obj.value = first.label;
+          }
+        }
+      }
+      return obj;
+    };
     onMounted(() => {
       props2.widgetList.forEach((item) => {
         if (item.type === "select") {
@@ -32608,7 +32868,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     }), 128))
   ]);
 }
-var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-0629a3c3"]]);
+var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-07669ccb"]]);
 const duration = 2500;
 function useMessage() {
   const message = (message2, type, onClose) => {
