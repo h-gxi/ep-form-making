@@ -108,6 +108,11 @@ export default {
       type: Object,
       default: null
     },
+    /** 表单组件列表 */
+    widgetList: {
+      type: Array,
+      default: () => []
+    },
     /** 表单模板数据 */
     formTemplates: {
       type: Array,
@@ -131,6 +136,10 @@ export default {
     })
 
     const useTemplate = computed(() => props.formConfig && props.formConfig.useTemplate || 0)
+
+    const onlyCardName = (name) => {
+      return props.widgetList.some(v => v.type === 'card' && v.options.name === name)
+    }
 
     const basicFieldsFilter = basicFields.filter(m => {
       if (props.hideFields) {
@@ -157,8 +166,13 @@ export default {
     const handleFieldWidgetClone = (origin) => {
       if (useTemplate.value) {
         proxy.$message.error('使用模板时无法添加组件.')
-        return false
+        return
       }
+      if (onlyCardName(origin.options.name)) {
+        proxy.$message.error(`不能重复添加${origin.name}.`)
+        return
+      }
+
       const newWidget = _.cloneDeep(origin)
       newWidget.id = newWidget.type.replace(/-/g, '') + generateId()
       if (newWidget.type === 'card') { // 自定义组件

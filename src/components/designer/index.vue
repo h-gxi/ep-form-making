@@ -7,6 +7,7 @@
           :hide-fields="hideFields"
           :custom-show="globalConfig.customShow"
           :form-config="state.formConfig"
+          :widget-list="state.widgetList"
           :form-templates="getFormTemplates"
           @change="changeFormTemplates"
         />
@@ -275,7 +276,9 @@ export default {
         }
       } else {
         if (type === 'push' || type === 'selected') {
-          state.selected = state.widgetList[index]
+          if (state.widgetList[index]) {
+            state.selected = state.widgetList[index]
+          }
         }
         if (type === 'remove') {
           if (state.formConfig.useTemplate) {
