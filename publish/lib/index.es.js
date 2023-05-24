@@ -31854,6 +31854,10 @@ const _sfc_main$2 = {
       type: Object,
       default: null
     },
+    widgetList: {
+      type: Array,
+      default: () => []
+    },
     formTemplates: {
       type: Array,
       default: () => []
@@ -31872,6 +31876,9 @@ const _sfc_main$2 = {
       return props2.height + "px";
     });
     const useTemplate = computed(() => props2.formConfig && props2.formConfig.useTemplate || 0);
+    const onlyCardName = (name) => {
+      return props2.widgetList.some((v) => v.type === "card" && v.options.name === name);
+    };
     const basicFieldsFilter = basicFields.filter((m) => {
       if (props2.hideFields) {
         return !props2.hideFields.includes(m.type);
@@ -31880,6 +31887,9 @@ const _sfc_main$2 = {
     });
     const complexFieldsFilter = complexFields.filter((m) => {
       if (props2.hideFields) {
+        if (m.type === "card") {
+          return !props2.hideFields.includes(m.options.name);
+        }
         return !props2.hideFields.includes(m.type);
       }
       return true;
@@ -31890,7 +31900,11 @@ const _sfc_main$2 = {
     const handleFieldWidgetClone = (origin) => {
       if (useTemplate.value) {
         proxy.$message.error("\u4F7F\u7528\u6A21\u677F\u65F6\u65E0\u6CD5\u6DFB\u52A0\u7EC4\u4EF6.");
-        return false;
+        return;
+      }
+      if (onlyCardName(origin.options.name)) {
+        proxy.$message.error(`\u4E0D\u80FD\u91CD\u590D\u6DFB\u52A0${origin.name}.`);
+        return;
       }
       const newWidget = _.cloneDeep(origin);
       newWidget.id = newWidget.type.replace(/-/g, "") + generateId();
@@ -32253,7 +32267,9 @@ const _sfc_main$1 = {
         }
       } else {
         if (type === "push" || type === "selected") {
-          state.selected = state.widgetList[index2];
+          if (state.widgetList[index2]) {
+            state.selected = state.widgetList[index2];
+          }
         }
         if (type === "remove") {
           if (state.formConfig.useTemplate) {
@@ -32444,9 +32460,10 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
                 "hide-fields": $props.hideFields,
                 "custom-show": $setup.globalConfig.customShow,
                 "form-config": $setup.state.formConfig,
+                "widget-list": $setup.state.widgetList,
                 "form-templates": $setup.getFormTemplates,
                 onChange: $setup.changeFormTemplates
-              }, null, 8, ["height", "hide-fields", "custom-show", "form-config", "form-templates", "onChange"])
+              }, null, 8, ["height", "hide-fields", "custom-show", "form-config", "widget-list", "form-templates", "onChange"])
             ]),
             _: 1
           }),
