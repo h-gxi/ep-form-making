@@ -291,10 +291,11 @@ export const complexFields = [
       name: '',
       label: '',
       width: 100,
-      // defaultValue: [],
+      defaultValue: [],
+      btn: 'Upload',
       tokenFunc: 'funcGetToken', // 凭证接口
-      action: 'https://www.mocky.io/v2/5185415ba171ea3a00704eed', // 上传接口
-      remove: '/api/imgupload/remove', // 删除接口
+      action: '/api/imgupload/upload', // 上传接口
+      autowidth: true, // 拉伸宽度
       base64: true, // 使用base64压缩图片上传
       limit: 9, // 最大数量
       fileMaxSize: 5, // 文件大小MB

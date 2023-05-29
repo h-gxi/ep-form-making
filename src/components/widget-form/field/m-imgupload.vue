@@ -11,7 +11,7 @@
     <el-upload
       ref="fieldRef"
       v-model:file-list="fileList"
-      list-type="picture-card"
+      list-type="picture"
       :style="{width: autowidth ? '100%': ''}"
       :action="item.options && item.options.action"
       :disabled="item.options && item.options.disabled"
@@ -21,43 +21,31 @@
       :on-error="handleOnError"
       :on-exceed="handleOnExceed"
       :http-request="handleHttpRequest"
-      :auto-upload="true"
     >
-      <el-icon class="m-icon"><i-ep-plus /></el-icon>
+      <el-button type="default">{{ item.options.btn }}</el-button>
       <template #file="{ file }">
-        <img class="ep-upload-list__item-thumbnail" :src="file.url" alt="">
-        <div
-          v-if="file.status === 'uploading'"
-          class="ep-upload-list__iitem-info"
-        >
-          <el-progress
-            v-if="file.status === 'uploading'"
-            type="circle"
-            :stroke-width="6"
-            :percentage="Number(file.percentage)"
-            :status="file.progress||''"
-          >
-            <template #default="{ percentage }">
-              <div>{{ file.progress === 'warning' ? '0' : percentage }}%</div>
-              <div v-if="file.progress === 'success'">上传完成</div>
-              <div v-else-if="file.progress === 'warning'">上传失败！</div>
-              <div v-else>上传中...</div>
-            </template>
-          </el-progress>
+        <div style="display: flex;">
+          <img class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+          <div class="el-upload-list__item-info">
+            <a class="el-upload-list__item-name">
+              <span class="el-upload-list__item-file-name">{{ file.name }}</span>
+            </a>
+            <a class="el-upload-list__item-name">
+              <span class="el-upload-list__item-file-size">{{ file.size }}</span>
+            </a>
+          </div>
+          <label class="el-upload-list__item-status-label">
+            <el-icon class="el-icon--upload-success el-icon--check"><i-ep-check /></el-icon>
+          </label>
+          <el-icon class="el-icon--upload-success el-icon--close"><i-ep-close @click="handleRemove(file)" /></el-icon>
+          <i class="el-icon--close-tip">按 delete 键可删除</i>
         </div>
-
-        <span class="ep-upload-list__item-actions">
+        <span class="el-upload-list__item-actions">
           <span
-            class="ep-upload-list__item-preview"
+            class="el-upload-list__item-preview"
             @click="handlePictureCardPreview(file)"
           >
             <el-icon class="m-icon"><i-ep-zoom-in /></el-icon>
-          </span>
-          <span
-            class="ep-upload-list__item-delete"
-            @click="handleRemove(file)"
-          >
-            <el-icon class="m-icon"><i-ep-delete /></el-icon>
           </span>
         </span>
       </template>
@@ -100,14 +88,19 @@ export default {
     /** 上传文件列表 */
     const fileList = ref([{
       name: 'food1.jpeg',
-      uid: 1663834651944,
+      id: 1663834651944,
+      size: '400.96 KB',
+      url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+    }, {
+      name: 'food2.jpeg',
+      id: 1663834651945,
+      size: '400.96 KB',
       url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
     }])
 
     /** 移除图片 */
     const handleRemove = (file) => {
       fileList.value.splice(fileList.value.indexOf(file), 1)
-      // 调用api删除后台数据
       console.log(file)
     }
     /** 预览图片 */
@@ -165,7 +158,7 @@ export default {
       }
 
       const formdata = new FormData()
-      formdata.append('uid', options.file.uid)
+      formdata.append('id', options.file.id)
       formdata.append('file', options.file)
 
       axios.post(options.action, formdata, config)
@@ -199,15 +192,52 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  .el-upload-dragger .el-upload__text em {
-    color: #409eff;
-    font-style: normal;
+  .el-upload-list__item-file-name {
+    line-height: 20px;
   }
-  .el-upload-dragger .el-icon--upload {
-    font-size: 67px;
+
+  .el-upload-list__item-file-size {
+    line-height: 20px;
     color: #a8abb2;
-    margin-bottom: 16px;
-    line-height: 50px;
+  }
+
+  .el-upload-list--picture .el-upload-list__item-thumbnail {
+    width: 40px;
+    height: 40px;
+    z-index: auto;
+  }
+  .el-upload-list__item-actions {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    cursor: default;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    opacity: 0;
+    font-size: 20px;
+    background-color: rgba(0, 0, 0, 0.04);
+    transition: opacity var(--el-transition-duration);
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .el-upload-list__item-actions:hover span {
+    display: inline-flex;
+  }
+  .el-upload-list__item-actions span {
+    display: none;
+    cursor: pointer;
+    position: absolute;
+    left: 12px;
+  }
+  .el-icon--close {
+    z-index: 1;
   }
 </style>
 
