@@ -24,15 +24,22 @@
     >
       <el-button type="default">{{ item.options.btn }}</el-button>
       <template #file="{ file }">
-        <div style="display: flex;">
+        <div style="display: flex; width: 100%;">
           <img class="el-upload-list__item-thumbnail" :src="file.url" alt="">
           <div class="el-upload-list__item-info">
             <a class="el-upload-list__item-name">
               <span class="el-upload-list__item-file-name">{{ file.name }}</span>
             </a>
             <a class="el-upload-list__item-name">
-              <span class="el-upload-list__item-file-size">{{ file.size }}</span>
+              <span class="el-upload-list__item-file-size">{{ Number(file.size / 1024 / 1024).toFixed(2) + ' MB' }}</span>
             </a>
+            <el-progress
+              v-if="file.status === 'uploading'"
+              type="line"
+              :stroke-width="2"
+              :percentage="Number(file.percentage || 0)"
+              style="margin-top: 0.5rem"
+            />
           </div>
           <label class="el-upload-list__item-status-label">
             <el-icon class="el-icon--upload-success el-icon--check"><i-ep-check /></el-icon>
@@ -62,7 +69,7 @@
 </template>
 
 <script>
-import { computed, ref, getCurrentInstance } from 'vue'
+import { ref, computed, watch, getCurrentInstance } from 'vue'
 import axios from 'axios'
 import props from './props'
 import field from './field'
@@ -85,23 +92,28 @@ export default {
       return props.item.options.autowidth
     })
 
+    watch(() => props.modelValue, (val) => {
+      fileList.value = val
+    })
+
     /** 上传文件列表 */
-    const fileList = ref([{
-      name: 'food1.jpeg',
-      id: 1663834651944,
-      size: '400.96 KB',
-      url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
-    }, {
-      name: 'food2.jpeg',
-      id: 1663834651945,
-      size: '400.96 KB',
-      url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
-    }])
+    const fileList = ref([
+      // {
+      //   name: 'food1.jpeg',
+      //   uid: 1663834651944,
+      //   size: 400960,
+      //   url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+      // }, {
+      //   name: 'food2.jpeg',
+      //   uid: 1663834651945,
+      //   size: 400960,
+      //   url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+      // }
+    ])
 
     /** 移除图片 */
     const handleRemove = (file) => {
       fileList.value.splice(fileList.value.indexOf(file), 1)
-      console.log(file)
     }
     /** 预览图片 */
     const handlePictureCardPreview = (file) => {
@@ -109,7 +121,7 @@ export default {
       dialogVisible.value = true
     }
     /** 上传文件之前的钩子 */
-    const handleBeforeUpload = (file) => {
+    const handleBeforeUpload = async(file) => {
       /** 判断照片格式 */
       const fileTypes = props.item.options.fileTypes || []
       if (!fileTypes.some((ext) => {
@@ -124,12 +136,30 @@ export default {
         proxy.$message.error(`文件大小已超出：${fileMaxSize}MB`)
         return false
       }
+      /** 压缩处理 */
+      if (props.item.options.base64) {
+        const resBase64 = await getBase64(file).catch(() => {
+          proxy.$message.error('图片转换错误！')
+          return false
+        })
+        const fileBase64 = await suofang(resBase64).catch(() => {
+          proxy.$message.error('图片压缩错误！')
+          return false
+        })
+        const _file = fileList.value.find(m => m.uid === file.uid)
+        _file.image = fileBase64.split(',')[1]
+      }
     }
     /** 文件上传成功时的钩子 */
     const handleOnSuccess = (response, uploadFile, uploadFiles) => {
-      console.log('handleOnSuccess :>> ', response)
+      console.log('handleOnSuccess :>> ', response) // 返回id
       console.log('uploadFile :>> ', uploadFile)
       console.log('uploadFiles :>> ', uploadFiles)
+      const list = uploadFiles.map(m => {
+        const { uid, name, size, url } = m
+        return { uid, name, size, url }
+      })
+      emit('update:modelValue', list)
     }
     /** 文件上传失败时的钩子 */
     const handleOnError = (error, uploadFile, uploadFiles) => {
@@ -145,31 +175,85 @@ export default {
     }
     /** 覆盖默认的 Xhr 行为 */
     const handleHttpRequest = (options) => {
-      console.log('options :>> ', options)
+      console.log('options :>> ', options, fileList)
       const file = fileList.value.find(m => m.uid === options.file.uid)
-      console.log('file :>> ', file)
       file.status = 'uploading'
+
       const config = {
-        'Content-Type': 'multipart/form-data',
         timeout: 999999,
         onUploadProgress: progressEvent => {
           file.percentage = Number((progressEvent.loaded / progressEvent.total * 100).toFixed(2))
         }
       }
 
-      const formdata = new FormData()
-      formdata.append('id', options.file.id)
-      formdata.append('file', options.file)
+      if (props.item.options.base64) {
+        const { image } = file
+        axios.post(options.action, { image }, config)
+          .then(response => {
+            file.progress = 'success'
+            setTimeout(() => { options.onSuccess(response) }, 1000)
+          })
+          .catch(error => {
+            // file.progress = 'success'
+            // setTimeout(() => { options.onSuccess(error) }, 1000) // 测试用
+            file.progress = 'warning'
+            setTimeout(() => { options.onError(error) }, 1000)
+          })
+      } else {
+        config['Content-Type'] = 'multipart/form-data'
 
-      axios.post(options.action, formdata, config)
-        .then(function(response) {
-          file.progress = 'success'
-          setTimeout(() => { options.onSuccess(response) }, 1000)
-        })
-        .catch(function(error) {
-          file.progress = 'warning'
-          setTimeout(() => { options.onError(error) }, 1000)
-        })
+        const formdata = new FormData()
+        formdata.append('uid', options.file.uid)
+        formdata.append('file', options.file)
+
+        axios.post(options.action, formdata, config)
+          .then(function(response) {
+            file.progress = 'success'
+            setTimeout(() => { options.onSuccess(response) }, 1000)
+          })
+          .catch(function(error) {
+            file.progress = 'warning'
+            setTimeout(() => { options.onError(error) }, 1000)
+          })
+      }
+    }
+
+    const getBase64 = (file) => {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        let fileResult = ''
+        reader.readAsDataURL(file)
+        reader.onload = function() {
+          fileResult = reader.result
+        }
+        reader.onerror = function(error) {
+          reject(error)
+        }
+        reader.onloadend = function() {
+          resolve(fileResult)
+        }
+      })
+    }
+
+    const suofang = (base64) => {
+      return new Promise(function(resolve, reject) {
+        var _img = new Image()
+        _img.src = base64
+        _img.onload = async function() {
+          var _canvas = document.createElement('canvas')
+          var w = this.width * 0.8
+          var h = this.height * 0.8
+          _canvas.setAttribute('width', w)
+          _canvas.setAttribute('height', h)
+          _canvas.getContext('2d').drawImage(this, 0, 0, w, h)
+          var base64 = _canvas.toDataURL('image/jpeg')
+          if (base64.length > 500 * 1024) {
+            resolve(await suofang(base64))
+          } else {
+            return resolve(base64)
+          }
+        }
+      })
     }
 
     return {

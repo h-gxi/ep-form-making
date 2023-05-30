@@ -291,16 +291,16 @@ export const complexFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: [],
+      // defaultValue: [],
       btn: 'Upload',
       tokenFunc: 'funcGetToken', // 凭证接口
       action: '/api/imgupload/upload', // 上传接口
       autowidth: true, // 拉伸宽度
       base64: true, // 使用base64压缩图片上传
       limit: 9, // 最大数量
-      fileMaxSize: 5, // 文件大小MB
+      fileMaxSize: 10, // 文件大小MB
       fileTypes: ['jpg', 'jpeg', 'png'],
-      uploadTip: '上传照片的大小不能超过5MB', // 提示
+      uploadTip: '上传照片的大小不能超过10MB', // 提示
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'
