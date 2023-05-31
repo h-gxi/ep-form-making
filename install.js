@@ -2,7 +2,7 @@ import Designer from '@/components/designer/index.vue'
 import RenderForm from '@/components/render-form/index.vue'
 import DetailForm from '@/components/detail-form/index.vue'
 import useMessage from '@/composables/message'
-import axios from './http'
+import axios from '@/http'
 // element plus
 // import ElementPlus from 'element-plus'
 // import 'element-plus/dist/index.css'
