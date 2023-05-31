@@ -295,7 +295,7 @@ export const complexFields = [
       isReadonly: true, // 自定义组件禁止修改
       btn: 'Upload',
       action: '/api/imgupload/upload', // 上传接口
-      imageManage: '', // 图片服务器地址
+      imageManage: '', // 图片服务器地址 https://k12wx.xzxyun.com/api/basic/image-manage
       autowidth: true, // 拉伸宽度
       base64: true, // 使用base64压缩图片上传
       limit: 9, // 最大数量

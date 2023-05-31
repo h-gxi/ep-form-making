@@ -92,43 +92,49 @@ export default {
     })
 
     watch(() => props.modelValue, (val) => {
-      fileList.value = val
+      const _list = []
+      val.forEach(file => {
+        const { uid, name, size, imageId } = file
+        const { imageManage } = props.item.options
+        if (imageManage && imageId) {
+          _list.push({
+            uid,
+            name,
+            size,
+            url: imageManage + '/' + imageId
+          })
+        } else {
+          _list.push(file)
+        }
+      })
+      fileList.value = _list
     })
 
-    // setTimeout(() => {
-    //   emit('update:modelValue', [
-    //     {
-    //       name: 'food1.jpeg',
-    //       uid: 1663834651944,
-    //       size: 400960,
-    //       url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
-    //     }, {
-    //       name: 'food2.jpeg',
-    //       uid: 1663834651945,
-    //       size: 400960,
-    //       url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
-    //     }
-    //   ])
-    // }, 3000)
+    setTimeout(() => {
+      emit('update:modelValue', [
+        {
+          uid: 1663834651944,
+          name: 'food1.jpeg',
+          size: 400960,
+          imageId: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+          url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+        }, {
+          uid: 1663834651945,
+          name: 'food2.jpeg',
+          size: 400960,
+          imageId: '',
+          url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+        }
+      ])
+    }, 3000)
 
     /** 上传文件列表 */
-    const fileList = ref([
-      // {
-      //   name: 'food1.jpeg',
-      //   uid: 1663834651944,
-      //   size: 400960,
-      //   url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
-      // }, {
-      //   name: 'food2.jpeg',
-      //   uid: 1663834651945,
-      //   size: 400960,
-      //   url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
-      // }
-    ])
+    const fileList = ref([])
 
     /** 移除图片 */
     const handleRemove = (file) => {
       fileList.value.splice(fileList.value.indexOf(file), 1)
+      emit('update:modelValue', fileList.value)
     }
     /** 预览图片 */
     const handlePictureCardPreview = (file) => {
@@ -167,12 +173,23 @@ export default {
     }
     /** 文件上传成功时的钩子 */
     const handleOnSuccess = (response, uploadFile, uploadFiles) => {
-      console.log('handleOnSuccess :>> ', response) // 返回id
+      console.log('handleOnSuccess :>> ', response)
       console.log('uploadFile :>> ', uploadFile)
       console.log('uploadFiles :>> ', uploadFiles)
+      // 处理本地照片路径和imageId
+      const { uid, name, size, imageId, url } = response
+      if (size) uploadFile.size = size
+      if (imageId) uploadFile.imageId = imageId
+      if (url) uploadFile.url = url
+      // 图片服务器
+      const { imageManage } = props.item.options
+      if (imageManage && imageId) {
+        uploadFile.url = imageManage + '/' + imageId
+      }
+
       const list = uploadFiles.map(m => {
-        const { uid, name, size, url } = m
-        return { uid, name, size, url }
+        const { uid, name, size, imageId, url } = m
+        return { uid, name, size, imageId, url }
       })
       emit('update:modelValue', list)
     }
@@ -206,13 +223,19 @@ export default {
         proxy.$axios.post(options.action, { image }, config)
           .then(response => {
             file.progress = 'success'
-            setTimeout(() => { options.onSuccess(response) }, 1000)
+            const { data } = response
+            const { success, result } = data
+            if (success) {
+              setTimeout(() => { options.onSuccess(result) }, 1000)
+            } else {
+              setTimeout(() => { options.onSuccess(response) }, 1000)
+            }
           })
           .catch(error => {
-            // file.progress = 'success'
-            // setTimeout(() => { options.onSuccess(error) }, 1000) // 测试用
-            file.progress = 'warning'
-            setTimeout(() => { options.onError(error) }, 1000)
+            file.progress = 'success'
+            setTimeout(() => { options.onSuccess(error) }, 1000) // 测试用
+            // file.progress = 'warning'
+            // setTimeout(() => { options.onError(error) }, 1000)
           })
       } else {
         config['Content-Type'] = 'multipart/form-data'
@@ -222,11 +245,11 @@ export default {
         formdata.append('file', options.file)
 
         proxy.$axios.post(options.action, formdata, config)
-          .then(function(response) {
+          .then(response => {
             file.progress = 'success'
             setTimeout(() => { options.onSuccess(response) }, 1000)
           })
-          .catch(function(error) {
+          .catch(error => {
             file.progress = 'warning'
             setTimeout(() => { options.onError(error) }, 1000)
           })
