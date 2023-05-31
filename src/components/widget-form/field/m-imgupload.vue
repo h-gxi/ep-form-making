@@ -232,10 +232,10 @@ export default {
             }
           })
           .catch(error => {
-            file.progress = 'success'
-            setTimeout(() => { options.onSuccess(error) }, 1000) // 测试用
-            // file.progress = 'warning'
-            // setTimeout(() => { options.onError(error) }, 1000)
+            // file.progress = 'success'
+            // setTimeout(() => { options.onSuccess(error) }, 1000) // 测试用
+            file.progress = 'warning'
+            setTimeout(() => { options.onError(error) }, 1000)
           })
       } else {
         config['Content-Type'] = 'multipart/form-data'
