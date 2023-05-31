@@ -256,45 +256,46 @@ export const basicFields = [
 ]
 
 export const complexFields = [
-  {
-    type: 'fileupload',
-    name: '文件上传',
-    icon: 'fileupload',
-    options: {
-      name: '',
-      label: '',
-      width: 100,
-      // defaultValue: [],
-      tokenFunc: 'funcGetToken', // 凭证接口
-      action: '/api/fileupload', // 上传接口
-      remove: '', // 删除接口
-      autowidth: true, // 拉伸宽度
-      drag: true, // 拖拽上传，仅PC端
-      limit: 9, // 最大数量
-      fileMaxSize: 5, // 文件大小MB
-      fileTypes: ['doc', 'docx', 'xls', 'xlsx'],
-      uploadTip: '上传文件的大小不能超过5MB', // 提示
-      disabled: false,
-      required: false,
-      requiredMessage: '不能为空！'
-    },
-    events: {
-      onSuccess: '',
-      onRemove: ''
-    }
-  },
+  // {
+  //   type: 'fileupload',
+  //   name: '文件上传',
+  //   icon: 'fileupload',
+  //   options: {
+  //     name: '',
+  //     label: '',
+  //     width: 100,
+  //     // defaultValue: [],
+  //     tokenFunc: 'funcGetToken', // 凭证接口
+  //     action: '/api/fileupload', // 上传接口
+  //     remove: '', // 删除接口
+  //     autowidth: true, // 拉伸宽度
+  //     drag: true, // 拖拽上传，仅PC端
+  //     limit: 9, // 最大数量
+  //     fileMaxSize: 5, // 文件大小MB
+  //     fileTypes: ['doc', 'docx', 'xls', 'xlsx'],
+  //     uploadTip: '上传文件的大小不能超过5MB', // 提示
+  //     disabled: false,
+  //     required: false,
+  //     requiredMessage: '不能为空！'
+  //   },
+  //   events: {
+  //     onSuccess: '',
+  //     onRemove: ''
+  //   }
+  // },
   {
     type: 'imgupload',
     name: '照片上传',
     icon: 'imgupload',
     options: {
-      name: '',
+      name: 'files',
       label: '',
       width: 100,
-      // defaultValue: [],
+      defaultValue: [],
+      isReadonly: true, // 自定义组件禁止修改
       btn: 'Upload',
-      tokenFunc: 'funcGetToken', // 凭证接口
       action: '/api/imgupload/upload', // 上传接口
+      imageManage: '', // 图片服务器地址
       autowidth: true, // 拉伸宽度
       base64: true, // 使用base64压缩图片上传
       limit: 9, // 最大数量
@@ -304,10 +305,6 @@ export const complexFields = [
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'
-    },
-    events: {
-      onSuccess: '',
-      onRemove: ''
     }
   },
   {

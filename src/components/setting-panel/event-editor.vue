@@ -90,8 +90,8 @@ export default {
 
   .el-form-item__label {
     flex: 1;
-    justify-content: flex-start;
-    padding-left: 20px;
+    justify-content: flex-end;
+    padding-right: 100px;
   }
   .el-form-item__content {
     justify-content: flex-end;

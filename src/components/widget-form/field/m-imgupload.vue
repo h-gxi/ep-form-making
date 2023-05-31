@@ -95,6 +95,22 @@ export default {
       fileList.value = val
     })
 
+    // setTimeout(() => {
+    //   emit('update:modelValue', [
+    //     {
+    //       name: 'food1.jpeg',
+    //       uid: 1663834651944,
+    //       size: 400960,
+    //       url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+    //     }, {
+    //       name: 'food2.jpeg',
+    //       uid: 1663834651945,
+    //       size: 400960,
+    //       url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+    //     }
+    //   ])
+    // }, 3000)
+
     /** 上传文件列表 */
     const fileList = ref([
       // {
