@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import { request } from './http'
 import useMessage from './composables/message'
 // element plus
 import ElementPlus from 'element-plus'
@@ -30,4 +31,5 @@ app.use(Popup)
 app.use(Picker)
 app.use(DatetimePicker)
 app.config.globalProperties.$message = useMessage()
+app.config.globalProperties.$axios = request
 app.mount('#app')

@@ -2,7 +2,7 @@ import Designer from '@/components/designer/index.vue'
 import RenderForm from '@/components/render-form/index.vue'
 import DetailForm from '@/components/detail-form/index.vue'
 import useMessage from '@/composables/message'
-
+import axios from './http'
 // element plus
 // import ElementPlus from 'element-plus'
 // import 'element-plus/dist/index.css'
@@ -17,7 +17,13 @@ import 'vant/lib/index.css'
 import '@/styles/index.scss'
 // import 'virtual:svg-icons-register'
 
-const install = function(app) {
+/**
+ * 注册表单生成器
+ * @author 一如既往 <h_gxi@foxmail.com>
+ * @param {App<Element>} app Vue3实例
+ * @param {Axios} request axios实例
+ */
+const install = function(app, request = axios) {
   // app.use(ElementPlus)
   app.use(Form)
   app.use(Field)
@@ -36,6 +42,7 @@ const install = function(app) {
   app.component(RenderForm.name, RenderForm)
   app.component(DetailForm.name, DetailForm)
   app.config.globalProperties.$message = useMessage()
+  app.config.globalProperties.$axios = request
 }
 
 export default {

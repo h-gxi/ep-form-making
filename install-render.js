@@ -1,6 +1,6 @@
 import RenderForm from '@/components/render-form/index.vue'
 import DetailForm from '@/components/detail-form/index.vue'
-
+import axios from './http'
 // element plus
 // import ElementPlus from 'element-plus'
 // import 'element-plus/dist/index.css'
@@ -14,7 +14,7 @@ import 'vant/lib/index.css'
 
 import '@/styles/index.scss'
 
-const install = function(app) {
+const install = function(app, request = axios) {
   // app.use(ElementPlus)
   app.use(Form)
   app.use(Field)
@@ -30,6 +30,7 @@ const install = function(app) {
   app.use(DatetimePicker)
   app.component(RenderForm.name, RenderForm)
   app.component(DetailForm.name, DetailForm)
+  app.config.globalProperties.$axios = request
 }
 
 export default {

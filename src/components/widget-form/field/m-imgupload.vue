@@ -70,7 +70,6 @@
 
 <script>
 import { ref, computed, watch, getCurrentInstance } from 'vue'
-import axios from 'axios'
 import props from './props'
 import field from './field'
 
@@ -188,7 +187,7 @@ export default {
 
       if (props.item.options.base64) {
         const { image } = file
-        axios.post(options.action, { image }, config)
+        proxy.$axios.post(options.action, { image }, config)
           .then(response => {
             file.progress = 'success'
             setTimeout(() => { options.onSuccess(response) }, 1000)
@@ -206,7 +205,7 @@ export default {
         formdata.append('uid', options.file.uid)
         formdata.append('file', options.file)
 
-        axios.post(options.action, formdata, config)
+        proxy.$axios.post(options.action, formdata, config)
           .then(function(response) {
             file.progress = 'success'
             setTimeout(() => { options.onSuccess(response) }, 1000)

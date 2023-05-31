@@ -57,16 +57,17 @@
 </template>
 
 <script>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, getCurrentInstance } from 'vue'
 import props from './props'
 import field from './field'
-import axios from 'axios'
 
 export default {
   name: 'MSelect',
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
+    const { proxy } = getCurrentInstance()
+
     const fieldRef = ref(null)
     const showPicker = ref(false)
     const valueTxt = ref('')
@@ -127,7 +128,7 @@ export default {
     /** 动态数据调用 */
     if (options.value.source === 'dynamic') {
       if (options.value.action) {
-        axios.get(options.value.action)
+        proxy.$axios.get(options.value.action)
           .then(function(res) {
             console.log('res :>> ', res)
             items.value = res.data.result || res.data
