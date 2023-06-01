@@ -91,23 +91,33 @@ export default {
       return props.item.options.autowidth
     })
 
-    watch(() => props.modelValue, (val) => {
-      const _list = []
-      val.forEach(file => {
-        const { uid, name, size, imageId } = file
-        const { imageManage } = props.item.options
-        if (imageManage && imageId) {
-          _list.push({
-            uid,
-            name,
-            size,
-            url: imageManage + '/' + imageId
-          })
-        } else {
-          _list.push(file)
-        }
-      })
-      fileList.value = _list
+    watch(() => props.modelValue, (files) => {
+      // 图片服务器，获取图片
+      const { imageManage } = props.item.options
+      if (imageManage) {
+        const list = files.filter(m => m.imageId && !m.url)
+        list.forEach(file => {
+          if (file.imageId) {
+            const config = {
+              // baseURL: 'https://k12wx.xzxyun.com', // 测试用
+              responseType: 'blob',
+              headers: { xzx_preview: true }
+            }
+            proxy.$axios.get(imageManage + '/' + file.imageId, config).then(res => {
+              const select = fileList.value.find(m => m === file)
+              if (select) {
+                const { config } = res
+                if (config && config.responseType && config.responseType === 'blob') {
+                  select.url = window.URL.createObjectURL(res.data)
+                } else {
+                  select.url = res
+                }
+              }
+            })
+          }
+        })
+      }
+      fileList.value = files
     })
 
     setTimeout(() => {
@@ -117,7 +127,7 @@ export default {
           name: 'food1.jpeg',
           size: 400960,
           imageId: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-          url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+          url: ''
         }, {
           uid: 1663834651945,
           name: 'food2.jpeg',
@@ -134,7 +144,7 @@ export default {
     /** 移除图片 */
     const handleRemove = (file) => {
       fileList.value.splice(fileList.value.indexOf(file), 1)
-      emit('update:modelValue', fileList.value)
+      // emit('update:modelValue', fileList.value)
     }
     /** 预览图片 */
     const handlePictureCardPreview = (file) => {
@@ -159,6 +169,7 @@ export default {
       }
       /** 压缩处理 */
       if (props.item.options.base64) {
+        console.log('file :>> ', file)
         const resBase64 = await getBase64(file).catch(() => {
           proxy.$message.error('图片转换错误！')
           return false
@@ -176,16 +187,11 @@ export default {
       console.log('handleOnSuccess :>> ', response)
       console.log('uploadFile :>> ', uploadFile)
       console.log('uploadFiles :>> ', uploadFiles)
-      // 处理本地照片路径和imageId
+      // 回写imageId
       const { uid, name, size, imageId, url } = response
       if (size) uploadFile.size = size
       if (imageId) uploadFile.imageId = imageId
       if (url) uploadFile.url = url
-      // 图片服务器
-      const { imageManage } = props.item.options
-      if (imageManage && imageId) {
-        uploadFile.url = imageManage + '/' + imageId
-      }
 
       const list = uploadFiles.map(m => {
         const { uid, name, size, imageId, url } = m
@@ -232,8 +238,9 @@ export default {
             }
           })
           .catch(error => {
+            // console.log('error :>> ', error)
             // file.progress = 'success'
-            // setTimeout(() => { options.onSuccess(error) }, 1000) // 测试用
+            // setTimeout(() => { options.onSuccess({ imageId: '000b43b1-e319-477f-85bd-bbcbc7d3c2ef' }) }, 1000) // 测试用
             file.progress = 'warning'
             setTimeout(() => { options.onError(error) }, 1000)
           })
@@ -275,12 +282,16 @@ export default {
 
     const suofang = (base64) => {
       return new Promise(function(resolve, reject) {
+        var scale = 0.8
+        for (let index = 1 * 1024 * 1024; index < base64.length; index += 1 * 1024 * 1024) {
+          scale = scale * 0.9
+        }
         var _img = new Image()
         _img.src = base64
         _img.onload = async function() {
           var _canvas = document.createElement('canvas')
-          var w = this.width * 0.8
-          var h = this.height * 0.8
+          var w = this.width * scale
+          var h = this.height * scale
           _canvas.setAttribute('width', w)
           _canvas.setAttribute('height', h)
           _canvas.getContext('2d').drawImage(this, 0, 0, w, h)
