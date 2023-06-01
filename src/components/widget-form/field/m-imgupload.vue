@@ -120,23 +120,23 @@ export default {
       fileList.value = files
     })
 
-    setTimeout(() => {
-      emit('update:modelValue', [
-        {
-          uid: 1663834651944,
-          name: 'food1.jpeg',
-          size: 400960,
-          imageId: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-          url: ''
-        }, {
-          uid: 1663834651945,
-          name: 'food2.jpeg',
-          size: 400960,
-          imageId: '',
-          url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
-        }
-      ])
-    }, 3000)
+    // setTimeout(() => {
+    //   emit('update:modelValue', [
+    //     {
+    //       uid: 1663834651944,
+    //       name: 'food1.jpeg',
+    //       size: 400960,
+    //       imageId: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+    //       url: ''
+    //     }, {
+    //       uid: 1663834651945,
+    //       name: 'food2.jpeg',
+    //       size: 400960,
+    //       imageId: '',
+    //       url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+    //     }
+    //   ])
+    // }, 3000)
 
     /** 上传文件列表 */
     const fileList = ref([])
