@@ -294,9 +294,8 @@ export const complexFields = [
       defaultValue: [],
       isReadonly: true, // 自定义组件禁止修改
       btn: 'Upload',
-      action: '/api/imgupload/upload', // 上传接口
+      action: '/api/basic/image-manage/imgupload', // 上传接口
       imageManage: '/api/basic/image-manage', // 图片服务器地址
-      autowidth: true, // 拉伸宽度
       base64: true, // 使用base64压缩图片上传
       limit: 9, // 最大数量
       fileMaxSize: 10, // 文件大小MB

@@ -12,7 +12,7 @@
       ref="fieldRef"
       v-model:file-list="fileList"
       list-type="picture"
-      :style="{width: autowidth ? '100%': ''}"
+      :style="{width: '100%'}"
       :action="item.options && item.options.action"
       :disabled="item.options && item.options.disabled"
       :limit="item.options && item.options.limit"
@@ -83,13 +83,6 @@ export default {
     const fieldRef = ref(null)
     const dialogImageUrl = ref('')
     const dialogVisible = ref(false)
-
-    const autowidth = computed(() => {
-      if (props.item.options.autowidth === undefined) {
-        return true // 默认自动拉伸
-      }
-      return props.item.options.autowidth
-    })
 
     watch(() => props.modelValue, (files) => {
       // 图片服务器，获取图片
@@ -309,7 +302,6 @@ export default {
       fieldRef,
       dialogImageUrl,
       dialogVisible,
-      autowidth,
       fileList,
       handleRemove,
       handlePictureCardPreview,
