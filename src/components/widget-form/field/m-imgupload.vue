@@ -1,5 +1,76 @@
 <template>
+  <div v-if="h5">
+    <van-field
+      class="m-van-cell"
+      :name="item.options && item.options.name"
+      :label="item.options && item.options.label"
+      :required="item.options && item.options.required"
+      :rules="rules"
+      readonly
+      right-icon="add-o"
+      autocomplete="off"
+      @click-right-icon="clickRightIcon"
+    >
+      <template #input>
+        <el-upload
+          ref="fieldRef"
+          v-model:file-list="fileList"
+          list-type="picture"
+          style="width: 100%;"
+          :action="item.options && item.options.action"
+          :disabled="item.options && item.options.disabled"
+          :limit="item.options && item.options.limit"
+          :before-upload="handleBeforeUpload"
+          :on-success="handleOnSuccess"
+          :on-error="handleOnError"
+          :on-exceed="handleOnExceed"
+          :http-request="handleHttpRequest"
+        >
+          <el-button ref="uploadBtn" type="default">{{ item.options.btn }}</el-button>
+          <template #file="{ file }">
+            <div style="display: flex; width: 100%;">
+              <img class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+              <div class="el-upload-list__item-info">
+                <a class="el-upload-list__item-name">
+                  <span class="el-upload-list__item-file-name">{{ file.name }}</span>
+                </a>
+                <a class="el-upload-list__item-name">
+                  <span class="el-upload-list__item-file-size">{{ Number(file.size / 1024 / 1024).toFixed(2) + ' MB' }}</span>
+                </a>
+                <el-progress
+                  v-if="file.status === 'uploading'"
+                  type="line"
+                  :stroke-width="2"
+                  :percentage="Number(file.percentage || 0)"
+                  style="margin-top: 0.5rem"
+                />
+              </div>
+              <label class="el-upload-list__item-status-label">
+                <el-icon class="el-icon--upload-success el-icon--check"><i-ep-check /></el-icon>
+              </label>
+              <el-icon class="el-icon--upload-success el-icon--close"><i-ep-close @click="handleRemove(file)" /></el-icon>
+            </div>
+            <span class="el-upload-list__item-actions">
+              <span
+                class="el-upload-list__item-preview"
+                @click="handlePictureCardPreview(file)"
+              >
+                <el-icon class="m-icon"><i-ep-zoom-in /></el-icon>
+              </span>
+            </span>
+          </template>
+          <template #tip>
+            <div v-if="item.options.uploadTip" class="ep-upload__tip">
+              {{ item.options.uploadTip }}
+            </div>
+          </template>
+        </el-upload>
+      </template>
+    </van-field>
+  </div>
+
   <widget-form-item
+    v-else
     :designer="designer"
     :rules="rules"
     :prop="item.options.name"
@@ -72,6 +143,7 @@
 import { ref, computed, watch, getCurrentInstance } from 'vue'
 import props from './props'
 import field from './field'
+import { ImagePreview } from 'vant'
 
 export default {
   name: 'MImgupload',
@@ -87,7 +159,7 @@ export default {
     watch(() => props.modelValue, (files) => {
       // 图片服务器，获取图片
       const { imageManage } = props.item.options
-      if (imageManage) {
+      if (files && imageManage) {
         const list = files.filter(m => m.imageId && !m.url)
         list.forEach(file => {
           if (file.imageId) {
@@ -110,7 +182,7 @@ export default {
           }
         })
       }
-      fileList.value = files
+      fileList.value = files || []
     })
 
     // setTimeout(() => {
@@ -141,8 +213,16 @@ export default {
     }
     /** 预览图片 */
     const handlePictureCardPreview = (file) => {
-      dialogImageUrl.value = file.url
-      dialogVisible.value = true
+      if (props.h5) {
+        ImagePreview({
+          images: [file.url],
+          closeable: true,
+          showIndex: false
+        })
+      } else {
+        dialogImageUrl.value = file.url
+        dialogVisible.value = true
+      }
     }
     /** 上传文件之前的钩子 */
     const handleBeforeUpload = async(file) => {
@@ -298,11 +378,17 @@ export default {
       })
     }
 
+    const uploadBtn = ref(null)
+    const clickRightIcon = () => {
+      uploadBtn.value.$.vnode.el?.click()
+    }
+
     return {
       fieldRef,
       dialogImageUrl,
       dialogVisible,
       fileList,
+      uploadBtn,
       handleRemove,
       handlePictureCardPreview,
       handleBeforeUpload,
@@ -310,6 +396,7 @@ export default {
       handleOnError,
       handleOnExceed,
       handleHttpRequest,
+      clickRightIcon,
       ...field(props, emit)
     }
   }
@@ -363,6 +450,24 @@ export default {
   }
   .el-icon--close {
     z-index: 1;
+  }
+
+  .m-van-cell {
+    display: flex;
+    flex-direction: column;
+    :deep .el-upload-list {
+      margin: 0;
+    }
+
+    :deep .el-upload--picture {
+      display: none;
+    }
+
+    :deep .van-field__right-icon {
+      position: absolute;
+      top: -25px;
+      right: 0;
+    }
   }
 </style>
 
