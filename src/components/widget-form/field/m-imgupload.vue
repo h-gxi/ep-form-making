@@ -17,6 +17,7 @@
           v-model:file-list="fileList"
           list-type="picture"
           style="width: 100%;"
+          accept="image/*"
           :action="item.options && item.options.action"
           :disabled="item.options && item.options.disabled"
           :limit="item.options && item.options.limit"
