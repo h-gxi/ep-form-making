@@ -145,6 +145,7 @@ import { ref, computed, watch, getCurrentInstance } from 'vue'
 import props from './props'
 import field from './field'
 import { ImagePreview, Toast } from 'vant'
+import 'vant/es/toast/style'
 
 export default {
   name: 'MImgupload',
@@ -233,7 +234,11 @@ export default {
         return file.type === 'image/' + ext
       })) {
         if (props.h5) {
-          Toast(`不支持格式：${file.type}`)
+          Toast({
+            message: `不支持格式：${file.type}`,
+            icon: 'info-o',
+            iconSize: '20px'
+          })
         } else {
           proxy.$message.error(`不支持格式：${file.type}`)
         }
@@ -243,7 +248,11 @@ export default {
       const fileMaxSize = props.item.options.fileMaxSize || 5
       if (file.size >= Number(fileMaxSize) * 1024 * 1024) {
         if (props.h5) {
-          Toast(`文件大小已超出：${fileMaxSize}MB`)
+          Toast({
+            message: `文件大小已超出：${fileMaxSize}MB`,
+            icon: 'info-o',
+            iconSize: '20px'
+          })
         } else {
           proxy.$message.error(`文件大小已超出：${fileMaxSize}MB`)
         }
@@ -254,7 +263,11 @@ export default {
         console.log('file :>> ', file)
         const resBase64 = await getBase64(file).catch(() => {
           if (props.h5) {
-            Toast('图片转换错误！')
+            Toast({
+              message: '图片转换错误！',
+              icon: 'info-o',
+              iconSize: '20px'
+            })
           } else {
             proxy.$message.error('图片转换错误！')
           }
@@ -262,7 +275,11 @@ export default {
         })
         const fileBase64 = await suofang(resBase64).catch(() => {
           if (props.h5) {
-            Toast('图片压缩错误！')
+            Toast({
+              message: '图片压缩错误！',
+              icon: 'info-o',
+              iconSize: '20px'
+            })
           } else {
             proxy.$message.error('图片压缩错误！')
           }
@@ -296,7 +313,11 @@ export default {
       console.log('uploadFiles :>> ', uploadFiles)
       console.log('fileList :>> ', fileList)
       if (props.h5) {
-        Toast('上传失败！')
+        Toast({
+          message: '上传失败！',
+          icon: 'info-o',
+          iconSize: '20px'
+        })
       } else {
         proxy.$message.error('上传失败！')
       }
@@ -304,7 +325,11 @@ export default {
     /** 当超出限制时，执行的钩子函数 */
     const handleOnExceed = () => {
       if (props.h5) {
-        Toast(`最大上传数量(${props.item.options.limit})已超出.`)
+        Toast({
+          message: `最大上传数量(${props.item.options.limit})已超出.`,
+          icon: 'info-o',
+          iconSize: '20px'
+        })
       } else {
         proxy.$message.error(`最大上传数量(${props.item.options.limit})已超出.`)
       }
