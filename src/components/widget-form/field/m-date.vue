@@ -54,9 +54,10 @@
     <van-datetime-picker
       v-else
       ref="fieldRef"
-      v-model="formatAllDate"
+      v-model="currentDate"
       :title="item.options.label"
-      :type="type"
+      type="date"
+      :formatter="formatter"
       @confirm="onConfirm"
       @cancel="showPicker = false"
     />
@@ -84,7 +85,7 @@ export default {
   setup(props, { emit }) {
     const fieldRef = ref(null)
     const showPicker = ref(false)
-    // const currentDate = ref(new Date())
+    const currentDate = ref(new Date())
 
     const type = computed(() => props.item.options.type || 'datetime')
     const autowidth = computed(() => {
@@ -103,12 +104,26 @@ export default {
       }
       return 'YYYY-MM-DD'
     })
+
+    const formatter = (type, val) => {
+      if (type === 'year') {
+        return val + '年'
+      }
+      if (type === 'month') {
+        return val + '月'
+      }
+      if (type === 'day') {
+        return val + '日'
+      }
+      return val
+    }
+
     const onShowPicker = () => {
       if (!props.item.options.readonly &&
       !props.item.options.disabled) {
-        initDate()
         // H5 datetime 仿企业微信
         if (type.value === 'datetime') {
+          initDate()
           columns.value = getcolumnsDate()
         }
         showPicker.value = true
@@ -129,10 +144,12 @@ export default {
     return {
       fieldRef,
       showPicker,
+      currentDate,
       formatAllDate,
       type,
       autowidth,
       format,
+      formatter,
       columns,
       onShowPicker,
       onConfirm,

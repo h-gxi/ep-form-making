@@ -316,29 +316,29 @@ export const complexFields = [
       isReadonly: true // 自定义组件禁止修改
     },
     components: [
-      // {
-      //   type: 'select',
-      //   name: '选择器',
-      //   icon: 'select-field',
-      //   options: {
-      //     name: 'Type',
-      //     label: '请假类型',
-      //     width: 100,
-      //     defaultValue: null,
-      //     optionItems: [{ label: '年假', value: '1' }, { label: '事假', value: '2' }, { label: '病假', value: '3' }, { label: '调休假', value: 4 }, { label: '婚假', value: 5 }, { label: '丧假', value: 6 }, { label: '产假', value: 7 }, { label: '陪产假', value: 8 }, { label: '产检假', value: 9 }, { label: '哺乳假', value: 10 }, { label: '陪考假', value: 11 }, { label: '其他', value: 12 }],
-      //     source: 'static',
-      //     action: '/api/basic/approval/leave-types',
-      //     placeholder: '请选择',
-      //     isReadonly: true, // 自定义组件禁止修改
-      //     required: true,
-      //     requiredMessage: '请选择请假类型'
-      //   },
-      //   events: {
-      //     onChange: '',
-      //     onFocus: '',
-      //     onBlur: ''
-      //   }
-      // },
+      {
+        type: 'select',
+        name: '选择器',
+        icon: 'select-field',
+        options: {
+          name: 'Type',
+          label: '请假类型',
+          width: 100,
+          defaultValue: null,
+          optionItems: [{ label: '年假', value: '1' }, { label: '事假', value: '2' }, { label: '病假', value: '3' }, { label: '调休假', value: 4 }, { label: '婚假', value: 5 }, { label: '丧假', value: 6 }, { label: '产假', value: 7 }, { label: '陪产假', value: 8 }, { label: '产检假', value: 9 }, { label: '哺乳假', value: 10 }, { label: '陪考假', value: 11 }, { label: '其他', value: 12 }],
+          source: 'static',
+          action: '/api/basic/approval/leave-types',
+          placeholder: '请选择',
+          isReadonly: true, // 自定义组件禁止修改
+          required: true,
+          requiredMessage: '请选择请假类型'
+        },
+        events: {
+          onChange: '',
+          onFocus: '',
+          onBlur: ''
+        }
+      },
       {
         type: 'date',
         name: '日期选择',
