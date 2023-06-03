@@ -144,7 +144,7 @@
 import { ref, computed, watch, getCurrentInstance } from 'vue'
 import props from './props'
 import field from './field'
-import { ImagePreview } from 'vant'
+import { ImagePreview, Toast } from 'vant'
 
 export default {
   name: 'MImgupload',
@@ -232,24 +232,40 @@ export default {
       if (!fileTypes.some((ext) => {
         return file.type === 'image/' + ext
       })) {
-        proxy.$message.error(`不支持格式：${file.type}`)
+        if (props.h5) {
+          Toast(`不支持格式：${file.type}`)
+        } else {
+          proxy.$message.error(`不支持格式：${file.type}`)
+        }
         return false
       }
       /** 判断照片大小 */
       const fileMaxSize = props.item.options.fileMaxSize || 5
       if (file.size >= Number(fileMaxSize) * 1024 * 1024) {
-        proxy.$message.error(`文件大小已超出：${fileMaxSize}MB`)
+        if (props.h5) {
+          Toast(`文件大小已超出：${fileMaxSize}MB`)
+        } else {
+          proxy.$message.error(`文件大小已超出：${fileMaxSize}MB`)
+        }
         return false
       }
       /** 压缩处理 */
       if (props.item.options.base64) {
         console.log('file :>> ', file)
         const resBase64 = await getBase64(file).catch(() => {
-          proxy.$message.error('图片转换错误！')
+          if (props.h5) {
+            Toast('图片转换错误！')
+          } else {
+            proxy.$message.error('图片转换错误！')
+          }
           return false
         })
         const fileBase64 = await suofang(resBase64).catch(() => {
-          proxy.$message.error('图片压缩错误！')
+          if (props.h5) {
+            Toast('图片压缩错误！')
+          } else {
+            proxy.$message.error('图片压缩错误！')
+          }
           return false
         })
         const _file = fileList.value.find(m => m.uid === file.uid)
@@ -279,11 +295,19 @@ export default {
       console.log('uploadFile :>> ', uploadFile)
       console.log('uploadFiles :>> ', uploadFiles)
       console.log('fileList :>> ', fileList)
-      proxy.$message.error('上传失败！')
+      if (props.h5) {
+        Toast('上传失败！')
+      } else {
+        proxy.$message.error('上传失败！')
+      }
     }
     /** 当超出限制时，执行的钩子函数 */
     const handleOnExceed = () => {
-      proxy.$message.error(`最大上传数量(${props.item.options.limit})已超出.`)
+      if (props.h5) {
+        Toast(`最大上传数量(${props.item.options.limit})已超出.`)
+      } else {
+        proxy.$message.error(`最大上传数量(${props.item.options.limit})已超出.`)
+      }
     }
     /** 覆盖默认的 Xhr 行为 */
     const handleHttpRequest = (options) => {
