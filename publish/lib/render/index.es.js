@@ -1,8 +1,8 @@
 import _ from "lodash";
-import { inject, resolveComponent, openBlock, createElementBlock, normalizeClass, renderSlot, createBlock, withModifiers, withCtx, createVNode, createCommentVNode, computed, watch, reactive, ref, Fragment, renderList, normalizeStyle, createTextVNode, toDisplayString, createElementVNode, getCurrentInstance, createSlots, resolveDynamicComponent, onMounted } from "vue";
+import { inject, resolveComponent, openBlock, createElementBlock, normalizeClass, renderSlot, createBlock, withModifiers, withCtx, createVNode, createCommentVNode, computed, watch, reactive, ref, Fragment, renderList, normalizeStyle, createTextVNode, toDisplayString, createElementVNode, getCurrentInstance, pushScopeId, popScopeId, createSlots, resolveDynamicComponent, onMounted } from "vue";
 import moment from "moment";
-import axios from "axios";
-import { Form, Field, CellGroup, Radio, RadioGroup, Checkbox, CheckboxGroup, Stepper, Cascader, Popup, Picker, DatetimePicker } from "vant";
+import { ImagePreview, Toast, Form, Field, CellGroup, Radio, RadioGroup, Checkbox, CheckboxGroup, Stepper, Cascader, Popup, Picker, DatetimePicker } from "vant";
+import axios$1 from "axios";
 var index_vue_vue_type_style_index_0_lang$1 = "";
 var _export_sfc = (sfc, props2) => {
   const target = sfc.__vccOpts || sfc;
@@ -679,6 +679,7 @@ const _sfc_main$b = {
   setup(props2, { emit }) {
     const fieldRef = ref(null);
     const showPicker = ref(false);
+    const currentDate = ref(new Date());
     const type = computed(() => props2.item.options.type || "datetime");
     const autowidth = computed(() => {
       if (props2.item.options.autowidth === void 0) {
@@ -695,10 +696,22 @@ const _sfc_main$b = {
       }
       return "YYYY-MM-DD";
     });
+    const formatter = (type2, val) => {
+      if (type2 === "year") {
+        return val + "\u5E74";
+      }
+      if (type2 === "month") {
+        return val + "\u6708";
+      }
+      if (type2 === "day") {
+        return val + "\u65E5";
+      }
+      return val;
+    };
     const onShowPicker = () => {
       if (!props2.item.options.readonly && !props2.item.options.disabled) {
-        initDate();
         if (type.value === "datetime") {
+          initDate();
           columns.value = getcolumnsDate();
         }
         showPicker.value = true;
@@ -716,10 +729,12 @@ const _sfc_main$b = {
     return {
       fieldRef,
       showPicker,
+      currentDate,
       formatAllDate,
       type,
       autowidth,
       format,
+      formatter,
       columns,
       onShowPicker,
       onConfirm,
@@ -800,13 +815,14 @@ function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
         }, null, 8, ["title", "columns", "onConfirm", "onChange"])) : (openBlock(), createBlock(_component_van_datetime_picker, {
           key: 1,
           ref: "fieldRef",
-          modelValue: $setup.formatAllDate,
-          "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $setup.formatAllDate = $event),
+          modelValue: $setup.currentDate,
+          "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $setup.currentDate = $event),
           title: _ctx.item.options.label,
-          type: $setup.type,
+          type: "date",
+          formatter: $setup.formatter,
           onConfirm: $setup.onConfirm,
           onCancel: _cache[4] || (_cache[4] = ($event) => $setup.showPicker = false)
-        }, null, 8, ["modelValue", "title", "type", "onConfirm"]))
+        }, null, 8, ["modelValue", "title", "formatter", "onConfirm"]))
       ]),
       _: 1
     }, 8, ["show"])
@@ -891,6 +907,13 @@ var __glob_0_4 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProp
   __proto__: null,
   "default": mFileupload
 }, Symbol.toStringTag, { value: "Module" }));
+var base = "";
+var index$7 = "";
+var index$6 = "";
+var index$5 = "";
+var index$4 = "";
+var index$3 = "";
+var index$2 = "";
 var mImgupload_vue_vue_type_style_index_0_scoped_true_lang = "";
 const _sfc_main$9 = {
   name: "MImgupload",
@@ -901,87 +924,250 @@ const _sfc_main$9 = {
     const fieldRef = ref(null);
     const dialogImageUrl = ref("");
     const dialogVisible = ref(false);
-    const autowidth = computed(() => {
-      if (props2.item.options.autowidth === void 0) {
-        return true;
+    watch(() => props2.modelValue, (files) => {
+      const { imageManage } = props2.item.options;
+      if (files && imageManage) {
+        const list = files.filter((m) => m.imageId && !m.url);
+        list.forEach((file) => {
+          if (file.imageId) {
+            const config = {
+              responseType: "blob",
+              headers: { xzx_preview: true }
+            };
+            proxy.$axios.get(imageManage + "/" + file.imageId, config).then((res) => {
+              const select = fileList.value.find((m) => m === file);
+              if (select) {
+                const { config: config2 } = res;
+                if (config2 && config2.responseType && config2.responseType === "blob") {
+                  select.url = window.URL.createObjectURL(res.data);
+                } else {
+                  select.url = res;
+                }
+              }
+            });
+          }
+        });
       }
-      return props2.item.options.autowidth;
+      fileList.value = files || [];
     });
-    const fileList = ref([{
-      name: "food1.jpeg",
-      uid: 1663834651944,
-      url: "https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100"
-    }]);
+    const fileList = ref([]);
     const handleRemove = (file) => {
       fileList.value.splice(fileList.value.indexOf(file), 1);
-      console.log(file);
     };
     const handlePictureCardPreview = (file) => {
-      dialogImageUrl.value = file.url;
-      dialogVisible.value = true;
+      if (props2.h5) {
+        ImagePreview({
+          images: [file.url],
+          closeable: true,
+          showIndex: false
+        });
+      } else {
+        dialogImageUrl.value = file.url;
+        dialogVisible.value = true;
+      }
     };
-    const handleBeforeUpload = (file) => {
+    const handleBeforeUpload = async (file) => {
       const fileTypes = props2.item.options.fileTypes || [];
       if (!fileTypes.some((ext) => {
         return file.type === "image/" + ext;
       })) {
-        proxy.$message.error(`\u4E0D\u652F\u6301\u683C\u5F0F\uFF1A${file.type}`);
+        if (props2.h5) {
+          Toast({
+            message: `\u4E0D\u652F\u6301\u683C\u5F0F\uFF1A${file.type}`,
+            icon: "info-o",
+            iconSize: "20px"
+          });
+        } else {
+          proxy.$message.error(`\u4E0D\u652F\u6301\u683C\u5F0F\uFF1A${file.type}`);
+        }
         return false;
       }
       const fileMaxSize = props2.item.options.fileMaxSize || 5;
       if (file.size >= Number(fileMaxSize) * 1024 * 1024) {
-        proxy.$message.error(`\u6587\u4EF6\u5927\u5C0F\u5DF2\u8D85\u51FA\uFF1A${fileMaxSize}MB`);
+        if (props2.h5) {
+          Toast({
+            message: `\u6587\u4EF6\u5927\u5C0F\u5DF2\u8D85\u51FA\uFF1A${fileMaxSize}MB`,
+            icon: "info-o",
+            iconSize: "20px"
+          });
+        } else {
+          proxy.$message.error(`\u6587\u4EF6\u5927\u5C0F\u5DF2\u8D85\u51FA\uFF1A${fileMaxSize}MB`);
+        }
         return false;
+      }
+      if (props2.item.options.base64) {
+        console.log("file :>> ", file);
+        const resBase64 = await getBase64(file).catch(() => {
+          if (props2.h5) {
+            Toast({
+              message: "\u56FE\u7247\u8F6C\u6362\u9519\u8BEF\uFF01",
+              icon: "info-o",
+              iconSize: "20px"
+            });
+          } else {
+            proxy.$message.error("\u56FE\u7247\u8F6C\u6362\u9519\u8BEF\uFF01");
+          }
+          return false;
+        });
+        const fileBase64 = await suofang(resBase64).catch(() => {
+          if (props2.h5) {
+            Toast({
+              message: "\u56FE\u7247\u538B\u7F29\u9519\u8BEF\uFF01",
+              icon: "info-o",
+              iconSize: "20px"
+            });
+          } else {
+            proxy.$message.error("\u56FE\u7247\u538B\u7F29\u9519\u8BEF\uFF01");
+          }
+          return false;
+        });
+        const _file = fileList.value.find((m) => m.uid === file.uid);
+        _file.image = fileBase64.split(",")[1];
       }
     };
     const handleOnSuccess = (response, uploadFile, uploadFiles) => {
       console.log("handleOnSuccess :>> ", response);
       console.log("uploadFile :>> ", uploadFile);
       console.log("uploadFiles :>> ", uploadFiles);
+      const { uid, name, size, imageId, url } = response;
+      if (size)
+        uploadFile.size = size;
+      if (imageId)
+        uploadFile.imageId = imageId;
+      if (url)
+        uploadFile.url = url;
+      const list = uploadFiles.map((m) => {
+        const { uid: uid2, name: name2, size: size2, imageId: imageId2, url: url2 } = m;
+        return { uid: uid2, name: name2, size: size2, imageId: imageId2, url: url2 };
+      });
+      emit("update:modelValue", list);
     };
     const handleOnError = (error, uploadFile, uploadFiles) => {
       console.log("handleOnError :>> ", error);
       console.log("uploadFile :>> ", uploadFile);
       console.log("uploadFiles :>> ", uploadFiles);
       console.log("fileList :>> ", fileList);
-      proxy.$message.error("\u4E0A\u4F20\u5931\u8D25\uFF01");
+      if (props2.h5) {
+        Toast({
+          message: "\u4E0A\u4F20\u5931\u8D25\uFF01",
+          icon: "info-o",
+          iconSize: "20px"
+        });
+      } else {
+        proxy.$message.error("\u4E0A\u4F20\u5931\u8D25\uFF01");
+      }
     };
     const handleOnExceed = () => {
-      proxy.$message.error(`\u6700\u5927\u4E0A\u4F20\u6570\u91CF(${props2.item.options.limit})\u5DF2\u8D85\u51FA.`);
+      if (props2.h5) {
+        Toast({
+          message: `\u6700\u5927\u4E0A\u4F20\u6570\u91CF(${props2.item.options.limit})\u5DF2\u8D85\u51FA.`,
+          icon: "info-o",
+          iconSize: "20px"
+        });
+      } else {
+        proxy.$message.error(`\u6700\u5927\u4E0A\u4F20\u6570\u91CF(${props2.item.options.limit})\u5DF2\u8D85\u51FA.`);
+      }
     };
     const handleHttpRequest = (options) => {
-      console.log("options :>> ", options);
+      console.log("options :>> ", options, fileList);
       const file = fileList.value.find((m) => m.uid === options.file.uid);
-      console.log("file :>> ", file);
       file.status = "uploading";
       const config = {
-        "Content-Type": "multipart/form-data",
         timeout: 999999,
         onUploadProgress: (progressEvent) => {
           file.percentage = Number((progressEvent.loaded / progressEvent.total * 100).toFixed(2));
         }
       };
-      const formdata = new FormData();
-      formdata.append("uid", options.file.uid);
-      formdata.append("file", options.file);
-      axios.post(options.action, formdata, config).then(function(response) {
-        file.progress = "success";
-        setTimeout(() => {
-          options.onSuccess(response);
-        }, 1e3);
-      }).catch(function(error) {
-        file.progress = "warning";
-        setTimeout(() => {
-          options.onError(error);
-        }, 1e3);
+      if (props2.item.options.base64) {
+        const { image } = file;
+        proxy.$axios.post(options.action, { image }, config).then((response) => {
+          file.progress = "success";
+          const { data } = response;
+          const { success, result } = data;
+          if (success) {
+            setTimeout(() => {
+              options.onSuccess(result);
+            }, 1e3);
+          } else {
+            setTimeout(() => {
+              options.onSuccess(response);
+            }, 1e3);
+          }
+        }).catch((error) => {
+          file.progress = "warning";
+          setTimeout(() => {
+            options.onError(error);
+          }, 1e3);
+        });
+      } else {
+        config["Content-Type"] = "multipart/form-data";
+        const formdata = new FormData();
+        formdata.append("uid", options.file.uid);
+        formdata.append("file", options.file);
+        proxy.$axios.post(options.action, formdata, config).then((response) => {
+          file.progress = "success";
+          setTimeout(() => {
+            options.onSuccess(response);
+          }, 1e3);
+        }).catch((error) => {
+          file.progress = "warning";
+          setTimeout(() => {
+            options.onError(error);
+          }, 1e3);
+        });
+      }
+    };
+    const getBase64 = (file) => {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        let fileResult = "";
+        reader.readAsDataURL(file);
+        reader.onload = function() {
+          fileResult = reader.result;
+        };
+        reader.onerror = function(error) {
+          reject(error);
+        };
+        reader.onloadend = function() {
+          resolve(fileResult);
+        };
       });
+    };
+    const suofang = (base64) => {
+      return new Promise(function(resolve, reject) {
+        var scale = 0.8;
+        for (let index2 = 1 * 1024 * 1024; index2 < base64.length; index2 += 1 * 1024 * 1024) {
+          scale = scale * 0.9;
+        }
+        var _img = new Image();
+        _img.src = base64;
+        _img.onload = async function() {
+          var _canvas = document.createElement("canvas");
+          var w = this.width * scale;
+          var h = this.height * scale;
+          _canvas.setAttribute("width", w);
+          _canvas.setAttribute("height", h);
+          _canvas.getContext("2d").drawImage(this, 0, 0, w, h);
+          var base642 = _canvas.toDataURL("image/jpeg");
+          if (base642.length > 500 * 1024) {
+            resolve(await suofang(base642));
+          } else {
+            return resolve(base642);
+          }
+        };
+      });
+    };
+    const uploadBtn = ref(null);
+    const clickRightIcon = () => {
+      var _a;
+      (_a = uploadBtn.value.$.vnode.el) == null ? void 0 : _a.click();
     };
     return {
       fieldRef,
       dialogImageUrl,
       dialogVisible,
-      autowidth,
       fileList,
+      uploadBtn,
       handleRemove,
       handlePictureCardPreview,
       handleBeforeUpload,
@@ -989,36 +1175,157 @@ const _sfc_main$9 = {
       handleOnError,
       handleOnExceed,
       handleHttpRequest,
+      clickRightIcon,
       ...init(props2, emit)
     };
   }
 };
-const _hoisted_1$2 = ["src"];
-const _hoisted_2$1 = {
-  key: 0,
-  class: "ep-upload-list__iitem-info"
-};
-const _hoisted_3$1 = { key: 0 };
-const _hoisted_4 = { key: 1 };
-const _hoisted_5 = { key: 2 };
-const _hoisted_6 = { class: "ep-upload-list__item-actions" };
-const _hoisted_7 = ["onClick"];
-const _hoisted_8 = ["onClick"];
-const _hoisted_9 = {
+const _withScopeId = (n) => (pushScopeId("data-v-44cb7cb9"), n = n(), popScopeId(), n);
+const _hoisted_1$2 = { key: 0 };
+const _hoisted_2$1 = { style: { "display": "flex", "width": "100%" } };
+const _hoisted_3$1 = ["src"];
+const _hoisted_4 = { class: "el-upload-list__item-info" };
+const _hoisted_5 = { class: "el-upload-list__item-name" };
+const _hoisted_6 = { class: "el-upload-list__item-file-name" };
+const _hoisted_7 = { class: "el-upload-list__item-name" };
+const _hoisted_8 = { class: "el-upload-list__item-file-size" };
+const _hoisted_9 = { class: "el-upload-list__item-status-label" };
+const _hoisted_10 = { class: "el-upload-list__item-actions" };
+const _hoisted_11 = ["onClick"];
+const _hoisted_12 = {
   key: 0,
   class: "ep-upload__tip"
 };
-const _hoisted_10 = ["src"];
+const _hoisted_13 = { style: { "display": "flex", "width": "100%" } };
+const _hoisted_14 = ["src"];
+const _hoisted_15 = { class: "el-upload-list__item-info" };
+const _hoisted_16 = { class: "el-upload-list__item-name" };
+const _hoisted_17 = { class: "el-upload-list__item-file-name" };
+const _hoisted_18 = { class: "el-upload-list__item-name" };
+const _hoisted_19 = { class: "el-upload-list__item-file-size" };
+const _hoisted_20 = { class: "el-upload-list__item-status-label" };
+const _hoisted_21 = /* @__PURE__ */ _withScopeId(() => /* @__PURE__ */ createElementVNode("i", { class: "el-icon--close-tip" }, "\u6309 delete \u952E\u53EF\u5220\u9664", -1));
+const _hoisted_22 = { class: "el-upload-list__item-actions" };
+const _hoisted_23 = ["onClick"];
+const _hoisted_24 = {
+  key: 0,
+  class: "ep-upload__tip"
+};
+const _hoisted_25 = ["src"];
 function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_i_ep_plus = resolveComponent("i-ep-plus");
-  const _component_el_icon = resolveComponent("el-icon");
+  const _component_el_button = resolveComponent("el-button");
   const _component_el_progress = resolveComponent("el-progress");
+  const _component_i_ep_check = resolveComponent("i-ep-check");
+  const _component_el_icon = resolveComponent("el-icon");
+  const _component_i_ep_close = resolveComponent("i-ep-close");
   const _component_i_ep_zoom_in = resolveComponent("i-ep-zoom-in");
-  const _component_i_ep_delete = resolveComponent("i-ep-delete");
   const _component_el_upload = resolveComponent("el-upload");
+  const _component_van_field = resolveComponent("van-field");
   const _component_el_dialog = resolveComponent("el-dialog");
   const _component_widget_form_item = __unplugin_components_0;
-  return openBlock(), createBlock(_component_widget_form_item, {
+  return _ctx.h5 ? (openBlock(), createElementBlock("div", _hoisted_1$2, [
+    createVNode(_component_van_field, {
+      class: "m-van-cell",
+      name: _ctx.item.options && _ctx.item.options.name,
+      label: _ctx.item.options && _ctx.item.options.label,
+      required: _ctx.item.options && _ctx.item.options.required,
+      rules: _ctx.rules,
+      readonly: "",
+      "right-icon": "add-o",
+      autocomplete: "off",
+      onClickRightIcon: $setup.clickRightIcon
+    }, {
+      input: withCtx(() => [
+        createVNode(_component_el_upload, {
+          ref: "fieldRef",
+          "file-list": $setup.fileList,
+          "onUpdate:file-list": _cache[0] || (_cache[0] = ($event) => $setup.fileList = $event),
+          "list-type": "picture",
+          style: { "width": "100%" },
+          accept: "image/*",
+          action: _ctx.item.options && _ctx.item.options.action,
+          disabled: _ctx.item.options && _ctx.item.options.disabled,
+          limit: _ctx.item.options && _ctx.item.options.limit,
+          "before-upload": $setup.handleBeforeUpload,
+          "on-success": $setup.handleOnSuccess,
+          "on-error": $setup.handleOnError,
+          "on-exceed": $setup.handleOnExceed,
+          "http-request": $setup.handleHttpRequest
+        }, {
+          file: withCtx(({ file }) => [
+            createElementVNode("div", _hoisted_2$1, [
+              createElementVNode("img", {
+                class: "el-upload-list__item-thumbnail",
+                src: file.url,
+                alt: ""
+              }, null, 8, _hoisted_3$1),
+              createElementVNode("div", _hoisted_4, [
+                createElementVNode("a", _hoisted_5, [
+                  createElementVNode("span", _hoisted_6, toDisplayString(file.name), 1)
+                ]),
+                createElementVNode("a", _hoisted_7, [
+                  createElementVNode("span", _hoisted_8, toDisplayString(Number(file.size / 1024 / 1024).toFixed(2) + " MB"), 1)
+                ]),
+                file.status === "uploading" ? (openBlock(), createBlock(_component_el_progress, {
+                  key: 0,
+                  type: "line",
+                  "stroke-width": 2,
+                  percentage: Number(file.percentage || 0),
+                  style: { "margin-top": "0.5rem" }
+                }, null, 8, ["percentage"])) : createCommentVNode("", true)
+              ]),
+              createElementVNode("label", _hoisted_9, [
+                createVNode(_component_el_icon, { class: "el-icon--upload-success el-icon--check" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_i_ep_check)
+                  ]),
+                  _: 1
+                })
+              ]),
+              createVNode(_component_el_icon, { class: "el-icon--upload-success el-icon--close" }, {
+                default: withCtx(() => [
+                  createVNode(_component_i_ep_close, {
+                    onClick: ($event) => $setup.handleRemove(file)
+                  }, null, 8, ["onClick"])
+                ]),
+                _: 2
+              }, 1024)
+            ]),
+            createElementVNode("span", _hoisted_10, [
+              createElementVNode("span", {
+                class: "el-upload-list__item-preview",
+                onClick: ($event) => $setup.handlePictureCardPreview(file)
+              }, [
+                createVNode(_component_el_icon, { class: "m-icon" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_i_ep_zoom_in)
+                  ]),
+                  _: 1
+                })
+              ], 8, _hoisted_11)
+            ])
+          ]),
+          tip: withCtx(() => [
+            _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_12, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
+          ]),
+          default: withCtx(() => [
+            createVNode(_component_el_button, {
+              ref: "uploadBtn",
+              type: "default"
+            }, {
+              default: withCtx(() => [
+                createTextVNode(toDisplayString(_ctx.item.options.btn), 1)
+              ]),
+              _: 1
+            }, 512)
+          ]),
+          _: 1
+        }, 8, ["file-list", "action", "disabled", "limit", "before-upload", "on-success", "on-error", "on-exceed", "http-request"])
+      ]),
+      _: 1
+    }, 8, ["name", "label", "required", "rules", "onClickRightIcon"])
+  ])) : (openBlock(), createBlock(_component_widget_form_item, {
+    key: 1,
     designer: _ctx.designer,
     rules: _ctx.rules,
     prop: _ctx.item.options.name,
@@ -1031,9 +1338,9 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
       createVNode(_component_el_upload, {
         ref: "fieldRef",
         "file-list": $setup.fileList,
-        "onUpdate:file-list": _cache[0] || (_cache[0] = ($event) => $setup.fileList = $event),
-        "list-type": "picture-card",
-        style: normalizeStyle({ width: $setup.autowidth ? "100%" : "" }),
+        "onUpdate:file-list": _cache[1] || (_cache[1] = ($event) => $setup.fileList = $event),
+        "list-type": "picture",
+        style: { width: "100%" },
         action: _ctx.item.options && _ctx.item.options.action,
         disabled: _ctx.item.options && _ctx.item.options.disabled,
         limit: _ctx.item.options && _ctx.item.options.limit,
@@ -1041,33 +1348,51 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
         "on-success": $setup.handleOnSuccess,
         "on-error": $setup.handleOnError,
         "on-exceed": $setup.handleOnExceed,
-        "http-request": $setup.handleHttpRequest,
-        "auto-upload": true
+        "http-request": $setup.handleHttpRequest
       }, {
         file: withCtx(({ file }) => [
-          createElementVNode("img", {
-            class: "ep-upload-list__item-thumbnail",
-            src: file.url,
-            alt: ""
-          }, null, 8, _hoisted_1$2),
-          file.status === "uploading" ? (openBlock(), createElementBlock("div", _hoisted_2$1, [
-            file.status === "uploading" ? (openBlock(), createBlock(_component_el_progress, {
-              key: 0,
-              type: "circle",
-              "stroke-width": 6,
-              percentage: Number(file.percentage),
-              status: file.progress || ""
-            }, {
-              default: withCtx(({ percentage }) => [
-                createElementVNode("div", null, toDisplayString(file.progress === "warning" ? "0" : percentage) + "%", 1),
-                file.progress === "success" ? (openBlock(), createElementBlock("div", _hoisted_3$1, "\u4E0A\u4F20\u5B8C\u6210")) : file.progress === "warning" ? (openBlock(), createElementBlock("div", _hoisted_4, "\u4E0A\u4F20\u5931\u8D25\uFF01")) : (openBlock(), createElementBlock("div", _hoisted_5, "\u4E0A\u4F20\u4E2D..."))
+          createElementVNode("div", _hoisted_13, [
+            createElementVNode("img", {
+              class: "el-upload-list__item-thumbnail",
+              src: file.url,
+              alt: ""
+            }, null, 8, _hoisted_14),
+            createElementVNode("div", _hoisted_15, [
+              createElementVNode("a", _hoisted_16, [
+                createElementVNode("span", _hoisted_17, toDisplayString(file.name), 1)
+              ]),
+              createElementVNode("a", _hoisted_18, [
+                createElementVNode("span", _hoisted_19, toDisplayString(Number(file.size / 1024 / 1024).toFixed(2) + " MB"), 1)
+              ]),
+              file.status === "uploading" ? (openBlock(), createBlock(_component_el_progress, {
+                key: 0,
+                type: "line",
+                "stroke-width": 2,
+                percentage: Number(file.percentage || 0),
+                style: { "margin-top": "0.5rem" }
+              }, null, 8, ["percentage"])) : createCommentVNode("", true)
+            ]),
+            createElementVNode("label", _hoisted_20, [
+              createVNode(_component_el_icon, { class: "el-icon--upload-success el-icon--check" }, {
+                default: withCtx(() => [
+                  createVNode(_component_i_ep_check)
+                ]),
+                _: 1
+              })
+            ]),
+            createVNode(_component_el_icon, { class: "el-icon--upload-success el-icon--close" }, {
+              default: withCtx(() => [
+                createVNode(_component_i_ep_close, {
+                  onClick: ($event) => $setup.handleRemove(file)
+                }, null, 8, ["onClick"])
               ]),
               _: 2
-            }, 1032, ["percentage", "status"])) : createCommentVNode("", true)
-          ])) : createCommentVNode("", true),
-          createElementVNode("span", _hoisted_6, [
+            }, 1024),
+            _hoisted_21
+          ]),
+          createElementVNode("span", _hoisted_22, [
             createElementVNode("span", {
-              class: "ep-upload-list__item-preview",
+              class: "el-upload-list__item-preview",
               onClick: ($event) => $setup.handlePictureCardPreview(file)
             }, [
               createVNode(_component_el_icon, { class: "m-icon" }, {
@@ -1076,51 +1401,40 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                 ]),
                 _: 1
               })
-            ], 8, _hoisted_7),
-            createElementVNode("span", {
-              class: "ep-upload-list__item-delete",
-              onClick: ($event) => $setup.handleRemove(file)
-            }, [
-              createVNode(_component_el_icon, { class: "m-icon" }, {
-                default: withCtx(() => [
-                  createVNode(_component_i_ep_delete)
-                ]),
-                _: 1
-              })
-            ], 8, _hoisted_8)
+            ], 8, _hoisted_23)
           ])
         ]),
         tip: withCtx(() => [
-          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_9, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
+          _ctx.item.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_24, toDisplayString(_ctx.item.options.uploadTip), 1)) : createCommentVNode("", true)
         ]),
         default: withCtx(() => [
-          createVNode(_component_el_icon, { class: "m-icon" }, {
+          createVNode(_component_el_button, { type: "default" }, {
             default: withCtx(() => [
-              createVNode(_component_i_ep_plus)
+              createTextVNode(toDisplayString(_ctx.item.options.btn), 1)
             ]),
             _: 1
           })
         ]),
         _: 1
-      }, 8, ["file-list", "style", "action", "disabled", "limit", "before-upload", "on-success", "on-error", "on-exceed", "http-request"]),
+      }, 8, ["file-list", "action", "disabled", "limit", "before-upload", "on-success", "on-error", "on-exceed", "http-request"]),
       createVNode(_component_el_dialog, {
         modelValue: $setup.dialogVisible,
-        "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $setup.dialogVisible = $event)
+        "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $setup.dialogVisible = $event)
       }, {
         default: withCtx(() => [
           createElementVNode("img", {
             style: { "width": "100%" },
             src: $setup.dialogImageUrl,
             alt: "Preview Image"
-          }, null, 8, _hoisted_10)
+          }, null, 8, _hoisted_25)
         ]),
         _: 1
       }, 8, ["modelValue"])
     ]),
     _: 1
-  }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]);
+  }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]));
 }
-var mImgupload = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9], ["__scopeId", "data-v-1f347a82"]]);
+var mImgupload = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9], ["__scopeId", "data-v-44cb7cb9"]]);
 var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": mImgupload
@@ -1426,6 +1740,7 @@ const _sfc_main$5 = {
   props,
   emits: ["update:modelValue"],
   setup(props2, { emit }) {
+    const { proxy } = getCurrentInstance();
     const fieldRef = ref(null);
     const showPicker = ref(false);
     const valueTxt = ref("");
@@ -1473,7 +1788,7 @@ const _sfc_main$5 = {
     });
     if (options.value.source === "dynamic") {
       if (options.value.action) {
-        axios.get(options.value.action).then(function(res) {
+        proxy.$axios.get(options.value.action).then(function(res) {
           console.log("res :>> ", res);
           items.value = res.data.result || res.data;
           const first = items.value[0] || { value: "" };
@@ -2454,7 +2769,7 @@ const _sfc_main = {
         if (item.type === "select") {
           const { source, action } = item.options;
           if (source === "dynamic") {
-            axios.get(action).then(function(res) {
+            axios$1.get(action).then(function(res) {
               console.log("res :>> ", res);
               item.options["_optionItems"] = res.data.result || res.data;
             }).catch(function(error) {
@@ -2492,9 +2807,18 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   ]);
 }
 var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-07669ccb"]]);
+var axios = axios$1.create({
+  baseURL: "/",
+  timeout: 3e4,
+  headers: {
+    post: {
+      "Content-Type": "application/json"
+    }
+  }
+});
 var index$1 = "";
 var index = "";
-const install = function(app) {
+const install = function(app, request = axios) {
   app.use(Form);
   app.use(Field);
   app.use(CellGroup);
@@ -2509,6 +2833,7 @@ const install = function(app) {
   app.use(DatetimePicker);
   app.component(RenderForm.name, RenderForm);
   app.component(DetailForm.name, DetailForm);
+  app.config.globalProperties.$axios = request;
 };
 var installRender = {
   install

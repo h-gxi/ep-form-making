@@ -22,7 +22,7 @@ import 'ep-form-making/lib/style.css'
 
 const app = createApp(App)
 // ...
-app.use(epFormMaking) 
+app.use(epFormMaking, request) 
 // app.use(renderFrom)
 app.mount('#app')
 ```
