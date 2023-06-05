@@ -75,6 +75,15 @@ usedConditionIds: {
 }
 ```
 
+-- 必选项字段
+  可作为流程设计器条件使用
+```
+conditions: {
+  type: Array,
+  default: () => []
+}
+```
+
 -- 多语言
 ```
 language: {
