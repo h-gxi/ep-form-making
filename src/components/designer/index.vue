@@ -308,6 +308,12 @@ export default {
             proxy.$message.error('该组件已作为流程判断条件，无法删除.')
             return false
           }
+          if (field.type === 'card') {
+            if (field.components.some(m => props.usedConditionIds.includes(m.id))) {
+              proxy.$message.error('该组件已作为流程判断条件，无法删除.')
+              return false
+            }
+          }
           state.widgetList.splice(index, 1)
           state.selected = state.widgetList[state.widgetList.length - 1] || {}
         }
@@ -365,6 +371,11 @@ export default {
         }).then(() => {
         if (props.usedConditionIds && state.widgetList.length > 0) {
           if (props.usedConditionIds.some((id) => state.widgetList.find(m => m.id === id))) {
+            proxy.$message.error('尚有组件已作为流程判断条件，无法删除.')
+            return false
+          }
+          const cards = state.widgetList.filter(m => m.type === 'card')
+          if (cards.length > 0 && cards.some(s => s.components.some(m => props.usedConditionIds.includes(m.id)))) {
             proxy.$message.error('尚有组件已作为流程判断条件，无法删除.')
             return false
           }
