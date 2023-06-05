@@ -175,6 +175,13 @@ export default {
       type: Array,
       default: null
     },
+    /** 必选项字段
+     * 可作为流程设计器条件使用
+     */
+    conditions: {
+      type: Array,
+      default: () => []
+    },
     /** 多语言 */
     language: {
       type: String,
@@ -186,7 +193,7 @@ export default {
       default: null
     }
   },
-  emits: ['update:modelValue'],
+  emits: ['update:modelValue', 'update:conditions'],
   setup(props, { emit }) {
     const { proxy } = getCurrentInstance()
 
@@ -234,9 +241,20 @@ export default {
 
     /** 更新绑定值 */
     watch(state, () => {
+      const { widgetList, formConfig } = state
       if (props.modelValue) {
-        const { widgetList, formConfig } = state
         emit('update:modelValue', { widgetList, formConfig })
+      }
+      if (props.conditions) {
+        const widgetTypes = ['input', 'textarea', 'number', 'radio', 'checkbox', 'select']
+        const conditions = widgetList.filter(m => widgetTypes.includes(m.type) && m.options && m.options.required)
+        // 处理自定义组件
+        const cards = widgetList.filter(m => m.type === 'card')
+        cards.forEach(e => {
+          const items = e.components.filter(m => widgetTypes.includes(m.type) && m.options && m.options.required)
+          conditions.push(...items)
+        })
+        emit('update:conditions', conditions)
       }
     })
 
