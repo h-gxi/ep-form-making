@@ -32653,6 +32653,10 @@ const _sfc_main$1 = {
       type: Array,
       default: null
     },
+    conditions: {
+      type: Array,
+      default: () => []
+    },
     language: {
       type: String,
       default: "zh-cn"
@@ -32662,7 +32666,7 @@ const _sfc_main$1 = {
       default: null
     }
   },
-  emits: ["update:modelValue"],
+  emits: ["update:modelValue", "update:conditions"],
   setup(props2, { emit }) {
     const { proxy } = getCurrentInstance();
     const globalConfig = {
@@ -32690,9 +32694,19 @@ const _sfc_main$1 = {
       _.merge(state, props2.modelValue);
     }
     watch(state, () => {
+      const { widgetList, formConfig } = state;
       if (props2.modelValue) {
-        const { widgetList, formConfig } = state;
         emit("update:modelValue", { widgetList, formConfig });
+      }
+      if (props2.conditions) {
+        const widgetTypes = ["input", "textarea", "number", "radio", "checkbox", "select"];
+        const conditions = widgetList.filter((m) => widgetTypes.includes(m.type) && m.options && m.options.required);
+        const cards = widgetList.filter((m) => m.type === "card");
+        cards.forEach((e) => {
+          const items = e.components.filter((m) => widgetTypes.includes(m.type) && m.options && m.options.required);
+          conditions.push(...items);
+        });
+        emit("update:conditions", conditions);
       }
     });
     const panelHeight = computed(() => designerHeight.value - 40);
@@ -32738,6 +32752,12 @@ const _sfc_main$1 = {
           if (props2.usedConditionIds && props2.usedConditionIds.includes(field.id)) {
             proxy.$message.error("\u8BE5\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
             return false;
+          }
+          if (field.type === "card") {
+            if (field.components.some((m) => props2.usedConditionIds.includes(m.id))) {
+              proxy.$message.error("\u8BE5\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
+              return false;
+            }
           }
           state.widgetList.splice(index2, 1);
           state.selected = state.widgetList[state.widgetList.length - 1] || {};
@@ -32787,6 +32807,11 @@ const _sfc_main$1 = {
       ).then(() => {
         if (props2.usedConditionIds && state.widgetList.length > 0) {
           if (props2.usedConditionIds.some((id) => state.widgetList.find((m) => m.id === id))) {
+            proxy.$message.error("\u5C1A\u6709\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
+            return false;
+          }
+          const cards = state.widgetList.filter((m) => m.type === "card");
+          if (cards.length > 0 && cards.some((s) => s.components.some((m) => props2.usedConditionIds.includes(m.id)))) {
             proxy.$message.error("\u5C1A\u6709\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
             return false;
           }
