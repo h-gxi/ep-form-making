@@ -308,7 +308,7 @@ export default {
             proxy.$message.error('该组件已作为流程判断条件，无法删除.')
             return false
           }
-          if (field.type === 'card') {
+          if (props.usedConditionIds && field.type === 'card') {
             if (field.components.some(m => props.usedConditionIds.includes(m.id))) {
               proxy.$message.error('该组件已作为流程判断条件，无法删除.')
               return false
