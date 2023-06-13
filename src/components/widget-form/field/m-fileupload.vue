@@ -61,8 +61,8 @@
             </span>
           </template>
           <template #tip>
-            <div v-if="item.options.uploadTip" class="ep-upload__tip">
-              {{ item.options.uploadTip }}
+            <div v-if="item.options.tip" class="ep-upload__tip">
+              {{ item.options.tip }}
             </div>
           </template>
         </el-upload>
@@ -129,8 +129,8 @@
         </span>
       </template>
       <template #tip>
-        <div v-if="item.options.uploadTip" class="ep-upload__tip">
-          {{ item.options.uploadTip }}
+        <div v-if="item.options.tip" class="ep-upload__tip">
+          {{ item.options.tip }}
         </div>
       </template>
     </el-upload>
@@ -160,8 +160,8 @@ export default {
 
     watch(() => props.modelValue, (files) => {
       // 图片服务器，获取图片
-      const { imageManage } = props.item.options
-      if (files && imageManage) {
+      const { actionBlob } = props.item.options
+      if (files && actionBlob) {
         const list = files.filter(m => m.imageId && !m.url)
         list.forEach(file => {
           if (file.imageId) {
@@ -170,7 +170,7 @@ export default {
               responseType: 'blob',
               headers: { xzx_preview: true }
             }
-            proxy.$axios.get(imageManage + '/' + file.imageId, config).then(res => {
+            proxy.$axios.get(actionBlob + '/' + file.imageId, config).then(res => {
               const select = fileList.value.find(m => m === file)
               if (select) {
                 const { config } = res
@@ -259,7 +259,7 @@ export default {
         return false
       }
       /** 压缩处理 */
-      if (props.item.options.base64) {
+      if (props.item.options.reduce) {
         console.log('file :>> ', file)
         const resBase64 = await getBase64(file).catch(() => {
           if (props.h5) {
@@ -347,7 +347,7 @@ export default {
         }
       }
 
-      if (props.item.options.base64) {
+      if (props.item.options.reduce) {
         const { image } = file
         proxy.$axios.post(options.action, { image }, config)
           .then(response => {

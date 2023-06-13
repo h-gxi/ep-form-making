@@ -126,6 +126,18 @@
           <template #correlation="{ item }">
             {{ item }}
           </template>
+          <template #correlationDialog="{ callback }">
+            <el-table
+              :data="[{id:'1',name:'小明的请假', time:'2023-6-13'},{id:'2',name:'小红的请假', time:'2023-6-13'}]"
+              style="width: 100%"
+              @selection-change="callback"
+            >
+              <el-table-column type="selection" width="55" />
+              <el-table-column property="id" label="id" width="120" />
+              <el-table-column property="name" label="name" />
+              <el-table-column property="time" label="time" />
+            </el-table>
+          </template>
         </render-form>
       </el-scrollbar>
       <template #footer>

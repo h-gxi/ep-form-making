@@ -263,12 +263,12 @@ export const basicFields = [
       defaultValue: [],
       btn: 'Upload',
       action: '/api/basic/image-manage/upload', // 上传接口
-      imageManage: '/api/basic/image-manage', // 图片服务器地址
-      base64: true, // 使用base64压缩图片上传
+      actionBlob: '/api/basic/image-manage', // 服务器地址
+      reduce: true, // 使用压缩图片上传
       limit: 9, // 最大数量
       fileMaxSize: 10, // 文件大小MB
       fileTypes: ['jpg', 'jpeg', 'png'], // ['doc', 'docx', 'xls', 'xlsx']
-      uploadTip: '上传照片的大小不能超过10MB', // 提示
+      tip: '上传照片的大小不能超过10MB', // 提示
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'
@@ -282,9 +282,10 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: [],
+      defaultValue: [], // {id, name}
+      selectRange: [], // {id, name}
       limit: 10, // 最大数量
-      correlationTip: '最多关联10个审批', // 提示
+      tip: '最多关联10个审批', // 提示
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'

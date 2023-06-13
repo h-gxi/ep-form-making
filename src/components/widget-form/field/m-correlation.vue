@@ -26,7 +26,7 @@
     </transition-group>
     <div class="footer">
       <slot name="btn">
-        <el-button @click="click">
+        <el-button @click="dialogVisible=true">
           <template #icon>
             <i-ep-plus />
           </template>
@@ -34,29 +34,56 @@
         </el-button>
       </slot>
       <slot name="tip">
-        <div v-if="item.options.correlationTip" class="ep-correlation__tip">
-          {{ item.options.correlationTip }}
+        <div v-if="item.options.tip" class="ep-correlation__tip">
+          {{ item.options.tip }}
         </div>
       </slot>
     </div>
   </widget-form-item>
+  <el-dialog
+    v-model="dialogVisible"
+    title="选择关联审批"
+    append-to-body
+  >
+    <slot name="dialog" :callback="onCallback">
+      <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
+    </slot>
+    <template #footer>
+      <span class="dialog-footer">
+        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="onSave">
+          确定
+        </el-button>
+      </span>
+    </template>
+  </el-dialog>
 </template>
 
 <script>
+import { ref, reactive, toRaw } from 'vue'
 import props from './props'
 import field from './field'
 
 export default {
   name: 'MCorrelation',
   props,
-  emits: ['update:modelValue', 'click'],
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const click = () => {
-      emit('click')
+    const dialogVisible = ref(false)
+
+    let list = []
+    const onCallback = (e) => {
+      list = [...e]
+    }
+    const onSave = () => {
+      dialogVisible.value = false
+      emit('update:modelValue', list)
     }
     return {
       ...field(props, emit),
-      click
+      dialogVisible,
+      onCallback,
+      onSave
     }
   }
 }

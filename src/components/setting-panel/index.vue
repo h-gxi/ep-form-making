@@ -203,7 +203,7 @@
                 <el-input v-model="fieldConfig.action" placeholder="上传文件api接口" :disabled="isUseTemplate" />
               </el-form-item>
               <el-form-item v-if="selected.type==='fileupload'" label="访问图片">
-                <el-input v-model="fieldConfig.imageManage" placeholder="图片服务器地址" :disabled="isUseTemplate" />
+                <el-input v-model="fieldConfig.actionBlob" placeholder="图片服务器地址" :disabled="isUseTemplate" />
               </el-form-item>
               <el-form-item v-if="selected.type==='fileupload'" label="最大上传数量">
                 <el-input-number
@@ -222,12 +222,12 @@
                 />
               </el-form-item>
               <el-form-item v-if="selected.type==='fileupload'" label="上传提示内容">
-                <el-input v-model="fieldConfig.uploadTip" placeholder="" />
+                <el-input v-model="fieldConfig.tip" placeholder="" />
               </el-form-item>
 
-              <el-form-item v-if="selected.type==='fileupload'" label="base64压缩">
+              <el-form-item v-if="selected.type==='fileupload'" label="图片压缩">
                 <el-tooltip effect="light" content="提高性能，推荐使用" placement="right">
-                  <el-switch v-model="fieldConfig.base64" />
+                  <el-switch v-model="fieldConfig.reduce" />
                 </el-tooltip>
               </el-form-item>
 
