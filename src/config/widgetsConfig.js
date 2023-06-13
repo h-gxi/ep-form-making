@@ -163,7 +163,7 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: null,
+      defaultValue: '',
       format: '', // 时间格式
       placeholder: '',
       autowidth: true, // 拉伸宽度
@@ -189,7 +189,7 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: null,
+      defaultValue: '',
       type: 'datetime', // 时间类型
       format: '', // 时间格式
       placeholder: '',
@@ -313,7 +313,7 @@ export const complexFields = [
           name: 'Type',
           label: '请假类型',
           width: 100,
-          defaultValue: null,
+          defaultValue: '',
           optionItems: [{ label: '年假', value: '1' }, { label: '事假', value: '2' }, { label: '病假', value: '3' }, { label: '调休假', value: 4 }, { label: '婚假', value: 5 }, { label: '丧假', value: 6 }, { label: '产假', value: 7 }, { label: '陪产假', value: 8 }, { label: '产检假', value: 9 }, { label: '哺乳假', value: 10 }, { label: '陪考假', value: 11 }, { label: '其他', value: 12 }],
           source: 'static',
           action: '/api/basic/approval/leave-types',
@@ -336,7 +336,7 @@ export const complexFields = [
           name: 'BTime',
           label: '开始时间',
           width: 100,
-          defaultValue: null,
+          defaultValue: '',
           type: 'datetime',
           format: '',
           placeholder: '请选择',
@@ -359,7 +359,7 @@ export const complexFields = [
           name: 'ETime',
           label: '结束时间',
           width: 100,
-          defaultValue: null,
+          defaultValue: '',
           type: 'datetime',
           format: '',
           placeholder: '请选择',
