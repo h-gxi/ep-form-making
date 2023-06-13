@@ -196,16 +196,16 @@
                 <el-input v-model="fieldConfig.action" placeholder="获取数据api接口" :disabled="isUseTemplate" />
               </el-form-item>
 
-              <el-form-item v-if="selected.type==='imgupload'" label="按钮名称">
+              <el-form-item v-if="selected.type==='fileupload'" label="按钮名称">
                 <el-input v-model="fieldConfig.btn" placeholder="上传按钮显示名称" />
               </el-form-item>
-              <el-form-item v-if="selected.type==='imgupload'" label="上传地址">
+              <el-form-item v-if="selected.type==='fileupload'" label="上传地址">
                 <el-input v-model="fieldConfig.action" placeholder="上传文件api接口" :disabled="isUseTemplate" />
               </el-form-item>
-              <el-form-item v-if="selected.type==='imgupload'" label="访问图片">
+              <el-form-item v-if="selected.type==='fileupload'" label="访问图片">
                 <el-input v-model="fieldConfig.imageManage" placeholder="图片服务器地址" :disabled="isUseTemplate" />
               </el-form-item>
-              <el-form-item v-if="selected.type==='imgupload'" label="最大上传数量">
+              <el-form-item v-if="selected.type==='fileupload'" label="最大上传数量">
                 <el-input-number
                   v-model="fieldConfig.limit"
                   :min="1"
@@ -213,7 +213,7 @@
                   controls-position="right"
                 />
               </el-form-item>
-              <el-form-item v-if="selected.type==='imgupload'" label="大小限制(MB)">
+              <el-form-item v-if="selected.type==='fileupload'" label="大小限制(MB)">
                 <el-input-number
                   v-model="fieldConfig.fileMaxSize"
                   :min="1"
@@ -221,11 +221,11 @@
                   controls-position="right"
                 />
               </el-form-item>
-              <el-form-item v-if="selected.type==='imgupload'" label="上传提示内容">
+              <el-form-item v-if="selected.type==='fileupload'" label="上传提示内容">
                 <el-input v-model="fieldConfig.uploadTip" placeholder="" />
               </el-form-item>
 
-              <el-form-item v-if="selected.type==='imgupload'" label="base64压缩">
+              <el-form-item v-if="selected.type==='fileupload'" label="base64压缩">
                 <el-tooltip effect="light" content="提高性能，推荐使用" placement="right">
                   <el-switch v-model="fieldConfig.base64" />
                 </el-tooltip>
@@ -463,7 +463,10 @@ export default {
 
     /** 是否显示默认值修改 */
     const defaultValueEdit = computed(() => {
-      if (props.selected.type === 'imgupload') {
+      if (props.selected.type === 'fileupload') {
+        return false
+      }
+      if (props.selected.type === 'correlation') {
         return false
       }
       if (fieldConfig.value.defaultValue === undefined) {
@@ -476,9 +479,6 @@ export default {
     const requiredEdit = computed(() => {
       if (isUseTemplate.value) {
         return true
-      }
-      if (props.selected.type === 'imgupload') {
-        return false
       }
       if (fieldConfig.value.isReadonly) {
         return true

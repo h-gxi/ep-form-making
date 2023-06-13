@@ -251,61 +251,49 @@ export const basicFields = [
       top: '', // 上边距
       bottom: '18px' // 下边距
     }
-  }
-
-]
-
-export const complexFields = [
-  // {
-  //   type: 'fileupload',
-  //   name: '文件上传',
-  //   icon: 'fileupload',
-  //   options: {
-  //     name: '',
-  //     label: '',
-  //     width: 100,
-  //     // defaultValue: [],
-  //     tokenFunc: 'funcGetToken', // 凭证接口
-  //     action: '/api/fileupload', // 上传接口
-  //     remove: '', // 删除接口
-  //     autowidth: true, // 拉伸宽度
-  //     drag: true, // 拖拽上传，仅PC端
-  //     limit: 9, // 最大数量
-  //     fileMaxSize: 5, // 文件大小MB
-  //     fileTypes: ['doc', 'docx', 'xls', 'xlsx'],
-  //     uploadTip: '上传文件的大小不能超过5MB', // 提示
-  //     disabled: false,
-  //     required: false,
-  //     requiredMessage: '不能为空！'
-  //   },
-  //   events: {
-  //     onSuccess: '',
-  //     onRemove: ''
-  //   }
-  // },
+  },
   {
-    type: 'imgupload',
-    name: '照片上传',
-    icon: 'imgupload',
+    type: 'fileupload',
+    name: '附件',
+    icon: 'fileupload',
     options: {
-      name: 'files',
+      name: '',
       label: '',
       width: 100,
       defaultValue: [],
-      isReadonly: true, // 自定义组件禁止修改
       btn: 'Upload',
-      action: '/api/basic/image-manage/imgupload', // 上传接口
+      action: '/api/basic/image-manage/upload', // 上传接口
       imageManage: '/api/basic/image-manage', // 图片服务器地址
       base64: true, // 使用base64压缩图片上传
       limit: 9, // 最大数量
       fileMaxSize: 10, // 文件大小MB
-      fileTypes: ['jpg', 'jpeg', 'png'],
+      fileTypes: ['jpg', 'jpeg', 'png'], // ['doc', 'docx', 'xls', 'xlsx']
       uploadTip: '上传照片的大小不能超过10MB', // 提示
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'
     }
   },
+  {
+    type: 'correlation',
+    name: '关联审批',
+    icon: 'correlation',
+    options: {
+      name: '',
+      label: '',
+      width: 100,
+      defaultValue: [],
+      limit: 10, // 最大数量
+      correlationTip: '最多关联10个审批', // 提示
+      disabled: false,
+      required: false,
+      requiredMessage: '不能为空！'
+    }
+  }
+
+]
+
+export const complexFields = [
   {
     type: 'card',
     name: '请假组件',

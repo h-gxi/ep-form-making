@@ -39,6 +39,20 @@
                 </div>
               </component>
             </div>
+            <div v-else-if="widget.type==='correlation'">
+              <component
+                :is="`m-${widget.type}`"
+                v-model="formModel[widget.options.name]"
+                :form-data="formModel"
+                :item="widget"
+                :index="index"
+                :h5="true"
+              >
+                <template v-if="$slots.correlation" #default="{ item }">
+                  <slot name="correlation" :item="item" />
+                </template>
+              </component>
+            </div>
             <component
               :is="`m-${widget.type}`"
               v-else
@@ -86,6 +100,19 @@
                   :card-index="index"
                 />
               </div>
+            </component>
+          </div>
+          <div v-else-if="widget.type==='correlation'">
+            <component
+              :is="`m-${widget.type}`"
+              v-model="formModel[widget.options.name]"
+              :form-data="formModel"
+              :item="widget"
+              :index="index"
+            >
+              <template v-if="$slots.correlation" #default="{ item }">
+                <slot name="correlation" :item="item" />
+              </template>
             </component>
           </div>
           <component

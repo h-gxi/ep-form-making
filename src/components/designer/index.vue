@@ -122,7 +122,11 @@
       destroy-on-close
     >
       <el-scrollbar>
-        <render-form ref="previewRef" :json-object="state" :h5="isH5" :form-data="initFormData" @change="renderChange" />
+        <render-form ref="previewRef" :json-object="state" :h5="isH5" :form-data="initFormData" @change="renderChange">
+          <template #correlation="{ item }">
+            {{ item }}
+          </template>
+        </render-form>
       </el-scrollbar>
       <template #footer>
         <span class="dialog-footer">
