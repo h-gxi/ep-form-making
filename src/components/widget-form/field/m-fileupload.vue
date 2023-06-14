@@ -17,7 +17,7 @@
           v-model:file-list="fileList"
           list-type="picture"
           style="width: 100%;"
-          accept="image/*"
+          :accept="accept"
           :action="item.options && item.options.action"
           :disabled="item.options && item.options.disabled"
           :limit="item.options && item.options.limit"
@@ -85,6 +85,7 @@
       v-model:file-list="fileList"
       list-type="picture"
       :style="{width: '100%'}"
+      :accept="accept"
       :action="item.options && item.options.action"
       :disabled="item.options && item.options.disabled"
       :limit="item.options && item.options.limit"
@@ -141,7 +142,7 @@
 </template>
 
 <script>
-import { ref, computed, watch, getCurrentInstance } from 'vue'
+import { ref, computed, watch, getCurrentInstance, onMounted } from 'vue'
 import props from './props'
 import field from './field'
 import { pressImg } from './m-fileupload'
@@ -158,6 +159,20 @@ export default {
     const fieldRef = ref(null)
     const dialogImageUrl = ref('')
     const dialogVisible = ref(false)
+
+    const accept = computed(() => {
+      let ext = 'image/*'
+      const { fileTypes } = props.item.options
+      if (fileTypes && fileTypes.length > 0) {
+        ext = '.' + props.item.options.fileTypes.join(',.')
+      }
+      return ext
+    })
+
+    onMounted(() => {
+      const { camera } = props.item.options
+      if (camera) { fieldRef.value.$refs.uploadRef.$refs.inputRef.setAttribute('capture', 'camera') }
+    })
 
     watch(() => props.modelValue, (files) => {
       // 图片服务器，获取图片
@@ -231,9 +246,8 @@ export default {
     const handleBeforeUpload = async(file) => {
       /** 判断照片格式 */
       const fileTypes = props.item.options.fileTypes || []
-      if (!fileTypes.some((ext) => {
-        return file.type === 'image/' + ext
-      })) {
+      const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
+      if (!fileTypes.some(ext => extFileName.toLowerCase() === ext.toLowerCase())) {
         if (props.h5) {
           Toast({
             message: `不支持格式：${file.type}`,
@@ -245,7 +259,7 @@ export default {
         }
         return false
       }
-      /** 判断照片大小 */
+      /** 判断文件大小 */
       const fileMaxSize = props.item.options.fileMaxSize || 5
       if (file.size >= Number(fileMaxSize) * 1024 * 1024) {
         if (props.h5) {
@@ -259,8 +273,8 @@ export default {
         }
         return false
       }
-      /** 压缩处理 */
-      if (props.item.options.reduce) {
+      /** 图片压缩处理 */
+      if (props.item.options.reduce && file.type.includes('image')) {
         const newfile = await pressImg(file, 0.8).catch(() => {
           if (props.h5) {
             Toast({
@@ -369,6 +383,7 @@ export default {
       dialogVisible,
       fileList,
       uploadBtn,
+      accept,
       handleRemove,
       handlePictureCardPreview,
       handleBeforeUpload,

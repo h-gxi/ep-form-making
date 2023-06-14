@@ -262,6 +262,7 @@ export const basicFields = [
       width: 100,
       defaultValue: [],
       btn: 'Upload',
+      camera: false, // 手机端仅拍照上传
       action: '/api/basic/image-manage/upload', // 上传接口
       actionBlob: '/api/basic/image-manage', // 服务器地址
       reduce: true, // 使用压缩图片上传
