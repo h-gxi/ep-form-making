@@ -74,7 +74,7 @@
     v-else
     v-show="!item.options.camera||designer"
     :designer="designer"
-    :rules="rules"
+    :rules="item.options.camera?[]:rules"
     :prop="item.options.name"
     :label="item.options.label"
     :selected="selected"
