@@ -144,6 +144,7 @@
 import { ref, computed, watch, getCurrentInstance } from 'vue'
 import props from './props'
 import field from './field'
+import { pressImg } from './m-fileupload'
 import { ImagePreview, Toast } from 'vant'
 import 'vant/es/toast/style'
 
@@ -162,15 +163,15 @@ export default {
       // 图片服务器，获取图片
       const { actionBlob } = props.item.options
       if (files && actionBlob) {
-        const list = files.filter(m => m.imageId && !m.url)
+        const list = files.filter(m => m.id && !m.url)
         list.forEach(file => {
-          if (file.imageId) {
+          if (file.id) {
             const config = {
               // baseURL: 'https://k12wx.xzxyun.com', // 测试用
               responseType: 'blob',
               headers: { xzx_preview: true }
             }
-            proxy.$axios.get(actionBlob + '/' + file.imageId, config).then(res => {
+            proxy.$axios.get(actionBlob + '/' + file.id, config).then(res => {
               const select = fileList.value.find(m => m === file)
               if (select) {
                 const { config } = res
@@ -193,13 +194,13 @@ export default {
     //       uid: 1663834651944,
     //       name: 'food1.jpeg',
     //       size: 400960,
-    //       imageId: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+    //       id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
     //       url: ''
     //     }, {
     //       uid: 1663834651945,
     //       name: 'food2.jpeg',
     //       size: 400960,
-    //       imageId: '',
+    //       id: '',
     //       url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
     //     }
     //   ])
@@ -260,20 +261,7 @@ export default {
       }
       /** 压缩处理 */
       if (props.item.options.reduce) {
-        console.log('file :>> ', file)
-        const resBase64 = await getBase64(file).catch(() => {
-          if (props.h5) {
-            Toast({
-              message: '图片转换错误！',
-              icon: 'info-o',
-              iconSize: '20px'
-            })
-          } else {
-            proxy.$message.error('图片转换错误！')
-          }
-          return false
-        })
-        const fileBase64 = await suofang(resBase64).catch(() => {
+        const newfile = await pressImg(file, 0.8).catch(() => {
           if (props.h5) {
             Toast({
               message: '图片压缩错误！',
@@ -285,8 +273,7 @@ export default {
           }
           return false
         })
-        const _file = fileList.value.find(m => m.uid === file.uid)
-        _file.image = fileBase64.split(',')[1]
+        return newfile
       }
     }
     /** 文件上传成功时的钩子 */
@@ -294,15 +281,15 @@ export default {
       console.log('handleOnSuccess :>> ', response)
       console.log('uploadFile :>> ', uploadFile)
       console.log('uploadFiles :>> ', uploadFiles)
-      // 回写imageId
-      const { uid, name, size, imageId, url } = response
+      // 回写id
+      const { uid, name, size, id, url } = response
       if (size) uploadFile.size = size
-      if (imageId) uploadFile.imageId = imageId
+      if (id) uploadFile.id = id
       if (url) uploadFile.url = url
 
       const list = uploadFiles.map(m => {
-        const { uid, name, size, imageId, url } = m
-        return { uid, name, size, imageId, url }
+        const { uid, name, size, id, url } = m
+        return { uid, name, size, id, url }
       })
       emit('update:modelValue', list)
     }
@@ -311,7 +298,6 @@ export default {
       console.log('handleOnError :>> ', error)
       console.log('uploadFile :>> ', uploadFile)
       console.log('uploadFiles :>> ', uploadFiles)
-      console.log('fileList :>> ', fileList)
       if (props.h5) {
         Toast({
           message: '上传失败！',
@@ -341,91 +327,35 @@ export default {
       file.status = 'uploading'
 
       const config = {
+        'Content-Type': 'multipart/form-data',
         timeout: 999999,
         onUploadProgress: progressEvent => {
           file.percentage = Number((progressEvent.loaded / progressEvent.total * 100).toFixed(2))
         }
       }
 
-      if (props.item.options.reduce) {
-        const { image } = file
-        proxy.$axios.post(options.action, { image }, config)
-          .then(response => {
-            file.progress = 'success'
-            const { data } = response
-            const { success, result } = data
-            if (success) {
-              setTimeout(() => { options.onSuccess(result) }, 1000)
-            } else {
-              setTimeout(() => { options.onSuccess(response) }, 1000)
-            }
-          })
-          .catch(error => {
-            // console.log('error :>> ', error)
-            // file.progress = 'success'
-            // setTimeout(() => { options.onSuccess({ imageId: '000b43b1-e319-477f-85bd-bbcbc7d3c2ef' }) }, 1000) // 测试用
-            file.progress = 'warning'
-            setTimeout(() => { options.onError(error) }, 1000)
-          })
-      } else {
-        config['Content-Type'] = 'multipart/form-data'
+      const formdata = new FormData()
+      formdata.append('type', options.file.type)
+      formdata.append('file', options.file)
 
-        const formdata = new FormData()
-        formdata.append('uid', options.file.uid)
-        formdata.append('file', options.file)
-
-        proxy.$axios.post(options.action, formdata, config)
-          .then(response => {
-            file.progress = 'success'
-            setTimeout(() => { options.onSuccess(response) }, 1000)
-          })
-          .catch(error => {
-            file.progress = 'warning'
-            setTimeout(() => { options.onError(error) }, 1000)
-          })
-      }
-    }
-
-    const getBase64 = (file) => {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader()
-        let fileResult = ''
-        reader.readAsDataURL(file)
-        reader.onload = function() {
-          fileResult = reader.result
-        }
-        reader.onerror = function(error) {
-          reject(error)
-        }
-        reader.onloadend = function() {
-          resolve(fileResult)
-        }
-      })
-    }
-
-    const suofang = (base64) => {
-      return new Promise(function(resolve, reject) {
-        var scale = 0.8
-        for (let index = 1 * 1024 * 1024; index < base64.length; index += 1 * 1024 * 1024) {
-          scale = scale * 0.9
-        }
-        var _img = new Image()
-        _img.src = base64
-        _img.onload = async function() {
-          var _canvas = document.createElement('canvas')
-          var w = this.width * scale
-          var h = this.height * scale
-          _canvas.setAttribute('width', w)
-          _canvas.setAttribute('height', h)
-          _canvas.getContext('2d').drawImage(this, 0, 0, w, h)
-          var base64 = _canvas.toDataURL('image/jpeg')
-          if (base64.length > 500 * 1024) {
-            resolve(await suofang(base64))
+      proxy.$axios.post(options.action, formdata, config)
+        .then(response => {
+          file.progress = 'success'
+          const { data } = response
+          const { success, result } = data
+          if (success) {
+            setTimeout(() => { options.onSuccess(result) }, 1000)
           } else {
-            return resolve(base64)
+            setTimeout(() => { options.onSuccess(response) }, 1000)
           }
-        }
-      })
+        })
+        .catch(error => {
+          console.log('error :>> ', error)
+          // file.progress = 'success'
+          // setTimeout(() => { options.onSuccess({ id: '000b43b1-e319-477f-85bd-bbcbc7d3c2ef' }) }, 1000) // 测试用
+          file.progress = 'warning'
+          setTimeout(() => { options.onError(error) }, 1000)
+        })
     }
 
     const uploadBtn = ref(null)
