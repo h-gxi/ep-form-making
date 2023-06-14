@@ -72,6 +72,7 @@
 
   <widget-form-item
     v-else
+    v-show="!item.options.camera||designer"
     :designer="designer"
     :rules="rules"
     :prop="item.options.name"
@@ -87,7 +88,7 @@
       :style="{width: '100%'}"
       :accept="accept"
       :action="item.options && item.options.action"
-      :disabled="item.options && item.options.disabled"
+      :disabled="item.options && item.options.disabled || item.options.camera"
       :limit="item.options && item.options.limit"
       :before-upload="handleBeforeUpload"
       :on-success="handleOnSuccess"
@@ -171,7 +172,7 @@ export default {
 
     onMounted(() => {
       const { camera } = props.item.options
-      if (camera) { fieldRef.value.$refs.uploadRef.$refs.inputRef.setAttribute('capture', 'camera') }
+      if (camera && fieldRef) { fieldRef.value.$refs.uploadRef.$refs.inputRef.setAttribute('capture', 'camera') }
     })
 
     watch(() => props.modelValue, (files) => {

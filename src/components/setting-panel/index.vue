@@ -230,6 +230,10 @@
                   <el-switch v-model="fieldConfig.reduce" />
                 </el-tooltip>
               </el-form-item>
+              <el-form-item v-if="selected.type==='fileupload'" label="控制限制">
+                <el-switch v-model="fieldConfig.camera" />
+                <span class="label-switch" :class="{'color-g9': !fieldConfig.camera}">(成员仅可在手机端拍照上传)</span>
+              </el-form-item>
 
               <el-form-item v-if="selected.type==='number'" label="按钮位置">
                 <el-radio-group v-model="fieldConfig.controlsPosition">
@@ -311,7 +315,7 @@
 
               <el-form-item v-if="fieldConfig.required!==undefined" label="必填字段">
                 <el-switch v-model="fieldConfig.required" :disabled="requiredEdit || isDisabled" />
-                <span v-if="isDisabled" class="label-switch">(勾选后可作为流程条件)</span>
+                <span v-if="isDisabled" class="label-switch color-g9">(勾选后可作为流程条件)</span>
               </el-form-item>
               <el-form-item v-if="fieldConfig.required!==undefined" label="校验提示">
                 <el-input v-model="fieldConfig.requiredMessage" :disabled="!fieldConfig.required" />
@@ -610,8 +614,10 @@ export default {
 
   .label-switch {
     font-size: 12px;
-    color: #999;
     margin-left: 10px;
+  }
+  .color-g9 {
+    color: #999;
   }
 
   .radioGroup {
