@@ -222,7 +222,28 @@
                 />
               </el-form-item>
               <el-form-item v-if="selected.type==='fileupload'" label="上传提示内容">
-                <el-input v-model="fieldConfig.tip" placeholder="" />
+                <el-input v-model="fieldConfig.tip" placeholder="" style="font-size: 13px;" />
+              </el-form-item>
+
+              <el-form-item v-if="selected.type==='fileupload'" label="上传文件类型">
+                <el-select
+                  v-model="fieldConfig.fileTypes"
+                  multiple
+                  collapse-tags
+                  collapse-tags-tooltip
+                  :max-collapse-tags="2"
+                  placeholder="image/*"
+                >
+                  <el-option label=".jpg" value="jpg" />
+                  <el-option label=".jpeg" value="jpeg" />
+                  <el-option label=".png" value="png" />
+                  <el-option label=".doc" value="doc" />
+                  <el-option label=".docx" value="docx" />
+                  <el-option label=".xls" value="xls" />
+                  <el-option label=".xlsx" value="xlsx" />
+                  <el-option label=".zip" value="zip" />
+                </el-select>
+                <span style="font-size: 12px; color: brown;">* 开发测试，目前仅支持图片上传</span>
               </el-form-item>
 
               <el-form-item v-if="selected.type==='fileupload'" label="图片压缩">
