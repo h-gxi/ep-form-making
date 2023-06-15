@@ -136,10 +136,16 @@
         </div>
       </template>
     </el-upload>
-    <el-dialog v-model="dialogVisible">
-      <img style="width: 100%;" :src="dialogImageUrl" alt="Preview Image">
-    </el-dialog>
   </widget-form-item>
+  <template v-if="preview">
+    <image-viewer
+      v-if="showViewer"
+      :teleported="true"
+      :initial-index="imageIndex"
+      :url-list="previewSrcList"
+      @close="closeViewer"
+    />
+  </template>
 </template>
 
 <script>
@@ -158,8 +164,31 @@ export default {
     const { proxy } = getCurrentInstance()
 
     const fieldRef = ref(null)
-    const dialogImageUrl = ref('')
-    const dialogVisible = ref(false)
+    const showViewer = ref(false)
+
+    /** 预览图片 */
+    const preview = computed(() => {
+      return Array.isArray(fileList.value) && fileList.value.length > 0
+    })
+
+    /** 预览图片索引位置 */
+    const previewIndex = ref(0)
+    const imageIndex = computed(() => {
+      if (previewIndex.value > fileList.value.length - 1) {
+        return 0
+      }
+      return previewIndex.value
+    })
+    /** 预览图片列表 */
+    const previewSrcList = computed(() => {
+      return fileList.value.map(s => s.url)
+    })
+    const prevOverflow = ''
+
+    function closeViewer() {
+      document.body.style.overflow = prevOverflow
+      showViewer.value = false
+    }
 
     const accept = computed(() => {
       let ext = 'image/*'
@@ -204,23 +233,23 @@ export default {
       fileList.value = files || []
     })
 
-    // setTimeout(() => {
-    //   emit('update:modelValue', [
-    //     {
-    //       uid: 1663834651944,
-    //       name: 'food1.jpeg',
-    //       size: 400960,
-    //       id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-    //       url: ''
-    //     }, {
-    //       uid: 1663834651945,
-    //       name: 'food2.jpeg',
-    //       size: 400960,
-    //       id: '',
-    //       url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
-    //     }
-    //   ])
-    // }, 3000)
+    setTimeout(() => {
+      emit('update:modelValue', [
+        {
+          uid: 1663834651944,
+          name: 'food1.jpeg',
+          size: 400960,
+          id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+          url: ''
+        }, {
+          uid: 1663834651945,
+          name: 'food2.jpeg',
+          size: 400960,
+          id: '',
+          url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+        }
+      ])
+    }, 3000)
 
     /** 上传文件列表 */
     const fileList = ref([])
@@ -239,8 +268,11 @@ export default {
           showIndex: false
         })
       } else {
-        dialogImageUrl.value = file.url
-        dialogVisible.value = true
+        if (!preview.value) return
+        const index = fileList.value.findIndex(x => x === file)
+        previewIndex.value = index
+        document.body.style.overflow = 'hidden'
+        showViewer.value = true
       }
     }
     /** 上传文件之前的钩子 */
@@ -380,11 +412,14 @@ export default {
 
     return {
       fieldRef,
-      dialogImageUrl,
-      dialogVisible,
+      preview,
+      imageIndex,
+      showViewer,
+      previewSrcList,
       fileList,
       uploadBtn,
       accept,
+      closeViewer,
       handleRemove,
       handlePictureCardPreview,
       handleBeforeUpload,
