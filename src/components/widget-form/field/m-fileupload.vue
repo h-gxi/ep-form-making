@@ -273,7 +273,7 @@ export default {
         list.forEach(file => {
           if (file.id) {
             const config = {
-              baseURL: 'https://k12wx.xzxyun.com', // 测试用
+              // baseURL: 'https://k12wx.xzxyun.com', // 测试用
               responseType: 'blob',
               headers: { xzx_preview: true }
             }
@@ -294,25 +294,25 @@ export default {
       fileList.value = files || []
     })
 
-    setTimeout(() => {
-      emit('update:modelValue', [
-        {
-          uid: 1663834651944,
-          name: 'food1.jpeg',
-          type: 'application/msword',
-          size: 400960,
-          id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-          url: ''
-        }, {
-          uid: 1663834651945,
-          name: 'food2.jpeg',
-          type: 'image/jpeg',
-          size: 400960,
-          id: '',
-          url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
-        }
-      ])
-    }, 3000)
+    // setTimeout(() => {
+    //   emit('update:modelValue', [
+    //     {
+    //       uid: 1663834651944,
+    //       name: 'food1.jpeg',
+    //       type: 'application/msword',
+    //       size: 400960,
+    //       id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+    //       url: ''
+    //     }, {
+    //       uid: 1663834651945,
+    //       name: 'food2.jpeg',
+    //       type: 'image/jpeg',
+    //       size: 400960,
+    //       id: '',
+    //       url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+    //     }
+    //   ])
+    // }, 3000)
 
     /** 上传文件列表 */
     const fileList = ref([])
@@ -463,10 +463,10 @@ export default {
         })
         .catch(error => {
           console.log('error :>> ', error)
-          file.progress = 'success'
-          setTimeout(() => { options.onSuccess({ id: '000b43b1-e319-477f-85bd-bbcbc7d3c2ef' }) }, 1000) // 测试用
-          // file.progress = 'warning'
-          // setTimeout(() => { options.onError(error) }, 1000)
+          // file.progress = 'success'
+          // setTimeout(() => { options.onSuccess({ id: '000b43b1-e319-477f-85bd-bbcbc7d3c2ef' }) }, 1000) // 测试用
+          file.progress = 'warning'
+          setTimeout(() => { options.onError(error) }, 1000)
         })
     }
 
