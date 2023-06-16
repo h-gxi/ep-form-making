@@ -261,13 +261,14 @@ export const basicFields = [
       label: '',
       width: 100,
       defaultValue: [],
-      btn: 'Upload',
+      btn: '添加',
       camera: false, // 手机端仅拍照上传
       action: '/api/basic/image-manage/upload', // 上传接口
       actionBlob: '/api/basic/image-manage', // 服务器地址
       reduce: true, // 使用压缩图片上传
       limit: 9, // 最大数量
       fileMaxSize: 10, // 文件大小MB
+      listType: 'picture', // 文件列表类型
       fileTypes: ['jpg', 'jpeg', 'png'], // ['doc', 'docx', 'xls', 'xlsx']
       tip: '上传照片的大小不能超过10MB', // 提示
       disabled: false,

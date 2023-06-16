@@ -15,12 +15,12 @@
         <el-upload
           ref="fieldRef"
           v-model:file-list="fileList"
-          list-type="picture"
-          style="width: 100%;"
+          :style="{width: '100%'}"
           :accept="accept"
           :action="item.options && item.options.action"
           :disabled="item.options && item.options.disabled"
           :limit="item.options && item.options.limit"
+          :list-type="item.options && item.options.listType"
           :before-upload="handleBeforeUpload"
           :on-success="handleOnSuccess"
           :on-error="handleOnError"
@@ -28,7 +28,7 @@
           :http-request="handleHttpRequest"
         >
           <el-button ref="uploadBtn" type="default">{{ item.options.btn }}</el-button>
-          <template #file="{ file }">
+          <template v-if="item.options.listType==='picture'" #file="{ file }">
             <div style="display: flex; width: 100%;">
               <svg-icon
                 v-if="getIconByFileType(file.type)"
@@ -89,12 +89,12 @@
     <el-upload
       ref="fieldRef"
       v-model:file-list="fileList"
-      list-type="picture"
       :style="{width: '100%'}"
       :accept="accept"
       :action="item.options && item.options.action"
       :disabled="item.options && item.options.disabled || item.options.camera"
       :limit="item.options && item.options.limit"
+      :list-type="item.options && item.options.listType"
       :before-upload="handleBeforeUpload"
       :on-success="handleOnSuccess"
       :on-error="handleOnError"
@@ -102,7 +102,7 @@
       :http-request="handleHttpRequest"
     >
       <el-button type="default">{{ item.options.btn }}</el-button>
-      <template #file="{ file }">
+      <template v-if="item.options.listType==='picture'" #file="{ file }">
         <div style="display: flex; width: 100%;">
           <svg-icon
             v-if="getIconByFileType(file.type)"

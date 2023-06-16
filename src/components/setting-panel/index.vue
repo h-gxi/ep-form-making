@@ -225,6 +225,14 @@
                 <el-input v-model="fieldConfig.tip" placeholder="" style="font-size: 13px;" />
               </el-form-item>
 
+              <el-form-item v-if="selected.type==='fileupload'" label="文件列表类型">
+                <el-select v-model="fieldConfig.listType" placeholder="">
+                  <el-option label="text" value="text" />
+                  <el-option label="picture" value="picture" />
+                  <el-option label="picture-card" value="picture-card" />
+                </el-select>
+              </el-form-item>
+
               <el-form-item v-if="selected.type==='fileupload'" label="上传文件类型">
                 <el-select
                   v-model="fieldConfig.fileTypes"
