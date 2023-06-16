@@ -45,11 +45,11 @@
             <el-icon @click="handleActions('zoomIn')">
               <i-ep-ZoomIn />
             </el-icon>
+            <i class="el-image-viewer__actions__divider" />
             <el-icon @click="toggleMode">
               <i-ep-FullScreen v-show="mode.name==='contain'" />
               <i-ep-ScaleToOriginal v-show="mode.name==='original'" />
             </el-icon>
-            <i class="el-image-viewer__actions__divider" />
             <el-icon @click="handleActions('download')">
               <i-ep-Download />
             </el-icon>

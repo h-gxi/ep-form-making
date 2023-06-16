@@ -105,7 +105,7 @@
               <span class="el-upload-list__item-file-name">{{ file.name }}</span>
             </a>
             <a class="el-upload-list__item-name">
-              <span class="el-upload-list__item-file-size">{{ Number(file.size / 1024 / 1024).toFixed(2) + ' MB' }}</span>
+              <span style="color: #a8abb2;">{{ Number(file.size / 1024 / 1024).toFixed(2) + ' MB' }}</span>
             </a>
             <el-progress
               v-if="file.status === 'uploading'"
@@ -435,18 +435,14 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  .el-upload-list__item-file-name {
-    line-height: 20px;
-  }
 
-  .el-upload-list__item-file-size {
-    line-height: 20px;
-    color: #a8abb2;
+  .el-upload-list__item-name {
+      line-height: 16px;
   }
 
   .el-upload-list--picture .el-upload-list__item-thumbnail {
-    width: 40px;
-    height: 40px;
+    width: 30px;
+    height: 30px;
     z-index: auto;
   }
   .el-upload-list__item-actions {
@@ -477,7 +473,7 @@ export default {
     display: none;
     cursor: pointer;
     position: absolute;
-    left: 12px;
+    left: 8px;
   }
   .el-icon--close {
     z-index: 1;
