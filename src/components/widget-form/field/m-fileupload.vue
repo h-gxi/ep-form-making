@@ -30,7 +30,12 @@
           <el-button ref="uploadBtn" type="default">{{ item.options.btn }}</el-button>
           <template #file="{ file }">
             <div style="display: flex; width: 100%;">
-              <img class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+              <svg-icon
+                v-if="getIconByFileType(file.type)"
+                class="el-upload-list__item-thumbnail"
+                :name="getIconByFileType(file.type)"
+              />
+              <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
               <div class="el-upload-list__item-info">
                 <a class="el-upload-list__item-name">
                   <span class="el-upload-list__item-file-name">{{ file.name }}</span>
@@ -51,14 +56,14 @@
               </label>
               <el-icon class="el-icon--upload-success el-icon--close"><i-ep-close @click="handleRemove(file)" /></el-icon>
             </div>
-            <span class="el-upload-list__item-actions">
-              <span
-                class="el-upload-list__item-preview"
-                @click="handlePictureCardPreview(file)"
-              >
-                <el-icon class="m-icon"><i-ep-zoom-in /></el-icon>
+            <div class="el-upload-list__item-actions">
+              <span class="el-upload-list__item-preview">
+                <el-icon v-show="file.type.includes('image/')" class="m-icon" @click="handlePictureCardPreview(file)"><i-ep-zoom-in /></el-icon>
               </span>
-            </span>
+              <span class="el-upload-list__item-action">
+                <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
+              </span>
+            </div>
           </template>
           <template #tip>
             <div v-if="item.options.tip" class="ep-upload__tip">
@@ -99,7 +104,12 @@
       <el-button type="default">{{ item.options.btn }}</el-button>
       <template #file="{ file }">
         <div style="display: flex; width: 100%;">
-          <img class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+          <svg-icon
+            v-if="getIconByFileType(file.type)"
+            class="el-upload-list__item-thumbnail"
+            :name="getIconByFileType(file.type)"
+          />
+          <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
           <div class="el-upload-list__item-info">
             <a class="el-upload-list__item-name">
               <span class="el-upload-list__item-file-name">{{ file.name }}</span>
@@ -121,14 +131,14 @@
           <el-icon class="el-icon--upload-success el-icon--close"><i-ep-close @click="handleRemove(file)" /></el-icon>
           <i class="el-icon--close-tip">按 delete 键可删除</i>
         </div>
-        <span class="el-upload-list__item-actions">
-          <span
-            class="el-upload-list__item-preview"
-            @click="handlePictureCardPreview(file)"
-          >
-            <el-icon class="m-icon"><i-ep-zoom-in /></el-icon>
+        <div class="el-upload-list__item-actions">
+          <span class="el-upload-list__item-preview">
+            <el-icon v-show="file.type.includes('image/')" class="m-icon" @click="handlePictureCardPreview(file)"><i-ep-zoom-in /></el-icon>
           </span>
-        </span>
+          <span class="el-upload-list__item-action">
+            <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
+          </span>
+        </div>
       </template>
       <template #tip>
         <div v-if="item.options.tip" class="ep-upload__tip">
@@ -153,6 +163,7 @@ import { ref, computed, watch, getCurrentInstance, onMounted } from 'vue'
 import props from './props'
 import field from './field'
 import { pressImg } from './m-fileupload'
+import { getIconByFileType, downloadByBlob } from '../../../utils'
 import { ImagePreview, Toast } from 'vant'
 import 'vant/es/toast/style'
 
@@ -212,7 +223,7 @@ export default {
         list.forEach(file => {
           if (file.id) {
             const config = {
-              // baseURL: 'https://k12wx.xzxyun.com', // 测试用
+              baseURL: 'https://k12wx.xzxyun.com', // 测试用
               responseType: 'blob',
               headers: { xzx_preview: true }
             }
@@ -238,12 +249,14 @@ export default {
         {
           uid: 1663834651944,
           name: 'food1.jpeg',
+          type: 'application/msword',
           size: 400960,
           id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
           url: ''
         }, {
           uid: 1663834651945,
           name: 'food2.jpeg',
+          type: 'image/jpeg',
           size: 400960,
           id: '',
           url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
@@ -275,6 +288,7 @@ export default {
         showViewer.value = true
       }
     }
+
     /** 上传文件之前的钩子 */
     const handleBeforeUpload = async(file) => {
       /** 判断照片格式 */
@@ -333,10 +347,11 @@ export default {
       if (size) uploadFile.size = size
       if (id) uploadFile.id = id
       if (url) uploadFile.url = url
+      uploadFile.type = uploadFile.raw.type
 
       const list = uploadFiles.map(m => {
-        const { uid, name, size, id, url } = m
-        return { uid, name, size, id, url }
+        const { uid, name, type, size, id, url } = m
+        return { uid, name, type, size, id, url }
       })
       emit('update:modelValue', list)
     }
@@ -398,10 +413,10 @@ export default {
         })
         .catch(error => {
           console.log('error :>> ', error)
-          // file.progress = 'success'
-          // setTimeout(() => { options.onSuccess({ id: '000b43b1-e319-477f-85bd-bbcbc7d3c2ef' }) }, 1000) // 测试用
-          file.progress = 'warning'
-          setTimeout(() => { options.onError(error) }, 1000)
+          file.progress = 'success'
+          setTimeout(() => { options.onSuccess({ id: '000b43b1-e319-477f-85bd-bbcbc7d3c2ef' }) }, 1000) // 测试用
+          // file.progress = 'warning'
+          // setTimeout(() => { options.onError(error) }, 1000)
         })
     }
 
@@ -419,6 +434,8 @@ export default {
       fileList,
       uploadBtn,
       accept,
+      getIconByFileType,
+      downloadByBlob,
       closeViewer,
       handleRemove,
       handlePictureCardPreview,
@@ -441,6 +458,7 @@ export default {
   }
 
   .el-upload-list--picture .el-upload-list__item-thumbnail {
+    margin: 0;
     width: 30px;
     height: 30px;
     z-index: auto;
@@ -453,7 +471,7 @@ export default {
     top: 0;
     cursor: default;
     display: inline-flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     color: #fff;
     opacity: 0;
@@ -468,12 +486,28 @@ export default {
 
   .el-upload-list__item-actions:hover span {
     display: inline-flex;
+
   }
   .el-upload-list__item-actions span {
     display: none;
     cursor: pointer;
-    position: absolute;
-    left: 8px;
+    &.el-upload-list__item-preview{
+      width: 50%;
+      padding-left: 8px;
+    }
+
+    &.el-upload-list__item-action{
+      color: #606266;
+      border-radius: 2px;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+      }
+    }
+
+    .action-icon {
+      margin: 5px;
+    }
   }
   .el-icon--close {
     z-index: 1;

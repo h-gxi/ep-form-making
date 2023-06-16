@@ -86,6 +86,7 @@
 import { ref, shallowRef, defineProps, computed, defineEmits, effectScope, watch, nextTick, onMounted } from 'vue'
 import { throttle } from 'lodash-unified'
 import { useEventListener } from '@vueuse/core'
+import { downloadByBlob } from '../../utils'
 
 const props = defineProps({
   /** 用于预览的图片链接列表 */
@@ -376,37 +377,10 @@ function handleActions(action, options = {}) {
       transform.value.deg -= rotateDeg
       break
     case 'download':
-      downloadByBlob(currentImg.value)
+      downloadByBlob(currentImg.value, 'download')
       break
   }
   transform.value.enableTransition = enableTransition
-}
-
-function downloadByBlob(url, name) {
-  console.log('url :>> ', url)
-  const image = new Image()
-  image.setAttribute('crossOrigin', 'anonymous')
-  image.src = url
-  image.onload = () => {
-    const canvas = document.createElement('canvas')
-    canvas.width = image.width
-    canvas.height = image.height
-    const ctx = canvas.getContext('2d')
-    ctx.drawImage(image, 0, 0, image.width, image.height)
-    canvas.toBlob((blob) => {
-      const url = URL.createObjectURL(blob)
-      download(url, name)
-      // 用完释放URL对象
-      URL.revokeObjectURL(url)
-    })
-  }
-}
-function download(href, name) {
-  const eleLink = document.createElement('a')
-  eleLink.download = name
-  eleLink.href = href
-  eleLink.click()
-  eleLink.remove()
 }
 
 watch(currentImg, () => {
