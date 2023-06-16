@@ -1,13 +1,13 @@
 <template>
   <div v-if="h5">
     <van-field
-      class="m-van-cell"
+      :class="['m-van-cell',item.options.listType]"
       :name="item.options && item.options.name"
       :label="item.options && item.options.label"
       :required="item.options && item.options.required"
       :rules="rules"
       readonly
-      right-icon="add-o"
+      :right-icon="item.options.listType==='picture-card'?'':'add-o'"
       autocomplete="off"
       @click-right-icon="clickRightIcon"
     >
@@ -27,9 +27,12 @@
           :on-exceed="handleOnExceed"
           :http-request="handleHttpRequest"
         >
-          <el-button ref="uploadBtn" type="default">{{ item.options.btn }}</el-button>
-          <template v-if="item.options.listType==='picture'" #file="{ file }">
-            <div style="display: flex; width: 100%;">
+          <el-icon v-if="item.options.listType==='picture-card'">
+            <i-ep-CameraFilled v-if="item.options.camera" /><i-ep-Plus v-else />
+          </el-icon>
+          <el-button v-else ref="uploadBtn" type="default">{{ item.options.btn }}</el-button>
+          <template v-if="item.options.listType!=='text'" #file="{ file }">
+            <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
               <svg-icon
                 v-if="getIconByFileType(file.type)"
                 class="el-upload-list__item-thumbnail"
@@ -56,12 +59,35 @@
               </label>
               <el-icon class="el-icon--upload-success el-icon--close"><i-ep-close @click="handleRemove(file)" /></el-icon>
             </div>
-            <div class="el-upload-list__item-actions">
+            <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
               <span class="el-upload-list__item-preview">
                 <el-icon v-show="file.type.includes('image/')" class="m-icon" @click="handlePictureCardPreview(file)"><i-ep-zoom-in /></el-icon>
               </span>
               <span class="el-upload-list__item-action">
                 <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
+              </span>
+            </div>
+            <div v-if="item.options.listType==='picture-card'">
+              <img class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+              <span class="el-upload-list__item-actions">
+                <span
+                  class="el-upload-list__item-preview"
+                  @click="handlePictureCardPreview(file)"
+                >
+                  <el-icon><i-ep-zoom-in /></el-icon>
+                </span>
+                <span
+                  class="el-upload-list__item-delete"
+                  @click="downloadByBlob(file.url,file.name)"
+                >
+                  <el-icon><i-ep-Download /></el-icon>
+                </span>
+                <span
+                  class="el-upload-list__item-delete"
+                  @click="handleRemove(file)"
+                >
+                  <el-icon><i-ep-Delete /></el-icon>
+                </span>
               </span>
             </div>
           </template>
@@ -101,9 +127,10 @@
       :on-exceed="handleOnExceed"
       :http-request="handleHttpRequest"
     >
-      <el-button type="default">{{ item.options.btn }}</el-button>
-      <template v-if="item.options.listType==='picture'" #file="{ file }">
-        <div style="display: flex; width: 100%;">
+      <el-icon v-if="item.options.listType==='picture-card'"><i-ep-Plus /></el-icon>
+      <el-button v-else type="default">{{ item.options.btn }}</el-button>
+      <template v-if="item.options.listType!=='text'" #file="{ file }">
+        <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
           <svg-icon
             v-if="getIconByFileType(file.type)"
             class="el-upload-list__item-thumbnail"
@@ -131,12 +158,35 @@
           <el-icon class="el-icon--upload-success el-icon--close"><i-ep-close @click="handleRemove(file)" /></el-icon>
           <i class="el-icon--close-tip">按 delete 键可删除</i>
         </div>
-        <div class="el-upload-list__item-actions">
+        <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
           <span class="el-upload-list__item-preview">
             <el-icon v-show="file.type.includes('image/')" class="m-icon" @click="handlePictureCardPreview(file)"><i-ep-zoom-in /></el-icon>
           </span>
           <span class="el-upload-list__item-action">
             <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
+          </span>
+        </div>
+        <div v-if="item.options.listType==='picture-card'">
+          <img class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+          <span class="el-upload-list__item-actions">
+            <span
+              class="el-upload-list__item-preview"
+              @click="handlePictureCardPreview(file)"
+            >
+              <el-icon><i-ep-zoom-in /></el-icon>
+            </span>
+            <span
+              class="el-upload-list__item-delete"
+              @click="downloadByBlob(file.url,file.name)"
+            >
+              <el-icon><i-ep-Download /></el-icon>
+            </span>
+            <span
+              class="el-upload-list__item-delete"
+              @click="handleRemove(file)"
+            >
+              <el-icon><i-ep-Delete /></el-icon>
+            </span>
           </span>
         </div>
       </template>
@@ -452,17 +502,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
-  .el-upload-list__item-name {
-      line-height: 16px;
-  }
-
-  .el-upload-list--picture .el-upload-list__item-thumbnail {
-    margin: 0;
-    width: 30px;
-    height: 30px;
-    z-index: auto;
-  }
   .el-upload-list__item-actions {
     position: absolute;
     width: 100%;
@@ -484,38 +523,64 @@ export default {
     }
   }
 
-  .el-upload-list__item-actions:hover span {
-    display: inline-flex;
-
-  }
-  .el-upload-list__item-actions span {
-    display: none;
-    cursor: pointer;
-    &.el-upload-list__item-preview{
-      width: 50%;
-      padding-left: 8px;
+  .el-upload-list--picture {
+    .el-upload-list__item-actions:hover span {
+      display: inline-flex;
     }
 
-    &.el-upload-list__item-action{
-      color: #606266;
-      border-radius: 2px;
+    .el-upload-list__item-name {
+      line-height: 16px;
+    }
 
-      &:hover {
-        background-color: rgba(0, 0, 0, 0.05);
+    .el-upload-list__item-thumbnail {
+      margin: 0;
+      width: 30px;
+      height: 30px;
+      z-index: auto;
+    }
+
+    .el-upload-list__item-actions span {
+      display: none;
+      cursor: pointer;
+      &.el-upload-list__item-preview{
+        width: 50%;
+        padding-left: 8px;
+      }
+
+      &.el-upload-list__item-action{
+        color: #606266;
+        border-radius: 2px;
+
+        &:hover {
+          background-color: rgba(0, 0, 0, 0.05);
+        }
+      }
+
+      .action-icon {
+        margin: 5px;
       }
     }
 
-    .action-icon {
-      margin: 5px;
+    .el-icon--close {
+      z-index: 1;
     }
   }
-  .el-icon--close {
-    z-index: 1;
-  }
 
-  .m-van-cell {
+  .m-van-cell.picture-card {
+    position: relative;
+    :deep .el-upload-list__item {
+      width: 100px !important;
+      height: 100px !important;
+    }
+    :deep .el-upload.el-upload--picture-card {
+      width: 100px !important;
+      height: 100px !important;
+    }
+  }
+  .m-van-cell.picture {
     display: flex;
     flex-direction: column;
+
     :deep .el-upload-list {
       margin: 0;
     }
