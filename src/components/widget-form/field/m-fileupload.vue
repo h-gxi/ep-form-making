@@ -34,9 +34,9 @@
           <template v-if="item.options.listType!=='text'" #file="{ file }">
             <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
               <svg-icon
-                v-if="getIconByFileType(file.type)"
+                v-if="getIconByFileType(file)"
                 class="el-upload-list__item-thumbnail"
-                :name="getIconByFileType(file.type)"
+                :name="getIconByFileType(file)"
               />
               <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
               <div class="el-upload-list__item-info">
@@ -61,7 +61,7 @@
             </div>
             <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
               <span class="el-upload-list__item-preview">
-                <el-icon v-show="file.type.includes('image/')" class="m-icon" @click="handlePictureCardPreview(file)"><i-ep-zoom-in /></el-icon>
+                <el-icon v-show="getFileType(file).includes('image/')" class="m-icon" @click="handlePictureCardPreview(file)"><i-ep-zoom-in /></el-icon>
               </span>
               <span class="el-upload-list__item-action">
                 <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
@@ -132,9 +132,9 @@
       <template v-if="item.options.listType!=='text'" #file="{ file }">
         <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
           <svg-icon
-            v-if="getIconByFileType(file.type)"
+            v-if="getIconByFileType(file)"
             class="el-upload-list__item-thumbnail"
-            :name="getIconByFileType(file.type)"
+            :name="getIconByFileType(file)"
           />
           <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
           <div class="el-upload-list__item-info">
@@ -160,7 +160,7 @@
         </div>
         <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
           <span class="el-upload-list__item-preview">
-            <el-icon v-show="file.type.includes('image/')" class="m-icon" @click="handlePictureCardPreview(file)"><i-ep-zoom-in /></el-icon>
+            <el-icon v-show="getFileType(file).includes('image/')" class="m-icon" @click="handlePictureCardPreview(file)"><i-ep-zoom-in /></el-icon>
           </span>
           <span class="el-upload-list__item-action">
             <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
@@ -213,7 +213,7 @@ import { ref, computed, watch, getCurrentInstance, onMounted } from 'vue'
 import props from './props'
 import field from './field'
 import { pressImg } from './m-fileupload'
-import { getIconByFileType, downloadByBlob } from '../../../utils'
+import { getFileType, getIconByFileType, downloadByBlob } from '../../../utils'
 import { ImagePreview, Toast } from 'vant'
 import 'vant/es/toast/style'
 
@@ -484,6 +484,7 @@ export default {
       fileList,
       uploadBtn,
       accept,
+      getFileType,
       getIconByFileType,
       downloadByBlob,
       closeViewer,

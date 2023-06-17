@@ -26,7 +26,8 @@ function download(href, name) {
 }
 
 /** 获取文件类型图标 */
-const getIconByFileType = (type) => {
+const getIconByFileType = (file) => {
+  const type = getFileType(file)
   if (type.includes('image/')) {
     return ''
   }
@@ -53,5 +54,13 @@ const getIconByFileType = (type) => {
   }
   return 'file-unknown'
 }
+/** 去文件列表中文件类型 */
+const getFileType = (file) => {
+  let { type } = file
+  if (!type) {
+    type = file.raw.type
+  }
+  return type || 'unknown'
+}
 
-export { getIconByFileType, downloadByBlob }
+export { getFileType, getIconByFileType, downloadByBlob }
