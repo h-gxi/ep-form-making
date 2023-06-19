@@ -60,15 +60,21 @@
               <el-icon class="el-icon--upload-success el-icon--close"><i-ep-close @click="handleRemove(file)" /></el-icon>
             </div>
             <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
-              <span class="el-upload-list__item-preview">
-                <el-icon v-show="getFileType(file).includes('image/')" class="m-icon" @click="handlePictureCardPreview(file)"><i-ep-zoom-in /></el-icon>
+              <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
+                <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><i-ep-zoom-in /></el-icon>
               </span>
               <span class="el-upload-list__item-action">
                 <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
               </span>
             </div>
-            <div v-if="item.options.listType==='picture-card'">
-              <img class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+            <div v-if="item.options.listType==='picture-card'" class="flex-center">
+              <svg-icon
+                v-if="getIconByFileType(file)"
+                class="el-upload-list__item-thumbnail"
+                style="width: 50%;height: 50%;"
+                :name="getIconByFileType(file)"
+              />
+              <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
               <el-progress
                 v-if="file.status === 'uploading'"
                 type="circle"
@@ -79,6 +85,7 @@
               />
               <span class="el-upload-list__item-actions">
                 <span
+                  v-show="getFileType(file).includes('image/')"
                   class="el-upload-list__item-preview"
                   @click="handlePictureCardPreview(file)"
                 >
@@ -167,15 +174,21 @@
           <i class="el-icon--close-tip">按 delete 键可删除</i>
         </div>
         <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
-          <span class="el-upload-list__item-preview">
-            <el-icon v-show="getFileType(file).includes('image/')" class="m-icon" @click="handlePictureCardPreview(file)"><i-ep-zoom-in /></el-icon>
+          <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
+            <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><i-ep-zoom-in /></el-icon>
           </span>
           <span class="el-upload-list__item-action">
             <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
           </span>
         </div>
-        <div v-if="item.options.listType==='picture-card'">
-          <img class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+        <div v-if="item.options.listType==='picture-card'" class="flex-center">
+          <svg-icon
+            v-if="getIconByFileType(file)"
+            class="el-upload-list__item-thumbnail"
+            style="width: 50%;height: 50%;"
+            :name="getIconByFileType(file)"
+          />
+          <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
           <el-progress
             v-if="file.status === 'uploading'"
             type="circle"
@@ -186,6 +199,7 @@
           />
           <span class="el-upload-list__item-actions">
             <span
+              v-show="getFileType(file).includes('image/')"
               class="el-upload-list__item-preview"
               @click="handlePictureCardPreview(file)"
             >
@@ -519,6 +533,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+  .flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
   .el-upload-list__item-actions {
     position: absolute;
     width: 100%;
@@ -580,6 +599,17 @@ export default {
 
     .el-icon--close {
       z-index: 1;
+    }
+  }
+
+  :deep .el-upload-list--picture-card {
+    .el-upload-list__item {
+      width: 100px !important;
+      height: 100px !important;
+    }
+    .el-upload--picture-card {
+      width: 100px !important;
+      height: 100px !important;
     }
   }
 
