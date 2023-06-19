@@ -121,7 +121,7 @@
     v-else
     v-show="!item.options.camera||designer"
     :designer="designer"
-    :rules="(item.options.camera||!detail)?[]:rules"
+    :rules="(item.options.camera||detail)?[]:rules"
     :prop="item.options.name"
     :label="item.options.label"
     :selected="selected"
