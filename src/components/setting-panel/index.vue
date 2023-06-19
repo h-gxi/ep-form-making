@@ -251,7 +251,6 @@
                   <el-option label=".xlsx" value="xlsx" />
                   <el-option label=".zip" value="zip" />
                 </el-select>
-                <span style="font-size: 12px; color: brown;">* 开发测试，目前仅支持图片上传</span>
               </el-form-item>
 
               <el-form-item v-if="selected.type==='fileupload'" label="图片压缩">
