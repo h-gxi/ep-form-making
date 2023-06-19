@@ -168,6 +168,13 @@
         </div>
         <div v-if="item.options.listType==='picture-card'">
           <img class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+          <el-progress
+            v-if="file.status === 'uploading'"
+            type="circle"
+            :stroke-width="5"
+            :percentage="Number(file.percentage || 0)"
+            style=""
+          />
           <span class="el-upload-list__item-actions">
             <span
               class="el-upload-list__item-preview"
