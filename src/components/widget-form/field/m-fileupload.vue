@@ -69,6 +69,14 @@
             </div>
             <div v-if="item.options.listType==='picture-card'">
               <img class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+              <el-progress
+                v-if="file.status === 'uploading'"
+                type="circle"
+                :width="90"
+                :stroke-width="5"
+                :percentage="Number(file.percentage || 0)"
+                style="display: flex;justify-content: center;align-items: center;"
+              />
               <span class="el-upload-list__item-actions">
                 <span
                   class="el-upload-list__item-preview"
@@ -171,9 +179,10 @@
           <el-progress
             v-if="file.status === 'uploading'"
             type="circle"
+            :width="126"
             :stroke-width="5"
             :percentage="Number(file.percentage || 0)"
-            style=""
+            style="display: flex;justify-content: center;align-items: center;"
           />
           <span class="el-upload-list__item-actions">
             <span
@@ -579,6 +588,9 @@ export default {
     :deep .el-upload-list__item {
       width: 100px !important;
       height: 100px !important;
+    }
+    :deep .el-upload-list--picture-card {
+      width: 100%;
     }
     :deep .el-upload.el-upload--picture-card {
       width: 100px !important;
