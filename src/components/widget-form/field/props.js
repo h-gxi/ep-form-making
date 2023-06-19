@@ -38,5 +38,10 @@ export default {
   formData: {
     type: Object,
     default: null
+  },
+  /** 详情页中展示 */
+  detail: {
+    type: Boolean,
+    default: false
   }
 }

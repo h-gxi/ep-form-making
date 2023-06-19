@@ -7,22 +7,34 @@
       :class="cellClass"
       :style="cellStype"
     >
-      <div :class="h5 ? 'detail-cell__title_h5':'detail-cell__title'" :style="labelStyle">
-        {{ item.title }}
-      </div>
-      <div :class="h5 ? 'detail-cell__value_h5':'detail-cell__value'">
-        {{ item.value }}
-        <span v-if="item.append" class="detail-cell__append">
-          {{ item.append }}
-        </span>
-      </div>
+      <el-form
+        v-if="item.widget"
+        class="detail-cell__filelist"
+        :validate-on-rule-change="false"
+        :hide-required-asterisk="false"
+        label-position="right"
+        :label-width="formLabelWidth"
+      >
+        <m-fileupload v-model="item.value" :item="item.widget" :index="0" :h5="h5" detail />
+      </el-form>
+      <template v-else>
+        <div :class="h5 ? 'detail-cell__title_h5':'detail-cell__title'" :style="labelStyle">
+          {{ item.title }}
+        </div>
+        <div :class="h5 ? 'detail-cell__value_h5':'detail-cell__value'">
+          {{ item.value }}
+          <span v-if="item.append" class="detail-cell__append">
+            {{ item.append }}
+          </span>
+        </div>
+      </template>
     </div>
   </div>
 </template>
 
 <script>
 import axios from 'axios'
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, getCurrentInstance } from 'vue'
 
 export default {
   name: 'DetailForm',
@@ -74,6 +86,7 @@ export default {
     }
   },
   setup(props) {
+    const { proxy } = getCurrentInstance()
     const cellStype = computed(() => {
       const style = {}
       if (props.color) {
@@ -112,6 +125,18 @@ export default {
         }
       }
       return style
+    })
+
+    const formLabelWidth = computed(() => {
+      if (props.labelWidth) {
+        if (typeof props.labelWidth === 'number') {
+          return props.labelWidth + 'px'
+        }
+        if (typeof props.labelWidth === 'string') {
+          return props.labelWidth
+        }
+      }
+      return '80px'
     })
 
     const detailCells = computed(() => {
@@ -155,6 +180,10 @@ export default {
           }
         }
       }
+      // 处理附件列表
+      if (item.type === 'fileupload') {
+        obj.widget = item
+      }
       return obj
     }
 
@@ -179,6 +208,7 @@ export default {
     return {
       cellStype,
       labelStyle,
+      formLabelWidth,
       detailCells
     }
   }
@@ -218,6 +248,9 @@ export default {
   .detail-cell__append {
     padding-left: 8px;
   }
+  .detail-cell__filelist {
+    width: 100%;
+  }
 
   .detail-cell__title_h5 {
     font-size: 14px;
@@ -238,6 +271,13 @@ export default {
     text-align: right;
     vertical-align: middle;
     word-wrap: break-word;
+  }
+  /** 隐藏上传按钮 */
+  :deep .el-upload--picture-card {
+    display: none;
+  }
+  :deep .el-upload--picture {
+    display: none;
   }
 }
 </style>

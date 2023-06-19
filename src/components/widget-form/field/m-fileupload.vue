@@ -7,7 +7,7 @@
       :required="item.options && item.options.required"
       :rules="rules"
       readonly
-      :right-icon="item.options.listType==='picture-card'?'':'add-o'"
+      :right-icon="item.options.listType!=='picture-card'&&!detail?'add-o':''"
       autocomplete="off"
       @click-right-icon="clickRightIcon"
     >
@@ -27,10 +27,10 @@
           :on-exceed="handleOnExceed"
           :http-request="handleHttpRequest"
         >
-          <el-icon v-if="item.options.listType==='picture-card'">
+          <el-icon v-if="item.options.listType==='picture-card' && !detail">
             <i-ep-CameraFilled v-if="item.options.camera" /><i-ep-Plus v-else />
           </el-icon>
-          <el-button v-else ref="uploadBtn" type="default">{{ item.options.btn }}</el-button>
+          <el-button v-if="item.options.listType!=='picture-card' && !detail" ref="uploadBtn" type="default">{{ item.options.btn }}</el-button>
           <template v-if="item.options.listType!=='text'" #file="{ file }">
             <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
               <svg-icon
@@ -54,10 +54,10 @@
                   style="margin-top: 0.5rem"
                 />
               </div>
-              <label class="el-upload-list__item-status-label">
+              <label v-if="!detail" class="el-upload-list__item-status-label">
                 <el-icon class="el-icon--upload-success el-icon--check"><i-ep-check /></el-icon>
               </label>
-              <el-icon class="el-icon--upload-success el-icon--close"><i-ep-close @click="handleRemove(file)" /></el-icon>
+              <el-icon v-if="!detail" class="el-icon--upload-success el-icon--close"><i-ep-close @click="handleRemove(file)" /></el-icon>
             </div>
             <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
               <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
@@ -85,19 +85,20 @@
               />
               <span class="el-upload-list__item-actions">
                 <span
-                  v-show="getFileType(file).includes('image/')"
+                  v-if="getFileType(file).includes('image/')"
                   class="el-upload-list__item-preview"
                   @click="handlePictureCardPreview(file)"
                 >
                   <el-icon><i-ep-zoom-in /></el-icon>
                 </span>
                 <span
-                  class="el-upload-list__item-delete"
+                  class="el-upload-list__item-download"
                   @click="downloadByBlob(file.url,file.name)"
                 >
                   <el-icon><i-ep-Download /></el-icon>
                 </span>
                 <span
+                  v-if="!detail"
                   class="el-upload-list__item-delete"
                   @click="handleRemove(file)"
                 >
@@ -107,7 +108,7 @@
             </div>
           </template>
           <template #tip>
-            <div v-if="item.options.tip" class="ep-upload__tip">
+            <div v-if="item.options.tip && !detail" class="ep-upload__tip">
               {{ item.options.tip }}
             </div>
           </template>
@@ -142,8 +143,8 @@
       :on-exceed="handleOnExceed"
       :http-request="handleHttpRequest"
     >
-      <el-icon v-if="item.options.listType==='picture-card'"><i-ep-Plus /></el-icon>
-      <el-button v-else type="default">{{ item.options.btn }}</el-button>
+      <el-icon v-if="item.options.listType==='picture-card' && !detail"><i-ep-Plus /></el-icon>
+      <el-button v-if="item.options.listType!=='picture-card' && !detail" type="default">{{ item.options.btn }}</el-button>
       <template v-if="item.options.listType!=='text'" #file="{ file }">
         <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
           <svg-icon
@@ -167,11 +168,11 @@
               style="margin-top: 0.5rem"
             />
           </div>
-          <label class="el-upload-list__item-status-label">
+          <label v-if="!detail" class="el-upload-list__item-status-label">
             <el-icon class="el-icon--upload-success el-icon--check"><i-ep-check /></el-icon>
           </label>
-          <el-icon class="el-icon--upload-success el-icon--close"><i-ep-close @click="handleRemove(file)" /></el-icon>
-          <i class="el-icon--close-tip">按 delete 键可删除</i>
+          <el-icon v-if="!detail" class="el-icon--upload-success el-icon--close"><i-ep-close @click="handleRemove(file)" /></el-icon>
+          <i v-if="!detail" class="el-icon--close-tip">按 delete 键可删除</i>
         </div>
         <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
           <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
@@ -199,19 +200,20 @@
           />
           <span class="el-upload-list__item-actions">
             <span
-              v-show="getFileType(file).includes('image/')"
+              v-if="getFileType(file).includes('image/')"
               class="el-upload-list__item-preview"
               @click="handlePictureCardPreview(file)"
             >
               <el-icon><i-ep-zoom-in /></el-icon>
             </span>
             <span
-              class="el-upload-list__item-delete"
+              class="el-upload-list__item-download"
               @click="downloadByBlob(file.url,file.name)"
             >
               <el-icon><i-ep-Download /></el-icon>
             </span>
             <span
+              v-if="!detail"
               class="el-upload-list__item-delete"
               @click="handleRemove(file)"
             >
@@ -221,7 +223,7 @@
         </div>
       </template>
       <template #tip>
-        <div v-if="item.options.tip" class="ep-upload__tip">
+        <div v-if="item.options.tip && !detail" class="ep-upload__tip">
           {{ item.options.tip }}
         </div>
       </template>
