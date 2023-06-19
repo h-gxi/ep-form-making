@@ -12,6 +12,9 @@
       </div>
       <div :class="h5 ? 'detail-cell__value_h5':'detail-cell__value'">
         {{ item.value }}
+        <span v-if="item.append" class="detail-cell__append">
+          {{ item.append }}
+        </span>
       </div>
     </div>
   </div>
@@ -133,6 +136,10 @@ export default {
         title,
         value: props.formData[name]
       }
+      // 处理input append
+      if (item.type === 'input' && item.options.append) {
+        obj.append = item.options.append
+      }
       // 处理m-select
       if (item.type === 'select') {
         const { optionItems, _optionItems } = item.options
@@ -207,6 +214,9 @@ export default {
     position: relative;
     font-size: 14px;
     min-width: 0;
+  }
+  .detail-cell__append {
+    padding-left: 8px;
   }
 
   .detail-cell__title_h5 {
