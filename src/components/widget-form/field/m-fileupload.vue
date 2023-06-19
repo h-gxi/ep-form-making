@@ -4,7 +4,7 @@
       :class="['m-van-cell',item.options.listType]"
       :name="item.options && item.options.name"
       :label="item.options && item.options.label"
-      :required="item.options && item.options.required"
+      :required="item.options && !detail && item.options.required"
       :rules="rules"
       readonly
       :right-icon="item.options.listType!=='picture-card'&&!detail?'add-o':''"
@@ -121,7 +121,7 @@
     v-else
     v-show="!item.options.camera||designer"
     :designer="designer"
-    :rules="item.options.camera?[]:rules"
+    :rules="(item.options.camera||!detail)?[]:rules"
     :prop="item.options.name"
     :label="item.options.label"
     :selected="selected"
