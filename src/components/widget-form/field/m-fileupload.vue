@@ -192,7 +192,7 @@
           <el-progress
             v-if="file.status === 'uploading'"
             type="circle"
-            :width="126"
+            :width="90"
             :stroke-width="5"
             :percentage="Number(file.percentage || 0)"
             style="display: flex;justify-content: center;align-items: center;"
@@ -611,6 +611,10 @@ export default {
       width: 100px !important;
       height: 100px !important;
     }
+  }
+
+  :deep .el-progress__text {
+    color: #fff;
   }
 
   .m-van-cell.picture-card {
