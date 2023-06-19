@@ -139,6 +139,7 @@
             </el-table>
           </template>
         </render-form>
+        <!-- <detail-form :widget-list="state.widgetList" :form-data="detailFormData" :h5="isH5" label-width="80px" /> -->
       </el-scrollbar>
       <template #footer>
         <span class="dialog-footer">
@@ -233,6 +234,7 @@ export default {
     })
 
     const initFormData = ref({})
+    const detailFormData = ref({})
 
     // setTimeout(() => {
     //   initFormData.value = {
@@ -367,6 +369,7 @@ export default {
         console.log('formDataJson :>> ', formDataJson)
         console.log('formDataRawJson :>> ', formDataRawJson)
         proxy.$message.success('请在控制台中查看提交数据.')
+        detailFormData.value = formData
       }).catch(error => {
         console.log('error :>> ', error)
       })
@@ -456,6 +459,7 @@ export default {
       designerHeight,
       state,
       initFormData,
+      detailFormData,
       locale,
       panelHeight,
       formHeight,

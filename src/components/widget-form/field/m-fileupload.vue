@@ -651,5 +651,26 @@ export default {
       right: 0;
     }
   }
+  .m-van-cell.text {
+    display: flex;
+    flex-direction: column;
+
+    :deep .el-upload-list {
+      margin: 0;
+    }
+
+    :deep .el-upload--text {
+      display: none;
+    }
+
+    :deep .van-field__right-icon {
+      position: absolute;
+      top: -25px;
+      right: 0;
+    }
+    :deep .el-upload-list__item .el-upload-list__item-info {
+      width: 100%;
+    }
+  }
 </style>
 
