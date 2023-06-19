@@ -279,5 +279,11 @@ export default {
   :deep .el-upload--picture {
     display: none;
   }
+  :deep .el-upload-list__item-status-label {
+    display: none !important;
+  }
+  :deep .el-icon--close {
+    display: none !important;
+  }
 }
 </style>
