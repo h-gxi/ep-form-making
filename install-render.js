@@ -8,7 +8,7 @@ import axios from '@/http'
 import { Form, Field, CellGroup,
   Radio, RadioGroup, Checkbox, CheckboxGroup,
   Stepper, Cascader,
-  Popup, Picker, DatetimePicker
+  Popup, Picker, DatetimePicker, Uploader
 } from 'vant'
 import 'vant/lib/index.css'
 
@@ -28,6 +28,7 @@ const install = function(app, request = axios) {
   app.use(Popup)
   app.use(Picker)
   app.use(DatetimePicker)
+  app.use(Uploader)
   app.component(RenderForm.name, RenderForm)
   app.component(DetailForm.name, DetailForm)
   app.config.globalProperties.$axios = request

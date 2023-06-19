@@ -9,7 +9,7 @@ import 'element-plus/dist/index.css'
 import { Form, Field, CellGroup,
   Radio, RadioGroup, Checkbox, CheckboxGroup,
   Stepper, Cascader,
-  Popup, Picker, DatetimePicker
+  Popup, Picker, DatetimePicker, Uploader
 } from 'vant'
 import 'vant/lib/index.css'
 
@@ -30,6 +30,7 @@ app.use(Cascader)
 app.use(Popup)
 app.use(Picker)
 app.use(DatetimePicker)
+app.use(Uploader)
 app.config.globalProperties.$message = useMessage()
 app.config.globalProperties.$axios = axios
 app.mount('#app')

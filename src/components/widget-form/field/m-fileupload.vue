@@ -12,6 +12,10 @@
       @click-right-icon="clickRightIcon"
     >
       <template #input>
+        <van-uploader
+          v-model="fileList"
+          style="display: none;"
+        />
         <el-upload
           ref="fieldRef"
           v-model:file-list="fileList"
