@@ -126,7 +126,7 @@
           <template #correlation="{ item }">
             {{ item }}
           </template>
-          <template #correlationDialog="{ callback }">
+          <template #correlationDialog="{ callback, save }">
             <el-table
               :data="[{id:'1',name:'小明的请假', time:'2023-6-13'},{id:'2',name:'小红的请假', time:'2023-6-13'}]"
               style="width: 100%"
@@ -137,6 +137,15 @@
               <el-table-column property="name" label="name" />
               <el-table-column property="time" label="time" />
             </el-table>
+            <van-button
+              v-show="isH5"
+              type="primary"
+              style="margin-top: 10px;margin-left: 2%;margin-right: 2%;width: 96%;"
+              block
+              @click="save"
+            >
+              确定
+            </van-button>
           </template>
         </render-form>
         <!-- <detail-form :widget-list="state.widgetList" :form-data="detailFormData" :h5="isH5" label-width="80px" /> -->

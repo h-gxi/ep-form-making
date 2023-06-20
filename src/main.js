@@ -6,9 +6,9 @@ import useMessage from './composables/message'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 // vant3
-import { Form, Field, CellGroup,
+import { Button, Form, Field, CellGroup,
   Radio, RadioGroup, Checkbox, CheckboxGroup,
-  Stepper, Cascader,
+  Stepper, Cascader, NavBar,
   Popup, Picker, DatetimePicker, Uploader
 } from 'vant'
 import 'vant/lib/index.css'
@@ -18,6 +18,7 @@ import 'virtual:svg-icons-register'
 
 const app = createApp(App)
 app.use(ElementPlus)
+app.use(Button)
 app.use(Form)
 app.use(Field)
 app.use(CellGroup)
@@ -27,6 +28,7 @@ app.use(Checkbox)
 app.use(CheckboxGroup)
 app.use(Stepper)
 app.use(Cascader)
+app.use(NavBar)
 app.use(Popup)
 app.use(Picker)
 app.use(DatetimePicker)

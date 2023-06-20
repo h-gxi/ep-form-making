@@ -26,12 +26,23 @@
     </transition-group>
     <div class="footer">
       <slot name="btn">
-        <el-button @click="dialogVisible=true">
+        <el-button v-show="!h5" plain @click="dialogVisible=true">
           <template #icon>
             <i-ep-plus />
           </template>
           添加审批
         </el-button>
+        <van-button
+          v-show="h5"
+          plain
+          hairline
+          type="primary"
+          icon="plus"
+          size="small"
+          @click="popupVisible=true"
+        >
+          添加审批
+        </van-button>
       </slot>
       <slot name="tip">
         <div v-if="item.options.tip" class="el-correlation__tip">
@@ -43,11 +54,13 @@
   <el-dialog
     v-model="dialogVisible"
     title="选择关联审批"
+    class="correlation-dialog"
     append-to-body
   >
     <slot name="dialog" :callback="onCallback">
       <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
     </slot>
+
     <template #footer>
       <span class="dialog-footer">
         <el-button @click="dialogVisible = false">取消</el-button>
@@ -57,6 +70,18 @@
       </span>
     </template>
   </el-dialog>
+  <van-popup
+    v-model:show="popupVisible"
+    position="right"
+    :style="{ width: '100%', height:'100%' }"
+    safe-area-inset-top
+    safe-area-inset-bottom
+  >
+    <van-nav-bar title="选择审批" left-arrow="" z-index="99" placeholder @click-left="popupVisible=false" />
+    <slot name="dialog" :callback="onCallback" :save="onSave">
+      <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
+    </slot>
+  </van-popup>
 </template>
 
 <script>
@@ -70,6 +95,7 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const dialogVisible = ref(false)
+    const popupVisible = ref(false)
 
     let list = []
     const onCallback = (e) => {
@@ -77,11 +103,13 @@ export default {
     }
     const onSave = () => {
       dialogVisible.value = false
+      popupVisible.value = false
       emit('update:modelValue', list)
     }
     return {
       ...field(props, emit),
       dialogVisible,
+      popupVisible,
       onCallback,
       onSave
     }
@@ -106,4 +134,3 @@ export default {
     margin-top: 7px;
   }
 </style>
-

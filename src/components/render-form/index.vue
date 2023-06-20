@@ -51,6 +51,9 @@
                 <template v-if="$slots.correlation" #default="{ item }">
                   <slot name="correlation" :item="item" />
                 </template>
+                <template v-if="$slots.correlationDialog" #dialog="{ callback, save }">
+                  <slot name="correlationDialog" :callback="callback" :save="save" />
+                </template>
               </component>
             </div>
             <component
