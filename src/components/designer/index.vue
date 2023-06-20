@@ -123,6 +123,7 @@
     >
       <el-scrollbar>
         <render-form ref="previewRef" :json-object="state" :h5="isH5" :form-data="initFormData" @change="renderChange">
+          <!-- 已选关联审批列表 -->
           <template #correlation="{ item, remove }">
             {{ item }}
             <el-button @click="remove">删除</el-button>
