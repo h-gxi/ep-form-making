@@ -17,9 +17,9 @@
         v-for="(obj,i) in fieldModel"
         :key="i"
         class="correlation-item"
-        tabindex="0"
+        :tabindex="i"
       >
-        <slot :item="obj">
+        <slot :item="obj" :remove="()=> fieldModel.splice(i, 1)">
           <span v-show="!designer">请在表单组件中使用correlation插槽</span>
         </slot>
       </li>
@@ -57,7 +57,7 @@
     class="correlation-dialog"
     append-to-body
   >
-    <slot name="dialog" :callback="onCallback">
+    <slot name="dialog" :filter="item.options.selectRange" :callback="onCallback">
       <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
     </slot>
 
@@ -78,14 +78,14 @@
     safe-area-inset-bottom
   >
     <van-nav-bar title="选择审批" left-arrow="" z-index="99" placeholder @click-left="popupVisible=false" />
-    <slot name="dialog" :callback="onCallback" :save="onSave">
+    <slot name="dialog" :filter="item.options.selectRange" :callback="onCallback" :save="onSave">
       <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
     </slot>
   </van-popup>
 </template>
 
 <script>
-import { ref, reactive, toRaw } from 'vue'
+import { ref, reactive, watch } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -97,6 +97,13 @@ export default {
     const dialogVisible = ref(false)
     const popupVisible = ref(false)
 
+    /** 初始化 */
+    watch([dialogVisible, popupVisible], (val) => {
+      if (val[0] !== val[1]) {
+        list = props.modelValue || []
+      }
+    })
+
     let list = []
     const onCallback = (e) => {
       list = [...e]
@@ -106,6 +113,7 @@ export default {
       popupVisible.value = false
       emit('update:modelValue', list)
     }
+
     return {
       ...field(props, emit),
       dialogVisible,

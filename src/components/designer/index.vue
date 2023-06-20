@@ -123,10 +123,15 @@
     >
       <el-scrollbar>
         <render-form ref="previewRef" :json-object="state" :h5="isH5" :form-data="initFormData" @change="renderChange">
-          <template #correlation="{ item }">
+          <template #correlation="{ item, remove }">
             {{ item }}
+            <el-button @click="remove">删除</el-button>
           </template>
-          <template #correlationDialog="{ callback, save }">
+          <!-- 选择关联审批：filter=[] 指定审批id项，默认全部；
+            callback([...items]) 选中项改变后回调函数；
+            save 移动端调用保存关闭 -->
+          <template #correlationDialog="{ filter, callback, save }">
+            filter：{{ filter }}
             <el-table
               :data="[{id:'1',name:'小明的请假', time:'2023-6-13'},{id:'2',name:'小红的请假', time:'2023-6-13'}]"
               style="width: 100%"
