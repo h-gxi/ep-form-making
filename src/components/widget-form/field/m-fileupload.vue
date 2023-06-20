@@ -112,7 +112,7 @@
             </div>
           </template>
           <template #tip>
-            <div v-if="item.options.tip && !detail" class="ep-upload__tip">
+            <div v-if="item.options.tip && !detail" class="el-upload__tip">
               {{ item.options.tip }}
             </div>
           </template>
@@ -227,7 +227,7 @@
         </div>
       </template>
       <template #tip>
-        <div v-if="item.options.tip && !detail" class="ep-upload__tip">
+        <div v-if="item.options.tip && !detail" class="el-upload__tip">
           {{ item.options.tip }}
         </div>
       </template>
@@ -590,7 +590,7 @@ export default {
       }
 
       &.el-upload-list__item-action{
-        color: #606266;
+        color: var(--el-text-color-regular);
         border-radius: 2px;
 
         &:hover {
