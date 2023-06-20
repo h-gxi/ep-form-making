@@ -34,7 +34,7 @@
         </el-button>
       </slot>
       <slot name="tip">
-        <div v-if="item.options.tip" class="ep-correlation__tip">
+        <div v-if="item.options.tip" class="el-correlation__tip">
           {{ item.options.tip }}
         </div>
       </slot>
@@ -99,6 +99,11 @@ export default {
     display: flex;
     flex-direction: column;
     padding-top: 5px;
+  }
+  .el-correlation__tip {
+    font-size: 12px;
+    color: var(--el-color-info);
+    margin-top: 7px;
   }
 </style>
 
