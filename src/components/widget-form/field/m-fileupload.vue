@@ -307,7 +307,7 @@ export default {
       if (files && actionBlob) {
         const list = files.filter(m => m.id && !m.url)
         list.forEach(file => {
-          if (file.id) {
+          if (getFileType(file).includes('image/')) {
             const config = {
               // baseURL: 'https://k12wx.xzxyun.com', // 测试用
               responseType: 'blob',
@@ -334,7 +334,7 @@ export default {
     //   emit('update:modelValue', [
     //     {
     //       uid: 1663834651944,
-    //       name: 'food1.jpeg',
+    //       name: 'food1.doc',
     //       type: 'application/msword',
     //       size: 400960,
     //       id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
@@ -606,6 +606,12 @@ export default {
     .el-icon--close {
       z-index: 1;
     }
+  }
+
+  .el-upload__tip {
+    font-size: 12px;
+    color: var(--el-color-info);
+    margin-top: 7px;
   }
 
   :deep .el-upload-list--picture-card {
