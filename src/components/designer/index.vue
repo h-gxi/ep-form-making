@@ -155,7 +155,11 @@
             </van-button>
           </template>
         </render-form>
-        <!-- <detail-form :widget-list="state.widgetList" :form-data="detailFormData" :h5="isH5" label-width="80px" /> -->
+        <!-- <detail-form :widget-list="state.widgetList" :form-data="detailFormData" :h5="isH5" label-width="80px">
+          <template #correlation="{ item }">
+            {{ item }}
+          </template>
+        </detail-form> -->
       </el-scrollbar>
       <template #footer>
         <span class="dialog-footer">

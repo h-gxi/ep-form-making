@@ -15,7 +15,26 @@
         label-position="right"
         :label-width="formLabelWidth"
       >
-        <m-fileupload v-model="item.value" :item="item.widget" :index="0" :h5="h5" detail />
+        <m-fileupload
+          v-if="item.widget.type === 'fileupload'"
+          v-model="item.value"
+          :item="item.widget"
+          :index="0"
+          :h5="h5"
+          detail
+        />
+        <m-correlation
+          v-if="item.widget.type === 'correlation'"
+          v-model="item.value"
+          :item="item.widget"
+          :index="0"
+          :h5="h5"
+          detail
+        >
+          <template v-if="$slots.correlation" #default="{ item: correlationItem }">
+            <slot name="correlation" :item="correlationItem" />
+          </template>
+        </m-correlation>
       </el-form>
       <template v-else>
         <div :class="h5 ? 'detail-cell__title_h5':'detail-cell__title'" :style="labelStyle">
@@ -180,8 +199,8 @@ export default {
           }
         }
       }
-      // 处理附件列表
-      if (item.type === 'fileupload') {
+      // 处理可渲染详情组件
+      if (item.type === 'fileupload' || item.type === 'correlation') {
         obj.widget = item
       }
       return obj

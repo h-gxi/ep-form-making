@@ -1,7 +1,7 @@
 <template>
   <widget-form-item
     :designer="designer"
-    :rules="rules"
+    :rules="detail? []:rules"
     :prop="item.options.name"
     :label="item.options.label"
     :selected="selected"
@@ -24,7 +24,7 @@
         </slot>
       </li>
     </transition-group>
-    <div class="footer">
+    <div v-if="!detail" class="footer">
       <slot name="btn">
         <el-button v-show="!h5" plain style="width: 107px;" @click="dialogVisible=true">
           <template #icon>
