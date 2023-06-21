@@ -304,5 +304,8 @@ export default {
   :deep .el-icon--close {
     display: none !important;
   }
+  :deep .m-van-cell {
+    padding: 0;
+  }
 }
 </style>
