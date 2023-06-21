@@ -43,19 +43,16 @@ const init = (props, emit) => {
   if (onValidate) {
     if (props.h5) {
       const customFn = (value) => {
-        const validateFn = new Function('value', 'formData', 'callback', onValidate)
-        let errorMsg = true
-        const callback = (msg) => {
-          if (msg) {
-            errorMsg = msg
-          }
-        }
-        validateFn(value, props.formData, callback)
-
         return new Promise((resolve) => {
-          setTimeout(() => {
+          const validateFn = new Function('value', 'formData', 'callback', onValidate)
+          let errorMsg = true
+          const callback = (msg) => {
+            if (msg) {
+              errorMsg = msg
+            }
             resolve(errorMsg)
-          }, 500)
+          }
+          validateFn(value, props.formData, callback)
         })
       }
       rules.push({
@@ -70,7 +67,7 @@ const init = (props, emit) => {
           }
           callback()
         }
-        return validateFn(value, props.formData, _callback)
+        validateFn(value, props.formData, _callback)
       }
       rules.push({
         validator: customFn,
