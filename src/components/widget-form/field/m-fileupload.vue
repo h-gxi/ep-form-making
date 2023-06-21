@@ -67,7 +67,7 @@
               <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
                 <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><i-ep-zoom-in /></el-icon>
               </span>
-              <span class="el-upload-list__item-action">
+              <span v-if="detail" class="el-upload-list__item-action">
                 <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
               </span>
             </div>
@@ -96,6 +96,7 @@
                   <el-icon><i-ep-zoom-in /></el-icon>
                 </span>
                 <span
+                  v-if="detail"
                   class="el-upload-list__item-download"
                   @click="downloadByBlob(file.url,file.name)"
                 >
@@ -182,7 +183,7 @@
           <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
             <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><i-ep-zoom-in /></el-icon>
           </span>
-          <span class="el-upload-list__item-action">
+          <span v-if="detail" class="el-upload-list__item-action">
             <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
           </span>
         </div>
@@ -211,6 +212,7 @@
               <el-icon><i-ep-zoom-in /></el-icon>
             </span>
             <span
+              v-if="detail"
               class="el-upload-list__item-download"
               @click="downloadByBlob(file.url,file.name)"
             >
@@ -631,16 +633,22 @@ export default {
 
   .m-van-cell.picture-card {
     position: relative;
+    display: flex;
+    flex-direction: column;
+
+    :deep .van-cell__value.van-field__value {
+      margin-top: 8px;
+    }
     :deep .el-upload-list__item {
-      width: 100px !important;
-      height: 100px !important;
+      width: 80px !important;
+      height: 80px !important;
     }
     :deep .el-upload-list--picture-card {
       width: 100%;
     }
     :deep .el-upload.el-upload--picture-card {
-      width: 100px !important;
-      height: 100px !important;
+      width: 80px !important;
+      height: 80px !important;
     }
   }
   .m-van-cell.picture {
