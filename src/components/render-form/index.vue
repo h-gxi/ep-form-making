@@ -1,8 +1,7 @@
 <template>
-  <el-config-provider :locale="locale">
-    <div class="render-form-container">
+  <div class="render-form-container">
+    <van-config-provider v-if="h5" :z-index="3000">
       <van-form
-        v-if="h5"
         ref="widgetFormRef"
         :label-width="labelWidth"
         :label-align="labelPosition"
@@ -68,8 +67,9 @@
           </template>
         </van-cell-group>
       </van-form>
+    </van-config-provider>
+    <el-config-provider v-else :locale="locale">
       <el-form
-        v-else
         ref="widgetFormRef"
         class="form-widget-list"
         :class="[{flex}]"
@@ -131,8 +131,8 @@
           />
         </div>
       </el-form>
-    </div>
-  </el-config-provider>
+    </el-config-provider>
+  </div>
 </template>
 
 <script>

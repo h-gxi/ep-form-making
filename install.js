@@ -7,7 +7,7 @@ import axios from '@/http'
 // import ElementPlus from 'element-plus'
 // import 'element-plus/dist/index.css'
 // vant3
-import { Button, Form, Field, CellGroup,
+import { ConfigProvider, Button, Form, Field, CellGroup,
   Radio, RadioGroup, Checkbox, CheckboxGroup,
   Stepper, Cascader, NavBar,
   Popup, Picker, DatetimePicker, Uploader
@@ -25,6 +25,7 @@ import '@/styles/index.scss'
  */
 const install = function(app, request = axios) {
   // app.use(ElementPlus)
+  app.use(ConfigProvider)
   app.use(Button)
   app.use(Form)
   app.use(Field)
