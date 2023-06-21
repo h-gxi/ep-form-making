@@ -1,5 +1,61 @@
 <template>
+  <van-field
+    v-if="h5"
+    ref="fieldRef"
+    class="m-van-cell"
+    :name="item.options && item.options.name"
+    :label="item.options && item.options.label"
+    :required="item.options && !detail && item.options.required"
+    :rules="rules"
+  >
+    <template #input>
+      <transition-group
+        tag="ul"
+        class="correlation-list"
+        name="list"
+      >
+        <li
+          v-for="(obj,i) in fieldModel"
+          :key="i"
+          class="correlation-item"
+          :tabindex="i"
+        >
+          <slot :item="obj" :remove="()=> fieldModel.splice(i, 1)">
+            <span v-show="!designer">请在表单组件中使用correlation插槽</span>
+          </slot>
+        </li>
+      </transition-group>
+      <div v-if="!detail" class="footer">
+        <slot name="btn">
+          <el-button v-show="!h5" plain style="width: 107px;" @click="dialogVisible=true">
+            <template #icon>
+              <i-ep-plus />
+            </template>
+            添加审批
+          </el-button>
+          <van-button
+            v-show="h5"
+            plain
+            hairline
+            type="primary"
+            icon="plus"
+            size="small"
+            style="width: 107px;"
+            @click="popupVisible=true"
+          >
+            添加审批
+          </van-button>
+        </slot>
+        <slot name="tip">
+          <div v-if="item.options.tip" class="el-correlation__tip">
+            {{ item.options.tip }}
+          </div>
+        </slot>
+      </div>
+    </template>
+  </van-field>
   <widget-form-item
+    v-else
     :designer="designer"
     :rules="detail? []:rules"
     :prop="item.options.name"
@@ -144,6 +200,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+  .m-van-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .correlation-list {
     display: flex;
     flex-direction: column;
@@ -158,5 +219,9 @@ export default {
     font-size: 12px;
     color: var(--el-color-info);
     margin-top: 7px;
+  }
+  :deep .van-field__control--custom {
+    flex-direction: column;
+    align-items: flex-start;
   }
 </style>
