@@ -263,6 +263,52 @@
                 <span class="label-switch" :class="{'color-g9': !fieldConfig.camera}">(成员仅可在手机端拍照上传)</span>
               </el-form-item>
 
+              <el-form-item v-if="selected.type==='correlation'" label="配置可选范围">
+                <div style="display: block;">
+                  <el-switch v-model="fieldConfig.selectType" @change="fieldConfig.selectRange=[]" />
+                  <span v-show="!fieldConfig.selectType" class="label-switch color-g9">(可关联全部审批单，并随着应用的新增/停用变化)</span>
+                </div>
+              </el-form-item>
+
+              <el-form-item
+                v-if="selected.type==='correlation'"
+                v-show="fieldConfig.selectType"
+                label="选择审批"
+                required
+              >
+                <el-select
+                  v-model="fieldConfig.selectRange"
+                  multiple
+                  collapse-tags-tooltip
+                  :max-collapse-tags="1"
+                >
+                  <el-option-group
+                    v-for="group in correlationOptions"
+                    :key="group.label"
+                    :label="group.label"
+                  >
+                    <el-option
+                      v-for="item in group.options"
+                      :key="item.value"
+                      :label="item.label"
+                      :value="item.value"
+                    />
+                  </el-option-group>
+                </el-select>
+              </el-form-item>
+
+              <el-form-item v-if="selected.type==='correlation'" label="最多关联数量">
+                <el-input-number
+                  v-model="fieldConfig.limit"
+                  :min="1"
+                  :max="20"
+                  controls-position="right"
+                />
+              </el-form-item>
+              <el-form-item v-if="selected.type==='correlation'" label="提示内容">
+                <el-input v-model="fieldConfig.tip" placeholder="" style="font-size: 13px;" />
+              </el-form-item>
+
               <el-form-item v-if="selected.type==='number'" label="按钮位置">
                 <el-radio-group v-model="fieldConfig.controlsPosition">
                   <el-radio-button label="">default</el-radio-button>
@@ -606,6 +652,52 @@ export default {
       }
     })
 
+    const correlationOptions = [
+      {
+        label: '出勤',
+        options: [
+          {
+            value: '1111',
+            label: '请假'
+          },
+          {
+            value: '2222',
+            label: '学生请假'
+          },
+          {
+            value: '3333',
+            label: '教职工请假'
+          },
+          {
+            value: '6666',
+            label: '销假'
+          }
+        ]
+      },
+      {
+        label: '物品领取',
+        options: [
+          {
+            value: '4444',
+            label: '五一活动领奖'
+          },
+          {
+            value: '5555',
+            label: '全校文艺演出服装'
+          }
+        ]
+      },
+      {
+        label: '其他',
+        options: [
+          {
+            value: '8888',
+            label: '学生手册'
+          }
+        ]
+      }
+    ]
+
     return {
       panelHeight,
       rightTabs,
@@ -624,7 +716,8 @@ export default {
       isUseTemplate,
       nameTipMsg,
       handleChange,
-      inputTypeChange
+      inputTypeChange,
+      correlationOptions
     }
   }
 }

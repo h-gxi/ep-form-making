@@ -51,8 +51,8 @@
                 <template v-if="$slots.correlation" #default="{ item, remove }">
                   <slot name="correlation" :item="item" :remove="remove" />
                 </template>
-                <template v-if="$slots.correlationDialog" #dialog="{ filter, callback, save }">
-                  <slot name="correlationDialog" :filter="filter" :callback="callback" :save="save" />
+                <template v-if="$slots.correlationDialog" #dialog="{ options, callback, save }">
+                  <slot name="correlationDialog" :options="options" :callback="callback" :save="save" />
                 </template>
               </component>
             </div>
@@ -116,8 +116,8 @@
               <template v-if="$slots.correlation" #default="{ item, remove }">
                 <slot name="correlation" :item="item" :remove="remove" />
               </template>
-              <template v-if="$slots.correlationDialog" #dialog="{ filter, callback }">
-                <slot name="correlationDialog" :filter="filter" :callback="callback" />
+              <template v-if="$slots.correlationDialog" #dialog="{ options, callback }">
+                <slot name="correlationDialog" :options="options" :callback="callback" />
               </template>
             </component>
           </div>

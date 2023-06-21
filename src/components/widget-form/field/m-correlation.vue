@@ -26,7 +26,7 @@
     </transition-group>
     <div class="footer">
       <slot name="btn">
-        <el-button v-show="!h5" plain @click="dialogVisible=true">
+        <el-button v-show="!h5" plain style="width: 107px;" @click="dialogVisible=true">
           <template #icon>
             <i-ep-plus />
           </template>
@@ -39,6 +39,7 @@
           type="primary"
           icon="plus"
           size="small"
+          style="width: 107px;"
           @click="popupVisible=true"
         >
           添加审批
@@ -57,7 +58,7 @@
     class="correlation-dialog"
     append-to-body
   >
-    <slot name="dialog" :filter="item.options.selectRange" :callback="onCallback">
+    <slot name="dialog" :options="item.options" :callback="onCallback">
       <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
     </slot>
 
@@ -78,16 +79,18 @@
     safe-area-inset-bottom
   >
     <van-nav-bar title="选择审批" left-arrow="" z-index="99" placeholder @click-left="popupVisible=false" />
-    <slot name="dialog" :filter="item.options.selectRange" :callback="onCallback" :save="onSave">
+    <slot name="dialog" :options="item.options" :callback="onCallback" :save="onSave">
       <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
     </slot>
   </van-popup>
 </template>
 
 <script>
-import { ref, reactive, watch } from 'vue'
+import { ref, reactive, watch, getCurrentInstance } from 'vue'
 import props from './props'
 import field from './field'
+import { Toast } from 'vant'
+import 'vant/es/toast/style'
 
 export default {
   name: 'MCorrelation',
@@ -96,6 +99,8 @@ export default {
   setup(props, { emit }) {
     const dialogVisible = ref(false)
     const popupVisible = ref(false)
+
+    const { proxy } = getCurrentInstance()
 
     /** 初始化 */
     watch([dialogVisible, popupVisible], (val) => {
@@ -109,6 +114,19 @@ export default {
       list = [...e]
     }
     const onSave = () => {
+      const { limit, tip } = props.item.options
+      if (list.length > limit) {
+        if (props.h5) {
+          Toast({
+            message: tip || '超出最多关联数量',
+            icon: 'info-o',
+            iconSize: '20px'
+          })
+        } else {
+          proxy.$message.error(tip || '超出最多关联数量')
+        }
+        return false
+      }
       dialogVisible.value = false
       popupVisible.value = false
       emit('update:modelValue', list)

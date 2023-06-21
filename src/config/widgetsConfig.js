@@ -284,11 +284,11 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: [], // {id, name}
-      selectRange: [], // {id, name}
+      defaultValue: [],
+      selectType: false, // 可选范围 默认全部
+      selectRange: [], // 选择审批
       limit: 10, // 最大数量
       tip: '最多关联10个审批', // 提示
-      disabled: false,
       required: false,
       requiredMessage: '不能为空！'
     }
