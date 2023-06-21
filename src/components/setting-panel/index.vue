@@ -520,6 +520,11 @@ export default {
     usedConditionIds: {
       type: Array,
       default: null
+    },
+    /** 关联审批应用列表 { label, options: [{label, value}]} */
+    correlationOptions: {
+      type: Array,
+      default: null
     }
   },
   setup(props) {
@@ -652,52 +657,6 @@ export default {
       }
     })
 
-    const correlationOptions = [
-      {
-        label: '出勤',
-        options: [
-          {
-            value: '1111',
-            label: '请假'
-          },
-          {
-            value: '2222',
-            label: '学生请假'
-          },
-          {
-            value: '3333',
-            label: '教职工请假'
-          },
-          {
-            value: '6666',
-            label: '销假'
-          }
-        ]
-      },
-      {
-        label: '物品领取',
-        options: [
-          {
-            value: '4444',
-            label: '五一活动领奖'
-          },
-          {
-            value: '5555',
-            label: '全校文艺演出服装'
-          }
-        ]
-      },
-      {
-        label: '其他',
-        options: [
-          {
-            value: '8888',
-            label: '学生手册'
-          }
-        ]
-      }
-    ]
-
     return {
       panelHeight,
       rightTabs,
@@ -716,8 +675,7 @@ export default {
       isUseTemplate,
       nameTipMsg,
       handleChange,
-      inputTypeChange,
-      correlationOptions
+      inputTypeChange
     }
   }
 }

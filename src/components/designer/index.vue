@@ -94,6 +94,7 @@
           :height="panelHeight"
           :name-readonly="globalConfig.nameReadonly"
           :used-condition-ids="usedConditionIds"
+          :correlation-options="correlationOptions"
         />
       </el-aside>
     </el-container>
@@ -221,6 +222,11 @@ export default {
     },
     /** 表单模板数据 */
     formTemplates: {
+      type: Array,
+      default: null
+    },
+    /** 关联审批应用列表 { label, options: [{label, value}]} */
+    correlationOptions: {
       type: Array,
       default: null
     }
