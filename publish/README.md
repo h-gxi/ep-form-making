@@ -104,9 +104,55 @@ formTemplates: {
 }
 ```
 
+-- 关联审批应用列表 { label, options: [{label, value}]}
+```
+correlationOptions: {
+  type: Array,
+  default: null
+}
+```
+
 #### render-form组件
 ```html
-<render-form ref="previewRef" :json-object="state" :h5="true" />
+<render-form
+  ref="previewRef"
+  :json-object="formMaking"
+  :form-data="initFormData"
+  :h5="isH5"
+  @change="renderChange"
+/>
+<render-form ref="previewRef" :json-object="state" :h5="isH5" :form-data="initFormData" @change="renderChange">
+  <!-- 已选关联审批列表 -->
+  <template #correlation="{ item, remove }">
+    {{ item }}
+    <el-button @click="remove">删除</el-button>
+  </template>
+  <!-- 选择关联审批：options组件配置 {selectType} 可选范围，默认false全部; {selectRange} 可选审批;
+    callback([...items]) 选中项改变后回调函数；
+    save 移动端调用保存关闭 -->
+  <template #correlationDialog="{ options: optionItems, callback, save }">
+    options：{{ optionItems }}
+    <el-table
+      :data="[{id:'1',name:'小明的请假', time:'2023-6-13'},{id:'2',name:'小红的请假', time:'2023-6-13'}]"
+      style="width: 100%"
+      @selection-change="callback"
+    >
+      <el-table-column type="selection" width="55" />
+      <el-table-column property="id" label="id" width="120" />
+      <el-table-column property="name" label="name" />
+      <el-table-column property="time" label="time" />
+    </el-table>
+    <van-button
+      v-show="isH5"
+      type="primary"
+      style="margin-top: 10px;margin-left: 2%;margin-right: 2%;width: 96%;"
+      block
+      @click="save"
+    >
+      确定
+    </van-button>
+  </template>
+</render-form>
 
 props: {
     /** 是否渲染H5 UI组件 */
@@ -134,6 +180,13 @@ jsonObject: {
 
 const previewRef = ref(null)
 
+/**
+ * 表单中流程条件字段值变更时触发
+ */
+const renderChange = (val) => {
+  console.log('renderChange :>> ', val)
+}
+
 /** 表单提交 */
 const onSubmit = () => {
   previewRef.value.getFormModel().then(formData => {
@@ -153,7 +206,12 @@ const onReset = () => {
 #### detail-form组件:
 
 ```html
-<detail-form :widget-list="widgetList" :form-data="formData" :h5="true" />
+<detail-form :widget-list="widgetList" :form-data="detailFormData" :h5="isH5" label-width="80px">
+  <!-- 已选关联审批列表 -->
+  <template #correlation="{ item }">
+    {{ item }}
+  </template>
+</detail-form>
 
 props: {
     /** 是否渲染H5 UI组件 */
