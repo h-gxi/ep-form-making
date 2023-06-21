@@ -125,14 +125,14 @@
       <el-scrollbar>
         <render-form ref="previewRef" :json-object="state" :h5="isH5" :form-data="initFormData" @change="renderChange">
           <!-- 已选关联审批列表 -->
-          <template #correlation="{ item, remove }">
+          <!-- <template #correlation="{ item, remove }">
             {{ item }}
             <el-button @click="remove">删除</el-button>
-          </template>
+          </template> -->
           <!-- 选择关联审批：options组件配置 {selectType} 可选范围，默认false全部; {selectRange} 可选审批;
             callback([...items]) 选中项改变后回调函数；
             save 移动端调用保存关闭 -->
-          <template #correlationDialog="{ options: optionItems, callback, save }">
+          <!-- <template #correlationDialog="{ options: optionItems, callback, save }">
             options：{{ optionItems }}
             <el-table
               :data="[{id:'1',name:'小明的请假', time:'2023-6-13'},{id:'2',name:'小红的请假', time:'2023-6-13'}]"
@@ -153,7 +153,7 @@
             >
               确定
             </van-button>
-          </template>
+          </template> -->
         </render-form>
         <!-- <detail-form :widget-list="state.widgetList" :form-data="detailFormData" :h5="isH5" label-width="80px">
           <template #correlation="{ item }">
