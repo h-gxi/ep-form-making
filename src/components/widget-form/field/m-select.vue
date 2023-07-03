@@ -131,7 +131,7 @@ export default {
         proxy.$axios.get(options.value.action)
           .then(function(res) {
             console.log('res :>> ', res)
-            items.value = res.data.result || res.data
+            items.value = res
             const first = items.value[0] || { value: '' }
             emit('update:modelValue', first.value)
           })
