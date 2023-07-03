@@ -311,7 +311,6 @@ export default {
         list.forEach(file => {
           if (getFileType(file).includes('image/')) {
             const config = {
-              // baseURL: 'https://k12wx.xzxyun.com', // 测试用
               responseType: 'blob',
               headers: { xzx_preview: true }
             }
@@ -431,7 +430,7 @@ export default {
       console.log('uploadFile :>> ', uploadFile)
       console.log('uploadFiles :>> ', uploadFiles)
       // 回写id
-      const { uid, name, size, id, url } = response
+      const { size, id, url } = response
       if (size) uploadFile.size = size
       if (id) uploadFile.id = id
       if (url) uploadFile.url = url
@@ -485,26 +484,17 @@ export default {
       }
 
       const formdata = new FormData()
-      formdata.append('type', options.file.type)
       formdata.append('file', options.file)
 
       proxy.$axios.post(options.action, formdata, config)
-        .then(response => {
+        .then(res => {
           file.progress = 'success'
-          const { data } = response
-          const { success, result } = data
-          if (success) {
-            setTimeout(() => { options.onSuccess(result) }, 1000)
-          } else {
-            setTimeout(() => { options.onSuccess(response) }, 1000)
-          }
+          options.onSuccess(res)
         })
         .catch(error => {
           console.log('error :>> ', error)
-          // file.progress = 'success'
-          // setTimeout(() => { options.onSuccess({ id: '000b43b1-e319-477f-85bd-bbcbc7d3c2ef' }) }, 1000) // 测试用
           file.progress = 'warning'
-          setTimeout(() => { options.onError(error) }, 1000)
+          options.onError(error)
         })
     }
 
