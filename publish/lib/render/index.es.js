@@ -2,7 +2,7 @@ import _ from "lodash";
 import { inject, resolveComponent, openBlock, createElementBlock, normalizeClass, renderSlot, createBlock, withModifiers, withCtx, createVNode, createCommentVNode, computed, watch, reactive, ref, Fragment, renderList, normalizeStyle, createTextVNode, toDisplayString, getCurrentInstance, TransitionGroup, withDirectives, createElementVNode, vShow, getCurrentScope, onScopeDispose, unref, effectScope, shallowRef, nextTick, onMounted, Teleport, Transition, pushScopeId, popScopeId, createSlots, resolveDynamicComponent } from "vue";
 import { Toast, ImagePreview, ConfigProvider, Button, Form, Field, CellGroup, Radio, RadioGroup, Checkbox, CheckboxGroup, Stepper, Cascader, NavBar, Popup, Picker, DatetimePicker, Uploader } from "vant";
 import moment from "moment";
-import axios$1 from "axios";
+import axios from "axios";
 var index_vue_vue_type_style_index_0_lang$1 = "";
 var _export_sfc = (sfc, props2) => {
   const target = sfc.__vccOpts || sfc;
@@ -2219,7 +2219,7 @@ const _sfc_main$9 = {
       console.log("handleOnSuccess :>> ", response);
       console.log("uploadFile :>> ", uploadFile);
       console.log("uploadFiles :>> ", uploadFiles);
-      const { uid, name, size, id, url } = response;
+      const { size, id, url } = response;
       if (size)
         uploadFile.size = size;
       if (id)
@@ -2228,8 +2228,8 @@ const _sfc_main$9 = {
         uploadFile.url = url;
       uploadFile.type = uploadFile.raw.type;
       const list = uploadFiles.map((m) => {
-        const { uid: uid2, name: name2, type, size: size2, id: id2, url: url2 } = m;
-        return { uid: uid2, name: name2, type, size: size2, id: id2, url: url2 };
+        const { uid, name, type, size: size2, id: id2, url: url2 } = m;
+        return { uid, name, type, size: size2, id: id2, url: url2 };
       });
       emit("update:modelValue", list);
     };
@@ -2270,27 +2270,14 @@ const _sfc_main$9 = {
         }
       };
       const formdata = new FormData();
-      formdata.append("type", options.file.type);
       formdata.append("file", options.file);
-      proxy.$axios.post(options.action, formdata, config).then((response) => {
+      proxy.$axios.post(options.action, formdata, config).then((res) => {
         file.progress = "success";
-        const { data } = response;
-        const { success, result } = data;
-        if (success) {
-          setTimeout(() => {
-            options.onSuccess(result);
-          }, 1e3);
-        } else {
-          setTimeout(() => {
-            options.onSuccess(response);
-          }, 1e3);
-        }
+        options.onSuccess(res);
       }).catch((error) => {
         console.log("error :>> ", error);
         file.progress = "warning";
-        setTimeout(() => {
-          options.onError(error);
-        }, 1e3);
+        options.onError(error);
       });
     };
     const uploadBtn = ref(null);
@@ -2818,7 +2805,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
     ], 64)) : createCommentVNode("", true)
   ], 64);
 }
-var __unplugin_components_0 = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9], ["__scopeId", "data-v-60ce1c2d"]]);
+var __unplugin_components_0 = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9], ["__scopeId", "data-v-47d4028f"]]);
 var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_0
@@ -3174,7 +3161,7 @@ const _sfc_main$5 = {
       if (options.value.action) {
         proxy.$axios.get(options.value.action).then(function(res) {
           console.log("res :>> ", res);
-          items.value = res.data.result || res.data;
+          items.value = res;
           const first = items.value[0] || { value: "" };
           emit("update:modelValue", first.value);
         }).catch(function(error) {
@@ -4239,7 +4226,7 @@ const _sfc_main = {
         if (item.type === "select") {
           const { source, action } = item.options;
           if (source === "dynamic") {
-            axios$1.get(action).then(function(res) {
+            axios.get(action).then(function(res) {
               console.log("res :>> ", res);
               item.options["_optionItems"] = res.data.result || res.data;
             }).catch(function(error) {
@@ -4326,8 +4313,8 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   ]);
 }
 var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-1d577e4c"]]);
-var axios = axios$1.create({
-  baseURL: "/",
+const _axios = axios.create({
+  baseURL: "http://localhost:44397",
   timeout: 3e4,
   headers: {
     post: {
@@ -4335,9 +4322,38 @@ var axios = axios$1.create({
     }
   }
 });
+_axios.interceptors.request.use(
+  (config) => {
+    config.headers["grant_type"] = "service_code";
+    config.headers["appCode"] = "workflow";
+    config.headers["schoolId"] = "3a0481ab-9313-a3a2-6d48-835e78b0327a";
+    return config;
+  },
+  (error) => {
+    console.error(error);
+    return Promise.reject(error);
+  }
+);
+_axios.interceptors.response.use(
+  (response) => {
+    if (response.data.success) {
+      return response.data.result || { success: true };
+    } else if (!response.data.success) {
+      return Promise.reject(response.data.message);
+    } else {
+      return response.data;
+    }
+  },
+  (error) => {
+    if (error && error.response) {
+      return Promise.reject(error);
+    }
+    return Promise.reject(error);
+  }
+);
 var index$1 = "";
 var index = "";
-const install = function(app, request = axios) {
+const install = function(app, request = _axios) {
   app.use(ConfigProvider);
   app.use(Button);
   app.use(Form);

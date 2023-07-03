@@ -2,7 +2,7 @@ import _ from "lodash";
 import require$$0, { openBlock, createElementBlock, createElementVNode, inject, resolveComponent, normalizeClass, renderSlot, createBlock, withModifiers, withCtx, createVNode, createCommentVNode, computed, watch, reactive, ref, Fragment, renderList, normalizeStyle, createTextVNode, toDisplayString, getCurrentInstance, TransitionGroup, withDirectives, vShow, getCurrentScope, onScopeDispose, unref, effectScope, shallowRef, nextTick, onMounted, Teleport, Transition, pushScopeId, popScopeId, createSlots, resolveDynamicComponent, onBeforeUnmount, mergeProps, provide, toRefs, onUnmounted } from "vue";
 import { Toast, ImagePreview, ConfigProvider, Button, Form, Field, CellGroup, Radio, RadioGroup, Checkbox, CheckboxGroup, Stepper, Cascader, NavBar, Popup, Picker, DatetimePicker, Uploader } from "vant";
 import moment from "moment";
-import axios$1 from "axios";
+import axios from "axios";
 import { ElMessageBox, ElMessage } from "element-plus";
 const _hoisted_1$E = {
   preserveAspectRatio: "xMidYMid meet",
@@ -2475,7 +2475,7 @@ const _sfc_main$g = {
       console.log("handleOnSuccess :>> ", response);
       console.log("uploadFile :>> ", uploadFile);
       console.log("uploadFiles :>> ", uploadFiles);
-      const { uid, name, size, id, url } = response;
+      const { size, id, url } = response;
       if (size)
         uploadFile.size = size;
       if (id)
@@ -2484,8 +2484,8 @@ const _sfc_main$g = {
         uploadFile.url = url;
       uploadFile.type = uploadFile.raw.type;
       const list = uploadFiles.map((m) => {
-        const { uid: uid2, name: name2, type, size: size2, id: id2, url: url2 } = m;
-        return { uid: uid2, name: name2, type, size: size2, id: id2, url: url2 };
+        const { uid, name, type, size: size2, id: id2, url: url2 } = m;
+        return { uid, name, type, size: size2, id: id2, url: url2 };
       });
       emit("update:modelValue", list);
     };
@@ -2526,27 +2526,14 @@ const _sfc_main$g = {
         }
       };
       const formdata = new FormData();
-      formdata.append("type", options.file.type);
       formdata.append("file", options.file);
-      proxy.$axios.post(options.action, formdata, config).then((response) => {
+      proxy.$axios.post(options.action, formdata, config).then((res) => {
         file.progress = "success";
-        const { data } = response;
-        const { success, result } = data;
-        if (success) {
-          setTimeout(() => {
-            options.onSuccess(result);
-          }, 1e3);
-        } else {
-          setTimeout(() => {
-            options.onSuccess(response);
-          }, 1e3);
-        }
+        options.onSuccess(res);
       }).catch((error) => {
         console.log("error :>> ", error);
         file.progress = "warning";
-        setTimeout(() => {
-          options.onError(error);
-        }, 1e3);
+        options.onError(error);
       });
     };
     const uploadBtn = ref(null);
@@ -3074,7 +3061,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     ], 64)) : createCommentVNode("", true)
   ], 64);
 }
-var __unplugin_components_0$5 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-60ce1c2d"]]);
+var __unplugin_components_0$5 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-47d4028f"]]);
 var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_0$5
@@ -3430,7 +3417,7 @@ const _sfc_main$c = {
       if (options.value.action) {
         proxy.$axios.get(options.value.action).then(function(res) {
           console.log("res :>> ", res);
-          items.value = res.data.result || res.data;
+          items.value = res;
           const first = items.value[0] || { value: "" };
           emit("update:modelValue", first.value);
         }).catch(function(error) {
@@ -34088,6 +34075,11 @@ const _sfc_main$2 = {
       type: Array,
       default: () => []
     },
+    selected: {
+      type: Object,
+      default: () => {
+      }
+    },
     formTemplates: {
       type: Array,
       default: () => []
@@ -34097,7 +34089,7 @@ const _sfc_main$2 = {
       default: null
     }
   },
-  emits: ["change"],
+  emits: ["change", "update:widgetList", "update:selected"],
   setup(props2, { emit }) {
     const { proxy } = getCurrentInstance();
     const leftTabs = ref("basic");
@@ -34156,8 +34148,15 @@ const _sfc_main$2 = {
       }
       return newWidget;
     };
-    const addContainer = (env) => {
-      console.log("addContainer :>> ", env);
+    const addContainer = (origin) => {
+      const newWidget = handleFieldWidgetClone(origin);
+      if (newWidget) {
+        console.log("newWidget :>> ", newWidget);
+        const list = props2.widgetList.filter((x) => x.id);
+        list.push(newWidget);
+        emit("update:widgetList", list);
+        emit("update:selected", list[list.length - 1]);
+      }
     };
     const loadFormTemplate = (json) => {
       console.log("json :>> ", json);
@@ -34720,14 +34719,17 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
           createVNode(_component_el_aside, { width: "250px" }, {
             default: withCtx(() => [
               createVNode(_component_widget_panel, {
+                "widget-list": $setup.state.widgetList,
+                "onUpdate:widget-list": _cache[0] || (_cache[0] = ($event) => $setup.state.widgetList = $event),
+                selected: $setup.state.selected,
+                "onUpdate:selected": _cache[1] || (_cache[1] = ($event) => $setup.state.selected = $event),
                 height: $setup.panelHeight,
                 "hide-fields": $props.hideFields,
                 "custom-show": $setup.globalConfig.customShow,
                 "form-config": $setup.state.formConfig,
-                "widget-list": $setup.state.widgetList,
                 "form-templates": $setup.getFormTemplates,
                 onChange: $setup.changeFormTemplates
-              }, null, 8, ["height", "hide-fields", "custom-show", "form-config", "widget-list", "form-templates", "onChange"])
+              }, null, 8, ["widget-list", "selected", "height", "hide-fields", "custom-show", "form-config", "form-templates", "onChange"])
             ]),
             _: 1
           }),
@@ -34744,7 +34746,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_button, {
                                   type: $setup.layoutType === "PC" ? "info" : "",
-                                  onClick: _cache[0] || (_cache[0] = ($event) => $setup.changeLayoutType("PC"))
+                                  onClick: _cache[2] || (_cache[2] = ($event) => $setup.changeLayoutType("PC"))
                                 }, {
                                   default: withCtx(() => [
                                     createVNode(_component_el_icon, { class: "m-icon" }, {
@@ -34759,7 +34761,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
                                 }, 8, ["type"]),
                                 createVNode(_component_el_button, {
                                   type: $setup.layoutType === "Pad" ? "info" : "",
-                                  onClick: _cache[1] || (_cache[1] = ($event) => $setup.changeLayoutType("Pad"))
+                                  onClick: _cache[3] || (_cache[3] = ($event) => $setup.changeLayoutType("Pad"))
                                 }, {
                                   default: withCtx(() => [
                                     createVNode(_component_el_icon, { class: "m-icon" }, {
@@ -34781,7 +34783,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
                                   default: withCtx(() => [
                                     createVNode(_component_el_button, {
                                       type: $setup.layoutType === "H5" ? "info" : "",
-                                      onClick: _cache[2] || (_cache[2] = ($event) => $setup.changeLayoutType("H5"))
+                                      onClick: _cache[4] || (_cache[4] = ($event) => $setup.changeLayoutType("H5"))
                                     }, {
                                       default: withCtx(() => [
                                         createVNode(_component_el_icon, { class: "m-icon" }, {
@@ -34820,7 +34822,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
                               link: "",
                               size: "default",
                               disabled: $setup.isEmptyData,
-                              onClick: _cache[3] || (_cache[3] = ($event) => $setup.dialogPreview = true)
+                              onClick: _cache[5] || (_cache[5] = ($event) => $setup.dialogPreview = true)
                             }, {
                               default: withCtx(() => [
                                 createVNode(_component_el_icon, { class: "m-icon" }, {
@@ -34899,7 +34901,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       createVNode(_component_el_dialog, {
         modelValue: $setup.dialogJSON,
-        "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => $setup.dialogJSON = $event),
+        "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => $setup.dialogJSON = $event),
         title: "\u5BFC\u51FAJSON",
         "close-on-click-modal": false,
         "close-on-press-escape": false,
@@ -34918,7 +34920,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
             }, 8, ["onClick"]),
             createVNode(_component_el_button, {
               type: "primary",
-              onClick: _cache[5] || (_cache[5] = ($event) => $setup.dialogJSON = false)
+              onClick: _cache[7] || (_cache[7] = ($event) => $setup.dialogJSON = false)
             }, {
               default: withCtx(() => [
                 _hoisted_11
@@ -34930,7 +34932,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
         default: withCtx(() => [
           createVNode(_component_code_editor, {
             modelValue: $setup.jsonContent,
-            "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => $setup.jsonContent = $event),
+            "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => $setup.jsonContent = $event),
             mode: "json"
           }, null, 8, ["modelValue"])
         ]),
@@ -34938,7 +34940,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["modelValue"]),
       createVNode(_component_el_dialog, {
         modelValue: $setup.dialogPreview,
-        "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => $setup.dialogPreview = $event),
+        "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => $setup.dialogPreview = $event),
         title: $setup.dialogTitle,
         width: $setup.isH5 ? "375px" : "50%",
         "close-on-click-modal": false,
@@ -34950,7 +34952,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
           createElementVNode("span", _hoisted_12, [
             createVNode(_component_el_switch, {
               modelValue: $setup.isH5,
-              "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => $setup.isH5 = $event),
+              "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => $setup.isH5 = $event),
               "inactive-text": "H5",
               style: { "margin-right": "20px" }
             }, null, 8, ["modelValue"]),
@@ -35131,7 +35133,7 @@ const _sfc_main = {
         if (item.type === "select") {
           const { source, action } = item.options;
           if (source === "dynamic") {
-            axios$1.get(action).then(function(res) {
+            axios.get(action).then(function(res) {
               console.log("res :>> ", res);
               item.options["_optionItems"] = res.data.result || res.data;
             }).catch(function(error) {
@@ -35254,8 +35256,8 @@ function useMessage() {
   };
   return { success, warning, error, confirm };
 }
-var axios = axios$1.create({
-  baseURL: "/",
+const _axios = axios.create({
+  baseURL: "http://localhost:44397",
   timeout: 3e4,
   headers: {
     post: {
@@ -35263,9 +35265,38 @@ var axios = axios$1.create({
     }
   }
 });
+_axios.interceptors.request.use(
+  (config) => {
+    config.headers["grant_type"] = "service_code";
+    config.headers["appCode"] = "workflow";
+    config.headers["schoolId"] = "3a0481ab-9313-a3a2-6d48-835e78b0327a";
+    return config;
+  },
+  (error) => {
+    console.error(error);
+    return Promise.reject(error);
+  }
+);
+_axios.interceptors.response.use(
+  (response) => {
+    if (response.data.success) {
+      return response.data.result || { success: true };
+    } else if (!response.data.success) {
+      return Promise.reject(response.data.message);
+    } else {
+      return response.data;
+    }
+  },
+  (error) => {
+    if (error && error.response) {
+      return Promise.reject(error);
+    }
+    return Promise.reject(error);
+  }
+);
 var index$1 = "";
 var index = "";
-const install = function(app, request = axios) {
+const install = function(app, request = _axios) {
   app.use(ConfigProvider);
   app.use(Button);
   app.use(Form);
