@@ -3,11 +3,12 @@
     <el-container v-show="show" ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
       <el-aside width="250px">
         <widget-panel
+          v-model:widget-list="state.widgetList"
+          v-model:selected="state.selected"
           :height="panelHeight"
           :hide-fields="hideFields"
           :custom-show="globalConfig.customShow"
           :form-config="state.formConfig"
-          :widget-list="state.widgetList"
           :form-templates="getFormTemplates"
           @change="changeFormTemplates"
         />

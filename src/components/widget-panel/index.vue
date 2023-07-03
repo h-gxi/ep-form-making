@@ -113,6 +113,11 @@ export default {
       type: Array,
       default: () => []
     },
+    /** 当前选中组件 */
+    selected: {
+      type: Object,
+      default: () => {}
+    },
     /** 表单模板数据 */
     formTemplates: {
       type: Array,
@@ -124,7 +129,7 @@ export default {
       default: null
     }
   },
-  emits: ['change'],
+  emits: ['change', 'update:widgetList', 'update:selected'],
   setup(props, { emit }) {
     const { proxy } = getCurrentInstance()
 
@@ -194,8 +199,15 @@ export default {
       return newWidget
     }
 
-    const addContainer = (env) => {
-      console.log('addContainer :>> ', env)
+    const addContainer = (origin) => {
+      const newWidget = handleFieldWidgetClone(origin)
+      if (newWidget) {
+        console.log('newWidget :>> ', newWidget)
+        const list = props.widgetList.filter(x => x.id)
+        list.push(newWidget)
+        emit('update:widgetList', list)
+        emit('update:selected', list[list.length - 1])
+      }
     }
 
     /** 使用模板 */
