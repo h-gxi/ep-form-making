@@ -310,6 +310,10 @@ export default {
       // 图片服务器，获取图片
       const { actionBlob } = props.item.options
       if (files && actionBlob) {
+        // 详情组件，初始化赋值fileList
+        if (fileList.value.length === 0) {
+          fileList.value = files
+        }
         const list = files.filter(m => m.id && !m.url)
         list.forEach(file => {
           if (getFileType(file).includes('image/')) {
