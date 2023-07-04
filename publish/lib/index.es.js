@@ -2383,16 +2383,14 @@ const _sfc_main$g = {
     });
     const fileList = ref([]);
     watch(() => props2.modelValue, (files) => {
+      fileList.value = files || [];
       const { actionBlob } = props2.item.options;
       if (files && actionBlob) {
-        if (fileList.value.length === 0) {
-          fileList.value = files;
-        }
-        const list = files.filter((m) => m.id && !m.url);
+        const list = files.filter((m) => m.id && (!m.url || m.url.indexOf("blob:") !== -1));
         list.forEach((file) => {
           if (getFileType(file).includes("image/")) {
             proxy.$axios.preview(actionBlob + "/" + file.id).then((res) => {
-              const select = fileList.value.find((m) => m === file);
+              const select = fileList.value.find((m) => m.id === file.id);
               if (select) {
                 select.url = res;
               }
@@ -2400,7 +2398,6 @@ const _sfc_main$g = {
           }
         });
       }
-      fileList.value = files || [];
     }, { deep: true, immediate: true });
     const handleRemove = (file) => {
       fileList.value.splice(fileList.value.indexOf(file), 1);
@@ -3055,7 +3052,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     ], 64)) : createCommentVNode("", true)
   ], 64);
 }
-var __unplugin_components_0$5 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-85a80cdc"]]);
+var __unplugin_components_0$5 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-69f67050"]]);
 var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_0$5

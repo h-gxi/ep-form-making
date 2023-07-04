@@ -307,18 +307,15 @@ export default {
     const fileList = ref([])
 
     watch(() => props.modelValue, (files) => {
+      fileList.value = files || []
       // 图片服务器，获取图片
       const { actionBlob } = props.item.options
       if (files && actionBlob) {
-        // 详情组件，初始化赋值fileList
-        if (fileList.value.length === 0) {
-          fileList.value = files
-        }
-        const list = files.filter(m => m.id && !m.url)
+        const list = files.filter(m => m.id && (!m.url || m.url.indexOf('blob:') !== -1))
         list.forEach(file => {
           if (getFileType(file).includes('image/')) {
             proxy.$axios.preview(actionBlob + '/' + file.id).then(res => {
-              const select = fileList.value.find(m => m === file)
+              const select = fileList.value.find(m => m.id === file.id)
               if (select) {
                 select.url = res
               }
@@ -326,7 +323,6 @@ export default {
           }
         })
       }
-      fileList.value = files || []
     }, { deep: true, immediate: true })
 
     // setTimeout(() => {
