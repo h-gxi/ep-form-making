@@ -2129,6 +2129,9 @@ const _sfc_main$9 = {
     watch(() => props2.modelValue, (files) => {
       const { actionBlob } = props2.item.options;
       if (files && actionBlob) {
+        if (fileList.value.length === 0) {
+          fileList.value = files;
+        }
         const list = files.filter((m) => m.id && !m.url);
         list.forEach((file) => {
           if (getFileType(file).includes("image/")) {
@@ -2796,7 +2799,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
     ], 64)) : createCommentVNode("", true)
   ], 64);
 }
-var __unplugin_components_0 = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9], ["__scopeId", "data-v-968e42b2"]]);
+var __unplugin_components_0 = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9], ["__scopeId", "data-v-85a80cdc"]]);
 var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_0
