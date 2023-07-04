@@ -2381,33 +2381,24 @@ const _sfc_main$g = {
         fieldRef.value.$refs.uploadRef.$refs.inputRef.setAttribute("capture", "camera");
       }
     });
+    const fileList = ref([]);
     watch(() => props2.modelValue, (files) => {
       const { actionBlob } = props2.item.options;
       if (files && actionBlob) {
         const list = files.filter((m) => m.id && !m.url);
         list.forEach((file) => {
           if (getFileType(file).includes("image/")) {
-            const config = {
-              responseType: "blob",
-              headers: { xzx_preview: true }
-            };
-            proxy.$axios.get(actionBlob + "/" + file.id, config).then((res) => {
+            proxy.$axios.preview(actionBlob + "/" + file.id).then((res) => {
               const select = fileList.value.find((m) => m === file);
               if (select) {
-                const { config: config2 } = res;
-                if (config2 && config2.responseType && config2.responseType === "blob") {
-                  select.url = window.URL.createObjectURL(res.data);
-                } else {
-                  select.url = res;
-                }
+                select.url = res;
               }
             });
           }
         });
       }
       fileList.value = files || [];
-    });
-    const fileList = ref([]);
+    }, { deep: true, immediate: true });
     const handleRemove = (file) => {
       fileList.value.splice(fileList.value.indexOf(file), 1);
     };
@@ -3061,7 +3052,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     ], 64)) : createCommentVNode("", true)
   ], 64);
 }
-var __unplugin_components_0$5 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-47d4028f"]]);
+var __unplugin_components_0$5 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-968e42b2"]]);
 var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_0$5
@@ -17327,7 +17318,7 @@ var ace$2 = { exports: {} };
         var depth = {};
         var i = cursor.column - token.start;
         var bracketType;
-        var brackets = {
+        var brackets2 = {
           ")": "(",
           "(": "(",
           "]": "[",
@@ -17338,10 +17329,10 @@ var ace$2 = { exports: {} };
         do {
           if (token.value.match(/[{}()\[\]]/g)) {
             for (; i < token.value.length && !found; i++) {
-              if (!brackets[token.value[i]]) {
+              if (!brackets2[token.value[i]]) {
                 continue;
               }
-              bracketType = brackets[token.value[i]] + "." + token.type.replace("rparen", "lparen");
+              bracketType = brackets2[token.value[i]] + "." + token.type.replace("rparen", "lparen");
               if (isNaN(depth[bracketType])) {
                 depth[bracketType] = 0;
               }
@@ -26490,14 +26481,14 @@ function calculateRealTime(animatingRect, fromRect, toRect, options) {
   return Math.sqrt(Math.pow(fromRect.top - animatingRect.top, 2) + Math.pow(fromRect.left - animatingRect.left, 2)) / Math.sqrt(Math.pow(fromRect.top - toRect.top, 2) + Math.pow(fromRect.left - toRect.left, 2)) * options.animation;
 }
 var plugins = [];
-var defaults = {
+var defaults$2 = {
   initializeByDefault: true
 };
 var PluginManager = {
   mount: function mount(plugin) {
-    for (var option2 in defaults) {
-      if (defaults.hasOwnProperty(option2) && !(option2 in plugin)) {
-        plugin[option2] = defaults[option2];
+    for (var option2 in defaults$2) {
+      if (defaults$2.hasOwnProperty(option2) && !(option2 in plugin)) {
+        plugin[option2] = defaults$2[option2];
       }
     }
     plugins.forEach(function(p) {
@@ -28198,7 +28189,7 @@ Sortable.mount(Remove, Revert);
         var createPropertyDescriptor = __webpack_require__("5c6c");
         var toIndexedObject = __webpack_require__("fc6a");
         var toPrimitive = __webpack_require__("c04e");
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var IE8_DOM_DEFINE = __webpack_require__("0cfb");
         var nativeGetOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
         exports2.f = DESCRIPTORS ? nativeGetOwnPropertyDescriptor : function getOwnPropertyDescriptor(O, P) {
@@ -28209,7 +28200,7 @@ Sortable.mount(Remove, Revert);
               return nativeGetOwnPropertyDescriptor(O, P);
             } catch (error) {
             }
-          if (has(O, P))
+          if (has2(O, P))
             return createPropertyDescriptor(!propertyIsEnumerableModule.f.call(O, P), O[P]);
         };
       },
@@ -28728,7 +28719,7 @@ Sortable.mount(Remove, Revert);
           var REPLACE_KEEPS_$0 = reason.REPLACE_KEEPS_$0;
           var UNSAFE_SUBSTITUTE = REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE ? "$" : "$0";
           return [
-            function replace(searchValue, replaceValue) {
+            function replace2(searchValue, replaceValue) {
               var O = requireObjectCoercible(this);
               var replacer = searchValue == void 0 ? void 0 : searchValue[REPLACE];
               return replacer !== void 0 ? replacer.call(searchValue, O, replaceValue) : nativeReplace.call(String(O), searchValue, replaceValue);
@@ -28937,9 +28928,9 @@ Sortable.mount(Remove, Revert);
         var sharedKey = __webpack_require__("f772");
         var hiddenKeys = __webpack_require__("d012");
         var WeakMap = global2.WeakMap;
-        var set, get, has;
+        var set, get, has2;
         var enforce = function(it) {
-          return has(it) ? get(it) : set(it, {});
+          return has2(it) ? get(it) : set(it, {});
         };
         var getterFor = function(TYPE) {
           return function(it) {
@@ -28962,7 +28953,7 @@ Sortable.mount(Remove, Revert);
           get = function(it) {
             return wmget.call(store, it) || {};
           };
-          has = function(it) {
+          has2 = function(it) {
             return wmhas.call(store, it);
           };
         } else {
@@ -28975,14 +28966,14 @@ Sortable.mount(Remove, Revert);
           get = function(it) {
             return objectHas(it, STATE) ? it[STATE] : {};
           };
-          has = function(it) {
+          has2 = function(it) {
             return objectHas(it, STATE);
           };
         }
         module2.exports = {
           set,
           get,
-          has,
+          has: has2,
           enforce,
           getterFor
         };
@@ -28990,7 +28981,7 @@ Sortable.mount(Remove, Revert);
       "6eeb": function(module2, exports2, __webpack_require__) {
         var global2 = __webpack_require__("da84");
         var createNonEnumerableProperty = __webpack_require__("9112");
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var setGlobal = __webpack_require__("ce4e");
         var inspectSource = __webpack_require__("8925");
         var InternalStateModule = __webpack_require__("69f3");
@@ -29002,7 +28993,7 @@ Sortable.mount(Remove, Revert);
           var simple = options ? !!options.enumerable : false;
           var noTargetGet = options ? !!options.noTargetGet : false;
           if (typeof value == "function") {
-            if (typeof key == "string" && !has(value, "name"))
+            if (typeof key == "string" && !has2(value, "name"))
               createNonEnumerableProperty(value, "name", key);
             enforceInternalState(value).source = TEMPLATE.join(typeof key == "string" ? key : "");
           }
@@ -29061,12 +29052,12 @@ Sortable.mount(Remove, Revert);
       },
       "746f": function(module2, exports2, __webpack_require__) {
         var path = __webpack_require__("428f");
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var wrappedWellKnownSymbolModule = __webpack_require__("e538");
         var defineProperty = __webpack_require__("9bf2").f;
         module2.exports = function(NAME) {
           var Symbol2 = path.Symbol || (path.Symbol = {});
-          if (!has(Symbol2, NAME))
+          if (!has2(Symbol2, NAME))
             defineProperty(Symbol2, NAME, {
               value: wrappedWellKnownSymbolModule.f(NAME)
             });
@@ -29681,7 +29672,7 @@ Sortable.mount(Remove, Revert);
         var NATIVE_SYMBOL = __webpack_require__("4930");
         var USE_SYMBOL_AS_UID = __webpack_require__("fdbf");
         var fails = __webpack_require__("d039");
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var isArray = __webpack_require__("e8b5");
         var isObject2 = __webpack_require__("861d");
         var anObject = __webpack_require__("825a");
@@ -29766,13 +29757,13 @@ Sortable.mount(Remove, Revert);
           anObject(O);
           var key = toPrimitive(P, true);
           anObject(Attributes);
-          if (has(AllSymbols, key)) {
+          if (has2(AllSymbols, key)) {
             if (!Attributes.enumerable) {
-              if (!has(O, HIDDEN))
+              if (!has2(O, HIDDEN))
                 nativeDefineProperty(O, HIDDEN, createPropertyDescriptor(1, {}));
               O[HIDDEN][key] = true;
             } else {
-              if (has(O, HIDDEN) && O[HIDDEN][key])
+              if (has2(O, HIDDEN) && O[HIDDEN][key])
                 O[HIDDEN][key] = false;
               Attributes = nativeObjectCreate(Attributes, { enumerable: createPropertyDescriptor(0, false) });
             }
@@ -29796,17 +29787,17 @@ Sortable.mount(Remove, Revert);
         var $propertyIsEnumerable = function propertyIsEnumerable(V) {
           var P = toPrimitive(V, true);
           var enumerable = nativePropertyIsEnumerable.call(this, P);
-          if (this === ObjectPrototype && has(AllSymbols, P) && !has(ObjectPrototypeSymbols, P))
+          if (this === ObjectPrototype && has2(AllSymbols, P) && !has2(ObjectPrototypeSymbols, P))
             return false;
-          return enumerable || !has(this, P) || !has(AllSymbols, P) || has(this, HIDDEN) && this[HIDDEN][P] ? enumerable : true;
+          return enumerable || !has2(this, P) || !has2(AllSymbols, P) || has2(this, HIDDEN) && this[HIDDEN][P] ? enumerable : true;
         };
         var $getOwnPropertyDescriptor = function getOwnPropertyDescriptor(O, P) {
           var it = toIndexedObject(O);
           var key = toPrimitive(P, true);
-          if (it === ObjectPrototype && has(AllSymbols, key) && !has(ObjectPrototypeSymbols, key))
+          if (it === ObjectPrototype && has2(AllSymbols, key) && !has2(ObjectPrototypeSymbols, key))
             return;
           var descriptor = nativeGetOwnPropertyDescriptor(it, key);
-          if (descriptor && has(AllSymbols, key) && !(has(it, HIDDEN) && it[HIDDEN][key])) {
+          if (descriptor && has2(AllSymbols, key) && !(has2(it, HIDDEN) && it[HIDDEN][key])) {
             descriptor.enumerable = true;
           }
           return descriptor;
@@ -29815,7 +29806,7 @@ Sortable.mount(Remove, Revert);
           var names = nativeGetOwnPropertyNames(toIndexedObject(O));
           var result = [];
           $forEach(names, function(key) {
-            if (!has(AllSymbols, key) && !has(hiddenKeys, key))
+            if (!has2(AllSymbols, key) && !has2(hiddenKeys, key))
               result.push(key);
           });
           return result;
@@ -29825,7 +29816,7 @@ Sortable.mount(Remove, Revert);
           var names = nativeGetOwnPropertyNames(IS_OBJECT_PROTOTYPE ? ObjectPrototypeSymbols : toIndexedObject(O));
           var result = [];
           $forEach(names, function(key) {
-            if (has(AllSymbols, key) && (!IS_OBJECT_PROTOTYPE || has(ObjectPrototype, key))) {
+            if (has2(AllSymbols, key) && (!IS_OBJECT_PROTOTYPE || has2(ObjectPrototype, key))) {
               result.push(AllSymbols[key]);
             }
           });
@@ -29840,7 +29831,7 @@ Sortable.mount(Remove, Revert);
             var setter = function(value) {
               if (this === ObjectPrototype)
                 setter.call(ObjectPrototypeSymbols, value);
-              if (has(this, HIDDEN) && has(this[HIDDEN], tag))
+              if (has2(this, HIDDEN) && has2(this[HIDDEN], tag))
                 this[HIDDEN][tag] = false;
               setSymbolDescriptor(this, tag, createPropertyDescriptor(1, value));
             };
@@ -29883,7 +29874,7 @@ Sortable.mount(Remove, Revert);
         $({ target: SYMBOL, stat: true, forced: !NATIVE_SYMBOL }, {
           "for": function(key) {
             var string = String(key);
-            if (has(StringToSymbolRegistry, string))
+            if (has2(StringToSymbolRegistry, string))
               return StringToSymbolRegistry[string];
             var symbol = $Symbol(string);
             StringToSymbolRegistry[string] = symbol;
@@ -29893,7 +29884,7 @@ Sortable.mount(Remove, Revert);
           keyFor: function keyFor(sym) {
             if (!isSymbol2(sym))
               throw TypeError(sym + " is not a symbol");
-            if (has(SymbolToStringRegistry, sym))
+            if (has2(SymbolToStringRegistry, sym))
               return SymbolToStringRegistry[sym];
           },
           useSetter: function() {
@@ -29926,7 +29917,7 @@ Sortable.mount(Remove, Revert);
             return $stringify([symbol]) != "[null]" || $stringify({ a: symbol }) != "{}" || $stringify(Object(symbol)) != "{}";
           });
           $({ target: "JSON", stat: true, forced: FORCED_JSON_STRINGIFY }, {
-            stringify: function stringify(it, replacer, space) {
+            stringify: function stringify3(it, replacer, space) {
               var args = [it];
               var index2 = 1;
               var $replacer;
@@ -30029,21 +30020,21 @@ Sortable.mount(Remove, Revert);
       "ae40": function(module2, exports2, __webpack_require__) {
         var DESCRIPTORS = __webpack_require__("83ab");
         var fails = __webpack_require__("d039");
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var defineProperty = Object.defineProperty;
         var cache = {};
         var thrower = function(it) {
           throw it;
         };
         module2.exports = function(METHOD_NAME, options) {
-          if (has(cache, METHOD_NAME))
+          if (has2(cache, METHOD_NAME))
             return cache[METHOD_NAME];
           if (!options)
             options = {};
           var method = [][METHOD_NAME];
-          var ACCESSORS = has(options, "ACCESSORS") ? options.ACCESSORS : false;
-          var argument0 = has(options, 0) ? options[0] : thrower;
-          var argument1 = has(options, 1) ? options[1] : void 0;
+          var ACCESSORS = has2(options, "ACCESSORS") ? options.ACCESSORS : false;
+          var argument0 = has2(options, 0) ? options[0] : thrower;
+          var argument1 = has2(options, 1) ? options[1] : void 0;
           return cache[METHOD_NAME] = !!method && !fails(function() {
             if (ACCESSORS && !DESCRIPTORS)
               return true;
@@ -30059,7 +30050,7 @@ Sortable.mount(Remove, Revert);
       "ae93": function(module2, exports2, __webpack_require__) {
         var getPrototypeOf = __webpack_require__("e163");
         var createNonEnumerableProperty = __webpack_require__("9112");
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var wellKnownSymbol = __webpack_require__("b622");
         var IS_PURE = __webpack_require__("c430");
         var ITERATOR = wellKnownSymbol("iterator");
@@ -30080,7 +30071,7 @@ Sortable.mount(Remove, Revert);
         }
         if (IteratorPrototype == void 0)
           IteratorPrototype = {};
-        if (!IS_PURE && !has(IteratorPrototype, ITERATOR)) {
+        if (!IS_PURE && !has2(IteratorPrototype, ITERATOR)) {
           createNonEnumerableProperty(IteratorPrototype, ITERATOR, returnThis);
         }
         module2.exports = {
@@ -30118,7 +30109,7 @@ Sortable.mount(Remove, Revert);
       "b622": function(module2, exports2, __webpack_require__) {
         var global2 = __webpack_require__("da84");
         var shared = __webpack_require__("5692");
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var uid = __webpack_require__("90e3");
         var NATIVE_SYMBOL = __webpack_require__("4930");
         var USE_SYMBOL_AS_UID = __webpack_require__("fdbf");
@@ -30126,8 +30117,8 @@ Sortable.mount(Remove, Revert);
         var Symbol2 = global2.Symbol;
         var createWellKnownSymbol = USE_SYMBOL_AS_UID ? Symbol2 : Symbol2 && Symbol2.withoutSetter || uid;
         module2.exports = function(name) {
-          if (!has(WellKnownSymbolsStore, name)) {
-            if (NATIVE_SYMBOL && has(Symbol2, name))
+          if (!has2(WellKnownSymbolsStore, name)) {
+            if (NATIVE_SYMBOL && has2(Symbol2, name))
               WellKnownSymbolsStore[name] = Symbol2[name];
             else
               WellKnownSymbolsStore[name] = createWellKnownSymbol("Symbol." + name);
@@ -30286,7 +30277,7 @@ Sortable.mount(Remove, Revert);
         });
       },
       "ca84": function(module2, exports2, __webpack_require__) {
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var toIndexedObject = __webpack_require__("fc6a");
         var indexOf = __webpack_require__("4d64").indexOf;
         var hiddenKeys = __webpack_require__("d012");
@@ -30296,9 +30287,9 @@ Sortable.mount(Remove, Revert);
           var result = [];
           var key;
           for (key in O)
-            !has(hiddenKeys, key) && has(O, key) && result.push(key);
+            !has2(hiddenKeys, key) && has2(O, key) && result.push(key);
           while (names.length > i)
-            if (has(O, key = names[i++])) {
+            if (has2(O, key = names[i++])) {
               ~indexOf(result, key) || result.push(key);
             }
           return result;
@@ -30407,11 +30398,11 @@ Sortable.mount(Remove, Revert);
       },
       "d44e": function(module2, exports2, __webpack_require__) {
         var defineProperty = __webpack_require__("9bf2").f;
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var wellKnownSymbol = __webpack_require__("b622");
         var TO_STRING_TAG = wellKnownSymbol("toStringTag");
         module2.exports = function(it, TAG, STATIC) {
-          if (it && !has(it = STATIC ? it : it.prototype, TO_STRING_TAG)) {
+          if (it && !has2(it = STATIC ? it : it.prototype, TO_STRING_TAG)) {
             defineProperty(it, TO_STRING_TAG, { configurable: true, value: TAG });
           }
         };
@@ -30652,7 +30643,7 @@ Sortable.mount(Remove, Revert);
         var $ = __webpack_require__("23e7");
         var DESCRIPTORS = __webpack_require__("83ab");
         var global2 = __webpack_require__("da84");
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var isObject2 = __webpack_require__("861d");
         var defineProperty = __webpack_require__("9bf2").f;
         var copyConstructorProperties = __webpack_require__("e893");
@@ -30677,7 +30668,7 @@ Sortable.mount(Remove, Revert);
             get: function description() {
               var symbol = isObject2(this) ? this.valueOf() : this;
               var string = symbolToString.call(symbol);
-              if (has(EmptyStringDescriptionStore, symbol))
+              if (has2(EmptyStringDescriptionStore, symbol))
                 return "";
               var desc = native ? string.slice(7, -1) : string.replace(regexp, "$1");
               return desc === "" ? void 0 : desc;
@@ -30689,7 +30680,7 @@ Sortable.mount(Remove, Revert);
         }
       },
       "e163": function(module2, exports2, __webpack_require__) {
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var toObject = __webpack_require__("7b0b");
         var sharedKey = __webpack_require__("f772");
         var CORRECT_PROTOTYPE_GETTER = __webpack_require__("e177");
@@ -30697,7 +30688,7 @@ Sortable.mount(Remove, Revert);
         var ObjectPrototype = Object.prototype;
         module2.exports = CORRECT_PROTOTYPE_GETTER ? Object.getPrototypeOf : function(O) {
           O = toObject(O);
-          if (has(O, IE_PROTO))
+          if (has2(O, IE_PROTO))
             return O[IE_PROTO];
           if (typeof O.constructor == "function" && O instanceof O.constructor) {
             return O.constructor.prototype;
@@ -30771,7 +30762,7 @@ Sortable.mount(Remove, Revert);
         exports2.f = wellKnownSymbol;
       },
       "e893": function(module2, exports2, __webpack_require__) {
-        var has = __webpack_require__("5135");
+        var has2 = __webpack_require__("5135");
         var ownKeys2 = __webpack_require__("56ef");
         var getOwnPropertyDescriptorModule = __webpack_require__("06cf");
         var definePropertyModule = __webpack_require__("9bf2");
@@ -30781,7 +30772,7 @@ Sortable.mount(Remove, Revert);
           var getOwnPropertyDescriptor = getOwnPropertyDescriptorModule.f;
           for (var i = 0; i < keys.length; i++) {
             var key = keys[i];
-            if (!has(target, key))
+            if (!has2(target, key))
               defineProperty(target, key, getOwnPropertyDescriptor(source, key));
           }
         };
@@ -35256,47 +35247,543 @@ function useMessage() {
   };
   return { success, warning, error, confirm };
 }
-const _axios = axios.create({
-  baseURL: "http://localhost:44397",
-  timeout: 3e4,
-  headers: {
-    post: {
-      "Content-Type": "application/json"
+var combineURLs = function combineURLs2(baseURL, relativeURL) {
+  return relativeURL ? baseURL.replace(/\/+$/, "") + "/" + relativeURL.replace(/^\/+/, "") : baseURL;
+};
+var utils$2 = {};
+(function(exports) {
+  var has2 = Object.prototype.hasOwnProperty;
+  var hexTable = function() {
+    var array = [];
+    for (var i = 0; i < 256; ++i) {
+      array.push("%" + ((i < 16 ? "0" : "") + i.toString(16)).toUpperCase());
     }
-  }
-});
-_axios.interceptors.request.use(
-  (config) => {
-    config.headers["grant_type"] = "service_code";
-    config.headers["appCode"] = "workflow";
-    config.headers["schoolId"] = "3a0481ab-9313-a3a2-6d48-835e78b0327a";
-    return config;
+    return array;
+  }();
+  exports.arrayToObject = function(source, options) {
+    var obj = options && options.plainObjects ? /* @__PURE__ */ Object.create(null) : {};
+    for (var i = 0; i < source.length; ++i) {
+      if (typeof source[i] !== "undefined") {
+        obj[i] = source[i];
+      }
+    }
+    return obj;
+  };
+  exports.merge = function(target, source, options) {
+    if (!source) {
+      return target;
+    }
+    if (typeof source !== "object") {
+      if (Array.isArray(target)) {
+        target.push(source);
+      } else if (typeof target === "object") {
+        if (options.plainObjects || options.allowPrototypes || !has2.call(Object.prototype, source)) {
+          target[source] = true;
+        }
+      } else {
+        return [target, source];
+      }
+      return target;
+    }
+    if (typeof target !== "object") {
+      return [target].concat(source);
+    }
+    var mergeTarget = target;
+    if (Array.isArray(target) && !Array.isArray(source)) {
+      mergeTarget = exports.arrayToObject(target, options);
+    }
+    if (Array.isArray(target) && Array.isArray(source)) {
+      source.forEach(function(item, i) {
+        if (has2.call(target, i)) {
+          if (target[i] && typeof target[i] === "object") {
+            target[i] = exports.merge(target[i], item, options);
+          } else {
+            target.push(item);
+          }
+        } else {
+          target[i] = item;
+        }
+      });
+      return target;
+    }
+    return Object.keys(source).reduce(function(acc, key) {
+      var value = source[key];
+      if (Object.prototype.hasOwnProperty.call(acc, key)) {
+        acc[key] = exports.merge(acc[key], value, options);
+      } else {
+        acc[key] = value;
+      }
+      return acc;
+    }, mergeTarget);
+  };
+  exports.decode = function(str) {
+    try {
+      return decodeURIComponent(str.replace(/\+/g, " "));
+    } catch (e) {
+      return str;
+    }
+  };
+  exports.encode = function(str) {
+    if (str.length === 0) {
+      return str;
+    }
+    var string = typeof str === "string" ? str : String(str);
+    var out = "";
+    for (var i = 0; i < string.length; ++i) {
+      var c = string.charCodeAt(i);
+      if (c === 45 || c === 46 || c === 95 || c === 126 || c >= 48 && c <= 57 || c >= 65 && c <= 90 || c >= 97 && c <= 122) {
+        out += string.charAt(i);
+        continue;
+      }
+      if (c < 128) {
+        out = out + hexTable[c];
+        continue;
+      }
+      if (c < 2048) {
+        out = out + (hexTable[192 | c >> 6] + hexTable[128 | c & 63]);
+        continue;
+      }
+      if (c < 55296 || c >= 57344) {
+        out = out + (hexTable[224 | c >> 12] + hexTable[128 | c >> 6 & 63] + hexTable[128 | c & 63]);
+        continue;
+      }
+      i += 1;
+      c = 65536 + ((c & 1023) << 10 | string.charCodeAt(i) & 1023);
+      out += hexTable[240 | c >> 18] + hexTable[128 | c >> 12 & 63] + hexTable[128 | c >> 6 & 63] + hexTable[128 | c & 63];
+    }
+    return out;
+  };
+  exports.compact = function(obj, references) {
+    if (typeof obj !== "object" || obj === null) {
+      return obj;
+    }
+    var refs = references || [];
+    var lookup = refs.indexOf(obj);
+    if (lookup !== -1) {
+      return refs[lookup];
+    }
+    refs.push(obj);
+    if (Array.isArray(obj)) {
+      var compacted = [];
+      for (var i = 0; i < obj.length; ++i) {
+        if (obj[i] && typeof obj[i] === "object") {
+          compacted.push(exports.compact(obj[i], refs));
+        } else if (typeof obj[i] !== "undefined") {
+          compacted.push(obj[i]);
+        }
+      }
+      return compacted;
+    }
+    var keys = Object.keys(obj);
+    keys.forEach(function(key) {
+      obj[key] = exports.compact(obj[key], refs);
+    });
+    return obj;
+  };
+  exports.isRegExp = function(obj) {
+    return Object.prototype.toString.call(obj) === "[object RegExp]";
+  };
+  exports.isBuffer = function(obj) {
+    if (obj === null || typeof obj === "undefined") {
+      return false;
+    }
+    return !!(obj.constructor && obj.constructor.isBuffer && obj.constructor.isBuffer(obj));
+  };
+})(utils$2);
+var replace = String.prototype.replace;
+var percentTwenties = /%20/g;
+var formats$2 = {
+  "default": "RFC3986",
+  formatters: {
+    RFC1738: function(value) {
+      return replace.call(value, percentTwenties, "+");
+    },
+    RFC3986: function(value) {
+      return value;
+    }
   },
-  (error) => {
-    console.error(error);
-    return Promise.reject(error);
+  RFC1738: "RFC1738",
+  RFC3986: "RFC3986"
+};
+var utils$1 = utils$2;
+var formats$1 = formats$2;
+var arrayPrefixGenerators = {
+  brackets: function brackets(prefix) {
+    return prefix + "[]";
+  },
+  indices: function indices(prefix, key) {
+    return prefix + "[" + key + "]";
+  },
+  repeat: function repeat(prefix) {
+    return prefix;
   }
-);
-_axios.interceptors.response.use(
-  (response) => {
-    if (response.data.success) {
-      return response.data.result || { success: true };
-    } else if (!response.data.success) {
-      return Promise.reject(response.data.message);
+};
+var toISO = Date.prototype.toISOString;
+var defaults$1 = {
+  delimiter: "&",
+  encode: true,
+  encoder: utils$1.encode,
+  encodeValuesOnly: false,
+  serializeDate: function serializeDate(date) {
+    return toISO.call(date);
+  },
+  skipNulls: false,
+  strictNullHandling: false
+};
+var stringify$1 = function stringify(object, prefix, generateArrayPrefix, strictNullHandling, skipNulls, encoder, filter, sort2, allowDots, serializeDate2, formatter, encodeValuesOnly) {
+  var obj = object;
+  if (typeof filter === "function") {
+    obj = filter(prefix, obj);
+  } else if (obj instanceof Date) {
+    obj = serializeDate2(obj);
+  } else if (obj === null) {
+    if (strictNullHandling) {
+      return encoder && !encodeValuesOnly ? encoder(prefix) : prefix;
+    }
+    obj = "";
+  }
+  if (typeof obj === "string" || typeof obj === "number" || typeof obj === "boolean" || utils$1.isBuffer(obj)) {
+    if (encoder) {
+      var keyValue = encodeValuesOnly ? prefix : encoder(prefix);
+      return [formatter(keyValue) + "=" + formatter(encoder(obj))];
+    }
+    return [formatter(prefix) + "=" + formatter(String(obj))];
+  }
+  var values = [];
+  if (typeof obj === "undefined") {
+    return values;
+  }
+  var objKeys;
+  if (Array.isArray(filter)) {
+    objKeys = filter;
+  } else {
+    var keys = Object.keys(obj);
+    objKeys = sort2 ? keys.sort(sort2) : keys;
+  }
+  for (var i = 0; i < objKeys.length; ++i) {
+    var key = objKeys[i];
+    if (skipNulls && obj[key] === null) {
+      continue;
+    }
+    if (Array.isArray(obj)) {
+      values = values.concat(stringify(
+        obj[key],
+        generateArrayPrefix(prefix, key),
+        generateArrayPrefix,
+        strictNullHandling,
+        skipNulls,
+        encoder,
+        filter,
+        sort2,
+        allowDots,
+        serializeDate2,
+        formatter,
+        encodeValuesOnly
+      ));
     } else {
-      return response.data;
+      values = values.concat(stringify(
+        obj[key],
+        prefix + (allowDots ? "." + key : "[" + key + "]"),
+        generateArrayPrefix,
+        strictNullHandling,
+        skipNulls,
+        encoder,
+        filter,
+        sort2,
+        allowDots,
+        serializeDate2,
+        formatter,
+        encodeValuesOnly
+      ));
     }
-  },
-  (error) => {
-    if (error && error.response) {
+  }
+  return values;
+};
+var stringify_1 = function(object, opts) {
+  var obj = object;
+  var options = opts || {};
+  if (options.encoder !== null && options.encoder !== void 0 && typeof options.encoder !== "function") {
+    throw new TypeError("Encoder has to be a function.");
+  }
+  var delimiter = typeof options.delimiter === "undefined" ? defaults$1.delimiter : options.delimiter;
+  var strictNullHandling = typeof options.strictNullHandling === "boolean" ? options.strictNullHandling : defaults$1.strictNullHandling;
+  var skipNulls = typeof options.skipNulls === "boolean" ? options.skipNulls : defaults$1.skipNulls;
+  var encode = typeof options.encode === "boolean" ? options.encode : defaults$1.encode;
+  var encoder = typeof options.encoder === "function" ? options.encoder : defaults$1.encoder;
+  var sort2 = typeof options.sort === "function" ? options.sort : null;
+  var allowDots = typeof options.allowDots === "undefined" ? false : options.allowDots;
+  var serializeDate2 = typeof options.serializeDate === "function" ? options.serializeDate : defaults$1.serializeDate;
+  var encodeValuesOnly = typeof options.encodeValuesOnly === "boolean" ? options.encodeValuesOnly : defaults$1.encodeValuesOnly;
+  if (typeof options.format === "undefined") {
+    options.format = formats$1.default;
+  } else if (!Object.prototype.hasOwnProperty.call(formats$1.formatters, options.format)) {
+    throw new TypeError("Unknown format option provided.");
+  }
+  var formatter = formats$1.formatters[options.format];
+  var objKeys;
+  var filter;
+  if (typeof options.filter === "function") {
+    filter = options.filter;
+    obj = filter("", obj);
+  } else if (Array.isArray(options.filter)) {
+    filter = options.filter;
+    objKeys = filter;
+  }
+  var keys = [];
+  if (typeof obj !== "object" || obj === null) {
+    return "";
+  }
+  var arrayFormat;
+  if (options.arrayFormat in arrayPrefixGenerators) {
+    arrayFormat = options.arrayFormat;
+  } else if ("indices" in options) {
+    arrayFormat = options.indices ? "indices" : "repeat";
+  } else {
+    arrayFormat = "indices";
+  }
+  var generateArrayPrefix = arrayPrefixGenerators[arrayFormat];
+  if (!objKeys) {
+    objKeys = Object.keys(obj);
+  }
+  if (sort2) {
+    objKeys.sort(sort2);
+  }
+  for (var i = 0; i < objKeys.length; ++i) {
+    var key = objKeys[i];
+    if (skipNulls && obj[key] === null) {
+      continue;
+    }
+    keys = keys.concat(stringify$1(
+      obj[key],
+      key,
+      generateArrayPrefix,
+      strictNullHandling,
+      skipNulls,
+      encode ? encoder : null,
+      filter,
+      sort2,
+      allowDots,
+      serializeDate2,
+      formatter,
+      encodeValuesOnly
+    ));
+  }
+  return keys.join(delimiter);
+};
+var utils = utils$2;
+var has = Object.prototype.hasOwnProperty;
+var defaults = {
+  allowDots: false,
+  allowPrototypes: false,
+  arrayLimit: 20,
+  decoder: utils.decode,
+  delimiter: "&",
+  depth: 5,
+  parameterLimit: 1e3,
+  plainObjects: false,
+  strictNullHandling: false
+};
+var parseValues = function parseQueryStringValues(str, options) {
+  var obj = {};
+  var parts = str.split(options.delimiter, options.parameterLimit === Infinity ? void 0 : options.parameterLimit);
+  for (var i = 0; i < parts.length; ++i) {
+    var part = parts[i];
+    var pos = part.indexOf("]=") === -1 ? part.indexOf("=") : part.indexOf("]=") + 1;
+    var key, val;
+    if (pos === -1) {
+      key = options.decoder(part);
+      val = options.strictNullHandling ? null : "";
+    } else {
+      key = options.decoder(part.slice(0, pos));
+      val = options.decoder(part.slice(pos + 1));
+    }
+    if (has.call(obj, key)) {
+      obj[key] = [].concat(obj[key]).concat(val);
+    } else {
+      obj[key] = val;
+    }
+  }
+  return obj;
+};
+var parseObject = function parseObjectRecursive(chain, val, options) {
+  if (!chain.length) {
+    return val;
+  }
+  var root2 = chain.shift();
+  var obj;
+  if (root2 === "[]") {
+    obj = [];
+    obj = obj.concat(parseObject(chain, val, options));
+  } else {
+    obj = options.plainObjects ? /* @__PURE__ */ Object.create(null) : {};
+    var cleanRoot = root2.charAt(0) === "[" && root2.charAt(root2.length - 1) === "]" ? root2.slice(1, -1) : root2;
+    var index2 = parseInt(cleanRoot, 10);
+    if (!isNaN(index2) && root2 !== cleanRoot && String(index2) === cleanRoot && index2 >= 0 && (options.parseArrays && index2 <= options.arrayLimit)) {
+      obj = [];
+      obj[index2] = parseObject(chain, val, options);
+    } else {
+      obj[cleanRoot] = parseObject(chain, val, options);
+    }
+  }
+  return obj;
+};
+var parseKeys = function parseQueryStringKeys(givenKey, val, options) {
+  if (!givenKey) {
+    return;
+  }
+  var key = options.allowDots ? givenKey.replace(/\.([^.[]+)/g, "[$1]") : givenKey;
+  var brackets2 = /(\[[^[\]]*])/;
+  var child = /(\[[^[\]]*])/g;
+  var segment = brackets2.exec(key);
+  var parent = segment ? key.slice(0, segment.index) : key;
+  var keys = [];
+  if (parent) {
+    if (!options.plainObjects && has.call(Object.prototype, parent)) {
+      if (!options.allowPrototypes) {
+        return;
+      }
+    }
+    keys.push(parent);
+  }
+  var i = 0;
+  while ((segment = child.exec(key)) !== null && i < options.depth) {
+    i += 1;
+    if (!options.plainObjects && has.call(Object.prototype, segment[1].slice(1, -1))) {
+      if (!options.allowPrototypes) {
+        return;
+      }
+    }
+    keys.push(segment[1]);
+  }
+  if (segment) {
+    keys.push("[" + key.slice(segment.index) + "]");
+  }
+  return parseObject(keys, val, options);
+};
+var parse$1 = function(str, opts) {
+  var options = opts || {};
+  if (options.decoder !== null && options.decoder !== void 0 && typeof options.decoder !== "function") {
+    throw new TypeError("Decoder has to be a function.");
+  }
+  options.delimiter = typeof options.delimiter === "string" || utils.isRegExp(options.delimiter) ? options.delimiter : defaults.delimiter;
+  options.depth = typeof options.depth === "number" ? options.depth : defaults.depth;
+  options.arrayLimit = typeof options.arrayLimit === "number" ? options.arrayLimit : defaults.arrayLimit;
+  options.parseArrays = options.parseArrays !== false;
+  options.decoder = typeof options.decoder === "function" ? options.decoder : defaults.decoder;
+  options.allowDots = typeof options.allowDots === "boolean" ? options.allowDots : defaults.allowDots;
+  options.plainObjects = typeof options.plainObjects === "boolean" ? options.plainObjects : defaults.plainObjects;
+  options.allowPrototypes = typeof options.allowPrototypes === "boolean" ? options.allowPrototypes : defaults.allowPrototypes;
+  options.parameterLimit = typeof options.parameterLimit === "number" ? options.parameterLimit : defaults.parameterLimit;
+  options.strictNullHandling = typeof options.strictNullHandling === "boolean" ? options.strictNullHandling : defaults.strictNullHandling;
+  if (str === "" || str === null || typeof str === "undefined") {
+    return options.plainObjects ? /* @__PURE__ */ Object.create(null) : {};
+  }
+  var tempObj = typeof str === "string" ? parseValues(str, options) : str;
+  var obj = options.plainObjects ? /* @__PURE__ */ Object.create(null) : {};
+  var keys = Object.keys(tempObj);
+  for (var i = 0; i < keys.length; ++i) {
+    var key = keys[i];
+    var newObj = parseKeys(key, tempObj[key], options);
+    obj = utils.merge(obj, newObj, options);
+  }
+  return utils.compact(obj);
+};
+var stringify2 = stringify_1;
+var parse = parse$1;
+var formats = formats$2;
+var lib = {
+  formats,
+  parse,
+  stringify: stringify2
+};
+function Http(options) {
+  const _axios = axios.create(options);
+  _axios.defaults.headers.post["Content-Type"] = "application/json";
+  _axios.defaults.headers.put["Content-Type"] = "application/json";
+  _axios.interceptors.request.use(
+    (config) => {
+      config.headers["grant_type"] = "service_code";
+      config.headers["appCode"] = "workflow";
+      config.headers["schoolId"] = "3a0481ab-9313-a3a2-6d48-835e78b0327a";
+      return config;
+    },
+    (error) => {
+      console.error(error);
       return Promise.reject(error);
     }
-    return Promise.reject(error);
-  }
-);
+  );
+  _axios.interceptors.response.use(
+    (response) => {
+      const {
+        config
+      } = response;
+      if (config.responseType && config.responseType === "blob") {
+        const url = window.URL.createObjectURL(response.data);
+        if (response.config.headers["xzx_preview"])
+          return url;
+      } else if (response.data.success) {
+        return response.data.result || { success: true };
+      } else if (!response.data.success) {
+        return Promise.reject(response.data.message);
+      } else {
+        return response.data;
+      }
+    },
+    (error) => {
+      if (error && error.response) {
+        return Promise.reject(error);
+      }
+      return Promise.reject(error);
+    }
+  );
+  this._axios = _axios;
+}
+Http.prototype.post = function(url, params, config) {
+  return this._axios.post(url, params, config);
+};
+Http.prototype.get = function(url, params, config) {
+  const config_ = Object.assign({}, config, {
+    params,
+    paramsSerializer: (p) => {
+      return lib.stringify(p, {
+        allowDots: true
+      });
+    }
+  });
+  return this._axios.get(url, config_);
+};
+Http.prototype.download = function(url, params, config) {
+  const config_ = Object.assign({ responseType: "blob" }, config, {
+    params,
+    paramsSerializer: (p) => {
+      return lib.stringify(p, {
+        allowDots: true
+      });
+    }
+  });
+  return this._axios.get(url, config_);
+};
+Http.prototype.preview = function(url, params, config) {
+  const config_ = Object.assign({ responseType: "blob", headers: { xzx_preview: true } }, config, {
+    params,
+    paramsSerializer: (p) => {
+      return lib.stringify(p, {
+        allowDots: true
+      });
+    }
+  });
+  return this._axios.get(url, config_);
+};
+Http.prototype.getUrl = function(url) {
+  return combineURLs(this._axios.defaults.baseURL, url);
+};
+const request = new Http({
+  baseURL: "http://localhost:44397",
+  timeout: 3e4
+});
 var index$1 = "";
 var index = "";
-const install = function(app, request = _axios) {
+const install = function(app, request$1 = request) {
   app.use(ConfigProvider);
   app.use(Button);
   app.use(Form);
@@ -35317,7 +35804,7 @@ const install = function(app, request = _axios) {
   app.component(RenderForm.name, RenderForm);
   app.component(DetailForm.name, DetailForm);
   app.config.globalProperties.$message = useMessage();
-  app.config.globalProperties.$axios = request;
+  app.config.globalProperties.$axios = request$1;
 };
 var install$1 = {
   install
