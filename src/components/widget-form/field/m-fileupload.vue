@@ -303,6 +303,9 @@ export default {
       if (camera && fieldRef) { fieldRef.value.$refs.uploadRef.$refs.inputRef.setAttribute('capture', 'camera') }
     })
 
+    /** 上传文件列表 */
+    const fileList = ref([])
+
     watch(() => props.modelValue, (files) => {
       // 图片服务器，获取图片
       const { actionBlob } = props.item.options
@@ -320,7 +323,7 @@ export default {
         })
       }
       fileList.value = files || []
-    })
+    }, { deep: true, immediate: true })
 
     // setTimeout(() => {
     //   emit('update:modelValue', [
@@ -341,9 +344,6 @@ export default {
     //     }
     //   ])
     // }, 3000)
-
-    /** 上传文件列表 */
-    const fileList = ref([])
 
     /** 移除图片 */
     const handleRemove = (file) => {
