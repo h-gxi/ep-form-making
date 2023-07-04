@@ -310,19 +310,10 @@ export default {
         const list = files.filter(m => m.id && !m.url)
         list.forEach(file => {
           if (getFileType(file).includes('image/')) {
-            const config = {
-              responseType: 'blob',
-              headers: { xzx_preview: true }
-            }
-            proxy.$axios.get(actionBlob + '/' + file.id, config).then(res => {
+            proxy.$axios.preview(actionBlob + '/' + file.id).then(res => {
               const select = fileList.value.find(m => m === file)
               if (select) {
-                const { config } = res
-                if (config && config.responseType && config.responseType === 'blob') {
-                  select.url = window.URL.createObjectURL(res.data)
-                } else {
-                  select.url = res
-                }
+                select.url = res
               }
             })
           }

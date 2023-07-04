@@ -28,7 +28,11 @@ _axios.interceptors.response.use(
     const {
       config
     } = response
-    if (response.data.success) {
+    if (config.responseType && config.responseType === 'blob') {
+      const url = window.URL.createObjectURL(response.data)
+      // 预览模式直接返回
+      if (response.config.headers['xzx_preview']) return url
+    } else if (response.data.success) {
       return response.data.result || { success: true }
     } else if (!response.data.success) {
       return Promise.reject(response.data.message)
@@ -43,5 +47,16 @@ _axios.interceptors.response.use(
     return Promise.reject(error)
   }
 )
+
+/**
+ * 文件预览
+ * @param {*} url 相对路径
+ * @param {*} config 自定义配置
+ * @returns
+ */
+_axios.prototype.preview = function(url, config) {
+  const config_ = Object.assign({ responseType: 'blob', headers: { xzx_preview: true }}, config)
+  return this._axios.get(url, config_)
+}
 
 export default _axios
