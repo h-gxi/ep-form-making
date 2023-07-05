@@ -303,12 +303,14 @@ export default {
 
     /** 设置上传文件列表 */
     const setFileList = (files) => {
+      console.log('setFileList :>> ', files)
       // 图片服务器，获取图片
       const { actionBlob } = props.item.options
       if (files && actionBlob) {
         const list = files.filter(m => m.id && (!m.url || m.url.indexOf('blob:') !== -1))
         list.forEach(file => {
           if (getFileType(file).includes('image/')) {
+            file.url = ''
             proxy.$axios.preview(actionBlob + '/' + file.id).then(res => {
               file.url = res
             })
@@ -316,17 +318,20 @@ export default {
         })
       }
       fileList.value = files || []
+      console.log('fileList.value :>> ', fileList.value)
     }
 
     onMounted(() => {
       const { camera } = props.item.options
       if (camera && fieldRef) { fieldRef.value.$refs.uploadRef.$refs.inputRef.setAttribute('capture', 'camera') }
-      setFileList(props.modelValue)
     })
 
     watch(() => props.modelValue, (files) => {
-      setFileList(files)
-    })
+      if (files) {
+        console.log('watch :>> ', files)
+        setFileList(files)
+      }
+    }, { immediate: true })
 
     // setTimeout(() => {
     //   emit('update:modelValue', [

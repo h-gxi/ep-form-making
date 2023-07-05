@@ -17,7 +17,7 @@
       >
         <m-fileupload
           v-if="item.widget.type === 'fileupload'"
-          v-model="item.value"
+          :model-value="item.value"
           :item="item.widget"
           :index="0"
           :h5="h5"
@@ -25,7 +25,7 @@
         />
         <m-correlation
           v-if="item.widget.type === 'correlation'"
-          v-model="item.value"
+          :model-value="item.value"
           :item="item.widget"
           :index="0"
           :h5="h5"

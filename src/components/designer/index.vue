@@ -125,15 +125,15 @@
     >
       <el-scrollbar>
         <render-form ref="previewRef" :json-object="state" :h5="isH5" :form-data="initFormData" @change="renderChange">
-          <!-- 已选关联审批列表 -->
-          <!-- <template #correlation="{ item, remove }">
+        <!-- 已选关联审批列表 -->
+        <!-- <template #correlation="{ item, remove }">
             {{ item }}
             <el-button @click="remove">删除</el-button>
           </template> -->
-          <!-- 选择关联审批：options组件配置 {selectType} 可选范围，默认false全部; {selectRange} 可选审批;
+        <!-- 选择关联审批：options组件配置 {selectType} 可选范围，默认false全部; {selectRange} 可选审批;
             callback([...items]) 选中项改变后回调函数；
             save 移动端调用保存关闭 -->
-          <!-- <template #correlationDialog="{ options: optionItems, callback, save }">
+        <!-- <template #correlationDialog="{ options: optionItems, callback, save }">
             options：{{ optionItems }}
             <el-table
               :data="[{id:'1',name:'小明的请假', time:'2023-6-13'},{id:'2',name:'小红的请假', time:'2023-6-13'}]"
@@ -395,7 +395,7 @@ export default {
         console.log('formDataJson :>> ', formDataJson)
         console.log('formDataRawJson :>> ', formDataRawJson)
         proxy.$message.success('请在控制台中查看提交数据.')
-        detailFormData.value = formData
+        // detailFormData.value = formData
       }).catch(error => {
         console.log('error :>> ', error)
       })
@@ -474,6 +474,21 @@ export default {
         json
       }]
     })
+
+    /** 测试详情组件，附件照片列表显示 */
+    // watch(() => dialogPreview.value, (val) => {
+    //   if (val) {
+    //     const widget = state.widgetList[0]
+    //     console.log('widget :>> ', widget)
+    //     const obj = {
+    //       [widget.options.name]: [
+    //         { 'uid': 1688456067861, 'name': '微信图片_20230530154347.jpg', 'type': 'image/jpeg', 'size': 10014928, 'id': '3a0c31ff-d696-dd47-d22a-f0efcb6d52fa', 'url': 'blob:http://localhost:3000/6209216b-6b09-4e58-8825-e74acb163f5b', 'status': 'success' }
+    //       ]
+    //     }
+    //     console.log('obj :>> ', obj)
+    //     detailFormData.value = obj
+    //   }
+    // })
 
     onUnmounted(() => {
       window.onresize = null
