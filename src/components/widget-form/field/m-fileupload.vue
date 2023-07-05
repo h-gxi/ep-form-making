@@ -303,7 +303,6 @@ export default {
 
     /** 设置上传文件列表 */
     const setFileList = (files) => {
-      console.log('setFileList :>> ', files)
       // 图片服务器，获取图片
       const { actionBlob } = props.item.options
       if (files && actionBlob) {
@@ -328,7 +327,6 @@ export default {
 
     watch(() => props.modelValue, (files) => {
       if (files) {
-        console.log('watch :>> ', files)
         setFileList(files)
       }
     }, { immediate: true })
