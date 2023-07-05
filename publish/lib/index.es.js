@@ -2382,6 +2382,7 @@ const _sfc_main$g = {
         const list = files.filter((m) => m.id && (!m.url || m.url.indexOf("blob:") !== -1));
         list.forEach((file) => {
           if (getFileType(file).includes("image/")) {
+            file.url = "";
             proxy.$axios.preview(actionBlob + "/" + file.id).then((res) => {
               file.url = res;
             });
@@ -2389,17 +2390,19 @@ const _sfc_main$g = {
         });
       }
       fileList.value = files || [];
+      console.log("fileList.value :>> ", fileList.value);
     };
     onMounted(() => {
       const { camera } = props2.item.options;
       if (camera && fieldRef) {
         fieldRef.value.$refs.uploadRef.$refs.inputRef.setAttribute("capture", "camera");
       }
-      setFileList(props2.modelValue);
     });
     watch(() => props2.modelValue, (files) => {
-      setFileList(files);
-    });
+      if (files) {
+        setFileList(files);
+      }
+    }, { immediate: true });
     const handleRemove = (file) => {
       fileList.value.splice(fileList.value.indexOf(file), 1);
     };
@@ -3053,7 +3056,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     ], 64)) : createCommentVNode("", true)
   ], 64);
 }
-var __unplugin_components_0$5 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-6f7ce559"]]);
+var __unplugin_components_0$5 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-d5f7d5c6"]]);
 var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_0$5
@@ -34558,7 +34561,6 @@ const _sfc_main$1 = {
         console.log("formDataJson :>> ", formDataJson);
         console.log("formDataRawJson :>> ", formDataRawJson);
         proxy.$message.success("\u8BF7\u5728\u63A7\u5236\u53F0\u4E2D\u67E5\u770B\u63D0\u4EA4\u6570\u636E.");
-        detailFormData.value = formData;
       }).catch((error) => {
         console.log("error :>> ", error);
       });
@@ -35170,17 +35172,15 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
           default: withCtx(() => [
             item.widget.type === "fileupload" ? (openBlock(), createBlock(_component_m_fileupload, {
               key: 0,
-              modelValue: item.value,
-              "onUpdate:modelValue": ($event) => item.value = $event,
+              "model-value": item.value,
               item: item.widget,
               index: 0,
               h5: $props.h5,
               detail: ""
-            }, null, 8, ["modelValue", "onUpdate:modelValue", "item", "h5"])) : createCommentVNode("", true),
+            }, null, 8, ["model-value", "item", "h5"])) : createCommentVNode("", true),
             item.widget.type === "correlation" ? (openBlock(), createBlock(_component_m_correlation, {
               key: 1,
-              modelValue: item.value,
-              "onUpdate:modelValue": ($event) => item.value = $event,
+              "model-value": item.value,
               item: item.widget,
               index: 0,
               h5: $props.h5,
@@ -35192,7 +35192,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
                   renderSlot(_ctx.$slots, "correlation", { item: correlationItem }, void 0, true)
                 ])
               } : void 0
-            ]), 1032, ["modelValue", "onUpdate:modelValue", "item", "h5"])) : createCommentVNode("", true)
+            ]), 1032, ["model-value", "item", "h5"])) : createCommentVNode("", true)
           ]),
           _: 2
         }, 1032, ["label-width"])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
@@ -35211,7 +35211,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     }), 128))
   ]);
 }
-var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-1d577e4c"]]);
+var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-73b87c24"]]);
 const duration = 2500;
 function useMessage() {
   const message = (message2, type, onClose) => {
