@@ -283,5 +283,9 @@ export default {
     margin-left: 5px;
   }
 
+  .ft-card {
+    margin-bottom: 5px;
+  }
+
 }
 </style>
