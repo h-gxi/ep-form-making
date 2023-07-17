@@ -284,7 +284,7 @@ export default {
   }
 
   .ft-card {
-    margin-bottom: 5px;
+    margin-bottom: 5px !important;
   }
 
 }
