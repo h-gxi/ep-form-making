@@ -449,11 +449,18 @@
               <el-form-item label="标签宽度">
                 <el-input-number v-model="settingConfig.labelWidth" :min="50" :max="150" />
               </el-form-item>
-              <el-form-item label="对齐方式">
-                <el-radio-group v-model="settingConfig.labelPosition" label="对齐方式">
+              <el-form-item label="标签位置">
+                <el-radio-group v-model="settingConfig.labelPosition" label="标签位置">
                   <el-radio-button label="left">left</el-radio-button>
                   <el-radio-button label="right">right</el-radio-button>
                   <el-radio-button label="top">top</el-radio-button>
+                </el-radio-group>
+              </el-form-item>
+              <el-form-item label="内容对齐">
+                <el-radio-group v-model="settingConfig.inputPosition" label="内容对齐">
+                  <el-radio-button label="left">left</el-radio-button>
+                  <el-radio-button label="center">center</el-radio-button>
+                  <el-radio-button label="right">right</el-radio-button>
                 </el-radio-group>
               </el-form-item>
               <el-divider />
