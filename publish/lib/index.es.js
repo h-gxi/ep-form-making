@@ -34562,10 +34562,17 @@ const _sfc_main$1 = {
       console.log("renderChange :>> ", val);
     };
     const locale = computed(() => props2.language === "zh-cn" ? zhCn : en);
+    watch(() => props2.modelValue, (val) => {
+      if (val) {
+        _.merge(state, props2.modelValue);
+      }
+    }, { deep: true });
     watch(state, () => {
       const { widgetList, formConfig } = state;
       if (props2.modelValue) {
-        emit("update:modelValue", { widgetList, formConfig });
+        if (JSON.stringify(props2.modelValue) !== JSON.stringify(state)) {
+          emit("update:modelValue", { widgetList, formConfig });
+        }
       }
       if (props2.conditions) {
         const widgetTypes = ["input", "textarea", "number", "radio", "checkbox", "select"];
@@ -34578,9 +34585,6 @@ const _sfc_main$1 = {
         emit("update:conditions", conditions);
       }
     });
-    if (props2.modelValue) {
-      _.merge(state, props2.modelValue);
-    }
     const panelHeight = computed(() => designerHeight.value - 40);
     const formHeight = computed(() => designerHeight.value - 112);
     const setDesignerHeight = () => {
