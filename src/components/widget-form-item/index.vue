@@ -22,6 +22,8 @@
       <el-icon class="m-icon"><i-ep-rank /></el-icon>
     </div>
     <div v-if="designer && selected && cardIndex<0" class="drag-action">
+      <el-icon class="m-icon"><i-ep-Top @click.stop="moveup && moveup(index)" /></el-icon>
+      <el-icon class="m-icon"><i-ep-Bottom @click.stop="movedown && movedown(index)" /></el-icon>
       <el-icon class="m-icon"><i-ep-delete @click.stop="remove && remove(index)" /></el-icon>
     </div>
   </div>
@@ -76,10 +78,14 @@ export default {
     const setSelected = inject('setSelected', null)
 
     const remove = inject('remove', null)
+    const moveup = inject('moveup', null)
+    const movedown = inject('movedown', null)
 
     return {
       setSelected,
-      remove
+      remove,
+      moveup,
+      movedown
     }
   }
 }
@@ -109,6 +115,13 @@ export default {
     color: white;
     z-index: 9;
     cursor: pointer;
+
+    i {
+      font-size: 14px;
+      color: #fff;
+      margin: 0 3px;
+      cursor: pointer;
+    }
   }
 
   .selected {

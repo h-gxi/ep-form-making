@@ -200,9 +200,19 @@ export default {
     const remove = (n) => {
       props.changeFunc && props.changeFunc('remove', n)
     }
+    /** 向上移动组件触发 */
+    const moveup = (n) => {
+      props.changeFunc && props.changeFunc('moveup', n)
+    }
+    /** 向下移动组件触发 */
+    const movedown = (n) => {
+      props.changeFunc && props.changeFunc('movedown', n)
+    }
 
     provide('setSelected', setSelected)
     provide('remove', remove)
+    provide('moveup', moveup)
+    provide('movedown', movedown)
 
     return {
       panelHeight,

@@ -361,6 +361,20 @@ export default {
           state.widgetList.splice(index, 1)
           state.selected = state.widgetList[state.widgetList.length - 1] || {}
         }
+        if (type === 'moveup') {
+          if (index === 0) {
+            proxy.$message.warning('已经移动到最上面.')
+            return false
+          }
+          state.widgetList.splice(index, 1, ...state.widgetList.splice(index - 1, 1, state.widgetList[index]))
+        }
+        if (type === 'movedown') {
+          if (index === state.widgetList.length - 1) {
+            proxy.$message.warning('已经移动到最下面.')
+            return false
+          }
+          state.widgetList.splice(index, 1, ...state.widgetList.splice(index + 1, 1, state.widgetList[index]))
+        }
       }
 
       console.log('state :>> ', state)
