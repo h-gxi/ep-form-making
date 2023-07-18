@@ -278,11 +278,6 @@ export default {
 
     const locale = computed(() => (props.language === 'zh-cn' ? zhCn : en))
 
-    // init
-    if (props.modelValue) {
-      _.merge(state, props.modelValue)
-    }
-
     /** 更新绑定值 */
     watch(state, () => {
       const { widgetList, formConfig } = state
@@ -301,6 +296,11 @@ export default {
         emit('update:conditions', conditions)
       }
     })
+
+    // init
+    if (props.modelValue) {
+      _.merge(state, props.modelValue)
+    }
 
     const panelHeight = computed(() => designerHeight.value - 40)
     const formHeight = computed(() => designerHeight.value - 112)
