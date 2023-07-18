@@ -49,9 +49,13 @@ const _sfc_main$h = {
   setup() {
     const setSelected = inject("setSelected", null);
     const remove = inject("remove", null);
+    const moveup = inject("moveup", null);
+    const movedown = inject("movedown", null);
     return {
       setSelected,
-      remove
+      remove,
+      moveup,
+      movedown
     };
   }
 };
@@ -68,6 +72,8 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_form_item = resolveComponent("el-form-item");
   const _component_i_ep_rank = resolveComponent("i-ep-rank");
   const _component_el_icon = resolveComponent("el-icon");
+  const _component_i_ep_Top = resolveComponent("i-ep-Top");
+  const _component_i_ep_Bottom = resolveComponent("i-ep-Bottom");
   const _component_i_ep_delete = resolveComponent("i-ep-delete");
   return openBlock(), createElementBlock("div", _hoisted_1$6, [
     $props.type === "card" || $props.type === "text" ? (openBlock(), createElementBlock("div", {
@@ -100,8 +106,24 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     $props.designer && $props.selected && $props.cardIndex < 0 ? (openBlock(), createElementBlock("div", _hoisted_3$4, [
       createVNode(_component_el_icon, { class: "m-icon" }, {
         default: withCtx(() => [
+          createVNode(_component_i_ep_Top, {
+            onClick: _cache[2] || (_cache[2] = withModifiers(($event) => $setup.moveup && $setup.moveup($props.index), ["stop"]))
+          })
+        ]),
+        _: 1
+      }),
+      createVNode(_component_el_icon, { class: "m-icon" }, {
+        default: withCtx(() => [
+          createVNode(_component_i_ep_Bottom, {
+            onClick: _cache[3] || (_cache[3] = withModifiers(($event) => $setup.movedown && $setup.movedown($props.index), ["stop"]))
+          })
+        ]),
+        _: 1
+      }),
+      createVNode(_component_el_icon, { class: "m-icon" }, {
+        default: withCtx(() => [
           createVNode(_component_i_ep_delete, {
-            onClick: _cache[2] || (_cache[2] = withModifiers(($event) => $setup.remove && $setup.remove($props.index), ["stop"]))
+            onClick: _cache[4] || (_cache[4] = withModifiers(($event) => $setup.remove && $setup.remove($props.index), ["stop"]))
           })
         ]),
         _: 1

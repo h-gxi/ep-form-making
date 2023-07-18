@@ -4,6 +4,40 @@ import { Toast, ImagePreview, ConfigProvider, Button, Form, Field, CellGroup, Ra
 import moment from "moment";
 import axios from "axios";
 import { ElMessageBox, ElMessage } from "element-plus";
+const _hoisted_1$G = {
+  preserveAspectRatio: "xMidYMid meet",
+  viewBox: "0 0 1024 1024",
+  width: "1.2em",
+  height: "1.2em"
+};
+const _hoisted_2$G = /* @__PURE__ */ createElementVNode("path", {
+  fill: "currentColor",
+  d: "M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32V256zm448-64v-64H416v64h192zM224 896h576V256H224v640zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32zm192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32z"
+}, null, -1);
+const _hoisted_3$C = [
+  _hoisted_2$G
+];
+function render$s(_ctx, _cache) {
+  return openBlock(), createElementBlock("svg", _hoisted_1$G, _hoisted_3$C);
+}
+var __unplugin_components_5$2 = { name: "ep-delete", render: render$s };
+const _hoisted_1$F = {
+  preserveAspectRatio: "xMidYMid meet",
+  viewBox: "0 0 1024 1024",
+  width: "1.2em",
+  height: "1.2em"
+};
+const _hoisted_2$F = /* @__PURE__ */ createElementVNode("path", {
+  fill: "currentColor",
+  d: "M544 805.888V168a32 32 0 1 0-64 0v637.888L246.656 557.952a30.72 30.72 0 0 0-45.312 0a35.52 35.52 0 0 0 0 48.064l288 306.048a30.72 30.72 0 0 0 45.312 0l288-306.048a35.52 35.52 0 0 0 0-48a30.72 30.72 0 0 0-45.312 0L544 805.824z"
+}, null, -1);
+const _hoisted_3$B = [
+  _hoisted_2$F
+];
+function render$r(_ctx, _cache) {
+  return openBlock(), createElementBlock("svg", _hoisted_1$F, _hoisted_3$B);
+}
+var __unplugin_components_2$5 = { name: "ep-bottom", render: render$r };
 const _hoisted_1$E = {
   preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
@@ -12,7 +46,7 @@ const _hoisted_1$E = {
 };
 const _hoisted_2$E = /* @__PURE__ */ createElementVNode("path", {
   fill: "currentColor",
-  d: "M160 256H96a32 32 0 0 1 0-64h256V95.936a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32V192h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32V256zm448-64v-64H416v64h192zM224 896h576V256H224v640zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32zm192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32z"
+  d: "M572.235 205.282v600.365a30.118 30.118 0 1 1-60.235 0V205.282L292.382 438.633a28.913 28.913 0 0 1-42.646 0a33.43 33.43 0 0 1 0-45.236l271.058-288.045a28.913 28.913 0 0 1 42.647 0L834.5 393.397a33.43 33.43 0 0 1 0 45.176a28.913 28.913 0 0 1-42.647 0l-219.618-233.23z"
 }, null, -1);
 const _hoisted_3$A = [
   _hoisted_2$E
@@ -20,7 +54,7 @@ const _hoisted_3$A = [
 function render$q(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$E, _hoisted_3$A);
 }
-var __unplugin_components_5$2 = { name: "ep-delete", render: render$q };
+var __unplugin_components_1$7 = { name: "ep-top", render: render$q };
 const _hoisted_1$D = {
   preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
@@ -84,9 +118,13 @@ const _sfc_main$o = {
   setup() {
     const setSelected = inject("setSelected", null);
     const remove = inject("remove", null);
+    const moveup = inject("moveup", null);
+    const movedown = inject("movedown", null);
     return {
       setSelected,
-      remove
+      remove,
+      moveup,
+      movedown
     };
   }
 };
@@ -103,6 +141,8 @@ function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_form_item = resolveComponent("el-form-item");
   const _component_i_ep_rank = __unplugin_components_0$8;
   const _component_el_icon = resolveComponent("el-icon");
+  const _component_i_ep_Top = __unplugin_components_1$7;
+  const _component_i_ep_Bottom = __unplugin_components_2$5;
   const _component_i_ep_delete = __unplugin_components_5$2;
   return openBlock(), createElementBlock("div", _hoisted_1$C, [
     $props.type === "card" || $props.type === "text" ? (openBlock(), createElementBlock("div", {
@@ -135,8 +175,24 @@ function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
     $props.designer && $props.selected && $props.cardIndex < 0 ? (openBlock(), createElementBlock("div", _hoisted_3$y, [
       createVNode(_component_el_icon, { class: "m-icon" }, {
         default: withCtx(() => [
+          createVNode(_component_i_ep_Top, {
+            onClick: _cache[2] || (_cache[2] = withModifiers(($event) => $setup.moveup && $setup.moveup($props.index), ["stop"]))
+          })
+        ]),
+        _: 1
+      }),
+      createVNode(_component_el_icon, { class: "m-icon" }, {
+        default: withCtx(() => [
+          createVNode(_component_i_ep_Bottom, {
+            onClick: _cache[3] || (_cache[3] = withModifiers(($event) => $setup.movedown && $setup.movedown($props.index), ["stop"]))
+          })
+        ]),
+        _: 1
+      }),
+      createVNode(_component_el_icon, { class: "m-icon" }, {
+        default: withCtx(() => [
           createVNode(_component_i_ep_delete, {
-            onClick: _cache[2] || (_cache[2] = withModifiers(($event) => $setup.remove && $setup.remove($props.index), ["stop"]))
+            onClick: _cache[4] || (_cache[4] = withModifiers(($event) => $setup.remove && $setup.remove($props.index), ["stop"]))
           })
         ]),
         _: 1
@@ -2602,9 +2658,9 @@ const _hoisted_20$1 = {
   key: 0,
   style: { "display": "flex", "width": "100%" }
 };
-const _hoisted_21 = ["src"];
-const _hoisted_22 = { class: "el-upload-list__item-info" };
-const _hoisted_23 = { class: "el-upload-list__item-name" };
+const _hoisted_21$1 = ["src"];
+const _hoisted_22$1 = { class: "el-upload-list__item-info" };
+const _hoisted_23$1 = { class: "el-upload-list__item-name" };
 const _hoisted_24 = { class: "el-upload-list__item-file-name" };
 const _hoisted_25 = { class: "el-upload-list__item-name" };
 const _hoisted_26 = { style: { "color": "#a8abb2" } };
@@ -2915,9 +2971,9 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
                   class: "el-upload-list__item-thumbnail",
                   src: file.url,
                   alt: ""
-                }, null, 8, _hoisted_21)),
-                createElementVNode("div", _hoisted_22, [
-                  createElementVNode("a", _hoisted_23, [
+                }, null, 8, _hoisted_21$1)),
+                createElementVNode("div", _hoisted_22$1, [
+                  createElementVNode("a", _hoisted_23$1, [
                     createElementVNode("span", _hoisted_24, toDisplayString(file.name), 1)
                   ]),
                   createElementVNode("a", _hoisted_25, [
@@ -32053,6 +32109,9 @@ const _hoisted_17 = /* @__PURE__ */ createTextVNode("small");
 const _hoisted_18 = /* @__PURE__ */ createTextVNode("left");
 const _hoisted_19 = /* @__PURE__ */ createTextVNode("right");
 const _hoisted_20 = /* @__PURE__ */ createTextVNode("top");
+const _hoisted_21 = /* @__PURE__ */ createTextVNode("left");
+const _hoisted_22 = /* @__PURE__ */ createTextVNode("center");
+const _hoisted_23 = /* @__PURE__ */ createTextVNode("right");
 function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_i_ep_link = __unplugin_components_0$2;
   const _component_el_icon = resolveComponent("el-icon");
@@ -32090,7 +32149,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
           default: withCtx(() => [
             createVNode(_component_el_tabs, {
               modelValue: $setup.rightTabs,
-              "onUpdate:modelValue": _cache[69] || (_cache[69] = ($event) => $setup.rightTabs = $event),
+              "onUpdate:modelValue": _cache[70] || (_cache[70] = ($event) => $setup.rightTabs = $event),
               stretch: ""
             }, {
               default: withCtx(() => [
@@ -33218,12 +33277,12 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                           ]),
                           _: 1
                         }),
-                        createVNode(_component_el_form_item, { label: "\u5BF9\u9F50\u65B9\u5F0F" }, {
+                        createVNode(_component_el_form_item, { label: "\u6807\u7B7E\u4F4D\u7F6E" }, {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
                               modelValue: $setup.settingConfig.labelPosition,
                               "onUpdate:modelValue": _cache[65] || (_cache[65] = ($event) => $setup.settingConfig.labelPosition = $event),
-                              label: "\u5BF9\u9F50\u65B9\u5F0F"
+                              label: "\u6807\u7B7E\u4F4D\u7F6E"
                             }, {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "left" }, {
@@ -33250,6 +33309,38 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                           ]),
                           _: 1
                         }),
+                        createVNode(_component_el_form_item, { label: "\u5185\u5BB9\u5BF9\u9F50" }, {
+                          default: withCtx(() => [
+                            createVNode(_component_el_radio_group, {
+                              modelValue: $setup.settingConfig.inputPosition,
+                              "onUpdate:modelValue": _cache[66] || (_cache[66] = ($event) => $setup.settingConfig.inputPosition = $event),
+                              label: "\u5185\u5BB9\u5BF9\u9F50"
+                            }, {
+                              default: withCtx(() => [
+                                createVNode(_component_el_radio_button, { label: "left" }, {
+                                  default: withCtx(() => [
+                                    _hoisted_21
+                                  ]),
+                                  _: 1
+                                }),
+                                createVNode(_component_el_radio_button, { label: "center" }, {
+                                  default: withCtx(() => [
+                                    _hoisted_22
+                                  ]),
+                                  _: 1
+                                }),
+                                createVNode(_component_el_radio_button, { label: "right" }, {
+                                  default: withCtx(() => [
+                                    _hoisted_23
+                                  ]),
+                                  _: 1
+                                })
+                              ]),
+                              _: 1
+                            }, 8, ["modelValue"])
+                          ]),
+                          _: 1
+                        }),
                         createVNode(_component_el_divider),
                         createVNode(_component_el_form_item, { label: "flex\u5E03\u5C40" }, {
                           default: withCtx(() => [
@@ -33261,7 +33352,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                               default: withCtx(() => [
                                 createVNode(_component_el_switch, {
                                   modelValue: $setup.settingConfig.flex,
-                                  "onUpdate:modelValue": _cache[66] || (_cache[66] = ($event) => $setup.settingConfig.flex = $event)
+                                  "onUpdate:modelValue": _cache[67] || (_cache[67] = ($event) => $setup.settingConfig.flex = $event)
                                 }, null, 8, ["modelValue"])
                               ]),
                               _: 1
@@ -33273,7 +33364,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.settingConfig.paddingLeft,
-                              "onUpdate:modelValue": _cache[67] || (_cache[67] = ($event) => $setup.settingConfig.paddingLeft = $event),
+                              "onUpdate:modelValue": _cache[68] || (_cache[68] = ($event) => $setup.settingConfig.paddingLeft = $event),
                               disabled: !$setup.settingConfig.flex,
                               min: 0,
                               max: 20
@@ -33285,7 +33376,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.settingConfig.paddingRight,
-                              "onUpdate:modelValue": _cache[68] || (_cache[68] = ($event) => $setup.settingConfig.paddingRight = $event),
+                              "onUpdate:modelValue": _cache[69] || (_cache[69] = ($event) => $setup.settingConfig.paddingRight = $event),
                               disabled: !$setup.settingConfig.flex,
                               min: 0,
                               max: 20
@@ -33415,8 +33506,16 @@ const _sfc_main$3 = {
     const remove = (n) => {
       props2.changeFunc && props2.changeFunc("remove", n);
     };
+    const moveup = (n) => {
+      props2.changeFunc && props2.changeFunc("moveup", n);
+    };
+    const movedown = (n) => {
+      props2.changeFunc && props2.changeFunc("movedown", n);
+    };
     provide("setSelected", setSelected);
     provide("remove", remove);
+    provide("moveup", moveup);
+    provide("movedown", movedown);
     return {
       panelHeight,
       cardStyle,
@@ -34463,9 +34562,6 @@ const _sfc_main$1 = {
       console.log("renderChange :>> ", val);
     };
     const locale = computed(() => props2.language === "zh-cn" ? zhCn : en);
-    if (props2.modelValue) {
-      _.merge(state, props2.modelValue);
-    }
     watch(state, () => {
       const { widgetList, formConfig } = state;
       if (props2.modelValue) {
@@ -34482,6 +34578,9 @@ const _sfc_main$1 = {
         emit("update:conditions", conditions);
       }
     });
+    if (props2.modelValue) {
+      _.merge(state, props2.modelValue);
+    }
     const panelHeight = computed(() => designerHeight.value - 40);
     const formHeight = computed(() => designerHeight.value - 112);
     const setDesignerHeight = () => {
@@ -34534,6 +34633,20 @@ const _sfc_main$1 = {
           }
           state.widgetList.splice(index2, 1);
           state.selected = state.widgetList[state.widgetList.length - 1] || {};
+        }
+        if (type === "moveup") {
+          if (index2 === 0) {
+            proxy.$message.warning("\u5DF2\u7ECF\u79FB\u52A8\u5230\u6700\u4E0A\u9762.");
+            return false;
+          }
+          state.widgetList.splice(index2, 1, ...state.widgetList.splice(index2 - 1, 1, state.widgetList[index2]));
+        }
+        if (type === "movedown") {
+          if (index2 === state.widgetList.length - 1) {
+            proxy.$message.warning("\u5DF2\u7ECF\u79FB\u52A8\u5230\u6700\u4E0B\u9762.");
+            return false;
+          }
+          state.widgetList.splice(index2, 1, ...state.widgetList.splice(index2 + 1, 1, state.widgetList[index2]));
         }
       }
       console.log("state :>> ", state);
