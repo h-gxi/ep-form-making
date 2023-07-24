@@ -1273,7 +1273,7 @@ const _hoisted_3$v = [
 function render$n(_ctx, _cache) {
   return openBlock(), createElementBlock("svg", _hoisted_1$z, _hoisted_3$v);
 }
-var __unplugin_components_9$1 = { name: "ep-refresh-right", render: render$n };
+var __unplugin_components_9 = { name: "ep-refresh-right", render: render$n };
 const _hoisted_1$y = {
   preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
@@ -2086,7 +2086,7 @@ const _sfc_main$i = {
       const _component_i_ep_ScaleToOriginal = __unplugin_components_6$1;
       const _component_i_ep_Download = __unplugin_components_6$2;
       const _component_i_ep_RefreshLeft = __unplugin_components_8$1;
-      const _component_i_ep_RefreshRight = __unplugin_components_9$1;
+      const _component_i_ep_RefreshRight = __unplugin_components_9;
       return openBlock(), createBlock(Teleport, {
         to: "body",
         disabled: !__props.teleported
@@ -2232,7 +2232,7 @@ const _sfc_main$i = {
     };
   }
 };
-var __unplugin_components_9 = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["__scopeId", "data-v-251b598b"]]);
+var ImageViewer = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["__scopeId", "data-v-251b598b"]]);
 const _hoisted_1$o = {
   preserveAspectRatio: "xMidYMid meet",
   viewBox: "0 0 1024 1024",
@@ -2710,7 +2710,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_upload = resolveComponent("el-upload");
   const _component_van_field = resolveComponent("van-field");
   const _component_widget_form_item = __unplugin_components_0$7;
-  const _component_image_viewer = __unplugin_components_9;
+  const _component_image_viewer = ImageViewer;
   return openBlock(), createElementBlock(Fragment, null, [
     _ctx.h5 ? (openBlock(), createElementBlock("div", _hoisted_1$l, [
       createVNode(_component_van_field, {
@@ -35921,6 +35921,7 @@ const install = function(app, request$1 = request) {
   app.component("EpFormMaking", Designer);
   app.component(RenderForm.name, RenderForm);
   app.component(DetailForm.name, DetailForm);
+  app.component("ImageViewer", ImageViewer);
   app.config.globalProperties.$message = useMessage();
   app.config.globalProperties.$axios = request$1;
 };
