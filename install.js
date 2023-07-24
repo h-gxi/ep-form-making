@@ -1,6 +1,7 @@
 import Designer from '@/components/designer/index.vue'
 import RenderForm from '@/components/render-form/index.vue'
 import DetailForm from '@/components/detail-form/index.vue'
+import ImageViewer from '@/components/image-viewer/index.vue'
 import useMessage from '@/composables/message'
 import axios from '@/http'
 // element plus
@@ -45,6 +46,7 @@ const install = function(app, request = axios) {
   app.component('EpFormMaking', Designer)
   app.component(RenderForm.name, RenderForm)
   app.component(DetailForm.name, DetailForm)
+  app.component('ImageViewer', ImageViewer)
   app.config.globalProperties.$message = useMessage()
   app.config.globalProperties.$axios = request
 }
