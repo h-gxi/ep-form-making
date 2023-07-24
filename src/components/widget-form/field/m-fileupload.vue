@@ -533,28 +533,28 @@ export default {
     justify-content: center;
     align-items: center;
   }
-  .el-upload-list__item-actions {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    left: 0;
-    top: 0;
-    cursor: default;
-    display: inline-flex;
-    justify-content: flex-start;
-    align-items: center;
-    color: #fff;
-    opacity: 0;
-    font-size: 20px;
-    background-color: rgba(0, 0, 0, 0.04);
-    transition: opacity var(--el-transition-duration);
-
-    &:hover {
-      opacity: 1;
-    }
-  }
 
   .el-upload-list--picture {
+    .el-upload-list__item-actions {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      cursor: default;
+      display: inline-flex;
+      justify-content: flex-start;
+      align-items: center;
+      color: #fff;
+      opacity: 0;
+      font-size: 20px;
+      background-color: rgba(0, 0, 0, 0.04);
+      transition: opacity var(--el-transition-duration);
+
+      &:hover {
+        opacity: 1;
+      }
+    }
     .el-upload-list__item-actions:hover span {
       display: inline-flex;
     }
