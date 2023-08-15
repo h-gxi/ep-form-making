@@ -34564,7 +34564,8 @@ const _sfc_main$1 = {
     const locale = computed(() => props2.language === "zh-cn" ? zhCn : en);
     watch(() => props2.modelValue, (val) => {
       if (val) {
-        _.merge(state, props2.modelValue);
+        _.assign(state, props2.modelValue);
+        console.log("init :>> ", state, val);
       }
     }, { deep: true });
     watch(state, () => {
