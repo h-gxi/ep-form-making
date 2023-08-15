@@ -281,7 +281,7 @@ export default {
     // init
     watch(() => props.modelValue, (val) => {
       if (val) {
-        _.merge(state, props.modelValue)
+        _.assign(state, props.modelValue)
       }
     }, { deep: true })
 
