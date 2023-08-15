@@ -1,7 +1,7 @@
 {
   "name": "ep-form-making",
   "description": "基于element-plus、vant3封装的可拖拽表单设计器",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "author": "一如既往 <h_gxi@foxmail.com>",
   "license": "MIT",
   "main": "lib/index.umd.js",

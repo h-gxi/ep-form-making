@@ -34195,13 +34195,13 @@ const _sfc_main$2 = {
     const onlyCardName = (name) => {
       return props2.widgetList.some((v) => v.type === "card" && v.options.name === name);
     };
-    const basicFieldsFilter = basicFields.filter((m) => {
+    const basicFieldsFilter = computed(() => basicFields.filter((m) => {
       if (props2.hideFields) {
         return !props2.hideFields.includes(m.type);
       }
       return true;
-    });
-    const complexFieldsFilter = complexFields.filter((m) => {
+    }));
+    const complexFieldsFilter = computed(() => complexFields.filter((m) => {
       if (props2.hideFields) {
         if (m.type === "card") {
           return !props2.hideFields.includes(m.options.name);
@@ -34209,7 +34209,7 @@ const _sfc_main$2 = {
         return !props2.hideFields.includes(m.type);
       }
       return true;
-    });
+    }));
     const generateId = () => {
       return Math.floor(Math.random() * 1e5 + Math.random() * 2e4 + Math.random() * 5e3);
     };
