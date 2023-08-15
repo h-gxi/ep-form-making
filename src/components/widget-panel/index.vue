@@ -146,13 +146,14 @@ export default {
       return props.widgetList.some(v => v.type === 'card' && v.options.name === name)
     }
 
-    const basicFieldsFilter = basicFields.filter(m => {
+    const basicFieldsFilter = computed(() => basicFields.filter(m => {
       if (props.hideFields) {
         return !props.hideFields.includes(m.type)
       }
       return true
-    })
-    const complexFieldsFilter = complexFields.filter(m => {
+    }))
+
+    const complexFieldsFilter = computed(() => complexFields.filter(m => {
       if (props.hideFields) {
         // 过滤自定义组件
         if (m.type === 'card') {
@@ -161,7 +162,7 @@ export default {
         return !props.hideFields.includes(m.type)
       }
       return true
-    })
+    }))
 
     const generateId = () => {
       return Math.floor(Math.random() * 100000 + Math.random() * 20000 + Math.random() * 5000)
