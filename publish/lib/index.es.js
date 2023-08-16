@@ -1791,6 +1791,31 @@ const getFileType = (file) => {
   }
   return type || "unknown";
 };
+const savePicture = (picurl) => {
+  Toast.loading({
+    message: "\u6B63\u5728\u4FDD\u5B58...",
+    forbidClick: true,
+    duration: 0,
+    loadingType: "spinner"
+  });
+  const dtask = plus.downloader.createDownload(picurl, {}, function(d, status) {
+    console.log("\u4E0B\u8F7D\u7ED3\u679C", d, status);
+    if (status === 200) {
+      plus.gallery.save(picurl, function() {
+        Toast.clear();
+        Toast("\u4FDD\u5B58\u6210\u529F");
+      }, function(e) {
+        Toast.clear();
+        console.log("\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\uFF01", e);
+        Toast("\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\uFF01");
+      });
+    } else {
+      Toast.clear();
+      Toast("Download failed: " + status);
+    }
+  });
+  dtask.start();
+};
 var index_vue_vue_type_style_index_0_scoped_true_lang$3 = "";
 const _withScopeId = (n) => (pushScopeId("data-v-251b598b"), n = n(), popScopeId(), n);
 const _hoisted_1$p = { class: "el-image-viewer__btn el-image-viewer__actions" };
@@ -2604,6 +2629,7 @@ const _sfc_main$g = {
       getFileType,
       getIconByFileType,
       downloadByBlob,
+      savePicture,
       closeViewer,
       handleRemove,
       handlePictureCardPreview,
@@ -2835,7 +2861,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
                   _ctx.detail ? (openBlock(), createElementBlock("span", _hoisted_12$2, [
                     createVNode(_component_el_icon, {
                       class: "action-icon",
-                      onClick: ($event) => $setup.downloadByBlob(file.url, file.name)
+                      onClick: ($event) => $setup.savePicture(file.url)
                     }, {
                       default: withCtx(() => [
                         createVNode(_component_i_ep_Download)
@@ -2880,7 +2906,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
                     _ctx.detail ? (openBlock(), createElementBlock("span", {
                       key: 1,
                       class: "el-upload-list__item-download",
-                      onClick: ($event) => $setup.downloadByBlob(file.url, file.name)
+                      onClick: ($event) => $setup.savePicture(file.url)
                     }, [
                       createVNode(_component_el_icon, null, {
                         default: withCtx(() => [
@@ -3112,7 +3138,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     ], 64)) : createCommentVNode("", true)
   ], 64);
 }
-var __unplugin_components_0$5 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-db77c746"]]);
+var __unplugin_components_0$5 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-462293e6"]]);
 var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_0$5
@@ -34565,7 +34591,6 @@ const _sfc_main$1 = {
     watch(() => props2.modelValue, (val) => {
       if (val) {
         _.assign(state, props2.modelValue);
-        console.log("init :>> ", state, val);
       }
     }, { deep: true });
     watch(state, () => {
