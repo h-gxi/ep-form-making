@@ -68,7 +68,7 @@
                 <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><i-ep-zoom-in /></el-icon>
               </span>
               <span v-if="detail" class="el-upload-list__item-action">
-                <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
+                <el-icon class="action-icon" @click="savePicture(file.url)"><i-ep-Download /></el-icon>
               </span>
             </div>
             <div v-if="item.options.listType==='picture-card'" class="flex-center">
@@ -98,7 +98,7 @@
                 <span
                   v-if="detail"
                   class="el-upload-list__item-download"
-                  @click="downloadByBlob(file.url,file.name)"
+                  @click="savePicture(file.url)"
                 >
                   <el-icon><i-ep-Download /></el-icon>
                 </span>
@@ -251,7 +251,7 @@ import { ref, computed, watch, getCurrentInstance, onMounted } from 'vue'
 import props from './props'
 import field from './field'
 import { pressImg } from './m-fileupload'
-import { getFileType, getIconByFileType, downloadByBlob } from '../../../utils'
+import { getFileType, getIconByFileType, downloadByBlob, savePicture } from '../../../utils'
 import { ImagePreview, Toast } from 'vant'
 import 'vant/es/toast/style'
 
@@ -512,6 +512,7 @@ export default {
       getFileType,
       getIconByFileType,
       downloadByBlob,
+      savePicture,
       closeViewer,
       handleRemove,
       handlePictureCardPreview,

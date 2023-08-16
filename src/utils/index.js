@@ -63,4 +63,39 @@ const getFileType = (file) => {
   return type || 'unknown'
 }
 
-export { getFileType, getIconByFileType, downloadByBlob }
+/**
+ * 保存图片到相册
+ * @param picurl 需要下载的图片URL 支持图片文件（jpg/jpeg、png、bmp等格式）和视频文件（3gp、mov等格式）
+ */
+import { Toast } from 'vant'
+import 'vant/es/toast/style'
+const savePicture = (picurl) => {
+  Toast.loading({
+    message: '正在保存...',
+    forbidClick: true,
+    duration: 0,
+    loadingType: 'spinner'
+  })
+  // eslint-disable-next-line no-undef
+  const dtask = plus.downloader.createDownload(picurl, {}, function(d, status) {
+    console.log('下载结果', d, status)
+    // 下载完成
+    if (status === 200) {
+      // eslint-disable-next-line no-undef
+      plus.gallery.save(picurl, function() {
+        Toast.clear()
+        Toast('保存成功')
+      }, function(e) {
+        Toast.clear()
+        console.log('保存失败，请重试！', e)
+        Toast('保存失败，请重试！')
+      })
+    } else {
+      Toast.clear()
+      Toast('Download failed: ' + status)
+    }
+  })
+  dtask.start()
+}
+
+export { getFileType, getIconByFileType, downloadByBlob, savePicture }
