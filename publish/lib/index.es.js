@@ -35170,6 +35170,10 @@ const _sfc_main = {
     cellClass: {
       type: String,
       default: ""
+    },
+    hideElform: {
+      type: Boolean,
+      default: false
     }
   },
   setup(props2) {
@@ -35234,6 +35238,9 @@ const _sfc_main = {
           list.push(addItem(item));
         }
       });
+      if (props2.hideElform) {
+        return list.filter((x) => !x.widget);
+      }
       return list;
     });
     const addItem = (item) => {
@@ -35354,7 +35361,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     }), 128))
   ]);
 }
-var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-73b87c24"]]);
+var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-d81483d4"]]);
 const duration = 2500;
 function useMessage() {
   const message = (message2, type, onClose) => {
