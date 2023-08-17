@@ -102,6 +102,11 @@ export default {
     cellClass: {
       type: String,
       default: ''
+    },
+    /** 隐藏el-form字段 */
+    hideElform: {
+      type: Boolean,
+      default: false
     }
   },
   setup(props) {
@@ -170,6 +175,9 @@ export default {
           list.push(addItem(item))
         }
       })
+      if (props.hideElform) {
+        return list.filter(x => !x.widget)
+      }
       return list
     })
 
