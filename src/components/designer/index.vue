@@ -133,7 +133,7 @@
         <!-- 选择关联审批：options组件配置 {selectType} 可选范围，默认false全部; {selectRange} 可选审批;
             callback([...items]) 选中项改变后回调函数；
             save 移动端调用保存关闭 -->
-        <!-- <template #correlationDialog="{ options: optionItems, callback, save }">
+        <!-- <template #correlationDialog="{ options: optionItems, list, callback, save }">
             options：{{ optionItems }}
             <el-table
               :data="[{id:'1',name:'小明的请假', time:'2023-6-13'},{id:'2',name:'小红的请假', time:'2023-6-13'}]"

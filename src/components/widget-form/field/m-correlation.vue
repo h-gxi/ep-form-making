@@ -114,7 +114,7 @@
     class="correlation-dialog"
     append-to-body
   >
-    <slot name="dialog" :options="item.options" :callback="onCallback">
+    <slot name="dialog" :options="item.options" :list="list" :callback="onCallback">
       <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
     </slot>
 
@@ -135,7 +135,7 @@
     safe-area-inset-bottom
   >
     <van-nav-bar title="选择审批" left-arrow="" z-index="99" placeholder @click-left="popupVisible=false" />
-    <slot name="dialog" :options="item.options" :callback="onCallback" :save="onSave">
+    <slot name="dialog" :options="item.options" :list="list" :callback="onCallback" :save="onSave">
       <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
     </slot>
   </van-popup>
@@ -190,6 +190,7 @@ export default {
 
     return {
       ...field(props, emit),
+      list,
       dialogVisible,
       popupVisible,
       onCallback,
