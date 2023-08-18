@@ -650,6 +650,7 @@ const _sfc_main$k = {
     };
     return {
       ...init(props2, emit),
+      list,
       dialogVisible,
       popupVisible,
       onCallback,
@@ -875,6 +876,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
       default: withCtx(() => [
         renderSlot(_ctx.$slots, "dialog", {
           options: _ctx.item.options,
+          list: $setup.list,
           callback: $setup.onCallback
         }, () => [
           withDirectives(createElementVNode("span", null, "\u8BF7\u5728\u8868\u5355\u7EC4\u4EF6\u4E2D\u4F7F\u7528correlation-dialog\u63D2\u69FD", 512), [
@@ -902,6 +904,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
         }),
         renderSlot(_ctx.$slots, "dialog", {
           options: _ctx.item.options,
+          list: $setup.list,
           callback: $setup.onCallback,
           save: $setup.onSave
         }, () => [
@@ -914,7 +917,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"])
   ], 64);
 }
-var __unplugin_components_1$5 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-664b0267"]]);
+var __unplugin_components_1$5 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-593c61dc"]]);
 var __glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_1$5
@@ -4300,9 +4303,10 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
                         } : void 0,
                         _ctx.$slots.correlationDialog ? {
                           name: "dialog",
-                          fn: withCtx(({ options, callback, save: save2 }) => [
+                          fn: withCtx(({ options, list, callback, save: save2 }) => [
                             renderSlot(_ctx.$slots, "correlationDialog", {
                               options,
+                              list,
                               callback,
                               save: save2
                             })
@@ -4393,9 +4397,10 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
                     } : void 0,
                     _ctx.$slots.correlationDialog ? {
                       name: "dialog",
-                      fn: withCtx(({ options, callback }) => [
+                      fn: withCtx(({ options, list, callback }) => [
                         renderSlot(_ctx.$slots, "correlationDialog", {
                           options,
+                          list,
                           callback
                         })
                       ])
