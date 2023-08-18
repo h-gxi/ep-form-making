@@ -621,12 +621,11 @@ const _sfc_main$k = {
     const dialogVisible = ref(false);
     const popupVisible = ref(false);
     const { proxy } = getCurrentInstance();
-    let slotKey = 0;
+    let showIndex = 0;
     watch([dialogVisible, popupVisible], (val) => {
       if (val[0] !== val[1]) {
-        slotKey++;
+        showIndex++;
         list = props2.modelValue || [];
-        console.log("initCorrelation :>> ", list);
       }
     });
     let list = props2.modelValue || [];
@@ -656,7 +655,7 @@ const _sfc_main$k = {
     };
     return {
       ...init(props2, emit),
-      slotKey,
+      showIndex,
       list,
       selectIds,
       dialogVisible,
@@ -853,7 +852,8 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       _: 3
     }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"])),
-    createVNode(_component_el_dialog, {
+    (openBlock(), createBlock(_component_el_dialog, {
+      key: $setup.showIndex,
       modelValue: $setup.dialogVisible,
       "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => $setup.dialogVisible = $event),
       title: "\u9009\u62E9\u5173\u8054\u5BA1\u6279",
@@ -883,9 +883,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       default: withCtx(() => [
         renderSlot(_ctx.$slots, "dialog", {
-          key: $setup.slotKey,
           options: _ctx.item.options,
-          selected: $setup.selectIds,
           callback: $setup.onCallback
         }, () => [
           withDirectives(createElementVNode("span", null, "\u8BF7\u5728\u8868\u5355\u7EC4\u4EF6\u4E2D\u4F7F\u7528correlation-dialog\u63D2\u69FD", 512), [
@@ -894,8 +892,9 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
         ], true)
       ]),
       _: 3
-    }, 8, ["modelValue"]),
-    createVNode(_component_van_popup, {
+    }, 8, ["modelValue"])),
+    (openBlock(), createBlock(_component_van_popup, {
+      key: $setup.showIndex,
       show: $setup.popupVisible,
       "onUpdate:show": _cache[7] || (_cache[7] = ($event) => $setup.popupVisible = $event),
       position: "right",
@@ -912,9 +911,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
           onClickLeft: _cache[6] || (_cache[6] = ($event) => $setup.popupVisible = false)
         }),
         renderSlot(_ctx.$slots, "dialog", {
-          key: $setup.slotKey,
           options: _ctx.item.options,
-          selected: $setup.selectIds,
           callback: $setup.onCallback,
           save: $setup.onSave
         }, () => [
@@ -924,10 +921,10 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
         ], true)
       ]),
       _: 3
-    }, 8, ["show"])
+    }, 8, ["show"]))
   ], 64);
 }
-var __unplugin_components_1$5 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-30f45790"]]);
+var __unplugin_components_1$5 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-7877cf16"]]);
 var __glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_1$5
@@ -4313,11 +4310,9 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
                         } : void 0,
                         _ctx.$slots.correlationDialog ? {
                           name: "dialog",
-                          fn: withCtx(({ key, options, selected, callback, save: save2 }) => [
+                          fn: withCtx(({ options, callback, save: save2 }) => [
                             renderSlot(_ctx.$slots, "correlationDialog", {
-                              key,
                               options,
-                              selected,
                               callback,
                               save: save2
                             })
@@ -4408,11 +4403,9 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
                     } : void 0,
                     _ctx.$slots.correlationDialog ? {
                       name: "dialog",
-                      fn: withCtx(({ key, options, selected, callback }) => [
+                      fn: withCtx(({ options, callback }) => [
                         renderSlot(_ctx.$slots, "correlationDialog", {
-                          key,
                           options,
-                          selected,
                           callback
                         })
                       ])
