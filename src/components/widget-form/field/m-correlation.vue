@@ -109,12 +109,13 @@
     </div>
   </widget-form-item>
   <el-dialog
+    :key="showIndex"
     v-model="dialogVisible"
     title="选择关联审批"
     class="correlation-dialog"
     append-to-body
   >
-    <slot name="dialog" :options="item.options" :list="list" :callback="onCallback">
+    <slot name="dialog" :options="item.options" :callback="onCallback">
       <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
     </slot>
 
@@ -128,6 +129,7 @@
     </template>
   </el-dialog>
   <van-popup
+    :key="showIndex"
     v-model:show="popupVisible"
     position="right"
     :style="{ width: '100%', height:'100%' }"
@@ -135,14 +137,14 @@
     safe-area-inset-bottom
   >
     <van-nav-bar title="选择审批" left-arrow="" z-index="99" placeholder @click-left="popupVisible=false" />
-    <slot name="dialog" :options="item.options" :list="list" :callback="onCallback" :save="onSave">
+    <slot name="dialog" :options="item.options" :callback="onCallback" :save="onSave">
       <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
     </slot>
   </van-popup>
 </template>
 
 <script>
-import { ref, reactive, watch, getCurrentInstance } from 'vue'
+import { ref, reactive, computed, watch, getCurrentInstance } from 'vue'
 import props from './props'
 import field from './field'
 import { Toast } from 'vant'
@@ -158,17 +160,25 @@ export default {
 
     const { proxy } = getCurrentInstance()
 
+    let showIndex = 0
+
     /** 初始化 */
     watch([dialogVisible, popupVisible], (val) => {
       if (val[0] !== val[1]) {
+        showIndex++
         list = props.modelValue || []
       }
     })
 
-    let list = []
+    let list = props.modelValue || []
     const onCallback = (e) => {
       list = [...e]
     }
+
+    const selectIds = computed(() => {
+      return list.map(m => m.id)
+    })
+
     const onSave = () => {
       const { limit, tip } = props.item.options
       if (list.length > limit) {
@@ -190,7 +200,9 @@ export default {
 
     return {
       ...field(props, emit),
+      showIndex,
       list,
+      selectIds,
       dialogVisible,
       popupVisible,
       onCallback,
