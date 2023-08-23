@@ -237,4 +237,7 @@ export default {
     flex-direction: column;
     align-items: flex-start;
   }
+  :deep .van-cell__value {
+    width: 100%;
+  }
 </style>
