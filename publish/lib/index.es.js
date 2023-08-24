@@ -665,36 +665,34 @@ const _sfc_main$k = {
     };
   }
 };
-const _hoisted_1$A = ["tabindex"];
-const _hoisted_2$A = {
+const _hoisted_1$A = {
   key: 0,
-  class: "footer"
+  class: "van-correlation__tip"
 };
-const _hoisted_3$w = /* @__PURE__ */ createTextVNode(" \u6DFB\u52A0\u5BA1\u6279 ");
+const _hoisted_2$A = ["tabindex"];
+const _hoisted_3$w = {
+  key: 0,
+  class: "footer-h5"
+};
 const _hoisted_4$c = /* @__PURE__ */ createTextVNode(" \u6DFB\u52A0\u5BA1\u6279 ");
-const _hoisted_5$9 = {
-  key: 0,
-  class: "el-correlation__tip"
-};
-const _hoisted_6$6 = ["tabindex"];
-const _hoisted_7$4 = {
+const _hoisted_5$9 = ["tabindex"];
+const _hoisted_6$6 = {
   key: 0,
   class: "footer"
 };
-const _hoisted_8$4 = /* @__PURE__ */ createTextVNode(" \u6DFB\u52A0\u5BA1\u6279 ");
-const _hoisted_9$4 = /* @__PURE__ */ createTextVNode(" \u6DFB\u52A0\u5BA1\u6279 ");
-const _hoisted_10$4 = {
+const _hoisted_7$4 = /* @__PURE__ */ createTextVNode(" \u6DFB\u52A0\u5BA1\u6279 ");
+const _hoisted_8$4 = {
   key: 0,
   class: "el-correlation__tip"
 };
-const _hoisted_11$3 = { class: "dialog-footer" };
-const _hoisted_12$3 = /* @__PURE__ */ createTextVNode("\u53D6\u6D88");
-const _hoisted_13$3 = /* @__PURE__ */ createTextVNode(" \u786E\u5B9A ");
+const _hoisted_9$4 = { class: "dialog-footer" };
+const _hoisted_10$4 = /* @__PURE__ */ createTextVNode("\u53D6\u6D88");
+const _hoisted_11$3 = /* @__PURE__ */ createTextVNode(" \u786E\u5B9A ");
 function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_i_ep_plus = __unplugin_components_1$6;
-  const _component_el_button = resolveComponent("el-button");
   const _component_van_button = resolveComponent("van-button");
   const _component_van_field = resolveComponent("van-field");
+  const _component_i_ep_plus = __unplugin_components_1$6;
+  const _component_el_button = resolveComponent("el-button");
   const _component_widget_form_item = __unplugin_components_0$7;
   const _component_el_dialog = resolveComponent("el-dialog");
   const _component_van_nav_bar = resolveComponent("van-nav-bar");
@@ -710,6 +708,9 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
       rules: _ctx.rules
     }, {
       input: withCtx(() => [
+        renderSlot(_ctx.$slots, "tip", {}, () => [
+          _ctx.item.options.tip ? (openBlock(), createElementBlock("div", _hoisted_1$A, toDisplayString(_ctx.item.options.tip), 1)) : createCommentVNode("", true)
+        ], true),
         createVNode(TransitionGroup, {
           tag: "ul",
           class: "correlation-list",
@@ -730,47 +731,27 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
                     [vShow, !_ctx.designer]
                   ])
                 ], true)
-              ], 8, _hoisted_1$A);
+              ], 8, _hoisted_2$A);
             }), 128))
           ]),
           _: 3
         }),
-        !_ctx.detail ? (openBlock(), createElementBlock("div", _hoisted_2$A, [
+        !_ctx.detail ? (openBlock(), createElementBlock("div", _hoisted_3$w, [
           renderSlot(_ctx.$slots, "btn", {}, () => [
-            withDirectives(createVNode(_component_el_button, {
-              plain: "",
-              style: { "width": "107px" },
-              onClick: _cache[0] || (_cache[0] = ($event) => $setup.dialogVisible = true)
-            }, {
-              icon: withCtx(() => [
-                createVNode(_component_i_ep_plus)
-              ]),
-              default: withCtx(() => [
-                _hoisted_3$w
-              ]),
-              _: 1
-            }, 512), [
-              [vShow, !_ctx.h5]
-            ]),
-            withDirectives(createVNode(_component_van_button, {
+            createVNode(_component_van_button, {
               plain: "",
               hairline: "",
               type: "primary",
-              icon: "plus",
+              icon: "add-o",
               size: "small",
               style: { "width": "107px" },
-              onClick: _cache[1] || (_cache[1] = ($event) => $setup.popupVisible = true)
+              onClick: _cache[0] || (_cache[0] = ($event) => $setup.popupVisible = true)
             }, {
               default: withCtx(() => [
                 _hoisted_4$c
               ]),
               _: 1
-            }, 512), [
-              [vShow, _ctx.h5]
-            ])
-          ], true),
-          renderSlot(_ctx.$slots, "tip", {}, () => [
-            _ctx.item.options.tip ? (openBlock(), createElementBlock("div", _hoisted_5$9, toDisplayString(_ctx.item.options.tip), 1)) : createCommentVNode("", true)
+            })
           ], true)
         ])) : createCommentVNode("", true)
       ]),
@@ -806,47 +787,29 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
                     [vShow, !_ctx.designer]
                   ])
                 ], true)
-              ], 8, _hoisted_6$6);
+              ], 8, _hoisted_5$9);
             }), 128))
           ]),
           _: 3
         }),
-        !_ctx.detail ? (openBlock(), createElementBlock("div", _hoisted_7$4, [
+        !_ctx.detail ? (openBlock(), createElementBlock("div", _hoisted_6$6, [
           renderSlot(_ctx.$slots, "btn", {}, () => [
-            withDirectives(createVNode(_component_el_button, {
+            createVNode(_component_el_button, {
               plain: "",
               style: { "width": "107px" },
-              onClick: _cache[2] || (_cache[2] = ($event) => $setup.dialogVisible = true)
+              onClick: _cache[1] || (_cache[1] = ($event) => $setup.dialogVisible = true)
             }, {
               icon: withCtx(() => [
                 createVNode(_component_i_ep_plus)
               ]),
               default: withCtx(() => [
-                _hoisted_8$4
+                _hoisted_7$4
               ]),
               _: 1
-            }, 512), [
-              [vShow, !_ctx.h5]
-            ]),
-            withDirectives(createVNode(_component_van_button, {
-              plain: "",
-              hairline: "",
-              type: "primary",
-              icon: "plus",
-              size: "small",
-              style: { "width": "107px" },
-              onClick: _cache[3] || (_cache[3] = ($event) => $setup.popupVisible = true)
-            }, {
-              default: withCtx(() => [
-                _hoisted_9$4
-              ]),
-              _: 1
-            }, 512), [
-              [vShow, _ctx.h5]
-            ])
+            })
           ], true),
           renderSlot(_ctx.$slots, "tip", {}, () => [
-            _ctx.item.options.tip ? (openBlock(), createElementBlock("div", _hoisted_10$4, toDisplayString(_ctx.item.options.tip), 1)) : createCommentVNode("", true)
+            _ctx.item.options.tip ? (openBlock(), createElementBlock("div", _hoisted_8$4, toDisplayString(_ctx.item.options.tip), 1)) : createCommentVNode("", true)
           ], true)
         ])) : createCommentVNode("", true)
       ]),
@@ -855,18 +818,18 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     (openBlock(), createBlock(_component_el_dialog, {
       key: $setup.showIndex,
       modelValue: $setup.dialogVisible,
-      "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => $setup.dialogVisible = $event),
+      "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $setup.dialogVisible = $event),
       title: "\u9009\u62E9\u5173\u8054\u5BA1\u6279",
       class: "correlation-dialog",
       "append-to-body": ""
     }, {
       footer: withCtx(() => [
-        createElementVNode("span", _hoisted_11$3, [
+        createElementVNode("span", _hoisted_9$4, [
           createVNode(_component_el_button, {
-            onClick: _cache[4] || (_cache[4] = ($event) => $setup.dialogVisible = false)
+            onClick: _cache[2] || (_cache[2] = ($event) => $setup.dialogVisible = false)
           }, {
             default: withCtx(() => [
-              _hoisted_12$3
+              _hoisted_10$4
             ]),
             _: 1
           }),
@@ -875,7 +838,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
             onClick: $setup.onSave
           }, {
             default: withCtx(() => [
-              _hoisted_13$3
+              _hoisted_11$3
             ]),
             _: 1
           }, 8, ["onClick"])
@@ -896,7 +859,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     (openBlock(), createBlock(_component_van_popup, {
       key: $setup.showIndex,
       show: $setup.popupVisible,
-      "onUpdate:show": _cache[7] || (_cache[7] = ($event) => $setup.popupVisible = $event),
+      "onUpdate:show": _cache[5] || (_cache[5] = ($event) => $setup.popupVisible = $event),
       position: "right",
       style: { width: "100%", height: "100%" },
       "safe-area-inset-top": "",
@@ -908,7 +871,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
           "left-arrow": "",
           "z-index": "99",
           placeholder: "",
-          onClickLeft: _cache[6] || (_cache[6] = ($event) => $setup.popupVisible = false)
+          onClickLeft: _cache[4] || (_cache[4] = ($event) => $setup.popupVisible = false)
         }),
         renderSlot(_ctx.$slots, "dialog", {
           options: _ctx.item.options,
@@ -924,7 +887,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"]))
   ], 64);
 }
-var __unplugin_components_1$5 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-a7527244"]]);
+var __unplugin_components_1$5 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-13af3272"]]);
 var __glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_1$5
