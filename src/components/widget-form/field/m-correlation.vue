@@ -9,6 +9,11 @@
     :rules="rules"
   >
     <template #input>
+      <slot name="tip">
+        <div v-if="item.options.tip" class="van-correlation__tip">
+          {{ item.options.tip }}
+        </div>
+      </slot>
       <transition-group
         tag="ul"
         class="correlation-list"
@@ -25,31 +30,19 @@
           </slot>
         </li>
       </transition-group>
-      <div v-if="!detail" class="footer">
+      <div v-if="!detail" class="footer-h5">
         <slot name="btn">
-          <el-button v-show="!h5" plain style="width: 107px;" @click="dialogVisible=true">
-            <template #icon>
-              <i-ep-plus />
-            </template>
-            添加审批
-          </el-button>
           <van-button
-            v-show="h5"
             plain
             hairline
             type="primary"
-            icon="plus"
+            icon="add-o"
             size="small"
             style="width: 107px;"
             @click="popupVisible=true"
           >
             添加审批
           </van-button>
-        </slot>
-        <slot name="tip">
-          <div v-if="item.options.tip" class="el-correlation__tip">
-            {{ item.options.tip }}
-          </div>
         </slot>
       </div>
     </template>
@@ -82,24 +75,12 @@
     </transition-group>
     <div v-if="!detail" class="footer">
       <slot name="btn">
-        <el-button v-show="!h5" plain style="width: 107px;" @click="dialogVisible=true">
+        <el-button plain style="width: 107px;" @click="dialogVisible=true">
           <template #icon>
             <i-ep-plus />
           </template>
           添加审批
         </el-button>
-        <van-button
-          v-show="h5"
-          plain
-          hairline
-          type="primary"
-          icon="plus"
-          size="small"
-          style="width: 107px;"
-          @click="popupVisible=true"
-        >
-          添加审批
-        </van-button>
       </slot>
       <slot name="tip">
         <div v-if="item.options.tip" class="el-correlation__tip">
@@ -228,8 +209,19 @@ export default {
     flex-direction: column;
     padding-top: 5px;
   }
+  .footer-h5 {
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+    width: 100%;
+    align-items: center;
+  }
   .el-correlation__tip {
     font-size: 12px;
+    color: var(--el-color-info);
+    margin-top: 7px;
+  }
+  .van-correlation__tip {
     color: var(--el-color-info);
     margin-top: 7px;
   }
