@@ -289,6 +289,7 @@ export default {
     watch(state, () => {
       const { widgetList, formConfig } = state
       if (props.modelValue) {
+        console.log('1111 :>> ', state)
         if (JSON.stringify(props.modelValue) !== JSON.stringify(state)) {
           emit('update:modelValue', { widgetList, formConfig })
         }
@@ -443,10 +444,12 @@ export default {
             return false
           }
         }
-        state.widgetList.splice(0)
-        state.selected = {}
         // 恢复全局设置
-        state.formConfig = { ...defaultFormConfig }
+        _.assign(state, {
+          widgetList: [],
+          formConfig: { ...defaultFormConfig },
+          selected: {}
+        })
         proxy.$message.success('已清空.')
       }).catch((error) => {
         if (error !== 'cancel') {
