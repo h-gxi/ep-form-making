@@ -34569,6 +34569,7 @@ const _sfc_main$1 = {
     watch(state, () => {
       const { widgetList, formConfig } = state;
       if (props2.modelValue) {
+        console.log("1111 :>> ", state);
         if (JSON.stringify(props2.modelValue) !== JSON.stringify(state)) {
           emit("update:modelValue", { widgetList, formConfig });
         }
@@ -34705,9 +34706,11 @@ const _sfc_main$1 = {
             return false;
           }
         }
-        state.widgetList.splice(0);
-        state.selected = {};
-        state.formConfig = { ...defaultFormConfig };
+        _.assign(state, {
+          widgetList: [],
+          formConfig: { ...defaultFormConfig },
+          selected: {}
+        });
         proxy.$message.success("\u5DF2\u6E05\u7A7A.");
       }).catch((error) => {
         if (error !== "cancel") {
