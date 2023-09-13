@@ -653,6 +653,9 @@ const _sfc_main$k = {
       popupVisible.value = false;
       emit("update:modelValue", list);
     };
+    const vantRules = [{ validator: () => new Promise((resolve) => {
+      resolve(!props2.item.options.required || list.length > 0);
+    }) }];
     return {
       ...init(props2, emit),
       showIndex,
@@ -660,6 +663,7 @@ const _sfc_main$k = {
       selectIds,
       dialogVisible,
       popupVisible,
+      vantRules,
       onCallback,
       onSave
     };
@@ -705,7 +709,8 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
       name: _ctx.item.options && _ctx.item.options.name,
       label: _ctx.item.options && _ctx.item.options.label,
       required: _ctx.item.options && !_ctx.detail && _ctx.item.options.required,
-      rules: _ctx.rules
+      rules: $setup.vantRules,
+      error: false
     }, {
       input: withCtx(() => [
         renderSlot(_ctx.$slots, "tip", {}, () => [
@@ -887,7 +892,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"]))
   ], 64);
 }
-var __unplugin_components_1$5 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-13af3272"]]);
+var __unplugin_components_1$5 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-a48b54ba"]]);
 var __glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_1$5
