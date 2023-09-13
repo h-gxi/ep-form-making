@@ -6,7 +6,8 @@
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :required="item.options && !detail && item.options.required"
-    :rules="rules"
+    :rules="vantRules"
+    :error="false"
   >
     <template #input>
       <slot name="tip">
@@ -179,6 +180,11 @@ export default {
       emit('update:modelValue', list)
     }
 
+    const vantRules = [{ validator: () =>
+      new Promise((resolve) => {
+        resolve(!props.item.options.required || list.length > 0)
+      }) }]
+
     return {
       ...field(props, emit),
       showIndex,
@@ -186,6 +192,7 @@ export default {
       selectIds,
       dialogVisible,
       popupVisible,
+      vantRules,
       onCallback,
       onSave
     }
