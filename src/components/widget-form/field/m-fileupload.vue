@@ -613,6 +613,10 @@ export default {
       width: 100px !important;
       height: 100px !important;
     }
+
+    .el-upload-list__item-thumbnail {
+      height: auto !important;
+    }
   }
 
   :deep .el-progress__text {
@@ -628,15 +632,15 @@ export default {
       margin-top: 8px;
     }
     :deep .el-upload-list__item {
-      width: 80px !important;
-      height: 80px !important;
+      width: 74px !important;
+      height: 74px !important;
     }
     :deep .el-upload-list--picture-card {
       width: 100%;
     }
     :deep .el-upload.el-upload--picture-card {
-      width: 80px !important;
-      height: 80px !important;
+      width: 74px !important;
+      height: 74px !important;
     }
   }
   .m-van-cell.picture {

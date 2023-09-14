@@ -596,6 +596,13 @@ export default {
     padding-left: 0;
     padding-right: 0;
     overflow: hidden;
+
+    .van-cell-group--inset {
+      margin: 0 11px !important;
+    }
+    .van-cell {
+      padding: 10px 11px !important;
+    }
   }
 }
 
