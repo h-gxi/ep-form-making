@@ -2352,59 +2352,54 @@ const _hoisted_10 = {
 };
 const _hoisted_11 = ["onClick"];
 const _hoisted_12 = {
-  key: 0,
-  class: "el-upload-list__item-action"
-};
-const _hoisted_13 = {
   key: 2,
   class: "flex-center"
 };
-const _hoisted_14 = ["src"];
-const _hoisted_15 = { class: "el-upload-list__item-actions" };
+const _hoisted_13 = ["src"];
+const _hoisted_14 = { class: "el-upload-list__item-actions" };
+const _hoisted_15 = ["onClick"];
 const _hoisted_16 = ["onClick"];
-const _hoisted_17 = ["onClick"];
-const _hoisted_18 = ["onClick"];
-const _hoisted_19 = {
+const _hoisted_17 = {
   key: 0,
   class: "el-upload__tip"
 };
-const _hoisted_20 = {
+const _hoisted_18 = {
   key: 0,
   style: { "display": "flex", "width": "100%" }
 };
-const _hoisted_21 = ["src"];
-const _hoisted_22 = { class: "el-upload-list__item-info" };
+const _hoisted_19 = ["src"];
+const _hoisted_20 = { class: "el-upload-list__item-info" };
+const _hoisted_21 = { class: "el-upload-list__item-name" };
+const _hoisted_22 = { class: "el-upload-list__item-file-name" };
 const _hoisted_23 = { class: "el-upload-list__item-name" };
-const _hoisted_24 = { class: "el-upload-list__item-file-name" };
-const _hoisted_25 = { class: "el-upload-list__item-name" };
-const _hoisted_26 = { style: { "color": "#a8abb2" } };
-const _hoisted_27 = {
+const _hoisted_24 = { style: { "color": "#a8abb2" } };
+const _hoisted_25 = {
   key: 2,
   class: "el-upload-list__item-status-label"
 };
-const _hoisted_28 = {
+const _hoisted_26 = {
   key: 4,
   class: "el-icon--close-tip"
 };
-const _hoisted_29 = {
+const _hoisted_27 = {
   key: 1,
   class: "el-upload-list__item-actions"
 };
-const _hoisted_30 = ["onClick"];
-const _hoisted_31 = {
+const _hoisted_28 = ["onClick"];
+const _hoisted_29 = {
   key: 0,
   class: "el-upload-list__item-action"
 };
-const _hoisted_32 = {
+const _hoisted_30 = {
   key: 2,
   class: "flex-center"
 };
-const _hoisted_33 = ["src"];
-const _hoisted_34 = { class: "el-upload-list__item-actions" };
+const _hoisted_31 = ["src"];
+const _hoisted_32 = { class: "el-upload-list__item-actions" };
+const _hoisted_33 = ["onClick"];
+const _hoisted_34 = ["onClick"];
 const _hoisted_35 = ["onClick"];
-const _hoisted_36 = ["onClick"];
-const _hoisted_37 = ["onClick"];
-const _hoisted_38 = {
+const _hoisted_36 = {
   key: 0,
   class: "el-upload__tip"
 };
@@ -2419,10 +2414,10 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_i_ep_check = resolveComponent("i-ep-check");
   const _component_i_ep_close = resolveComponent("i-ep-close");
   const _component_i_ep_zoom_in = resolveComponent("i-ep-zoom-in");
-  const _component_i_ep_Download = resolveComponent("i-ep-Download");
   const _component_i_ep_Delete = resolveComponent("i-ep-Delete");
   const _component_el_upload = resolveComponent("el-upload");
   const _component_van_field = resolveComponent("van-field");
+  const _component_i_ep_Download = resolveComponent("i-ep-Download");
   const _component_widget_form_item = __unplugin_components_0$2;
   const _component_image_viewer = __unplugin_components_2;
   return openBlock(), createElementBlock(Fragment, null, [
@@ -2461,7 +2456,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
             "http-request": $setup.handleHttpRequest
           }, createSlots({
             tip: withCtx(() => [
-              _ctx.item.options.tip && !_ctx.detail ? (openBlock(), createElementBlock("div", _hoisted_19, toDisplayString(_ctx.item.options.tip), 1)) : createCommentVNode("", true)
+              _ctx.item.options.tip && !_ctx.detail ? (openBlock(), createElementBlock("div", _hoisted_17, toDisplayString(_ctx.item.options.tip), 1)) : createCommentVNode("", true)
             ]),
             default: withCtx(() => [
               _ctx.item.options.listType === "picture-card" && !_ctx.detail ? (openBlock(), createBlock(_component_el_icon, { key: 0 }, {
@@ -2545,20 +2540,9 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                     }, 1536), [
                       [vShow, $setup.getFileType(file).includes("image/")]
                     ])
-                  ], 8, _hoisted_11),
-                  _ctx.detail ? (openBlock(), createElementBlock("span", _hoisted_12, [
-                    createVNode(_component_el_icon, {
-                      class: "action-icon",
-                      onClick: ($event) => $setup.savePicture(file.url)
-                    }, {
-                      default: withCtx(() => [
-                        createVNode(_component_i_ep_Download)
-                      ]),
-                      _: 2
-                    }, 1032, ["onClick"])
-                  ])) : createCommentVNode("", true)
+                  ], 8, _hoisted_11)
                 ])) : createCommentVNode("", true),
-                _ctx.item.options.listType === "picture-card" ? (openBlock(), createElementBlock("div", _hoisted_13, [
+                _ctx.item.options.listType === "picture-card" ? (openBlock(), createElementBlock("div", _hoisted_12, [
                   $setup.getIconByFileType(file) ? (openBlock(), createBlock(_component_svg_icon, {
                     key: 0,
                     class: "el-upload-list__item-thumbnail",
@@ -2569,7 +2553,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                     class: "el-upload-list__item-thumbnail",
                     src: file.url,
                     alt: ""
-                  }, null, 8, _hoisted_14)),
+                  }, null, 8, _hoisted_13)),
                   file.status === "uploading" ? (openBlock(), createBlock(_component_el_progress, {
                     key: 2,
                     type: "circle",
@@ -2578,7 +2562,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                     percentage: Number(file.percentage || 0),
                     style: { "display": "flex", "justify-content": "center", "align-items": "center" }
                   }, null, 8, ["percentage"])) : createCommentVNode("", true),
-                  createElementVNode("span", _hoisted_15, [
+                  createElementVNode("span", _hoisted_14, [
                     $setup.getFileType(file).includes("image/") ? (openBlock(), createElementBlock("span", {
                       key: 0,
                       class: "el-upload-list__item-preview",
@@ -2590,21 +2574,9 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                         ]),
                         _: 1
                       })
-                    ], 8, _hoisted_16)) : createCommentVNode("", true),
-                    _ctx.detail ? (openBlock(), createElementBlock("span", {
-                      key: 1,
-                      class: "el-upload-list__item-download",
-                      onClick: ($event) => $setup.savePicture(file.url)
-                    }, [
-                      createVNode(_component_el_icon, null, {
-                        default: withCtx(() => [
-                          createVNode(_component_i_ep_Download)
-                        ]),
-                        _: 1
-                      })
-                    ], 8, _hoisted_17)) : createCommentVNode("", true),
+                    ], 8, _hoisted_15)) : createCommentVNode("", true),
                     !_ctx.detail ? (openBlock(), createElementBlock("span", {
-                      key: 2,
+                      key: 1,
                       class: "el-upload-list__item-delete",
                       onClick: ($event) => $setup.handleRemove(file)
                     }, [
@@ -2614,7 +2586,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                         ]),
                         _: 1
                       })
-                    ], 8, _hoisted_18)) : createCommentVNode("", true)
+                    ], 8, _hoisted_16)) : createCommentVNode("", true)
                   ])
                 ])) : createCommentVNode("", true)
               ])
@@ -2651,7 +2623,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
           "http-request": $setup.handleHttpRequest
         }, createSlots({
           tip: withCtx(() => [
-            _ctx.item.options.tip && !_ctx.detail ? (openBlock(), createElementBlock("div", _hoisted_38, toDisplayString(_ctx.item.options.tip), 1)) : createCommentVNode("", true)
+            _ctx.item.options.tip && !_ctx.detail ? (openBlock(), createElementBlock("div", _hoisted_36, toDisplayString(_ctx.item.options.tip), 1)) : createCommentVNode("", true)
           ]),
           default: withCtx(() => [
             _ctx.item.options.listType === "picture-card" && !_ctx.detail ? (openBlock(), createBlock(_component_el_icon, { key: 0 }, {
@@ -2675,7 +2647,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
           _ctx.item.options.listType !== "text" ? {
             name: "file",
             fn: withCtx(({ file }) => [
-              _ctx.item.options.listType === "picture" ? (openBlock(), createElementBlock("div", _hoisted_20, [
+              _ctx.item.options.listType === "picture" ? (openBlock(), createElementBlock("div", _hoisted_18, [
                 $setup.getIconByFileType(file) ? (openBlock(), createBlock(_component_svg_icon, {
                   key: 0,
                   class: "el-upload-list__item-thumbnail",
@@ -2685,13 +2657,13 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                   class: "el-upload-list__item-thumbnail",
                   src: file.url,
                   alt: ""
-                }, null, 8, _hoisted_21)),
-                createElementVNode("div", _hoisted_22, [
-                  createElementVNode("a", _hoisted_23, [
-                    createElementVNode("span", _hoisted_24, toDisplayString(file.name), 1)
+                }, null, 8, _hoisted_19)),
+                createElementVNode("div", _hoisted_20, [
+                  createElementVNode("a", _hoisted_21, [
+                    createElementVNode("span", _hoisted_22, toDisplayString(file.name), 1)
                   ]),
-                  createElementVNode("a", _hoisted_25, [
-                    createElementVNode("span", _hoisted_26, toDisplayString(Number(file.size / 1024 / 1024).toFixed(2) + " MB"), 1)
+                  createElementVNode("a", _hoisted_23, [
+                    createElementVNode("span", _hoisted_24, toDisplayString(Number(file.size / 1024 / 1024).toFixed(2) + " MB"), 1)
                   ]),
                   file.status === "uploading" ? (openBlock(), createBlock(_component_el_progress, {
                     key: 0,
@@ -2701,7 +2673,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                     style: { "margin-top": "0.5rem" }
                   }, null, 8, ["percentage"])) : createCommentVNode("", true)
                 ]),
-                !_ctx.detail ? (openBlock(), createElementBlock("label", _hoisted_27, [
+                !_ctx.detail ? (openBlock(), createElementBlock("label", _hoisted_25, [
                   createVNode(_component_el_icon, { class: "el-icon--upload-success el-icon--check" }, {
                     default: withCtx(() => [
                       createVNode(_component_i_ep_check)
@@ -2720,9 +2692,9 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                   ]),
                   _: 2
                 }, 1024)) : createCommentVNode("", true),
-                !_ctx.detail ? (openBlock(), createElementBlock("i", _hoisted_28, "\u6309 delete \u952E\u53EF\u5220\u9664")) : createCommentVNode("", true)
+                !_ctx.detail ? (openBlock(), createElementBlock("i", _hoisted_26, "\u6309 delete \u952E\u53EF\u5220\u9664")) : createCommentVNode("", true)
               ])) : createCommentVNode("", true),
-              _ctx.item.options.listType === "picture" ? (openBlock(), createElementBlock("div", _hoisted_29, [
+              _ctx.item.options.listType === "picture" ? (openBlock(), createElementBlock("div", _hoisted_27, [
                 createElementVNode("span", {
                   class: "el-upload-list__item-preview",
                   onClick: ($event) => $setup.handlePictureCardPreview(file)
@@ -2735,8 +2707,8 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                   }, 1536), [
                     [vShow, $setup.getFileType(file).includes("image/")]
                   ])
-                ], 8, _hoisted_30),
-                _ctx.detail ? (openBlock(), createElementBlock("span", _hoisted_31, [
+                ], 8, _hoisted_28),
+                _ctx.detail ? (openBlock(), createElementBlock("span", _hoisted_29, [
                   createVNode(_component_el_icon, {
                     class: "action-icon",
                     onClick: ($event) => $setup.downloadByBlob(file.url, file.name)
@@ -2748,7 +2720,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                   }, 1032, ["onClick"])
                 ])) : createCommentVNode("", true)
               ])) : createCommentVNode("", true),
-              _ctx.item.options.listType === "picture-card" ? (openBlock(), createElementBlock("div", _hoisted_32, [
+              _ctx.item.options.listType === "picture-card" ? (openBlock(), createElementBlock("div", _hoisted_30, [
                 $setup.getIconByFileType(file) ? (openBlock(), createBlock(_component_svg_icon, {
                   key: 0,
                   class: "el-upload-list__item-thumbnail",
@@ -2759,7 +2731,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                   class: "el-upload-list__item-thumbnail",
                   src: file.url,
                   alt: ""
-                }, null, 8, _hoisted_33)),
+                }, null, 8, _hoisted_31)),
                 file.status === "uploading" ? (openBlock(), createBlock(_component_el_progress, {
                   key: 2,
                   type: "circle",
@@ -2768,7 +2740,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                   percentage: Number(file.percentage || 0),
                   style: { "display": "flex", "justify-content": "center", "align-items": "center" }
                 }, null, 8, ["percentage"])) : createCommentVNode("", true),
-                createElementVNode("span", _hoisted_34, [
+                createElementVNode("span", _hoisted_32, [
                   $setup.getFileType(file).includes("image/") ? (openBlock(), createElementBlock("span", {
                     key: 0,
                     class: "el-upload-list__item-preview",
@@ -2780,7 +2752,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                       ]),
                       _: 1
                     })
-                  ], 8, _hoisted_35)) : createCommentVNode("", true),
+                  ], 8, _hoisted_33)) : createCommentVNode("", true),
                   _ctx.detail ? (openBlock(), createElementBlock("span", {
                     key: 1,
                     class: "el-upload-list__item-download",
@@ -2792,7 +2764,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                       ]),
                       _: 1
                     })
-                  ], 8, _hoisted_36)) : createCommentVNode("", true),
+                  ], 8, _hoisted_34)) : createCommentVNode("", true),
                   !_ctx.detail ? (openBlock(), createElementBlock("span", {
                     key: 2,
                     class: "el-upload-list__item-delete",
@@ -2804,7 +2776,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
                       ]),
                       _: 1
                     })
-                  ], 8, _hoisted_37)) : createCommentVNode("", true)
+                  ], 8, _hoisted_35)) : createCommentVNode("", true)
                 ])
               ])) : createCommentVNode("", true)
             ])
@@ -2826,7 +2798,7 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
     ], 64)) : createCommentVNode("", true)
   ], 64);
 }
-var __unplugin_components_0 = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9], ["__scopeId", "data-v-d778adac"]]);
+var __unplugin_components_0 = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9], ["__scopeId", "data-v-556bacc8"]]);
 var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_0
