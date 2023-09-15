@@ -67,9 +67,9 @@
               <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
                 <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><i-ep-zoom-in /></el-icon>
               </span>
-              <span v-if="detail" class="el-upload-list__item-action">
-                <el-icon class="action-icon" @click="savePicture(file.url)"><i-ep-Download /></el-icon>
-              </span>
+              <!-- <span v-if="detail" class="el-upload-list__item-action">
+                <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><i-ep-Download /></el-icon>
+              </span> -->
             </div>
             <div v-if="item.options.listType==='picture-card'" class="flex-center">
               <svg-icon
@@ -95,13 +95,13 @@
                 >
                   <el-icon><i-ep-zoom-in /></el-icon>
                 </span>
-                <span
+                <!-- <span
                   v-if="detail"
                   class="el-upload-list__item-download"
-                  @click="savePicture(file.url)"
+                  @click="downloadByBlob(file.url,file.name)"
                 >
                   <el-icon><i-ep-Download /></el-icon>
-                </span>
+                </span> -->
                 <span
                   v-if="!detail"
                   class="el-upload-list__item-delete"
