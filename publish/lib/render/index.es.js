@@ -663,7 +663,6 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
               type: "primary",
               icon: "add-o",
               size: "small",
-              style: { "width": "107px" },
               onClick: _cache[0] || (_cache[0] = ($event) => $setup.popupVisible = true)
             }, {
               default: withCtx(() => [
@@ -715,7 +714,6 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
           renderSlot(_ctx.$slots, "btn", {}, () => [
             createVNode(_component_el_button, {
               plain: "",
-              style: { "width": "107px" },
               onClick: _cache[1] || (_cache[1] = ($event) => $setup.dialogVisible = true)
             }, {
               icon: withCtx(() => [
@@ -806,7 +804,7 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"]))
   ], 64);
 }
-var __unplugin_components_1 = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$c], ["__scopeId", "data-v-a48b54ba"]]);
+var __unplugin_components_1 = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$c], ["__scopeId", "data-v-0bd465ac"]]);
 var __glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   "default": __unplugin_components_1
