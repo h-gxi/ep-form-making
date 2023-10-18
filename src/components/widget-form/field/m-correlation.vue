@@ -39,7 +39,6 @@
             type="primary"
             icon="add-o"
             size="small"
-            style="width: 107px;"
             @click="popupVisible=true"
           >
             添加审批
@@ -76,7 +75,7 @@
     </transition-group>
     <div v-if="!detail" class="footer">
       <slot name="btn">
-        <el-button plain style="width: 107px;" @click="dialogVisible=true">
+        <el-button plain @click="dialogVisible=true">
           <template #icon>
             <i-ep-plus />
           </template>
