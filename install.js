@@ -23,7 +23,6 @@ import 'virtual:svg-icons-register'
  * @param {Axios} request axios实例
  */
 const install = function(app, request = axios, message = useMessage) {
-  // app.use(ElementPlus)
   app.use(ConfigProvider)
   app.use(Button)
   app.use(Form)
