@@ -16,10 +16,6 @@ npm install ep-form-making --save
 import epFormMaking from 'ep-form-making'
 import 'ep-form-making/lib/style.css'
 
-// If you do not need FormMaking in the current project, you can use the RenderFrom component
-// import renderFrom from 'ep-form-making/lib/render/index.umd.js'
-// import 'ep-form-making/lib/render/style.css'
-
 const app = createApp(App)
 // ...
 app.use(epFormMaking, request) 
