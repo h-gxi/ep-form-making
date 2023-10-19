@@ -16,6 +16,10 @@ npm install ep-form-making --save
 import epFormMaking from 'ep-form-making'
 import 'ep-form-making/lib/style.css'
 
+// element plus
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
+
 const app = createApp(App)
 // ...
 app.use(epFormMaking, request) 

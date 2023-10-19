@@ -28,17 +28,7 @@ export default defineConfig({
       fileName: 'index'
     },
     rollupOptions: {
-      external: ['vue', 'element-plus', 'vant', 'axios', 'lodash', 'moment'],
-      output: {
-        globals: {
-          vue: 'Vue',
-          moment: 'moment',
-          axios: 'axios',
-          lodash: '_',
-          'element-plus': 'ElementPlus'
-        },
-        assetFileNames: `style.css`
-      }
+      external: ['axios', 'vue', 'vue-router', 'vant', 'element-plus', 'lodash', 'sortablejs', 'moment']
     }
   },
   plugins: [

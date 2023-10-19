@@ -1,7 +1,6 @@
 import axios from 'axios'
 import combineURLs from 'axios/lib/helpers/combineURLs'
 import qs from 'qs'
-import moment from 'moment'
 
 function Http(options) {
   const _axios = axios.create(options)

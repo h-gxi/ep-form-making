@@ -4,9 +4,7 @@ import DetailForm from '@/components/detail-form/index.vue'
 import ImageViewer from '@/components/image-viewer/index.vue'
 import useMessage from '@/composables/message'
 import axios from '@/http'
-// element plus
-// import ElementPlus from 'element-plus'
-// import 'element-plus/dist/index.css'
+
 // vant3
 import { ConfigProvider, Button, Form, Field, CellGroup,
   Radio, RadioGroup, Checkbox, CheckboxGroup,
@@ -24,7 +22,7 @@ import 'virtual:svg-icons-register'
  * @param {App<Element>} app Vue3实例
  * @param {Axios} request axios实例
  */
-const install = function(app, request = axios) {
+const install = function(app, request = axios, message = useMessage) {
   // app.use(ElementPlus)
   app.use(ConfigProvider)
   app.use(Button)
@@ -47,7 +45,7 @@ const install = function(app, request = axios) {
   app.component(RenderForm.name, RenderForm)
   app.component(DetailForm.name, DetailForm)
   app.component('ImageViewer', ImageViewer)
-  app.config.globalProperties.$message = useMessage()
+  app.config.globalProperties.$message = message()
   app.config.globalProperties.$axios = request
 }
 
