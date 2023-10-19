@@ -1,7 +1,7 @@
 <template>
   <el-form-item class="eventItem" :label="eventName">
     <el-button type="info" link @click="handlerShow">
-      <el-icon class="m-icon"><i-ep-edit /></el-icon>
+      <el-icon class="m-icon"><Edit /></el-icon>
       <span>编写代码</span>
     </el-button>
   </el-form-item>

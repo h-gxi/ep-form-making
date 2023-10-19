@@ -20,11 +20,11 @@
               <div class="left-toolbar">
                 <el-button-group>
                   <el-button :type="layoutType === 'PC' ? 'info': ''" @click="changeLayoutType('PC')">
-                    <el-icon class="m-icon"><i-ep-monitor /></el-icon>
+                    <el-icon class="m-icon"><Monitor /></el-icon>
                     <span>PC</span>
                   </el-button>
                   <el-button :type="layoutType === 'Pad' ? 'info': ''" @click="changeLayoutType('Pad')">
-                    <el-icon class="m-icon"><i-ep-cellphone /></el-icon>
+                    <el-icon class="m-icon"><Cellphone /></el-icon>
                     <span>Pad</span>
                   </el-button>
                   <el-tooltip
@@ -34,7 +34,7 @@
                     placement="bottom-start"
                   >
                     <el-button :type="layoutType === 'H5' ? 'info': ''" @click="changeLayoutType('H5')">
-                      <el-icon class="m-icon"><i-ep-iphone /></el-icon>
+                      <el-icon class="m-icon"><Iphone /></el-icon>
                       <span>H5</span>
                     </el-button>
                   </el-tooltip>
@@ -58,7 +58,7 @@
                   :disabled="isEmptyData"
                   @click="dialogPreview = true"
                 >
-                  <el-icon class="m-icon"><i-ep-view /></el-icon>
+                  <el-icon class="m-icon"><View /></el-icon>
                   <span>预览</span>
                 </el-button>
                 <el-button
@@ -69,7 +69,7 @@
                   :disabled="isEmptyData"
                   @click="clear"
                 >
-                  <el-icon class="m-icon"><i-ep-delete /></el-icon>
+                  <el-icon class="m-icon"><Delete /></el-icon>
                   <span>清空</span>
                 </el-button>
               </div>

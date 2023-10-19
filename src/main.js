@@ -5,6 +5,10 @@ import useMessage from './composables/message'
 // element plus
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
+
+// 导入所有图标并进行全局注册
+import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+
 // vant3
 import { ConfigProvider, Button, Form, Field, CellGroup,
   Radio, RadioGroup, Checkbox, CheckboxGroup,
@@ -36,4 +40,7 @@ app.use(DatetimePicker)
 app.use(Uploader)
 app.config.globalProperties.$message = useMessage()
 app.config.globalProperties.$axios = axios
+for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+  app.component(key, component)
+}
 app.mount('#app')

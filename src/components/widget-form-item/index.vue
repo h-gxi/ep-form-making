@@ -19,12 +19,12 @@
     </el-form-item>
 
     <div v-if="designer && selected && cardIndex<0" class="drag-handler">
-      <el-icon class="m-icon"><i-ep-rank /></el-icon>
+      <el-icon class="m-icon"><Rank /></el-icon>
     </div>
     <div v-if="designer && selected && cardIndex<0" class="drag-action">
-      <el-icon class="m-icon"><i-ep-Top @click.stop="moveup && moveup(index)" /></el-icon>
-      <el-icon class="m-icon"><i-ep-Bottom @click.stop="movedown && movedown(index)" /></el-icon>
-      <el-icon class="m-icon"><i-ep-delete @click.stop="remove && remove(index)" /></el-icon>
+      <el-icon class="m-icon"><Top @click.stop="moveup && moveup(index)" /></el-icon>
+      <el-icon class="m-icon"><Bottom @click.stop="movedown && movedown(index)" /></el-icon>
+      <el-icon class="m-icon"><Delete @click.stop="remove && remove(index)" /></el-icon>
     </div>
   </div>
 </template>

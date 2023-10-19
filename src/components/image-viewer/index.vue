@@ -10,7 +10,7 @@
         <div class="el-image-viewer__mask" @click.self="hideOnClickModal && hide()" />
         <!-- CLOSE -->
         <span class="el-image-viewer__btn el-image-viewer__close" @click="hide">
-          <el-icon><i-ep-Close /></el-icon>
+          <el-icon><Close /></el-icon>
         </span>
 
         <!-- ARROW -->
@@ -23,7 +23,7 @@
             ]"
             @click="prev"
           >
-            <el-icon><i-ep-ArrowLeft /></el-icon>
+            <el-icon><ArrowLeft /></el-icon>
           </span>
           <span
             :class="[
@@ -33,32 +33,32 @@
             ]"
             @click="next"
           >
-            <el-icon><i-ep-ArrowRight /></el-icon>
+            <el-icon><ArrowRight /></el-icon>
           </span>
         </template>
         <!-- ACTIONS -->
         <div class="el-image-viewer__btn el-image-viewer__actions">
           <div class="el-image-viewer__actions__inner">
             <el-icon @click="handleActions('zoomOut')">
-              <i-ep-ZoomOut />
+              <ZoomOut />
             </el-icon>
             <el-icon @click="handleActions('zoomIn')">
-              <i-ep-ZoomIn />
+              <ZoomIn />
             </el-icon>
             <i class="el-image-viewer__actions__divider" />
             <el-icon @click="toggleMode">
-              <i-ep-FullScreen v-show="mode.name==='contain'" />
-              <i-ep-ScaleToOriginal v-show="mode.name==='original'" />
+              <FullScreen v-show="mode.name==='contain'" />
+              <ScaleToOriginal v-show="mode.name==='original'" />
             </el-icon>
             <el-icon @click="handleActions('download')">
-              <i-ep-Download />
+              <Download />
             </el-icon>
             <i class="el-image-viewer__actions__divider" />
             <el-icon @click="handleActions('anticlockwise')">
-              <i-ep-RefreshLeft />
+              <RefreshLeft />
             </el-icon>
             <el-icon @click="handleActions('clockwise')">
-              <i-ep-RefreshRight />
+              <RefreshRight />
             </el-icon>
           </div>
         </div>

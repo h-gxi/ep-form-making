@@ -77,7 +77,7 @@
       <slot name="btn">
         <el-button plain @click="dialogVisible=true">
           <template #icon>
-            <i-ep-plus />
+            <Plus />
           </template>
           添加审批
         </el-button>

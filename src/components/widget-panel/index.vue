@@ -5,7 +5,7 @@
         <el-tabs v-model="leftTabs" stretch>
           <el-tab-pane name="basic">
             <template #label>
-              <el-icon class="m-icon"><i-ep-set-up /></el-icon>
+              <el-icon class="m-icon"><SetUp /></el-icon>
               <span>组件库</span>
             </template>
             <el-collapse v-model="activeNames">
@@ -47,7 +47,7 @@
           </el-tab-pane>
           <el-tab-pane v-if="customShow" name="custom">
             <template #label>
-              <el-icon class="m-icon"><i-ep-guide /></el-icon>
+              <el-icon class="m-icon"><Guide /></el-icon>
               <span>表单模板</span>
             </template>
 
