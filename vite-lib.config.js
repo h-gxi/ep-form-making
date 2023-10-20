@@ -1,11 +1,9 @@
 import path from 'path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import vueJsx from '@vitejs/plugin-vue-jsx'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import Components from 'unplugin-vue-components/vite'
 import commonjs from '@rollup/plugin-commonjs'
-import visualizer from 'rollup-plugin-visualizer'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -17,9 +15,6 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src')
     }
   },
-  optimizeDeps: {
-    include: ['@/../lib/vuedraggable/dist/vuedraggable.umd.js']
-  },
   build: {
     outDir: 'publish/lib',
     lib: { // 不知道为什么es构建模式导出不成功？
@@ -28,17 +23,25 @@ export default defineConfig({
       fileName: 'index'
     },
     rollupOptions: {
-      external: ['axios', 'vue', 'vue-router', 'vant', 'element-plus', 'lodash', 'sortablejs', 'moment']
+      external: ['vue', 'element-plus', 'vant', 'axios', 'lodash', 'moment'],
+      output: {
+        globals: {
+          vue: 'Vue',
+          moment: 'moment',
+          axios: 'axios',
+          vant: 'vant',
+          lodash: '_',
+          'element-plus': 'ElementPlus'
+        },
+        assetFileNames: `style.css`,
+        exports: 'named'
+      }
     }
   },
   plugins: [
     vue(),
-    // 添加jsx/tsx支持
-    vueJsx({}),
     // 将CommonJS模块转换为ES6
     commonjs({ requireReturnsDefault: true }),
-    // 可视化Bundle
-    visualizer(),
     Components({
       // allow auto load markdown components under `./src/components/`
       extensions: ['vue', 'md'],

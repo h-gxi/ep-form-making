@@ -77,7 +77,7 @@
 <script>
 import { ref, computed, getCurrentInstance } from 'vue'
 import _ from 'lodash'
-import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
+import draggable from '@marshallswain/vuedraggable'
 import { basicFields, complexFields } from '@/config/widgetsConfig'
 
 export default {

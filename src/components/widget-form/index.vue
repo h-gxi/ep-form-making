@@ -74,7 +74,7 @@
 
 <script>
 import { ref, reactive, toRefs, computed, provide } from 'vue'
-import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
+import draggable from '@marshallswain/vuedraggable'
 import fields from './field/index'
 
 export default {

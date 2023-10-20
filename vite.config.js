@@ -1,7 +1,6 @@
 import path from 'path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import vueJsx from '@vitejs/plugin-vue-jsx'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import Components from 'unplugin-vue-components/vite'
 
@@ -14,36 +13,11 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src')
     }
   },
-  optimizeDeps: {
-    include: ['@/../lib/vuedraggable/dist/vuedraggable.umd.js']
-  },
   build: {
-    commonjsOptions: {
-      exclude: [
-        'lib/vuedraggable/dist/vuedraggable.umd.js,' // 引号前的逗号不能删，不知何故？？
-      ],
-      include: []
-      // requireReturnsDefault: true
-    },
-    outDir: 'app',
-    assetsDir: 'assets',
-    assetsInlineLimit: 4096,
-    sourcemap: false,
-    rollupOptions: {
-      output: {
-        manualChunks: { // 代码拆分
-          'element-plus': ['element-plus'],
-          vant: ['vant']
-        }
-      }
-    },
-    brotliSize: false,
-    chunkSizeWarningLimit: 600
+    sourcemap: false
   },
   plugins: [
     vue(),
-    // 添加jsx/tsx支持
-    vueJsx({}),
     Components({
       // allow auto load markdown components under `./src/components/`
       extensions: ['vue', 'md'],

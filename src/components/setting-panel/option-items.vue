@@ -60,7 +60,7 @@
 </template>
 
 <script>
-import draggable from '@/../lib/vuedraggable/dist/vuedraggable.umd.js'
+import draggable from '@marshallswain/vuedraggable'
 import { ref, computed } from 'vue'
 
 export default {
