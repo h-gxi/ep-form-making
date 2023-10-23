@@ -26,7 +26,6 @@
     "vue": "^3.2.36"
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^25.0.7",
     "@vitejs/plugin-vue": "^4.2.3",
     "ace-builds": "^1.11.2",
     "babel-eslint": "^10.1.0",

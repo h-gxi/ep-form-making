@@ -3,7 +3,6 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import Components from 'unplugin-vue-components/vite'
-import commonjs from '@rollup/plugin-commonjs'
 import pluginLib from './plugins/plugin-lib'
 
 // https://vitejs.dev/config/
@@ -35,8 +34,6 @@ export default defineConfig({
   plugins: [
     pluginLib(),
     vue(),
-    // 将CommonJS模块转换为ES6
-    commonjs({ requireReturnsDefault: true }),
     Components({
       // allow auto load markdown components under `./src/components/`
       extensions: ['vue', 'md'],
