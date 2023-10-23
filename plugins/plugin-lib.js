@@ -11,23 +11,29 @@ export default function() {
     },
     writeBundle(bundle) {
       // 需要在打包结束后复制资源目录到输出目录
-      const output = path.resolve('lib/assets')
       const assetsPath = path.resolve('src/assets')
       fse.pathExists(assetsPath, (_err, exists) => {
         if (exists) {
-          fse.copy(assetsPath, output)
+          fse.copy(assetsPath, path.resolve('lib/assets'))
         }
       })
+
+      // ace依赖文件复制到lib目录
+      const acePath = path.resolve('plugins/ace')
+      fse.pathExists(acePath, (_err, exists) => {
+        if (exists) {
+          fse.copy(acePath, path.resolve('lib/ace'))
+        }
+      })
+
       // 在生成的入口文件中添加导入样式文件的代码
-      if (bundle.format === 'es') {
-        const styleFilePath = path.resolve(bundle.dir, 'style.css')
-        fse.pathExists(styleFilePath, (_err, exists) => {
-          if (exists) {
-            const entryFilePath = path.resolve(bundle.dir, bundle.entryFileNames)
-            fs.appendFile(entryFilePath, "import './style.css';", () => {})
-          }
-        })
-      }
+      const styleFilePath = path.resolve(bundle.dir, 'style.css')
+      fse.pathExists(styleFilePath, (_err, exists) => {
+        if (exists) {
+          const entryFilePath = path.resolve(bundle.dir, bundle.entryFileNames)
+          fs.appendFile(entryFilePath, "import './style.css';", () => {})
+        }
+      })
     }
   }
 }

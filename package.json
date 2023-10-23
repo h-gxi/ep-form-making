@@ -1,7 +1,8 @@
 {
   "name": "ep-form-making",
-  "private": true,
-  "version": "0.1.1",
+  "description": "基于element-plus、vant3封装的可拖拽表单设计器",
+  "version": "0.8.0",
+  "author": "一如既往 <h_gxi@foxmail.com>",
   "type": "module",
   "files": ["lib"],
   "main": "./lib/index.js",
@@ -42,5 +43,14 @@
     "vue-eslint-parser": "^7.6.0",
     "vue-loader-v16": "^16.0.0-beta.5.4"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/han1982/ep-form-making-demo.git"
+  },
+  "homepage": "https://gitee.com/han1982",
+  "keywords": [
+    "form",
+    "form-making"
+  ],
   "license": "MIT"
 }

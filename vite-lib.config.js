@@ -17,7 +17,7 @@ export default defineConfig({
     }
   },
   build: {
-    outDir: 'publish/lib',
+    outDir: 'lib',
     lib: {
       entry: path.resolve(__dirname, 'install.js'),
       formats: ['es'],
