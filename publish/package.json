@@ -4,7 +4,10 @@
   "version": "0.8.0",
   "author": "一如既往 <h_gxi@foxmail.com>",
   "license": "MIT",
-  "main": "lib/index.umd.js",
+  "type": "module",
+  "files": ["lib"],
+  "main": "./lib/index.js",
+  "module": "./lib/index.js",
   "repository": {
     "type": "git",
     "url": "https://gitee.com/han1982/ep-form-making-demo.git"

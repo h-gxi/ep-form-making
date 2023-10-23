@@ -1,11 +1,12 @@
 import _ from "lodash";
-import require$$0$1, { inject, resolveComponent, openBlock, createElementBlock, normalizeClass, renderSlot, createBlock, withModifiers, withCtx, createVNode, createCommentVNode, computed, watch, reactive, ref, Fragment, renderList, normalizeStyle, createTextVNode, toDisplayString, getCurrentInstance, TransitionGroup, withDirectives, createElementVNode, vShow, getCurrentScope, onScopeDispose, unref, effectScope, shallowRef, nextTick, onMounted, Teleport, Transition, pushScopeId, popScopeId, createSlots, resolveDynamicComponent, onBeforeUnmount, mergeProps, provide, toRefs, onUnmounted } from "vue";
+import { inject, resolveComponent, openBlock, createElementBlock, normalizeClass, renderSlot, createBlock, withModifiers, withCtx, createVNode, createCommentVNode, computed, watch, reactive, ref, Fragment, renderList, normalizeStyle, createTextVNode, toDisplayString, getCurrentInstance, TransitionGroup, withDirectives, createElementVNode, vShow, getCurrentScope, onScopeDispose, unref, effectScope, shallowRef, nextTick, onMounted, Teleport, Transition, pushScopeId, popScopeId, createSlots, resolveDynamicComponent, onBeforeUnmount, mergeProps, provide, toRefs, onUnmounted } from "vue";
 import { Toast, ImagePreview, ConfigProvider, Button, Form, Field, CellGroup, Radio, RadioGroup, Checkbox, CheckboxGroup, Stepper, Cascader, NavBar, Popup, Picker, DatetimePicker, Uploader } from "vant";
 import moment from "moment";
+import draggable from "@marshallswain/vuedraggable";
 import axios from "axios";
 import { ElMessageBox, ElMessage } from "element-plus";
-var index_vue_vue_type_style_index_0_lang$5 = "";
-var _export_sfc = (sfc, props2) => {
+const index_vue_vue_type_style_index_0_lang$5 = "";
+const _export_sfc = (sfc, props2) => {
   const target = sfc.__vccOpts || sfc;
   for (const [key, val] of props2) {
     target[key] = val;
@@ -14,34 +15,42 @@ var _export_sfc = (sfc, props2) => {
 };
 const _sfc_main$o = {
   props: {
+    /** 组件类型 */
     type: {
       type: String,
       default: ""
     },
+    /** 表单验证规则 */
     rules: {
       type: Array,
       default: null
     },
+    /** 规则键名 */
     prop: {
       type: [String, Array],
       default: ""
     },
+    /** 标签文本 */
     label: {
       type: String,
       default: ""
     },
+    /** 选中组件，显示边框 */
     selected: {
       type: Boolean,
       default: false
     },
+    /** 组件索引 */
     index: {
       type: Number,
       default: 0
     },
+    /** card索引位置 */
     cardIndex: {
       type: Number,
       default: -1
     },
+    /** 设计器中展示 */
     designer: {
       type: Boolean,
       default: false
@@ -132,40 +141,49 @@ function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
     ])) : createCommentVNode("", true)
   ]);
 }
-var __unplugin_components_0$4 = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$n]]);
-var props = {
+const __unplugin_components_0$4 = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$n]]);
+const props = {
+  /** 是否渲染H5 UI组件 */
   h5: {
     type: Boolean,
     default: false
   },
+  /** 组件配置项 */
   item: {
     type: Object,
     default: {}
   },
+  /** 索引位置 */
   index: {
     type: Number,
     default: 0
   },
+  /** card索引位置 */
   cardIndex: {
     type: Number,
     default: -1
   },
+  /** 是否当前选中项 */
   selected: {
     type: Boolean,
     default: false
   },
+  /** 是否设计器中展示 */
   designer: {
     type: Boolean,
     default: false
   },
+  /** 组件绑定值 */
   modelValue: {
     type: [String, Number, Array, Date],
     default: null
   },
+  /** 表单数据，表单组件中使用 */
   formData: {
     type: Object,
     default: null
   },
+  /** 详情页中展示 */
   detail: {
     type: Boolean,
     default: false
@@ -288,10 +306,10 @@ function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
     _: 3
   }, 8, ["designer", "type", "selected", "index", "card-index"]);
 }
-var mCard = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["render", _sfc_render$m]]);
-var __glob_0_0 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mCard = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["render", _sfc_render$m]]);
+const __vite_glob_0_0 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": mCard
+  default: mCard
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$m = {
   name: "MCascader",
@@ -315,7 +333,7 @@ const _sfc_main$m = {
     });
     const onFinish = ({ selectedOptions }) => {
       showPicker.value = false;
-      valueTxt.value = selectedOptions.map((option2) => option2.label).join("/");
+      valueTxt.value = selectedOptions.map((option) => option.label).join("/");
       emit("update:modelValue", cascaderValue.value);
     };
     const onShowPicker = () => {
@@ -394,7 +412,7 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
           ref: "fieldRef",
           modelValue: $setup.cascaderValue,
           "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $setup.cascaderValue = $event),
-          title: "\u8BF7\u9009\u62E9\u6240\u5728\u5730\u533A",
+          title: "请选择所在地区",
           options: _ctx.item.options.optionItems,
           "field-names": $setup.fieldNames,
           onClose: _cache[3] || (_cache[3] = ($event) => $setup.showPicker = false),
@@ -405,10 +423,10 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"])
   ], 64);
 }
-var mCascader = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$l]]);
-var __glob_0_1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mCascader = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$l]]);
+const __vite_glob_0_1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": mCascader
+  default: mCascader
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$l = {
   name: "MCheckbox",
@@ -515,19 +533,19 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]));
 }
-var mCheckbox = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["render", _sfc_render$k]]);
-var __glob_0_2 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mCheckbox = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["render", _sfc_render$k]]);
+const __vite_glob_0_2 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": mCheckbox
+  default: mCheckbox
 }, Symbol.toStringTag, { value: "Module" }));
-var base = "";
-var index$8 = "";
-var index$7 = "";
-var index$6 = "";
-var index$5 = "";
-var index$4 = "";
-var index$3 = "";
-var mCorrelation_vue_vue_type_style_index_0_scoped_true_lang = "";
+const base = "";
+const index$7 = "";
+const index$6 = "";
+const index$5 = "";
+const index$4 = "";
+const index$3 = "";
+const index$2 = "";
+const mCorrelation_vue_vue_type_style_index_0_scoped_102ad58c_lang = "";
 const _sfc_main$k = {
   name: "MCorrelation",
   props,
@@ -555,12 +573,12 @@ const _sfc_main$k = {
       if (list.length > limit) {
         if (props2.h5) {
           Toast({
-            message: tip || "\u8D85\u51FA\u6700\u591A\u5173\u8054\u6570\u91CF",
+            message: tip || "超出最多关联数量",
             icon: "info-o",
             iconSize: "20px"
           });
         } else {
-          proxy.$message.error(tip || "\u8D85\u51FA\u6700\u591A\u5173\u8054\u6570\u91CF");
+          proxy.$message.error(tip || "超出最多关联数量");
         }
         return false;
       }
@@ -593,20 +611,20 @@ const _hoisted_3$8 = {
   key: 0,
   class: "footer-h5"
 };
-const _hoisted_4$8 = /* @__PURE__ */ createTextVNode(" \u6DFB\u52A0\u5BA1\u6279 ");
+const _hoisted_4$8 = /* @__PURE__ */ createTextVNode(" 添加审批 ");
 const _hoisted_5$7 = ["tabindex"];
 const _hoisted_6$5 = {
   key: 0,
   class: "footer"
 };
-const _hoisted_7$4 = /* @__PURE__ */ createTextVNode(" \u6DFB\u52A0\u5BA1\u6279 ");
+const _hoisted_7$4 = /* @__PURE__ */ createTextVNode(" 添加审批 ");
 const _hoisted_8$4 = {
   key: 0,
   class: "el-correlation__tip"
 };
 const _hoisted_9$4 = { class: "dialog-footer" };
-const _hoisted_10$4 = /* @__PURE__ */ createTextVNode("\u53D6\u6D88");
-const _hoisted_11$3 = /* @__PURE__ */ createTextVNode(" \u786E\u5B9A ");
+const _hoisted_10$4 = /* @__PURE__ */ createTextVNode("取消");
+const _hoisted_11$3 = /* @__PURE__ */ createTextVNode(" 确定 ");
 function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_van_button = resolveComponent("van-button");
   const _component_van_field = resolveComponent("van-field");
@@ -647,7 +665,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
                   item: obj,
                   remove: () => _ctx.fieldModel.splice(i, 1)
                 }, () => [
-                  withDirectives(createElementVNode("span", null, "\u8BF7\u5728\u8868\u5355\u7EC4\u4EF6\u4E2D\u4F7F\u7528correlation\u63D2\u69FD", 512), [
+                  withDirectives(createElementVNode("span", null, "请在表单组件中使用correlation插槽", 512), [
                     [vShow, !_ctx.designer]
                   ])
                 ], true)
@@ -702,7 +720,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
                   item: obj,
                   remove: () => _ctx.fieldModel.splice(i, 1)
                 }, () => [
-                  withDirectives(createElementVNode("span", null, "\u8BF7\u5728\u8868\u5355\u7EC4\u4EF6\u4E2D\u4F7F\u7528correlation\u63D2\u69FD", 512), [
+                  withDirectives(createElementVNode("span", null, "请在表单组件中使用correlation插槽", 512), [
                     [vShow, !_ctx.designer]
                   ])
                 ], true)
@@ -737,7 +755,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
       key: $setup.showIndex,
       modelValue: $setup.dialogVisible,
       "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $setup.dialogVisible = $event),
-      title: "\u9009\u62E9\u5173\u8054\u5BA1\u6279",
+      title: "选择关联审批",
       class: "correlation-dialog",
       "append-to-body": ""
     }, {
@@ -767,7 +785,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
           options: _ctx.item.options,
           callback: $setup.onCallback
         }, () => [
-          withDirectives(createElementVNode("span", null, "\u8BF7\u5728\u8868\u5355\u7EC4\u4EF6\u4E2D\u4F7F\u7528correlation-dialog\u63D2\u69FD", 512), [
+          withDirectives(createElementVNode("span", null, "请在表单组件中使用correlation-dialog插槽", 512), [
             [vShow, !_ctx.designer]
           ])
         ], true)
@@ -785,7 +803,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       default: withCtx(() => [
         createVNode(_component_van_nav_bar, {
-          title: "\u9009\u62E9\u5BA1\u6279",
+          title: "选择审批",
           "left-arrow": "",
           "z-index": "99",
           placeholder: "",
@@ -796,7 +814,7 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
           callback: $setup.onCallback,
           save: $setup.onSave
         }, () => [
-          withDirectives(createElementVNode("span", null, "\u8BF7\u5728\u8868\u5355\u7EC4\u4EF6\u4E2D\u4F7F\u7528correlation-dialog\u63D2\u69FD", 512), [
+          withDirectives(createElementVNode("span", null, "请在表单组件中使用correlation-dialog插槽", 512), [
             [vShow, !_ctx.designer]
           ])
         ], true)
@@ -805,10 +823,10 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"]))
   ], 64);
 }
-var __unplugin_components_1$2 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-0370d59a"]]);
-var __glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __unplugin_components_1$2 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$j], ["__scopeId", "data-v-102ad58c"]]);
+const __vite_glob_0_3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": __unplugin_components_1$2
+  default: __unplugin_components_1$2
 }, Symbol.toStringTag, { value: "Module" }));
 function dateTimeFormat(time) {
   const format = "{y}-{m}-{d} {h}:{i}";
@@ -834,9 +852,9 @@ function dateTimeFormat(time) {
   return strTime;
 }
 const formatAllDatechange = ref("");
-const formatAllDate = ref(dateTimeFormat(new Date().getTime()));
+const formatAllDate = ref(dateTimeFormat((/* @__PURE__ */ new Date()).getTime()));
 const initDate = () => {
-  formatAllDate.value = dateTimeFormat(new Date().getTime());
+  formatAllDate.value = dateTimeFormat((/* @__PURE__ */ new Date()).getTime());
 };
 let arrdate = reactive([]);
 let formatArr = reactive([]);
@@ -844,7 +862,7 @@ const hourarr = reactive([]);
 const minarr = reactive([]);
 const columns = ref([]);
 function getYear(type, dates) {
-  var dd = new Date();
+  var dd = /* @__PURE__ */ new Date();
   var n = dates || 0;
   var year = dd.getFullYear() + Number(n);
   if (type === "s") {
@@ -861,9 +879,9 @@ function getYear(type, dates) {
 function getchooseDay(begin, end) {
   var beginTime = begin.split("-");
   var endTime = end.split("-");
-  var beginDay = new Date();
+  var beginDay = /* @__PURE__ */ new Date();
   beginDay.setUTCFullYear(beginTime[0], beginTime[1] - 1, beginTime[2]);
-  var endDay = new Date();
+  var endDay = /* @__PURE__ */ new Date();
   endDay.setUTCFullYear(endTime[0], endTime[1] - 1, endTime[2]);
   var unixDb = beginDay.getTime();
   var unixDe = endDay.getTime();
@@ -877,13 +895,13 @@ function getchooseDay(begin, end) {
 const dateFormat = (value) => {
   const d = new Date(value);
   const year = d.getFullYear();
-  const current = new Date().getFullYear();
+  const current = (/* @__PURE__ */ new Date()).getFullYear();
   const month = d.getMonth() > 8 ? d.getMonth() + 1 : "0" + (d.getMonth() + 1);
   const day = d.getDate() > 9 ? d.getDate() : "0" + d.getDate();
-  const date = month + "\u6708" + day + "\u65E5" + getdaytext(d.getDay());
+  const date = month + "月" + day + "日" + getdaytext(d.getDay());
   let time = "";
   if (year !== current) {
-    time = year + "\u5E74" + date;
+    time = year + "年" + date;
   } else {
     time = date;
   }
@@ -893,25 +911,25 @@ const getdaytext = (weekNum) => {
   let week = "";
   switch (weekNum) {
     case 0:
-      week = "\u5468\u65E5";
+      week = "周日";
       break;
     case 1:
-      week = "\u5468\u4E00";
+      week = "周一";
       break;
     case 2:
-      week = "\u5468\u4E8C";
+      week = "周二";
       break;
     case 3:
-      week = "\u5468\u4E09";
+      week = "周三";
       break;
     case 4:
-      week = "\u5468\u56DB";
+      week = "周四";
       break;
     case 5:
-      week = "\u5468\u4E94";
+      week = "周五";
       break;
     case 6:
-      week = "\u5468\u516D";
+      week = "周六";
       break;
   }
   return week;
@@ -921,14 +939,14 @@ const getcolumnsDate = () => {
   formatArr = arrdate.map((it) => {
     return dateFormat(it);
   });
-  const time = dateTimeFormat(new Date().getTime());
+  const time = dateTimeFormat((/* @__PURE__ */ new Date()).getTime());
   const index2 = currentIndexs(1, time);
-  formatArr[index2] = formatArr[index2].toString().split("\u5468")[0] + "\u4ECA\u5929";
+  formatArr[index2] = formatArr[index2].toString().split("周")[0] + "今天";
   for (let i = 0; i < 24; i++) {
-    hourarr.push(i > 9 ? i.toString() + "\u65F6" : "0" + i + "\u65F6");
+    hourarr.push(i > 9 ? i.toString() + "时" : "0" + i + "时");
   }
   for (let i = 0; i < 60; i++) {
-    minarr.push(i > 9 ? i.toString() + "\u5206" : "0" + i + "\u5206");
+    minarr.push(i > 9 ? i.toString() + "分" : "0" + i + "分");
   }
   const columnsDate = [
     {
@@ -955,9 +973,9 @@ const currentIndexs = (column, value) => {
   if (column === 1) {
     index2 = arrdate.map((item) => item).indexOf(timeArr[0]);
   } else if (column === 2) {
-    index2 = hourarr.map((item) => item).indexOf(timeArr[1] + "\u65F6");
+    index2 = hourarr.map((item) => item).indexOf(timeArr[1] + "时");
   } else {
-    index2 = minarr.map((item) => item).indexOf(timeArr[2] + "\u5206");
+    index2 = minarr.map((item) => item).indexOf(timeArr[2] + "分");
   }
   return index2;
 };
@@ -965,11 +983,11 @@ const onChangeDate = (value) => {
   let currentyear = "";
   let currentmonth = "";
   let currentday = "";
-  const currenthour = value[1].replace("\u65F6", "");
-  const cirremtminutes = value[2].replace("\u5206", "");
+  const currenthour = value[1].replace("时", "");
+  const cirremtminutes = value[2].replace("分", "");
   const type = isNaN(value[0].substr(0, 4));
   if (type) {
-    currentyear = new Date().getFullYear();
+    currentyear = (/* @__PURE__ */ new Date()).getFullYear();
     currentmonth = value[0].substr(0, 2);
     currentday = value[0].substr(3, 2);
   } else {
@@ -982,7 +1000,7 @@ const onChangeDate = (value) => {
 };
 const confirmchooseTime = () => {
   if (!formatAllDatechange.value) {
-    formatAllDate.value = dateTimeFormat(new Date().getTime());
+    formatAllDate.value = dateTimeFormat((/* @__PURE__ */ new Date()).getTime());
   } else {
     formatAllDate.value = formatAllDatechange.value;
   }
@@ -994,7 +1012,7 @@ const _sfc_main$j = {
   setup(props2, { emit }) {
     const fieldRef = ref(null);
     const showPicker = ref(false);
-    const currentDate = ref(new Date());
+    const currentDate = ref(/* @__PURE__ */ new Date());
     const type = computed(() => props2.item.options.type || "datetime");
     const autowidth = computed(() => {
       if (props2.item.options.autowidth === void 0) {
@@ -1013,13 +1031,13 @@ const _sfc_main$j = {
     });
     const formatter = (type2, val) => {
       if (type2 === "year") {
-        return val + "\u5E74";
+        return val + "年";
       }
       if (type2 === "month") {
-        return val + "\u6708";
+        return val + "月";
       }
       if (type2 === "day") {
-        return val + "\u65E5";
+        return val + "日";
       }
       return val;
     };
@@ -1143,18 +1161,18 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"])
   ], 64);
 }
-var mDate = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$i]]);
-var __glob_0_4 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mDate = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$i]]);
+const __vite_glob_0_4 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": mDate
+  default: mDate
 }, Symbol.toStringTag, { value: "Module" }));
 var freeGlobal = typeof global == "object" && global && global.Object === Object && global;
-var freeGlobal$1 = freeGlobal;
+const freeGlobal$1 = freeGlobal;
 var freeSelf = typeof self == "object" && self && self.Object === Object && self;
 var root = freeGlobal$1 || freeSelf || Function("return this")();
-var root$1 = root;
+const root$1 = root;
 var Symbol$1 = root$1.Symbol;
-var Symbol$2 = Symbol$1;
+const Symbol$2 = Symbol$1;
 var objectProto$1 = Object.prototype;
 var hasOwnProperty = objectProto$1.hasOwnProperty;
 var nativeObjectToString$1 = objectProto$1.toString;
@@ -1237,7 +1255,7 @@ function toNumber(value) {
 var now = function() {
   return root$1.Date.now();
 };
-var now$1 = now;
+const now$1 = now;
 var FUNC_ERROR_TEXT$1 = "Expected a function";
 var nativeMax = Math.max, nativeMin = Math.min;
 function debounce(func, wait, options) {
@@ -1322,7 +1340,7 @@ function debounce(func, wait, options) {
   return debounced;
 }
 var FUNC_ERROR_TEXT = "Expected a function";
-function throttle$1(func, wait, options) {
+function throttle(func, wait, options) {
   var leading = true, trailing = true;
   if (typeof func != "function") {
     throw new TypeError(FUNC_ERROR_TEXT);
@@ -1362,9 +1380,6 @@ function unrefElement(elRef) {
   return (_a2 = plain == null ? void 0 : plain.$el) != null ? _a2 : plain;
 }
 const defaultWindow = isClient ? window : void 0;
-isClient ? window.document : void 0;
-isClient ? window.navigator : void 0;
-isClient ? window.location : void 0;
 function useEventListener(...args) {
   let target;
   let event;
@@ -1399,7 +1414,6 @@ function useEventListener(...args) {
 const _global = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 const globalKey = "__vueuse_ssr_handlers__";
 _global[globalKey] = _global[globalKey] || {};
-_global[globalKey];
 var SwipeDirection;
 (function(SwipeDirection2) {
   SwipeDirection2["UP"] = "UP";
@@ -1514,21 +1528,21 @@ const getFileType = (file) => {
 };
 const savePicture = (picurl) => {
   Toast.loading({
-    message: "\u6B63\u5728\u4FDD\u5B58...",
+    message: "正在保存...",
     forbidClick: true,
     duration: 0,
     loadingType: "spinner"
   });
   const dtask = plus.downloader.createDownload(picurl, {}, function(d, status) {
-    console.log("\u4E0B\u8F7D\u7ED3\u679C", d, status);
+    console.log("下载结果", d, status);
     if (status === 200) {
       plus.gallery.save(picurl, function() {
         Toast.clear();
-        Toast("\u4FDD\u5B58\u6210\u529F");
+        Toast("保存成功");
       }, function(e) {
         Toast.clear();
-        console.log("\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\uFF01", e);
-        Toast("\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\uFF01");
+        console.log("保存失败，请重试！", e);
+        Toast("保存失败，请重试！");
       });
     } else {
       Toast.clear();
@@ -1537,8 +1551,8 @@ const savePicture = (picurl) => {
   });
   dtask.start();
 };
-var index_vue_vue_type_style_index_0_scoped_true_lang$3 = "";
-const _withScopeId = (n) => (pushScopeId("data-v-9fdb47ce"), n = n(), popScopeId(), n);
+const index_vue_vue_type_style_index_0_scoped_dbe26efb_lang = "";
+const _withScopeId = (n) => (pushScopeId("data-v-dbe26efb"), n = n(), popScopeId(), n);
 const _hoisted_1$b = { class: "el-image-viewer__btn el-image-viewer__actions" };
 const _hoisted_2$b = { class: "el-image-viewer__actions__inner" };
 const _hoisted_3$7 = /* @__PURE__ */ _withScopeId(() => /* @__PURE__ */ createElementVNode("i", { class: "el-image-viewer__actions__divider" }, null, -1));
@@ -1548,30 +1562,37 @@ const _hoisted_6$4 = ["src"];
 const _sfc_main$i = {
   __name: "index",
   props: {
+    /** 用于预览的图片链接列表 */
     urlList: {
       type: Array,
       default: () => []
     },
+    /** 预览时遮罩层的 z-index */
     zIndex: {
       type: Number,
       default: null
     },
+    /** 初始预览图像索引，小于 url-list 的长度 */
     initialIndex: {
       type: Number,
       default: 0
     },
+    /** 是否可以无限循环预览 */
     infinite: {
       type: Boolean,
       default: true
     },
+    /** 是否可以通过点击遮罩层关闭 */
     hideOnClickModal: {
       type: Boolean,
       default: false
     },
+    /** image-viewer 是否插入至 body 元素上 */
     teleported: {
       type: Boolean,
       default: false
     },
+    /** 是否可以通过按下 ESC 关闭 Image Viewer */
     closeOnPressEscape: {
       type: Boolean,
       default: true
@@ -1602,9 +1623,13 @@ const _sfc_main$i = {
       enter: "Enter",
       space: "Space",
       left: "ArrowLeft",
+      // 37
       up: "ArrowUp",
+      // 38
       right: "ArrowRight",
+      // 39
       down: "ArrowDown",
+      // 40
       esc: "Escape",
       delete: "Delete",
       backspace: "Backspace",
@@ -1670,7 +1695,7 @@ const _sfc_main$i = {
       emit("close");
     }
     function registerEventListener() {
-      const keydownHandler = throttle$1((e) => {
+      const keydownHandler = throttle((e) => {
         switch (e.code) {
           case EVENT_CODE.esc:
             props2.closeOnPressEscape && hide();
@@ -1692,7 +1717,7 @@ const _sfc_main$i = {
             break;
         }
       });
-      const mousewheelHandler = throttle$1((e) => {
+      const mousewheelHandler = throttle((e) => {
         const delta = e.deltaY || e.deltaX;
         handleActions(delta < 0 ? "zoomIn" : "zoomOut", {
           zoomRate: props2.zoomRate,
@@ -1712,7 +1737,7 @@ const _sfc_main$i = {
     }
     function handleImgError(e) {
       loading.value = false;
-      e.target.alt = "\u56FE\u7247\u52A0\u8F7D\u5931\u8D25..";
+      e.target.alt = "图片加载失败..";
     }
     function handleMouseDown(e) {
       if (loading.value || e.button !== 0 || !wrapper.value)
@@ -1721,7 +1746,7 @@ const _sfc_main$i = {
       const { offsetX, offsetY } = transform.value;
       const startX = e.pageX;
       const startY = e.pageY;
-      const dragHandler = throttle$1((ev) => {
+      const dragHandler = throttle((ev) => {
         transform.value = {
           ...transform.value,
           offsetX: offsetX + ev.pageX - startX,
@@ -1978,8 +2003,8 @@ const _sfc_main$i = {
     };
   }
 };
-var ImageViewer = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["__scopeId", "data-v-9fdb47ce"]]);
-var index_vue_vue_type_style_index_0_scoped_true_lang$2 = "";
+const ImageViewer = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["__scopeId", "data-v-dbe26efb"]]);
+const index_vue_vue_type_style_index_0_scoped_4b2393af_lang = "";
 const _sfc_main$h = {
   props: {
     prefix: {
@@ -2015,7 +2040,7 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
     }, null, 8, _hoisted_2$a)
   ]);
 }
-var __unplugin_components_0$3 = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$h], ["__scopeId", "data-v-686b40d9"]]);
+const __unplugin_components_0$3 = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$h], ["__scopeId", "data-v-4b2393af"]]);
 function parseBase64(base64) {
   const arr = base64.split(",");
   const mime = arr[0].match(/:(.*?);/)[1];
@@ -2040,7 +2065,7 @@ function base64ToBlob(base64) {
   return new Blob([u8arr], { type: parsedBase64.mime });
 }
 function blobToFile(blobData, fileName) {
-  const date = new Date();
+  const date = /* @__PURE__ */ new Date();
   blobData.lastModifiedDate = date;
   blobData.lastModified = date.getTime();
   blobData.name = fileName;
@@ -2078,7 +2103,7 @@ function fileToBase64(file) {
 async function pressImg(file, quality = 1, sizeThreshold = 512e3, targetWidth = 800, targetHeight = null) {
   return new Promise((resolve, reject) => {
     if (!file.type.includes("image")) {
-      resolve("\u6587\u4EF6\u683C\u5F0F\u975E\u56FE\u7247");
+      resolve("文件格式非图片");
     } else {
       fileToBase64(file).then((base64) => {
         if (base64) {
@@ -2100,7 +2125,7 @@ async function pressImg(file, quality = 1, sizeThreshold = 512e3, targetWidth = 
             }
           };
         } else {
-          resolve("\u56FE\u7247\u8F6C\u6362\u5F02\u5E38");
+          resolve("图片转换异常");
         }
       }).catch((error) => {
         reject(error);
@@ -2108,7 +2133,7 @@ async function pressImg(file, quality = 1, sizeThreshold = 512e3, targetWidth = 
     }
   });
 }
-var mFileupload_vue_vue_type_style_index_0_scoped_true_lang = "";
+const mFileupload_vue_vue_type_style_index_0_scoped_c5f6dfad_lang = "";
 const _sfc_main$g = {
   name: "MFileupload",
   props,
@@ -2196,12 +2221,12 @@ const _sfc_main$g = {
       if (!fileTypes.some((ext) => extFileName.toLowerCase() === ext.toLowerCase())) {
         if (props2.h5) {
           Toast({
-            message: `\u4E0D\u652F\u6301\u683C\u5F0F\uFF1A${file.type}`,
+            message: `不支持格式：${file.type}`,
             icon: "info-o",
             iconSize: "20px"
           });
         } else {
-          proxy.$message.error(`\u4E0D\u652F\u6301\u683C\u5F0F\uFF1A${file.type}`);
+          proxy.$message.error(`不支持格式：${file.type}`);
         }
         return false;
       }
@@ -2209,12 +2234,12 @@ const _sfc_main$g = {
       if (file.size >= Number(fileMaxSize) * 1024 * 1024) {
         if (props2.h5) {
           Toast({
-            message: `\u6587\u4EF6\u5927\u5C0F\u5DF2\u8D85\u51FA\uFF1A${fileMaxSize}MB`,
+            message: `文件大小已超出：${fileMaxSize}MB`,
             icon: "info-o",
             iconSize: "20px"
           });
         } else {
-          proxy.$message.error(`\u6587\u4EF6\u5927\u5C0F\u5DF2\u8D85\u51FA\uFF1A${fileMaxSize}MB`);
+          proxy.$message.error(`文件大小已超出：${fileMaxSize}MB`);
         }
         return false;
       }
@@ -2222,12 +2247,12 @@ const _sfc_main$g = {
         const newfile = await pressImg(file, 0.8).catch(() => {
           if (props2.h5) {
             Toast({
-              message: "\u56FE\u7247\u538B\u7F29\u9519\u8BEF\uFF01",
+              message: "图片压缩错误！",
               icon: "info-o",
               iconSize: "20px"
             });
           } else {
-            proxy.$message.error("\u56FE\u7247\u538B\u7F29\u9519\u8BEF\uFF01");
+            proxy.$message.error("图片压缩错误！");
           }
           return false;
         });
@@ -2258,23 +2283,23 @@ const _sfc_main$g = {
       console.log("uploadFiles :>> ", uploadFiles);
       if (props2.h5) {
         Toast({
-          message: "\u4E0A\u4F20\u5931\u8D25\uFF01",
+          message: "上传失败！",
           icon: "info-o",
           iconSize: "20px"
         });
       } else {
-        proxy.$message.error("\u4E0A\u4F20\u5931\u8D25\uFF01");
+        proxy.$message.error("上传失败！");
       }
     };
     const handleOnExceed = () => {
       if (props2.h5) {
         Toast({
-          message: `\u6700\u5927\u4E0A\u4F20\u6570\u91CF(${props2.item.options.limit})\u5DF2\u8D85\u51FA.`,
+          message: `最大上传数量(${props2.item.options.limit})已超出.`,
           icon: "info-o",
           iconSize: "20px"
         });
       } else {
-        proxy.$message.error(`\u6700\u5927\u4E0A\u4F20\u6570\u91CF(${props2.item.options.limit})\u5DF2\u8D85\u51FA.`);
+        proxy.$message.error(`最大上传数量(${props2.item.options.limit})已超出.`);
       }
     };
     const handleHttpRequest = (options) => {
@@ -2692,7 +2717,7 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
                   ]),
                   _: 2
                 }, 1024)) : createCommentVNode("", true),
-                !_ctx.detail ? (openBlock(), createElementBlock("i", _hoisted_26, "\u6309 delete \u952E\u53EF\u5220\u9664")) : createCommentVNode("", true)
+                !_ctx.detail ? (openBlock(), createElementBlock("i", _hoisted_26, "按 delete 键可删除")) : createCommentVNode("", true)
               ])) : createCommentVNode("", true),
               _ctx.item.options.listType === "picture" ? (openBlock(), createElementBlock("div", _hoisted_27, [
                 createElementVNode("span", {
@@ -2798,10 +2823,10 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
     ], 64)) : createCommentVNode("", true)
   ], 64);
 }
-var __unplugin_components_0$2 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-e97c8518"]]);
-var __glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const __unplugin_components_0$2 = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g], ["__scopeId", "data-v-c5f6dfad"]]);
+const __vite_glob_0_5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": __unplugin_components_0$2
+  default: __unplugin_components_0$2
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$f = {
   name: "MInput",
@@ -2905,10 +2930,10 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]));
 }
-var mInput = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["render", _sfc_render$f]]);
-var __glob_0_6 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mInput = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["render", _sfc_render$f]]);
+const __vite_glob_0_6 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": mInput
+  default: mInput
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$e = {
   name: "MNumber",
@@ -2984,10 +3009,10 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]));
 }
-var mNumber = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$e]]);
-var __glob_0_7 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mNumber = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$e]]);
+const __vite_glob_0_7 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": mNumber
+  default: mNumber
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$d = {
   name: "MRadio",
@@ -3094,10 +3119,10 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]));
 }
-var mRadio = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$d]]);
-var __glob_0_8 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mRadio = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$d]]);
+const __vite_glob_0_8 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": mRadio
+  default: mRadio
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$c = {
   name: "MSelect",
@@ -3259,10 +3284,10 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"])
   ], 64);
 }
-var mSelect = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$c]]);
-var __glob_0_9 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mSelect = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$c]]);
+const __vite_glob_0_9 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": mSelect
+  default: mSelect
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$b = {
   name: "MText",
@@ -3296,10 +3321,10 @@ function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "type", "selected", "index", "card-index"]);
 }
-var mText = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$b]]);
-var __glob_0_10 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mText = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$b]]);
+const __vite_glob_0_10 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": mText
+  default: mText
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$a = {
   name: "MTextarea",
@@ -3367,10 +3392,10 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["designer", "rules", "prop", "label", "selected", "index", "card-index"]));
 }
-var mTextarea = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$a]]);
-var __glob_0_11 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mTextarea = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$a]]);
+const __vite_glob_0_11 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": mTextarea
+  default: mTextarea
 }, Symbol.toStringTag, { value: "Module" }));
 const _sfc_main$9 = {
   name: "MTime",
@@ -3479,13 +3504,13 @@ function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["show"])
   ], 64);
 }
-var mTime = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9]]);
-var __glob_0_12 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const mTime = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9]]);
+const __vite_glob_0_12 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  "default": mTime
+  default: mTime
 }, Symbol.toStringTag, { value: "Module" }));
 const comps = {};
-const modules = { "./m-card.vue": __glob_0_0, "./m-cascader.vue": __glob_0_1, "./m-checkbox.vue": __glob_0_2, "./m-correlation.vue": __glob_0_3, "./m-date.vue": __glob_0_4, "./m-fileupload.vue": __glob_0_5, "./m-input.vue": __glob_0_6, "./m-number.vue": __glob_0_7, "./m-radio.vue": __glob_0_8, "./m-select.vue": __glob_0_9, "./m-text.vue": __glob_0_10, "./m-textarea.vue": __glob_0_11, "./m-time.vue": __glob_0_12 };
+const modules = /* @__PURE__ */ Object.assign({ "./m-card.vue": __vite_glob_0_0, "./m-cascader.vue": __vite_glob_0_1, "./m-checkbox.vue": __vite_glob_0_2, "./m-correlation.vue": __vite_glob_0_3, "./m-date.vue": __vite_glob_0_4, "./m-fileupload.vue": __vite_glob_0_5, "./m-input.vue": __vite_glob_0_6, "./m-number.vue": __vite_glob_0_7, "./m-radio.vue": __vite_glob_0_8, "./m-select.vue": __vite_glob_0_9, "./m-text.vue": __vite_glob_0_10, "./m-textarea.vue": __vite_glob_0_11, "./m-time.vue": __vite_glob_0_12 });
 for (const path in modules) {
   const cname = modules[path].default.name;
   comps[cname] = modules[path].default;
@@ -3495,126 +3520,126 @@ var zhCn = {
   name: "zh-cn",
   el: {
     colorpicker: {
-      confirm: "\u786E\u5B9A",
-      clear: "\u6E05\u7A7A"
+      confirm: "确定",
+      clear: "清空"
     },
     datepicker: {
-      now: "\u6B64\u523B",
-      today: "\u4ECA\u5929",
-      cancel: "\u53D6\u6D88",
-      clear: "\u6E05\u7A7A",
-      confirm: "\u786E\u5B9A",
-      selectDate: "\u9009\u62E9\u65E5\u671F",
-      selectTime: "\u9009\u62E9\u65F6\u95F4",
-      startDate: "\u5F00\u59CB\u65E5\u671F",
-      startTime: "\u5F00\u59CB\u65F6\u95F4",
-      endDate: "\u7ED3\u675F\u65E5\u671F",
-      endTime: "\u7ED3\u675F\u65F6\u95F4",
-      prevYear: "\u524D\u4E00\u5E74",
-      nextYear: "\u540E\u4E00\u5E74",
-      prevMonth: "\u4E0A\u4E2A\u6708",
-      nextMonth: "\u4E0B\u4E2A\u6708",
-      year: "\u5E74",
-      month1: "1 \u6708",
-      month2: "2 \u6708",
-      month3: "3 \u6708",
-      month4: "4 \u6708",
-      month5: "5 \u6708",
-      month6: "6 \u6708",
-      month7: "7 \u6708",
-      month8: "8 \u6708",
-      month9: "9 \u6708",
-      month10: "10 \u6708",
-      month11: "11 \u6708",
-      month12: "12 \u6708",
+      now: "此刻",
+      today: "今天",
+      cancel: "取消",
+      clear: "清空",
+      confirm: "确定",
+      selectDate: "选择日期",
+      selectTime: "选择时间",
+      startDate: "开始日期",
+      startTime: "开始时间",
+      endDate: "结束日期",
+      endTime: "结束时间",
+      prevYear: "前一年",
+      nextYear: "后一年",
+      prevMonth: "上个月",
+      nextMonth: "下个月",
+      year: "年",
+      month1: "1 月",
+      month2: "2 月",
+      month3: "3 月",
+      month4: "4 月",
+      month5: "5 月",
+      month6: "6 月",
+      month7: "7 月",
+      month8: "8 月",
+      month9: "9 月",
+      month10: "10 月",
+      month11: "11 月",
+      month12: "12 月",
       weeks: {
-        sun: "\u65E5",
-        mon: "\u4E00",
-        tue: "\u4E8C",
-        wed: "\u4E09",
-        thu: "\u56DB",
-        fri: "\u4E94",
-        sat: "\u516D"
+        sun: "日",
+        mon: "一",
+        tue: "二",
+        wed: "三",
+        thu: "四",
+        fri: "五",
+        sat: "六"
       },
       months: {
-        jan: "\u4E00\u6708",
-        feb: "\u4E8C\u6708",
-        mar: "\u4E09\u6708",
-        apr: "\u56DB\u6708",
-        may: "\u4E94\u6708",
-        jun: "\u516D\u6708",
-        jul: "\u4E03\u6708",
-        aug: "\u516B\u6708",
-        sep: "\u4E5D\u6708",
-        oct: "\u5341\u6708",
-        nov: "\u5341\u4E00\u6708",
-        dec: "\u5341\u4E8C\u6708"
+        jan: "一月",
+        feb: "二月",
+        mar: "三月",
+        apr: "四月",
+        may: "五月",
+        jun: "六月",
+        jul: "七月",
+        aug: "八月",
+        sep: "九月",
+        oct: "十月",
+        nov: "十一月",
+        dec: "十二月"
       }
     },
     select: {
-      loading: "\u52A0\u8F7D\u4E2D",
-      noMatch: "\u65E0\u5339\u914D\u6570\u636E",
-      noData: "\u65E0\u6570\u636E",
-      placeholder: "\u8BF7\u9009\u62E9"
+      loading: "加载中",
+      noMatch: "无匹配数据",
+      noData: "无数据",
+      placeholder: "请选择"
     },
     cascader: {
-      noMatch: "\u65E0\u5339\u914D\u6570\u636E",
-      loading: "\u52A0\u8F7D\u4E2D",
-      placeholder: "\u8BF7\u9009\u62E9",
-      noData: "\u6682\u65E0\u6570\u636E"
+      noMatch: "无匹配数据",
+      loading: "加载中",
+      placeholder: "请选择",
+      noData: "暂无数据"
     },
     pagination: {
-      goto: "\u524D\u5F80",
-      pagesize: "\u6761/\u9875",
-      total: "\u5171 {total} \u6761",
-      pageClassifier: "\u9875",
-      page: "\u9875",
-      prev: "\u4E0A\u4E00\u9875",
-      next: "\u4E0B\u4E00\u9875",
-      currentPage: "\u7B2C {pager} \u9875",
-      prevPages: "\u5411\u524D {pager} \u9875",
-      nextPages: "\u5411\u540E {pager} \u9875",
-      deprecationWarning: "\u4F60\u4F7F\u7528\u4E86\u4E00\u4E9B\u5DF2\u88AB\u5E9F\u5F03\u7684\u7528\u6CD5\uFF0C\u8BF7\u53C2\u8003 el-pagination \u7684\u5B98\u65B9\u6587\u6863"
+      goto: "前往",
+      pagesize: "条/页",
+      total: "共 {total} 条",
+      pageClassifier: "页",
+      page: "页",
+      prev: "上一页",
+      next: "下一页",
+      currentPage: "第 {pager} 页",
+      prevPages: "向前 {pager} 页",
+      nextPages: "向后 {pager} 页",
+      deprecationWarning: "你使用了一些已被废弃的用法，请参考 el-pagination 的官方文档"
     },
     messagebox: {
-      title: "\u63D0\u793A",
-      confirm: "\u786E\u5B9A",
-      cancel: "\u53D6\u6D88",
-      error: "\u8F93\u5165\u7684\u6570\u636E\u4E0D\u5408\u6CD5!"
+      title: "提示",
+      confirm: "确定",
+      cancel: "取消",
+      error: "输入的数据不合法!"
     },
     upload: {
-      deleteTip: "\u6309 delete \u952E\u53EF\u5220\u9664",
-      delete: "\u5220\u9664",
-      preview: "\u67E5\u770B\u56FE\u7247",
-      continue: "\u7EE7\u7EED\u4E0A\u4F20"
+      deleteTip: "按 delete 键可删除",
+      delete: "删除",
+      preview: "查看图片",
+      continue: "继续上传"
     },
     table: {
-      emptyText: "\u6682\u65E0\u6570\u636E",
-      confirmFilter: "\u7B5B\u9009",
-      resetFilter: "\u91CD\u7F6E",
-      clearFilter: "\u5168\u90E8",
-      sumText: "\u5408\u8BA1"
+      emptyText: "暂无数据",
+      confirmFilter: "筛选",
+      resetFilter: "重置",
+      clearFilter: "全部",
+      sumText: "合计"
     },
     tree: {
-      emptyText: "\u6682\u65E0\u6570\u636E"
+      emptyText: "暂无数据"
     },
     transfer: {
-      noMatch: "\u65E0\u5339\u914D\u6570\u636E",
-      noData: "\u65E0\u6570\u636E",
-      titles: ["\u5217\u8868 1", "\u5217\u8868 2"],
-      filterPlaceholder: "\u8BF7\u8F93\u5165\u641C\u7D22\u5185\u5BB9",
-      noCheckedFormat: "\u5171 {total} \u9879",
-      hasCheckedFormat: "\u5DF2\u9009 {checked}/{total} \u9879"
+      noMatch: "无匹配数据",
+      noData: "无数据",
+      titles: ["列表 1", "列表 2"],
+      filterPlaceholder: "请输入搜索内容",
+      noCheckedFormat: "共 {total} 项",
+      hasCheckedFormat: "已选 {checked}/{total} 项"
     },
     image: {
-      error: "\u52A0\u8F7D\u5931\u8D25"
+      error: "加载失败"
     },
     pageHeader: {
-      title: "\u8FD4\u56DE"
+      title: "返回"
     },
     popconfirm: {
-      confirmButtonText: "\u786E\u5B9A",
-      cancelButtonText: "\u53D6\u6D88"
+      confirmButtonText: "确定",
+      cancelButtonText: "取消"
     }
   }
 };
@@ -3781,23 +3806,27 @@ var en = {
     }
   }
 };
-var index_vue_vue_type_style_index_0_lang$4 = "";
+const index_vue_vue_type_style_index_0_lang$4 = "";
 const _sfc_main$8 = {
   name: "RenderForm",
   components: { ...comps },
   props: {
+    /** 是否渲染H5 UI组件 */
     h5: {
       type: Boolean,
       default: false
     },
+    /** Json表单配置 */
     jsonObject: {
       type: Object,
       required: true
     },
+    /** 表单数据 */
     formData: {
       type: Object,
       default: null
     },
+    /** 多语言 */
     language: {
       type: String,
       default: "zh-cn"
@@ -3960,11 +3989,11 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
                         } : void 0,
                         _ctx.$slots.correlationDialog ? {
                           name: "dialog",
-                          fn: withCtx(({ options, callback, save: save2 }) => [
+                          fn: withCtx(({ options, callback, save }) => [
                             renderSlot(_ctx.$slots, "correlationDialog", {
                               options,
                               callback,
-                              save: save2
+                              save
                             })
                           ])
                         } : void 0
@@ -4079,8 +4108,7 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["locale"]))
   ]);
 }
-var RenderForm = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$8]]);
-var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
+const RenderForm = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$8]]);
 function getDefaultExportFromCjs(x) {
   return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, "default") ? x["default"] : x;
 }
@@ -4123,17 +4151,17 @@ var ace$2 = { exports: {} };
         var params = [];
         for (var i = 0, l = module2.length; i < l; ++i) {
           var dep = lookup(parentId, module2[i]);
-          if (dep == void 0 && require.original)
+          if (dep == void 0 && require2.original)
             return;
           params.push(dep);
         }
         return callback && callback.apply(null, params) || true;
       }
     };
-    var require = function(module2, callback) {
+    var require2 = function(module2, callback) {
       var packagedModule = _require("", module2, callback);
-      if (packagedModule == void 0 && require.original)
-        return require.original.apply(this, arguments);
+      if (packagedModule == void 0 && require2.original)
+        return require2.original.apply(this, arguments);
       return packagedModule;
     };
     var normalizeModule = function(parentId, moduleName) {
@@ -4189,14 +4217,14 @@ var ace$2 = { exports: {} };
         root2.define.packaged = true;
       }
       if (!root2.require || !root2.require.packaged) {
-        require.original = root2.require;
-        root2.require = require;
+        require2.original = root2.require;
+        root2.require = require2;
         root2.require.packaged = true;
       }
     }
     exportAce(ACE_NAMESPACE);
   })();
-  ace.define("ace/lib/es6-shim", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/lib/es6-shim", ["require", "exports", "module"], function(require2, exports2, module2) {
     function defineProp(obj, name, val) {
       Object.defineProperty(obj, name, {
         value: val,
@@ -4316,10 +4344,10 @@ var ace$2 = { exports: {} };
       });
     }
   });
-  ace.define("ace/lib/fixoldbrowsers", ["require", "exports", "module", "ace/lib/es6-shim"], function(require, exports2, module2) {
-    require("./es6-shim");
+  ace.define("ace/lib/fixoldbrowsers", ["require", "exports", "module", "ace/lib/es6-shim"], function(require2, exports2, module2) {
+    require2("./es6-shim");
   });
-  ace.define("ace/lib/lang", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/lib/lang", ["require", "exports", "module"], function(require2, exports2, module2) {
     exports2.last = function(a) {
       return a[a.length - 1];
     };
@@ -4407,14 +4435,14 @@ var ace$2 = { exports: {} };
       return ("" + str).replace(/&/g, "&#38;").replace(/"/g, "&#34;").replace(/'/g, "&#39;").replace(/</g, "&#60;");
     };
     exports2.getMatchOffsets = function(string, regExp) {
-      var matches2 = [];
+      var matches = [];
       string.replace(regExp, function(str) {
-        matches2.push({
+        matches.push({
           offset: arguments[arguments.length - 2],
           length: str.length
         });
       });
-      return matches2;
+      return matches;
     };
     exports2.deferredCall = function(fcn) {
       var timer = null;
@@ -4472,7 +4500,7 @@ var ace$2 = { exports: {} };
       return _self;
     };
   });
-  ace.define("ace/lib/oop", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/lib/oop", ["require", "exports", "module"], function(require2, exports2, module2) {
     exports2.inherits = function(ctor, superCtor) {
       ctor.super_ = superCtor;
       ctor.prototype = Object.create(superCtor.prototype, {
@@ -4494,7 +4522,7 @@ var ace$2 = { exports: {} };
       exports2.mixin(proto, mixin);
     };
   });
-  ace.define("ace/lib/useragent", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/lib/useragent", ["require", "exports", "module"], function(require2, exports2, module2) {
     exports2.OS = {
       LINUX: "LINUX",
       MAC: "MAC",
@@ -4531,8 +4559,8 @@ var ace$2 = { exports: {} };
       exports2.isMac = true;
     exports2.isMobile = exports2.isIOS || exports2.isAndroid;
   });
-  ace.define("ace/lib/dom", ["require", "exports", "module", "ace/lib/useragent"], function(require, exports2, module2) {
-    var useragent = require("./useragent");
+  ace.define("ace/lib/dom", ["require", "exports", "module", "ace/lib/useragent"], function(require2, exports2, module2) {
+    var useragent = require2("./useragent");
     var XHTML_NS = "http://www.w3.org/1999/xhtml";
     exports2.buildDom = function buildDom(arr, parent, refs) {
       if (typeof arr == "string" && arr) {
@@ -4773,7 +4801,7 @@ var ace$2 = { exports: {} };
       };
     }
   });
-  ace.define("ace/lib/net", ["require", "exports", "module", "ace/lib/dom"], function(require, exports2, module2) {
+  ace.define("ace/lib/net", ["require", "exports", "module", "ace/lib/dom"], function(require2, exports2, module2) {
     /*
     * based on code from:
     *
@@ -4781,7 +4809,7 @@ var ace$2 = { exports: {} };
     * Available via the MIT or new BSD license.
     * see: http://github.com/jrburke/requirejs for details
     */
-    var dom = require("./dom");
+    var dom = require2("./dom");
     exports2.get = function(url, callback) {
       var xhr = new XMLHttpRequest();
       xhr.open("GET", url, true);
@@ -4811,7 +4839,7 @@ var ace$2 = { exports: {} };
       return a.href;
     };
   });
-  ace.define("ace/lib/event_emitter", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/lib/event_emitter", ["require", "exports", "module"], function(require2, exports2, module2) {
     var EventEmitter = {};
     var stopPropagation = function() {
       this.propagationStopped = true;
@@ -4921,10 +4949,10 @@ var ace$2 = { exports: {} };
     };
     exports2.EventEmitter = EventEmitter;
   });
-  ace.define("ace/lib/app_config", ["require", "exports", "module", "ace/lib/oop", "ace/lib/event_emitter"], function(require, exports2, module2) {
+  ace.define("ace/lib/app_config", ["require", "exports", "module", "ace/lib/oop", "ace/lib/event_emitter"], function(require2, exports2, module2) {
     "no use strict";
-    var oop = require("./oop");
-    var EventEmitter = require("./event_emitter").EventEmitter;
+    var oop = require2("./oop");
+    var EventEmitter = require2("./event_emitter").EventEmitter;
     var optionsProvider = {
       setOptions: function(optList) {
         Object.keys(optList).forEach(function(key) {
@@ -5037,24 +5065,24 @@ var ace$2 = { exports: {} };
     }).call(AppConfig.prototype);
     exports2.AppConfig = AppConfig;
   });
-  ace.define("ace/theme/textmate.css", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/theme/textmate.css", ["require", "exports", "module"], function(require2, exports2, module2) {
     module2.exports = '.ace-tm .ace_gutter {\n  background: #f0f0f0;\n  color: #333;\n}\n\n.ace-tm .ace_print-margin {\n  width: 1px;\n  background: #e8e8e8;\n}\n\n.ace-tm .ace_fold {\n    background-color: #6B72E6;\n}\n\n.ace-tm {\n  background-color: #FFFFFF;\n  color: black;\n}\n\n.ace-tm .ace_cursor {\n  color: black;\n}\n        \n.ace-tm .ace_invisible {\n  color: rgb(191, 191, 191);\n}\n\n.ace-tm .ace_storage,\n.ace-tm .ace_keyword {\n  color: blue;\n}\n\n.ace-tm .ace_constant {\n  color: rgb(197, 6, 11);\n}\n\n.ace-tm .ace_constant.ace_buildin {\n  color: rgb(88, 72, 246);\n}\n\n.ace-tm .ace_constant.ace_language {\n  color: rgb(88, 92, 246);\n}\n\n.ace-tm .ace_constant.ace_library {\n  color: rgb(6, 150, 14);\n}\n\n.ace-tm .ace_invalid {\n  background-color: rgba(255, 0, 0, 0.1);\n  color: red;\n}\n\n.ace-tm .ace_support.ace_function {\n  color: rgb(60, 76, 114);\n}\n\n.ace-tm .ace_support.ace_constant {\n  color: rgb(6, 150, 14);\n}\n\n.ace-tm .ace_support.ace_type,\n.ace-tm .ace_support.ace_class {\n  color: rgb(109, 121, 222);\n}\n\n.ace-tm .ace_keyword.ace_operator {\n  color: rgb(104, 118, 135);\n}\n\n.ace-tm .ace_string {\n  color: rgb(3, 106, 7);\n}\n\n.ace-tm .ace_comment {\n  color: rgb(76, 136, 107);\n}\n\n.ace-tm .ace_comment.ace_doc {\n  color: rgb(0, 102, 255);\n}\n\n.ace-tm .ace_comment.ace_doc.ace_tag {\n  color: rgb(128, 159, 191);\n}\n\n.ace-tm .ace_constant.ace_numeric {\n  color: rgb(0, 0, 205);\n}\n\n.ace-tm .ace_variable {\n  color: rgb(49, 132, 149);\n}\n\n.ace-tm .ace_xml-pe {\n  color: rgb(104, 104, 91);\n}\n\n.ace-tm .ace_entity.ace_name.ace_function {\n  color: #0000A2;\n}\n\n\n.ace-tm .ace_heading {\n  color: rgb(12, 7, 255);\n}\n\n.ace-tm .ace_list {\n  color:rgb(185, 6, 144);\n}\n\n.ace-tm .ace_meta.ace_tag {\n  color:rgb(0, 22, 142);\n}\n\n.ace-tm .ace_string.ace_regex {\n  color: rgb(255, 0, 0)\n}\n\n.ace-tm .ace_marker-layer .ace_selection {\n  background: rgb(181, 213, 255);\n}\n.ace-tm.ace_multiselect .ace_selection.ace_start {\n  box-shadow: 0 0 3px 0px white;\n}\n.ace-tm .ace_marker-layer .ace_step {\n  background: rgb(252, 255, 0);\n}\n\n.ace-tm .ace_marker-layer .ace_stack {\n  background: rgb(164, 229, 101);\n}\n\n.ace-tm .ace_marker-layer .ace_bracket {\n  margin: -1px 0 0 -1px;\n  border: 1px solid rgb(192, 192, 192);\n}\n\n.ace-tm .ace_marker-layer .ace_active-line {\n  background: rgba(0, 0, 0, 0.07);\n}\n\n.ace-tm .ace_gutter-active-line {\n    background-color : #dcdcdc;\n}\n\n.ace-tm .ace_marker-layer .ace_selected-word {\n  background: rgb(250, 250, 255);\n  border: 1px solid rgb(200, 200, 250);\n}\n\n.ace-tm .ace_indent-guide {\n  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAE0lEQVQImWP4////f4bLly//BwAmVgd1/w11/gAAAABJRU5ErkJggg==") right repeat-y;\n}\n\n.ace-tm .ace_indent-guide-active {\n  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAAZSURBVHjaYvj///9/hivKyv8BAAAA//8DACLqBhbvk+/eAAAAAElFTkSuQmCC") right repeat-y;\n}\n';
   });
-  ace.define("ace/theme/textmate", ["require", "exports", "module", "ace/theme/textmate.css", "ace/lib/dom"], function(require, exports2, module2) {
+  ace.define("ace/theme/textmate", ["require", "exports", "module", "ace/theme/textmate.css", "ace/lib/dom"], function(require2, exports2, module2) {
     exports2.isDark = false;
     exports2.cssClass = "ace-tm";
-    exports2.cssText = require("./textmate.css");
+    exports2.cssText = require2("./textmate.css");
     exports2.$id = "ace/theme/textmate";
-    var dom = require("../lib/dom");
+    var dom = require2("../lib/dom");
     dom.importCssString(exports2.cssText, exports2.cssClass, false);
   });
-  ace.define("ace/config", ["require", "exports", "module", "ace/lib/lang", "ace/lib/oop", "ace/lib/net", "ace/lib/dom", "ace/lib/app_config", "ace/theme/textmate"], function(require, exports2, module2) {
+  ace.define("ace/config", ["require", "exports", "module", "ace/lib/lang", "ace/lib/oop", "ace/lib/net", "ace/lib/dom", "ace/lib/app_config", "ace/theme/textmate"], function(require2, exports2, module2) {
     "no use strict";
-    var lang = require("./lib/lang");
-    require("./lib/oop");
-    var net = require("./lib/net");
-    var dom = require("./lib/dom");
-    var AppConfig = require("./lib/app_config").AppConfig;
+    var lang = require2("./lib/lang");
+    require2("./lib/oop");
+    var net = require2("./lib/net");
+    var dom = require2("./lib/dom");
+    var AppConfig = require2("./lib/app_config").AppConfig;
     module2.exports = exports2 = new AppConfig();
     var options = {
       packaged: false,
@@ -5113,7 +5141,7 @@ var ace$2 = { exports: {} };
     };
     var loader = function(moduleName, cb) {
       if (moduleName == "ace/theme/textmate")
-        return cb(null, require("./theme/textmate"));
+        return cb(null, require2("./theme/textmate"));
       return console.error("loader is not configured");
     };
     exports2.setLoader = function(cb) {
@@ -5127,7 +5155,7 @@ var ace$2 = { exports: {} };
         moduleName = moduleName[1];
       }
       try {
-        module3 = require(moduleName);
+        module3 = require2(moduleName);
       } catch (e) {
       }
       if (module3 && !exports2.$loading[moduleName])
@@ -5161,11 +5189,11 @@ var ace$2 = { exports: {} };
     };
     exports2.version = "1.11.2";
   });
-  ace.define("ace/loader_build", ["require", "exports", "module", "ace/lib/fixoldbrowsers", "ace/config"], function(require, exports2, module2) {
-    require("./lib/fixoldbrowsers");
-    var config = require("./config");
+  ace.define("ace/loader_build", ["require", "exports", "module", "ace/lib/fixoldbrowsers", "ace/config"], function(require2, exports2, module2) {
+    require2("./lib/fixoldbrowsers");
+    var config = require2("./config");
     config.setLoader(function(moduleName, cb) {
-      require([moduleName], function(module3) {
+      require2([moduleName], function(module3) {
         cb(null, module3);
       });
     });
@@ -5174,13 +5202,13 @@ var ace$2 = { exports: {} };
     }();
     module2.exports = function(ace2) {
       config.init = init2;
-      ace2.require = require;
+      ace2.require = require2;
     };
     init2(true);
     function init2(packaged) {
       if (!global2 || !global2.document)
         return;
-      config.set("packaged", packaged || require.packaged || module2.packaged || global2.define && (void 0).packaged);
+      config.set("packaged", packaged || require2.packaged || module2.packaged || global2.define && (void 0).packaged);
       var scriptOptions = {};
       var scriptUrl = "";
       var currentScript = document.currentScript || document._currentScript;
@@ -5221,38 +5249,38 @@ var ace$2 = { exports: {} };
       });
     }
   });
-  ace.define("ace/lib/keys", ["require", "exports", "module", "ace/lib/oop"], function(require, exports2, module2) {
+  ace.define("ace/lib/keys", ["require", "exports", "module", "ace/lib/oop"], function(require2, exports2, module2) {
     /*! @license
-    ==========================================================================
-    SproutCore -- JavaScript Application Framework
-    copyright 2006-2009, Sprout Systems Inc., Apple Inc. and contributors.
+    	==========================================================================
+    	SproutCore -- JavaScript Application Framework
+    	copyright 2006-2009, Sprout Systems Inc., Apple Inc. and contributors.
     
-    Permission is hereby granted, free of charge, to any person obtaining a
-    copy of this software and associated documentation files (the "Software"),
-    to deal in the Software without restriction, including without limitation
-    the rights to use, copy, modify, merge, publish, distribute, sublicense,
-    and/or sell copies of the Software, and to permit persons to whom the
-    Software is furnished to do so, subject to the following conditions:
+    	Permission is hereby granted, free of charge, to any person obtaining a
+    	copy of this software and associated documentation files (the "Software"),
+    	to deal in the Software without restriction, including without limitation
+    	the rights to use, copy, modify, merge, publish, distribute, sublicense,
+    	and/or sell copies of the Software, and to permit persons to whom the
+    	Software is furnished to do so, subject to the following conditions:
     
-    The above copyright notice and this permission notice shall be included in
-    all copies or substantial portions of the Software.
+    	The above copyright notice and this permission notice shall be included in
+    	all copies or substantial portions of the Software.
     
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-    DEALINGS IN THE SOFTWARE.
+    	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    	FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    	DEALINGS IN THE SOFTWARE.
     
-    SproutCore and the SproutCore logo are trademarks of Sprout Systems, Inc.
+    	SproutCore and the SproutCore logo are trademarks of Sprout Systems, Inc.
     
-    For more information about SproutCore, visit http://www.sproutcore.com
+    	For more information about SproutCore, visit http://www.sproutcore.com
     
     
-    ==========================================================================
-    @license */
-    var oop = require("./oop");
+    	==========================================================================
+    	@license */
+    var oop = require2("./oop");
     var Keys = function() {
       var ret = {
         MODIFIER_KEYS: {
@@ -5413,9 +5441,9 @@ var ace$2 = { exports: {} };
       return keyString.toLowerCase();
     };
   });
-  ace.define("ace/lib/event", ["require", "exports", "module", "ace/lib/keys", "ace/lib/useragent"], function(require, exports2, module2) {
-    var keys = require("./keys");
-    var useragent = require("./useragent");
+  ace.define("ace/lib/event", ["require", "exports", "module", "ace/lib/keys", "ace/lib/useragent"], function(require2, exports2, module2) {
+    var keys = require2("./keys");
+    var useragent = require2("./useragent");
     var pressedKeys = null;
     var ts = 0;
     var activeListenerOptions;
@@ -5686,7 +5714,7 @@ var ace$2 = { exports: {} };
         setTimeout(callback, 17);
       };
   });
-  ace.define("ace/range", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/range", ["require", "exports", "module"], function(require2, exports2, module2) {
     var comparePoints = function(p1, p2) {
       return p1.row - p2.row || p1.column - p2.column;
     };
@@ -5895,7 +5923,7 @@ var ace$2 = { exports: {} };
     };
     exports2.Range = Range;
   });
-  ace.define("ace/clipboard", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/clipboard", ["require", "exports", "module"], function(require2, exports2, module2) {
     var $cancelT;
     module2.exports = {
       lineMode: false,
@@ -5909,17 +5937,17 @@ var ace$2 = { exports: {} };
       }
     };
   });
-  ace.define("ace/keyboard/textinput", ["require", "exports", "module", "ace/lib/event", "ace/lib/useragent", "ace/lib/dom", "ace/lib/lang", "ace/clipboard", "ace/lib/keys"], function(require, exports2, module2) {
-    var event = require("../lib/event");
-    var useragent = require("../lib/useragent");
-    var dom = require("../lib/dom");
-    var lang = require("../lib/lang");
-    var clipboard = require("../clipboard");
+  ace.define("ace/keyboard/textinput", ["require", "exports", "module", "ace/lib/event", "ace/lib/useragent", "ace/lib/dom", "ace/lib/lang", "ace/clipboard", "ace/lib/keys"], function(require2, exports2, module2) {
+    var event = require2("../lib/event");
+    var useragent = require2("../lib/useragent");
+    var dom = require2("../lib/dom");
+    var lang = require2("../lib/lang");
+    var clipboard = require2("../clipboard");
     var BROKEN_SETDATA = useragent.isChrome < 18;
     var USE_IE_MIME_TYPE = useragent.isIE;
     var HAS_FOCUS_ARGS = useragent.isChrome > 63;
     var MAX_LINE_LENGTH = 400;
-    var KEYS = require("../lib/keys");
+    var KEYS = require2("../lib/keys");
     var MODS = KEYS.KEY_MODS;
     var isIOS = useragent.isIOS;
     var valueResetRegex = isIOS ? /\s/ : /\n/;
@@ -6511,8 +6539,8 @@ var ace$2 = { exports: {} };
       isIOS = _isIOS;
     };
   });
-  ace.define("ace/mouse/default_handlers", ["require", "exports", "module", "ace/lib/useragent"], function(require, exports2, module2) {
-    var useragent = require("../lib/useragent");
+  ace.define("ace/mouse/default_handlers", ["require", "exports", "module", "ace/lib/useragent"], function(require2, exports2, module2) {
+    var useragent = require2("../lib/useragent");
     var DRAG_OFFSET = 0;
     var SCROLL_COOLDOWN_T = 550;
     function DefaultHandlers(mouseHandler) {
@@ -6748,9 +6776,9 @@ var ace$2 = { exports: {} };
         return { cursor: range.end, anchor: range.start };
     }
   });
-  ace.define("ace/tooltip", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom"], function(require, exports2, module2) {
-    require("./lib/oop");
-    var dom = require("./lib/dom");
+  ace.define("ace/tooltip", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom"], function(require2, exports2, module2) {
+    require2("./lib/oop");
+    var dom = require2("./lib/dom");
     var CLASSNAME = "ace_tooltip";
     function Tooltip(parentNode) {
       this.isOpen = false;
@@ -6813,11 +6841,11 @@ var ace$2 = { exports: {} };
     }).call(Tooltip.prototype);
     exports2.Tooltip = Tooltip;
   });
-  ace.define("ace/mouse/default_gutter_handler", ["require", "exports", "module", "ace/lib/dom", "ace/lib/oop", "ace/lib/event", "ace/tooltip"], function(require, exports2, module2) {
-    var dom = require("../lib/dom");
-    var oop = require("../lib/oop");
-    var event = require("../lib/event");
-    var Tooltip = require("../tooltip").Tooltip;
+  ace.define("ace/mouse/default_gutter_handler", ["require", "exports", "module", "ace/lib/dom", "ace/lib/oop", "ace/lib/event", "ace/tooltip"], function(require2, exports2, module2) {
+    var dom = require2("../lib/dom");
+    var oop = require2("../lib/oop");
+    var event = require2("../lib/event");
+    var Tooltip = require2("../tooltip").Tooltip;
     function GutterHandler(mouseHandler) {
       var editor = mouseHandler.editor;
       var gutter = editor.renderer.$gutterLayer;
@@ -6941,9 +6969,9 @@ var ace$2 = { exports: {} };
     }).call(GutterTooltip.prototype);
     exports2.GutterHandler = GutterHandler;
   });
-  ace.define("ace/mouse/mouse_event", ["require", "exports", "module", "ace/lib/event", "ace/lib/useragent"], function(require, exports2, module2) {
-    var event = require("../lib/event");
-    var useragent = require("../lib/useragent");
+  ace.define("ace/mouse/mouse_event", ["require", "exports", "module", "ace/lib/event", "ace/lib/useragent"], function(require2, exports2, module2) {
+    var event = require2("../lib/event");
+    var useragent = require2("../lib/useragent");
     var MouseEvent = exports2.MouseEvent = function(domEvent, editor) {
       this.domEvent = domEvent;
       this.editor = editor;
@@ -6999,10 +7027,10 @@ var ace$2 = { exports: {} };
       };
     }).call(MouseEvent.prototype);
   });
-  ace.define("ace/mouse/dragdrop_handler", ["require", "exports", "module", "ace/lib/dom", "ace/lib/event", "ace/lib/useragent"], function(require, exports2, module2) {
-    var dom = require("../lib/dom");
-    var event = require("../lib/event");
-    var useragent = require("../lib/useragent");
+  ace.define("ace/mouse/dragdrop_handler", ["require", "exports", "module", "ace/lib/dom", "ace/lib/event", "ace/lib/useragent"], function(require2, exports2, module2) {
+    var dom = require2("../lib/dom");
+    var event = require2("../lib/event");
+    var useragent = require2("../lib/useragent");
     var AUTOSCROLL_DELAY = 200;
     var SCROLL_CURSOR_DELAY = 200;
     var SCROLL_CURSOR_HYSTERESIS = 5;
@@ -7010,7 +7038,7 @@ var ace$2 = { exports: {} };
       var editor = mouseHandler.editor;
       var dragImage = dom.createElement("div");
       dragImage.style.cssText = "top:-100px;position:absolute;z-index:2147483647;opacity:0.5";
-      dragImage.textContent = "\xA0";
+      dragImage.textContent = " ";
       var exports3 = ["dragWait", "dragWaitEnd", "startDrag", "dragReadyEnd", "onMouseDrag"];
       exports3.forEach(function(x2) {
         mouseHandler[x2] = this[x2];
@@ -7149,7 +7177,7 @@ var ace$2 = { exports: {} };
           }
         }
       }
-      function autoScroll2(cursor, prevCursor) {
+      function autoScroll(cursor, prevCursor) {
         var now2 = Date.now();
         var lineHeight = editor.renderer.layerConfig.lineHeight;
         var characterWidth = editor.renderer.layerConfig.characterWidth;
@@ -7189,7 +7217,7 @@ var ace$2 = { exports: {} };
         var prevCursor = dragCursor;
         dragCursor = editor.renderer.screenToTextCoordinates(x, y);
         scrollCursorIntoView(dragCursor, prevCursor);
-        autoScroll2(dragCursor, prevCursor);
+        autoScroll(dragCursor, prevCursor);
       }
       function addDragMarker() {
         range = editor.selection.toOrientedRange();
@@ -7330,10 +7358,10 @@ var ace$2 = { exports: {} };
     }
     exports2.DragdropHandler = DragdropHandler;
   });
-  ace.define("ace/mouse/touch_handler", ["require", "exports", "module", "ace/mouse/mouse_event", "ace/lib/event", "ace/lib/dom"], function(require, exports2, module2) {
-    var MouseEvent = require("./mouse_event").MouseEvent;
-    var event = require("../lib/event");
-    var dom = require("../lib/dom");
+  ace.define("ace/mouse/touch_handler", ["require", "exports", "module", "ace/mouse/mouse_event", "ace/lib/event", "ace/lib/dom"], function(require2, exports2, module2) {
+    var MouseEvent = require2("./mouse_event").MouseEvent;
+    var event = require2("../lib/event");
+    var dom = require2("../lib/dom");
     exports2.addTouchListeners = function(el, editor) {
       var mode = "scroll";
       var startX;
@@ -7622,15 +7650,15 @@ var ace$2 = { exports: {} };
       }
     };
   });
-  ace.define("ace/mouse/mouse_handler", ["require", "exports", "module", "ace/lib/event", "ace/lib/useragent", "ace/mouse/default_handlers", "ace/mouse/default_gutter_handler", "ace/mouse/mouse_event", "ace/mouse/dragdrop_handler", "ace/mouse/touch_handler", "ace/config"], function(require, exports2, module2) {
-    var event = require("../lib/event");
-    var useragent = require("../lib/useragent");
-    var DefaultHandlers = require("./default_handlers").DefaultHandlers;
-    var DefaultGutterHandler = require("./default_gutter_handler").GutterHandler;
-    var MouseEvent = require("./mouse_event").MouseEvent;
-    var DragdropHandler = require("./dragdrop_handler").DragdropHandler;
-    var addTouchListeners = require("./touch_handler").addTouchListeners;
-    var config = require("../config");
+  ace.define("ace/mouse/mouse_handler", ["require", "exports", "module", "ace/lib/event", "ace/lib/useragent", "ace/mouse/default_handlers", "ace/mouse/default_gutter_handler", "ace/mouse/mouse_event", "ace/mouse/dragdrop_handler", "ace/mouse/touch_handler", "ace/config"], function(require2, exports2, module2) {
+    var event = require2("../lib/event");
+    var useragent = require2("../lib/useragent");
+    var DefaultHandlers = require2("./default_handlers").DefaultHandlers;
+    var DefaultGutterHandler = require2("./default_gutter_handler").GutterHandler;
+    var MouseEvent = require2("./mouse_event").MouseEvent;
+    var DragdropHandler = require2("./dragdrop_handler").DragdropHandler;
+    var addTouchListeners = require2("./touch_handler").addTouchListeners;
+    var config = require2("../config");
     var MouseHandler = function(editor) {
       var _self = this;
       this.editor = editor;
@@ -7763,13 +7791,13 @@ var ace$2 = { exports: {} };
       };
       this.releaseMouse = null;
       this.cancelContextMenu = function() {
-        var stop = function(e) {
+        var stop = (function(e) {
           if (e && e.domEvent && e.domEvent.type != "contextmenu")
             return;
           this.editor.off("nativecontextmenu", stop);
           if (e && e.domEvent)
             event.stopEvent(e.domEvent);
-        }.bind(this);
+        }).bind(this);
         setTimeout(stop, 10);
         this.editor.on("nativecontextmenu", stop);
       };
@@ -7787,8 +7815,8 @@ var ace$2 = { exports: {} };
     });
     exports2.MouseHandler = MouseHandler;
   });
-  ace.define("ace/mouse/fold_handler", ["require", "exports", "module", "ace/lib/dom"], function(require, exports2, module2) {
-    var dom = require("../lib/dom");
+  ace.define("ace/mouse/fold_handler", ["require", "exports", "module", "ace/lib/dom"], function(require2, exports2, module2) {
+    var dom = require2("../lib/dom");
     function FoldHandler(editor) {
       editor.on("click", function(e) {
         var position = e.getDocumentPosition();
@@ -7844,9 +7872,9 @@ var ace$2 = { exports: {} };
     }
     exports2.FoldHandler = FoldHandler;
   });
-  ace.define("ace/keyboard/keybinding", ["require", "exports", "module", "ace/lib/keys", "ace/lib/event"], function(require, exports2, module2) {
-    var keyUtil = require("../lib/keys");
-    var event = require("../lib/event");
+  ace.define("ace/keyboard/keybinding", ["require", "exports", "module", "ace/lib/keys", "ace/lib/event"], function(require2, exports2, module2) {
+    var keyUtil = require2("../lib/keys");
+    var event = require2("../lib/event");
     var KeyBinding = function(editor) {
       this.$editor = editor;
       this.$data = { editor };
@@ -7937,7 +7965,7 @@ var ace$2 = { exports: {} };
     }).call(KeyBinding.prototype);
     exports2.KeyBinding = KeyBinding;
   });
-  ace.define("ace/lib/bidiutil", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/lib/bidiutil", ["require", "exports", "module"], function(require2, exports2, module2) {
     var dir = 0, hiLevel = 0;
     var lastArabic = false, hasUBAT_B = false, hasUBAT_S = false;
     var impTab_LTR = [
@@ -8464,7 +8492,7 @@ var ace$2 = { exports: {} };
     exports2.R_H = 5;
     exports2.B = 6;
     exports2.RLE = 7;
-    exports2.DOT = "\xB7";
+    exports2.DOT = "·";
     exports2.doBidiReorder = function(text, textCharTypes, isRtl) {
       if (text.length < 2)
         return {};
@@ -8480,14 +8508,14 @@ var ace$2 = { exports: {} };
           levels[i] = exports2.AN;
         } else if (levels[i] === R && (textCharTypes[i] > AL && textCharTypes[i] < LRE || textCharTypes[i] === ON || textCharTypes[i] === BN)) {
           levels[i] = exports2.ON_R;
-        } else if (i > 0 && chars[i - 1] === "\u0644" && /\u0622|\u0623|\u0625|\u0627/.test(chars[i])) {
+        } else if (i > 0 && chars[i - 1] === "ل" && /\u0622|\u0623|\u0625|\u0627/.test(chars[i])) {
           levels[i - 1] = levels[i] = exports2.R_H;
           i++;
         }
       }
       if (chars[chars.length - 1] === exports2.DOT)
         levels[chars.length - 1] = exports2.B;
-      if (chars[0] === "\u202B")
+      if (chars[0] === "‫")
         levels[0] = exports2.RLE;
       for (var i = 0; i < logicalFromVisual.length; i++) {
         bidiLevels[i] = levels[logicalFromVisual[i]];
@@ -8511,9 +8539,9 @@ var ace$2 = { exports: {} };
       return 0;
     };
   });
-  ace.define("ace/bidihandler", ["require", "exports", "module", "ace/lib/bidiutil", "ace/lib/lang"], function(require, exports2, module2) {
-    var bidiUtil = require("./lib/bidiutil");
-    var lang = require("./lib/lang");
+  ace.define("ace/bidihandler", ["require", "exports", "module", "ace/lib/bidiutil", "ace/lib/lang"], function(require2, exports2, module2) {
+    var bidiUtil = require2("./lib/bidiutil");
+    var lang = require2("./lib/lang");
     var bidiRE = /[\u0590-\u05f4\u0600-\u06ff\u0700-\u08ac\u202B]/;
     var BidiHandler = function(session) {
       this.session = session;
@@ -8521,14 +8549,14 @@ var ace$2 = { exports: {} };
       this.currentRow = null;
       this.bidiUtil = bidiUtil;
       this.charWidths = [];
-      this.EOL = "\xAC";
+      this.EOL = "¬";
       this.showInvisibles = true;
       this.isRtlDir = false;
       this.$isRtl = false;
       this.line = "";
       this.wrapIndent = 0;
-      this.EOF = "\xB6";
-      this.RLE = "\u202B";
+      this.EOF = "¶";
+      this.RLE = "‫";
       this.contentWidth = 0;
       this.fontMetrics = null;
       this.rtlLineOffset = 0;
@@ -8640,7 +8668,7 @@ var ace$2 = { exports: {} };
           return;
         this.fontMetrics = fontMetrics;
         var characterWidth = this.characterWidth = fontMetrics.$characterSize.width;
-        var bidiCharWidth = fontMetrics.$measureCharWidth("\u05D4");
+        var bidiCharWidth = fontMetrics.$measureCharWidth("ה");
         this.charWidths[bidiUtil.L] = this.charWidths[bidiUtil.EN] = this.charWidths[bidiUtil.ON_R] = characterWidth;
         this.charWidths[bidiUtil.R] = this.charWidths[bidiUtil.AN] = bidiCharWidth;
         this.charWidths[bidiUtil.R_H] = bidiCharWidth * 0.45;
@@ -8752,11 +8780,11 @@ var ace$2 = { exports: {} };
     }).call(BidiHandler.prototype);
     exports2.BidiHandler = BidiHandler;
   });
-  ace.define("ace/selection", ["require", "exports", "module", "ace/lib/oop", "ace/lib/lang", "ace/lib/event_emitter", "ace/range"], function(require, exports2, module2) {
-    var oop = require("./lib/oop");
-    var lang = require("./lib/lang");
-    var EventEmitter = require("./lib/event_emitter").EventEmitter;
-    var Range = require("./range").Range;
+  ace.define("ace/selection", ["require", "exports", "module", "ace/lib/oop", "ace/lib/lang", "ace/lib/event_emitter", "ace/range"], function(require2, exports2, module2) {
+    var oop = require2("./lib/oop");
+    var lang = require2("./lib/lang");
+    var EventEmitter = require2("./lib/event_emitter").EventEmitter;
+    var Range = require2("./range").Range;
     var Selection = function(session) {
       this.session = session;
       this.doc = session.getDocument();
@@ -9298,8 +9326,8 @@ var ace$2 = { exports: {} };
     }).call(Selection.prototype);
     exports2.Selection = Selection;
   });
-  ace.define("ace/tokenizer", ["require", "exports", "module", "ace/config"], function(require, exports2, module2) {
-    var config = require("./config");
+  ace.define("ace/tokenizer", ["require", "exports", "module", "ace/config"], function(require2, exports2, module2) {
+    var config = require2("./config");
     var MAX_TOKEN_COUNT = 2e3;
     var Tokenizer = function(rules) {
       this.states = rules;
@@ -9572,8 +9600,8 @@ var ace$2 = { exports: {} };
     }).call(Tokenizer.prototype);
     exports2.Tokenizer = Tokenizer;
   });
-  ace.define("ace/mode/text_highlight_rules", ["require", "exports", "module", "ace/lib/lang"], function(require, exports2, module2) {
-    var lang = require("../lib/lang");
+  ace.define("ace/mode/text_highlight_rules", ["require", "exports", "module", "ace/lib/lang"], function(require2, exports2, module2) {
+    var lang = require2("../lib/lang");
     var TextHighlightRules = function() {
       this.$rules = {
         "start": [{
@@ -9753,7 +9781,7 @@ var ace$2 = { exports: {} };
     }).call(TextHighlightRules.prototype);
     exports2.TextHighlightRules = TextHighlightRules;
   });
-  ace.define("ace/mode/behaviour", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/mode/behaviour", ["require", "exports", "module"], function(require2, exports2, module2) {
     var Behaviour = function() {
       this.$behaviours = {};
     };
@@ -9803,8 +9831,8 @@ var ace$2 = { exports: {} };
     }).call(Behaviour.prototype);
     exports2.Behaviour = Behaviour;
   });
-  ace.define("ace/token_iterator", ["require", "exports", "module", "ace/range"], function(require, exports2, module2) {
-    var Range = require("./range").Range;
+  ace.define("ace/token_iterator", ["require", "exports", "module", "ace/range"], function(require2, exports2, module2) {
+    var Range = require2("./range").Range;
     var TokenIterator = function(session, initialRow, initialColumn) {
       this.$session = session;
       this.$row = initialRow;
@@ -9872,11 +9900,11 @@ var ace$2 = { exports: {} };
     }).call(TokenIterator.prototype);
     exports2.TokenIterator = TokenIterator;
   });
-  ace.define("ace/mode/behaviour/cstyle", ["require", "exports", "module", "ace/lib/oop", "ace/mode/behaviour", "ace/token_iterator", "ace/lib/lang"], function(require, exports2, module2) {
-    var oop = require("../../lib/oop");
-    var Behaviour = require("../behaviour").Behaviour;
-    var TokenIterator = require("../../token_iterator").TokenIterator;
-    var lang = require("../../lib/lang");
+  ace.define("ace/mode/behaviour/cstyle", ["require", "exports", "module", "ace/lib/oop", "ace/mode/behaviour", "ace/token_iterator", "ace/lib/lang"], function(require2, exports2, module2) {
+    var oop = require2("../../lib/oop");
+    var Behaviour = require2("../behaviour").Behaviour;
+    var TokenIterator = require2("../../token_iterator").TokenIterator;
+    var lang = require2("../../lib/lang");
     var SAFE_INSERT_IN_TOKENS = ["text", "paren.rparen", "rparen", "paren", "punctuation.operator"];
     var SAFE_INSERT_BEFORE_TOKENS = ["text", "paren.rparen", "rparen", "paren", "punctuation.operator", "comment"];
     var context;
@@ -10200,7 +10228,7 @@ var ace$2 = { exports: {} };
     oop.inherits(CstyleBehaviour, Behaviour);
     exports2.CstyleBehaviour = CstyleBehaviour;
   });
-  ace.define("ace/unicode", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/unicode", ["require", "exports", "module"], function(require2, exports2, module2) {
     var wordChars = [48, 9, 8, 25, 5, 0, 2, 25, 48, 0, 11, 0, 5, 0, 6, 22, 2, 30, 2, 457, 5, 11, 15, 4, 8, 0, 2, 0, 18, 116, 2, 1, 3, 3, 9, 0, 2, 2, 2, 0, 2, 19, 2, 82, 2, 138, 2, 4, 3, 155, 12, 37, 3, 0, 8, 38, 10, 44, 2, 0, 2, 1, 2, 1, 2, 0, 9, 26, 6, 2, 30, 10, 7, 61, 2, 9, 5, 101, 2, 7, 3, 9, 2, 18, 3, 0, 17, 58, 3, 100, 15, 53, 5, 0, 6, 45, 211, 57, 3, 18, 2, 5, 3, 11, 3, 9, 2, 1, 7, 6, 2, 2, 2, 7, 3, 1, 3, 21, 2, 6, 2, 0, 4, 3, 3, 8, 3, 1, 3, 3, 9, 0, 5, 1, 2, 4, 3, 11, 16, 2, 2, 5, 5, 1, 3, 21, 2, 6, 2, 1, 2, 1, 2, 1, 3, 0, 2, 4, 5, 1, 3, 2, 4, 0, 8, 3, 2, 0, 8, 15, 12, 2, 2, 8, 2, 2, 2, 21, 2, 6, 2, 1, 2, 4, 3, 9, 2, 2, 2, 2, 3, 0, 16, 3, 3, 9, 18, 2, 2, 7, 3, 1, 3, 21, 2, 6, 2, 1, 2, 4, 3, 8, 3, 1, 3, 2, 9, 1, 5, 1, 2, 4, 3, 9, 2, 0, 17, 1, 2, 5, 4, 2, 2, 3, 4, 1, 2, 0, 2, 1, 4, 1, 4, 2, 4, 11, 5, 4, 4, 2, 2, 3, 3, 0, 7, 0, 15, 9, 18, 2, 2, 7, 2, 2, 2, 22, 2, 9, 2, 4, 4, 7, 2, 2, 2, 3, 8, 1, 2, 1, 7, 3, 3, 9, 19, 1, 2, 7, 2, 2, 2, 22, 2, 9, 2, 4, 3, 8, 2, 2, 2, 3, 8, 1, 8, 0, 2, 3, 3, 9, 19, 1, 2, 7, 2, 2, 2, 22, 2, 15, 4, 7, 2, 2, 2, 3, 10, 0, 9, 3, 3, 9, 11, 5, 3, 1, 2, 17, 4, 23, 2, 8, 2, 0, 3, 6, 4, 0, 5, 5, 2, 0, 2, 7, 19, 1, 14, 57, 6, 14, 2, 9, 40, 1, 2, 0, 3, 1, 2, 0, 3, 0, 7, 3, 2, 6, 2, 2, 2, 0, 2, 0, 3, 1, 2, 12, 2, 2, 3, 4, 2, 0, 2, 5, 3, 9, 3, 1, 35, 0, 24, 1, 7, 9, 12, 0, 2, 0, 2, 0, 5, 9, 2, 35, 5, 19, 2, 5, 5, 7, 2, 35, 10, 0, 58, 73, 7, 77, 3, 37, 11, 42, 2, 0, 4, 328, 2, 3, 3, 6, 2, 0, 2, 3, 3, 40, 2, 3, 3, 32, 2, 3, 3, 6, 2, 0, 2, 3, 3, 14, 2, 56, 2, 3, 3, 66, 5, 0, 33, 15, 17, 84, 13, 619, 3, 16, 2, 25, 6, 74, 22, 12, 2, 6, 12, 20, 12, 19, 13, 12, 2, 2, 2, 1, 13, 51, 3, 29, 4, 0, 5, 1, 3, 9, 34, 2, 3, 9, 7, 87, 9, 42, 6, 69, 11, 28, 4, 11, 5, 11, 11, 39, 3, 4, 12, 43, 5, 25, 7, 10, 38, 27, 5, 62, 2, 28, 3, 10, 7, 9, 14, 0, 89, 75, 5, 9, 18, 8, 13, 42, 4, 11, 71, 55, 9, 9, 4, 48, 83, 2, 2, 30, 14, 230, 23, 280, 3, 5, 3, 37, 3, 5, 3, 7, 2, 0, 2, 0, 2, 0, 2, 30, 3, 52, 2, 6, 2, 0, 4, 2, 2, 6, 4, 3, 3, 5, 5, 12, 6, 2, 2, 6, 67, 1, 20, 0, 29, 0, 14, 0, 17, 4, 60, 12, 5, 0, 4, 11, 18, 0, 5, 0, 3, 9, 2, 0, 4, 4, 7, 0, 2, 0, 2, 0, 2, 3, 2, 10, 3, 3, 6, 4, 5, 0, 53, 1, 2684, 46, 2, 46, 2, 132, 7, 6, 15, 37, 11, 53, 10, 0, 17, 22, 10, 6, 2, 6, 2, 6, 2, 6, 2, 6, 2, 6, 2, 6, 2, 6, 2, 31, 48, 0, 470, 1, 36, 5, 2, 4, 6, 1, 5, 85, 3, 1, 3, 2, 2, 89, 2, 3, 6, 40, 4, 93, 18, 23, 57, 15, 513, 6581, 75, 20939, 53, 1164, 68, 45, 3, 268, 4, 27, 21, 31, 3, 13, 13, 1, 2, 24, 9, 69, 11, 1, 38, 8, 3, 102, 3, 1, 111, 44, 25, 51, 13, 68, 12, 9, 7, 23, 4, 0, 5, 45, 3, 35, 13, 28, 4, 64, 15, 10, 39, 54, 10, 13, 3, 9, 7, 22, 4, 1, 5, 66, 25, 2, 227, 42, 2, 1, 3, 9, 7, 11171, 13, 22, 5, 48, 8453, 301, 3, 61, 3, 105, 39, 6, 13, 4, 6, 11, 2, 12, 2, 4, 2, 0, 2, 1, 2, 1, 2, 107, 34, 362, 19, 63, 3, 53, 41, 11, 5, 15, 17, 6, 13, 1, 25, 2, 33, 4, 2, 134, 20, 9, 8, 25, 5, 0, 2, 25, 12, 88, 4, 5, 3, 5, 3, 5, 3, 2];
     var code = 0;
     var str = [];
@@ -10211,15 +10239,15 @@ var ace$2 = { exports: {} };
     }
     exports2.wordChars = String.fromCharCode.apply(null, str);
   });
-  ace.define("ace/mode/text", ["require", "exports", "module", "ace/config", "ace/tokenizer", "ace/mode/text_highlight_rules", "ace/mode/behaviour/cstyle", "ace/unicode", "ace/lib/lang", "ace/token_iterator", "ace/range"], function(require, exports2, module2) {
-    var config = require("../config");
-    var Tokenizer = require("../tokenizer").Tokenizer;
-    var TextHighlightRules = require("./text_highlight_rules").TextHighlightRules;
-    var CstyleBehaviour = require("./behaviour/cstyle").CstyleBehaviour;
-    var unicode = require("../unicode");
-    var lang = require("../lib/lang");
-    var TokenIterator = require("../token_iterator").TokenIterator;
-    var Range = require("../range").Range;
+  ace.define("ace/mode/text", ["require", "exports", "module", "ace/config", "ace/tokenizer", "ace/mode/text_highlight_rules", "ace/mode/behaviour/cstyle", "ace/unicode", "ace/lib/lang", "ace/token_iterator", "ace/range"], function(require2, exports2, module2) {
+    var config = require2("../config");
+    var Tokenizer = require2("../tokenizer").Tokenizer;
+    var TextHighlightRules = require2("./text_highlight_rules").TextHighlightRules;
+    var CstyleBehaviour = require2("./behaviour/cstyle").CstyleBehaviour;
+    var unicode = require2("../unicode");
+    var lang = require2("../lib/lang");
+    var TokenIterator = require2("../token_iterator").TokenIterator;
+    var Range = require2("../range").Range;
     var Mode = function() {
       this.HighlightRules = TextHighlightRules;
     };
@@ -10531,7 +10559,7 @@ var ace$2 = { exports: {} };
     }).call(Mode.prototype);
     exports2.Mode = Mode;
   });
-  ace.define("ace/apply_delta", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/apply_delta", ["require", "exports", "module"], function(require2, exports2, module2) {
     exports2.applyDelta = function(docLines, delta, doNotValidate) {
       var row = delta.start.row;
       var startColumn = delta.start.column;
@@ -10560,9 +10588,9 @@ var ace$2 = { exports: {} };
       }
     };
   });
-  ace.define("ace/anchor", ["require", "exports", "module", "ace/lib/oop", "ace/lib/event_emitter"], function(require, exports2, module2) {
-    var oop = require("./lib/oop");
-    var EventEmitter = require("./lib/event_emitter").EventEmitter;
+  ace.define("ace/anchor", ["require", "exports", "module", "ace/lib/oop", "ace/lib/event_emitter"], function(require2, exports2, module2) {
+    var oop = require2("./lib/oop");
+    var EventEmitter = require2("./lib/event_emitter").EventEmitter;
     var Anchor = exports2.Anchor = function(doc, row, column) {
       this.$onChange = this.onChange.bind(this);
       this.attach(doc);
@@ -10663,12 +10691,12 @@ var ace$2 = { exports: {} };
       };
     }).call(Anchor.prototype);
   });
-  ace.define("ace/document", ["require", "exports", "module", "ace/lib/oop", "ace/apply_delta", "ace/lib/event_emitter", "ace/range", "ace/anchor"], function(require, exports2, module2) {
-    var oop = require("./lib/oop");
-    var applyDelta = require("./apply_delta").applyDelta;
-    var EventEmitter = require("./lib/event_emitter").EventEmitter;
-    var Range = require("./range").Range;
-    var Anchor = require("./anchor").Anchor;
+  ace.define("ace/document", ["require", "exports", "module", "ace/lib/oop", "ace/apply_delta", "ace/lib/event_emitter", "ace/range", "ace/anchor"], function(require2, exports2, module2) {
+    var oop = require2("./lib/oop");
+    var applyDelta = require2("./apply_delta").applyDelta;
+    var EventEmitter = require2("./lib/event_emitter").EventEmitter;
+    var Range = require2("./range").Range;
+    var Anchor = require2("./anchor").Anchor;
     var Document = function(textOrLines) {
       this.$lines = [""];
       if (textOrLines.length === 0) {
@@ -10992,9 +11020,9 @@ var ace$2 = { exports: {} };
     }).call(Document.prototype);
     exports2.Document = Document;
   });
-  ace.define("ace/background_tokenizer", ["require", "exports", "module", "ace/lib/oop", "ace/lib/event_emitter"], function(require, exports2, module2) {
-    var oop = require("./lib/oop");
-    var EventEmitter = require("./lib/event_emitter").EventEmitter;
+  ace.define("ace/background_tokenizer", ["require", "exports", "module", "ace/lib/oop", "ace/lib/event_emitter"], function(require2, exports2, module2) {
+    var oop = require2("./lib/oop");
+    var EventEmitter = require2("./lib/event_emitter").EventEmitter;
     var BackgroundTokenizer = function(tokenizer, editor) {
       this.running = false;
       this.lines = [];
@@ -11006,7 +11034,7 @@ var ace$2 = { exports: {} };
         if (!self2.running) {
           return;
         }
-        var workerStart = new Date();
+        var workerStart = /* @__PURE__ */ new Date();
         var currentLine = self2.currentLine;
         var endLine = -1;
         var doc = self2.doc;
@@ -11023,7 +11051,7 @@ var ace$2 = { exports: {} };
             currentLine++;
           } while (self2.lines[currentLine]);
           processedLines++;
-          if (processedLines % 5 === 0 && new Date() - workerStart > 20) {
+          if (processedLines % 5 === 0 && /* @__PURE__ */ new Date() - workerStart > 20) {
             self2.running = setTimeout(self2.$worker, 20);
             break;
           }
@@ -11121,10 +11149,10 @@ var ace$2 = { exports: {} };
     }).call(BackgroundTokenizer.prototype);
     exports2.BackgroundTokenizer = BackgroundTokenizer;
   });
-  ace.define("ace/search_highlight", ["require", "exports", "module", "ace/lib/lang", "ace/lib/oop", "ace/range"], function(require, exports2, module2) {
-    var lang = require("./lib/lang");
-    require("./lib/oop");
-    var Range = require("./range").Range;
+  ace.define("ace/search_highlight", ["require", "exports", "module", "ace/lib/lang", "ace/lib/oop", "ace/range"], function(require2, exports2, module2) {
+    var lang = require2("./lib/lang");
+    require2("./lib/oop");
+    var Range = require2("./range").Range;
     var SearchHighlight = function(regExp, clazz, type) {
       this.setRegexp(regExp);
       this.clazz = clazz;
@@ -11167,8 +11195,8 @@ var ace$2 = { exports: {} };
     }).call(SearchHighlight.prototype);
     exports2.SearchHighlight = SearchHighlight;
   });
-  ace.define("ace/edit_session/fold_line", ["require", "exports", "module", "ace/range"], function(require, exports2, module2) {
-    var Range = require("../range").Range;
+  ace.define("ace/edit_session/fold_line", ["require", "exports", "module", "ace/range"], function(require2, exports2, module2) {
+    var Range = require2("../range").Range;
     function FoldLine(foldData, folds) {
       this.foldData = foldData;
       if (Array.isArray(folds)) {
@@ -11348,8 +11376,8 @@ var ace$2 = { exports: {} };
     }).call(FoldLine.prototype);
     exports2.FoldLine = FoldLine;
   });
-  ace.define("ace/range_list", ["require", "exports", "module", "ace/range"], function(require, exports2, module2) {
-    var Range = require("./range").Range;
+  ace.define("ace/range_list", ["require", "exports", "module", "ace/range"], function(require2, exports2, module2) {
+    var Range = require2("./range").Range;
     var comparePoints = Range.comparePoints;
     var RangeList = function() {
       this.ranges = [];
@@ -11557,9 +11585,9 @@ var ace$2 = { exports: {} };
     }).call(RangeList.prototype);
     exports2.RangeList = RangeList;
   });
-  ace.define("ace/edit_session/fold", ["require", "exports", "module", "ace/range_list", "ace/lib/oop"], function(require, exports2, module2) {
-    var RangeList = require("../range_list").RangeList;
-    var oop = require("../lib/oop");
+  ace.define("ace/edit_session/fold", ["require", "exports", "module", "ace/range_list", "ace/lib/oop"], function(require2, exports2, module2) {
+    var RangeList = require2("../range_list").RangeList;
+    var oop = require2("../lib/oop");
     var Fold = exports2.Fold = function(range, placeholder) {
       this.foldLine = null;
       this.placeholder = placeholder;
@@ -11646,11 +11674,11 @@ var ace$2 = { exports: {} };
       restorePoint(range.end, anchor);
     }
   });
-  ace.define("ace/edit_session/folding", ["require", "exports", "module", "ace/range", "ace/edit_session/fold_line", "ace/edit_session/fold", "ace/token_iterator"], function(require, exports2, module2) {
-    var Range = require("../range").Range;
-    var FoldLine = require("./fold_line").FoldLine;
-    var Fold = require("./fold").Fold;
-    var TokenIterator = require("../token_iterator").TokenIterator;
+  ace.define("ace/edit_session/folding", ["require", "exports", "module", "ace/range", "ace/edit_session/fold_line", "ace/edit_session/fold", "ace/token_iterator"], function(require2, exports2, module2) {
+    var Range = require2("../range").Range;
+    var FoldLine = require2("./fold_line").FoldLine;
+    var Fold = require2("./fold").Fold;
+    var TokenIterator = require2("../token_iterator").TokenIterator;
     function Folding() {
       this.getFoldAt = function(row, column, side) {
         var foldLine = this.getFoldLine(row);
@@ -12314,9 +12342,9 @@ var ace$2 = { exports: {} };
     }
     exports2.Folding = Folding;
   });
-  ace.define("ace/edit_session/bracket_match", ["require", "exports", "module", "ace/token_iterator", "ace/range"], function(require, exports2, module2) {
-    var TokenIterator = require("../token_iterator").TokenIterator;
-    var Range = require("../range").Range;
+  ace.define("ace/edit_session/bracket_match", ["require", "exports", "module", "ace/token_iterator", "ace/range"], function(require2, exports2, module2) {
+    var TokenIterator = require2("../token_iterator").TokenIterator;
+    var Range = require2("../range").Range;
     function BracketMatch() {
       this.findMatchingBracket = function(position, chr) {
         if (position.column == 0)
@@ -12479,18 +12507,18 @@ var ace$2 = { exports: {} };
     }
     exports2.BracketMatch = BracketMatch;
   });
-  ace.define("ace/edit_session", ["require", "exports", "module", "ace/lib/oop", "ace/lib/lang", "ace/bidihandler", "ace/config", "ace/lib/event_emitter", "ace/selection", "ace/mode/text", "ace/range", "ace/document", "ace/background_tokenizer", "ace/search_highlight", "ace/edit_session/folding", "ace/edit_session/bracket_match"], function(require, exports2, module2) {
-    var oop = require("./lib/oop");
-    var lang = require("./lib/lang");
-    var BidiHandler = require("./bidihandler").BidiHandler;
-    var config = require("./config");
-    var EventEmitter = require("./lib/event_emitter").EventEmitter;
-    var Selection = require("./selection").Selection;
-    var TextMode = require("./mode/text").Mode;
-    var Range = require("./range").Range;
-    var Document = require("./document").Document;
-    var BackgroundTokenizer = require("./background_tokenizer").BackgroundTokenizer;
-    var SearchHighlight = require("./search_highlight").SearchHighlight;
+  ace.define("ace/edit_session", ["require", "exports", "module", "ace/lib/oop", "ace/lib/lang", "ace/bidihandler", "ace/config", "ace/lib/event_emitter", "ace/selection", "ace/mode/text", "ace/range", "ace/document", "ace/background_tokenizer", "ace/search_highlight", "ace/edit_session/folding", "ace/edit_session/bracket_match"], function(require2, exports2, module2) {
+    var oop = require2("./lib/oop");
+    var lang = require2("./lib/lang");
+    var BidiHandler = require2("./bidihandler").BidiHandler;
+    var config = require2("./config");
+    var EventEmitter = require2("./lib/event_emitter").EventEmitter;
+    var Selection = require2("./selection").Selection;
+    var TextMode = require2("./mode/text").Mode;
+    var Range = require2("./range").Range;
+    var Document = require2("./document").Document;
+    var BackgroundTokenizer = require2("./background_tokenizer").BackgroundTokenizer;
+    var SearchHighlight = require2("./search_highlight").SearchHighlight;
     var EditSession = function(text, mode) {
       this.$breakpoints = [];
       this.$decorations = [];
@@ -12904,7 +12932,7 @@ var ace$2 = { exports: {} };
           return;
         }
         this.$modeId = path;
-        config.loadModule(["mode", path], function(m) {
+        config.loadModule(["mode", path], (function(m) {
           if (this.$modeId !== path)
             return cb && cb();
           if (this.$modes[path] && !options) {
@@ -12918,7 +12946,7 @@ var ace$2 = { exports: {} };
             this.$onChangeMode(m);
           }
           cb && cb();
-        }.bind(this));
+        }).bind(this));
         if (!this.$mode)
           this.$onChangeMode(this.$modes["ace/mode/text"], true);
       };
@@ -13451,7 +13479,7 @@ var ace$2 = { exports: {} };
             row++;
           } else {
             tokens = [];
-            foldLine.walk(function(placeholder, row2, column, lastColumn) {
+            foldLine.walk((function(placeholder, row2, column, lastColumn) {
               var walkTokens;
               if (placeholder != null) {
                 walkTokens = this.$getDisplayTokens(placeholder, tokens.length);
@@ -13463,7 +13491,7 @@ var ace$2 = { exports: {} };
                 walkTokens = this.$getDisplayTokens(lines[row2].substring(lastColumn, column), tokens.length);
               }
               tokens = tokens.concat(walkTokens);
-            }.bind(this), foldLine.end.row, lines[foldLine.end.row].length + 1);
+            }).bind(this), foldLine.end.row, lines[foldLine.end.row].length + 1);
             wrapData[foldLine.start.row] = this.$computeWrapSplits(tokens, wrapLimit, tabSize);
             row = foldLine.end.row + 1;
           }
@@ -13898,8 +13926,8 @@ var ace$2 = { exports: {} };
         return c >= 4352 && c <= 4447 || c >= 4515 && c <= 4519 || c >= 4602 && c <= 4607 || c >= 9001 && c <= 9002 || c >= 11904 && c <= 11929 || c >= 11931 && c <= 12019 || c >= 12032 && c <= 12245 || c >= 12272 && c <= 12283 || c >= 12288 && c <= 12350 || c >= 12353 && c <= 12438 || c >= 12441 && c <= 12543 || c >= 12549 && c <= 12589 || c >= 12593 && c <= 12686 || c >= 12688 && c <= 12730 || c >= 12736 && c <= 12771 || c >= 12784 && c <= 12830 || c >= 12832 && c <= 12871 || c >= 12880 && c <= 13054 || c >= 13056 && c <= 19903 || c >= 19968 && c <= 42124 || c >= 42128 && c <= 42182 || c >= 43360 && c <= 43388 || c >= 44032 && c <= 55203 || c >= 55216 && c <= 55238 || c >= 55243 && c <= 55291 || c >= 63744 && c <= 64255 || c >= 65040 && c <= 65049 || c >= 65072 && c <= 65106 || c >= 65108 && c <= 65126 || c >= 65128 && c <= 65131 || c >= 65281 && c <= 65376 || c >= 65504 && c <= 65510;
       }
     }).call(EditSession.prototype);
-    require("./edit_session/folding").Folding.call(EditSession.prototype);
-    require("./edit_session/bracket_match").BracketMatch.call(EditSession.prototype);
+    require2("./edit_session/folding").Folding.call(EditSession.prototype);
+    require2("./edit_session/bracket_match").BracketMatch.call(EditSession.prototype);
     config.defineOptions(EditSession.prototype, "session", {
       wrap: {
         set: function(value) {
@@ -14019,10 +14047,10 @@ var ace$2 = { exports: {} };
     });
     exports2.EditSession = EditSession;
   });
-  ace.define("ace/search", ["require", "exports", "module", "ace/lib/lang", "ace/lib/oop", "ace/range"], function(require, exports2, module2) {
-    var lang = require("./lib/lang");
-    var oop = require("./lib/oop");
-    var Range = require("./range").Range;
+  ace.define("ace/search", ["require", "exports", "module", "ace/lib/lang", "ace/lib/oop", "ace/range"], function(require2, exports2, module2) {
+    var lang = require2("./lib/lang");
+    var oop = require2("./lib/oop");
+    var Range = require2("./range").Range;
     var Search = function() {
       this.$options = {};
     };
@@ -14084,9 +14112,9 @@ var ace$2 = { exports: {} };
             }
         } else {
           for (var i = 0; i < lines.length; i++) {
-            var matches2 = lang.getMatchOffsets(lines[i], re);
-            for (var j = 0; j < matches2.length; j++) {
-              var match = matches2[j];
+            var matches = lang.getMatchOffsets(lines[i], re);
+            for (var j = 0; j < matches.length; j++) {
+              var match = matches[j];
               ranges.push(new Range(i, match.offset, i, match.offset + match.length));
             }
           }
@@ -14230,7 +14258,7 @@ var ace$2 = { exports: {} };
         } else if (backwards) {
           var forEachInLine = function(row, endIndex, callback) {
             var line = session.getLine(row);
-            var matches2 = [];
+            var matches = [];
             var m, last = 0;
             re.lastIndex = 0;
             while (m = re.exec(line)) {
@@ -14243,11 +14271,11 @@ var ace$2 = { exports: {} };
               }
               if (m.index + length > endIndex)
                 break;
-              matches2.push(m.index, length);
+              matches.push(m.index, length);
             }
-            for (var i = matches2.length - 1; i >= 0; i -= 2) {
-              var column = matches2[i - 1];
-              var length = matches2[i];
+            for (var i = matches.length - 1; i >= 0; i -= 2) {
+              var column = matches[i - 1];
+              var length = matches[i];
               if (callback(row, column, row, column + length))
                 return true;
             }
@@ -14284,9 +14312,9 @@ var ace$2 = { exports: {} };
     }
     exports2.Search = Search;
   });
-  ace.define("ace/keyboard/hash_handler", ["require", "exports", "module", "ace/lib/keys", "ace/lib/useragent"], function(require, exports2, module2) {
-    var keyUtil = require("../lib/keys");
-    var useragent = require("../lib/useragent");
+  ace.define("ace/keyboard/hash_handler", ["require", "exports", "module", "ace/lib/keys", "ace/lib/useragent"], function(require2, exports2, module2) {
+    var keyUtil = require2("../lib/keys");
+    var useragent = require2("../lib/useragent");
     var KEY_MODS = keyUtil.KEY_MODS;
     function HashHandler(config, platform) {
       this.platform = platform || (useragent.isMac ? "mac" : "win");
@@ -14471,10 +14499,10 @@ var ace$2 = { exports: {} };
     exports2.HashHandler = HashHandler;
     exports2.MultiHashHandler = MultiHashHandler;
   });
-  ace.define("ace/commands/command_manager", ["require", "exports", "module", "ace/lib/oop", "ace/keyboard/hash_handler", "ace/lib/event_emitter"], function(require, exports2, module2) {
-    var oop = require("../lib/oop");
-    var MultiHashHandler = require("../keyboard/hash_handler").MultiHashHandler;
-    var EventEmitter = require("../lib/event_emitter").EventEmitter;
+  ace.define("ace/commands/command_manager", ["require", "exports", "module", "ace/lib/oop", "ace/keyboard/hash_handler", "ace/lib/event_emitter"], function(require2, exports2, module2) {
+    var oop = require2("../lib/oop");
+    var MultiHashHandler = require2("../keyboard/hash_handler").MultiHashHandler;
+    var EventEmitter = require2("../lib/event_emitter").EventEmitter;
     var CommandManager = function(platform, commands) {
       MultiHashHandler.call(this, commands, platform);
       this.byName = this.commands;
@@ -14521,9 +14549,9 @@ var ace$2 = { exports: {} };
           return this.recording = false;
         }
         if (!this.$addCommandToMacro) {
-          this.$addCommandToMacro = function(e) {
+          this.$addCommandToMacro = (function(e) {
             this.macro.push([e.command, e.args]);
-          }.bind(this);
+          }).bind(this);
         }
         this.oldMacro = this.macro;
         this.macro = [];
@@ -14559,10 +14587,10 @@ var ace$2 = { exports: {} };
     }).call(CommandManager.prototype);
     exports2.CommandManager = CommandManager;
   });
-  ace.define("ace/commands/default_commands", ["require", "exports", "module", "ace/lib/lang", "ace/config", "ace/range"], function(require, exports2, module2) {
-    var lang = require("../lib/lang");
-    var config = require("../config");
-    var Range = require("../range").Range;
+  ace.define("ace/commands/default_commands", ["require", "exports", "module", "ace/lib/lang", "ace/config", "ace/range"], function(require2, exports2, module2) {
+    var lang = require2("../lib/lang");
+    var config = require2("../config");
+    var Range = require2("../range").Range;
     function bindKey(win, mac) {
       return { win, mac };
     }
@@ -15669,24 +15697,24 @@ var ace$2 = { exports: {} };
       });
     }
   });
-  ace.define("ace/editor", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/lib/lang", "ace/lib/useragent", "ace/keyboard/textinput", "ace/mouse/mouse_handler", "ace/mouse/fold_handler", "ace/keyboard/keybinding", "ace/edit_session", "ace/search", "ace/range", "ace/lib/event_emitter", "ace/commands/command_manager", "ace/commands/default_commands", "ace/config", "ace/token_iterator", "ace/clipboard"], function(require, exports2, module2) {
-    var oop = require("./lib/oop");
-    var dom = require("./lib/dom");
-    var lang = require("./lib/lang");
-    var useragent = require("./lib/useragent");
-    var TextInput = require("./keyboard/textinput").TextInput;
-    var MouseHandler = require("./mouse/mouse_handler").MouseHandler;
-    var FoldHandler = require("./mouse/fold_handler").FoldHandler;
-    var KeyBinding = require("./keyboard/keybinding").KeyBinding;
-    var EditSession = require("./edit_session").EditSession;
-    var Search = require("./search").Search;
-    var Range = require("./range").Range;
-    var EventEmitter = require("./lib/event_emitter").EventEmitter;
-    var CommandManager = require("./commands/command_manager").CommandManager;
-    var defaultCommands = require("./commands/default_commands").commands;
-    var config = require("./config");
-    var TokenIterator = require("./token_iterator").TokenIterator;
-    var clipboard = require("./clipboard");
+  ace.define("ace/editor", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/lib/lang", "ace/lib/useragent", "ace/keyboard/textinput", "ace/mouse/mouse_handler", "ace/mouse/fold_handler", "ace/keyboard/keybinding", "ace/edit_session", "ace/search", "ace/range", "ace/lib/event_emitter", "ace/commands/command_manager", "ace/commands/default_commands", "ace/config", "ace/token_iterator", "ace/clipboard"], function(require2, exports2, module2) {
+    var oop = require2("./lib/oop");
+    var dom = require2("./lib/dom");
+    var lang = require2("./lib/lang");
+    var useragent = require2("./lib/useragent");
+    var TextInput = require2("./keyboard/textinput").TextInput;
+    var MouseHandler = require2("./mouse/mouse_handler").MouseHandler;
+    var FoldHandler = require2("./mouse/fold_handler").FoldHandler;
+    var KeyBinding = require2("./keyboard/keybinding").KeyBinding;
+    var EditSession = require2("./edit_session").EditSession;
+    var Search = require2("./search").Search;
+    var Range = require2("./range").Range;
+    var EventEmitter = require2("./lib/event_emitter").EventEmitter;
+    var CommandManager = require2("./commands/command_manager").CommandManager;
+    var defaultCommands = require2("./commands/default_commands").commands;
+    var config = require2("./config");
+    var TokenIterator = require2("./token_iterator").TokenIterator;
+    var clipboard = require2("./clipboard");
     var Editor = function(renderer, session, options) {
       this.$toDestroy = [];
       var container = renderer.getContainerElement();
@@ -15707,11 +15735,11 @@ var ace$2 = { exports: {} };
       this.$historyTracker = this.$historyTracker.bind(this);
       this.commands.on("exec", this.$historyTracker);
       this.$initOperationListeners();
-      this._$emitInputEvent = lang.delayedCall(function() {
+      this._$emitInputEvent = lang.delayedCall((function() {
         this._signal("input", {});
         if (this.session && !this.session.destroyed)
           this.session.bgTokenizer.scheduleStart();
-      }.bind(this));
+      }).bind(this));
       this.on("change", function(_2, _self) {
         _self._$emitInputEvent.schedule(31);
       });
@@ -15728,20 +15756,20 @@ var ace$2 = { exports: {} };
         this.commands.on("exec", this.startOperation.bind(this), true);
         this.commands.on("afterExec", this.endOperation.bind(this), true);
         this.$opResetTimer = lang.delayedCall(this.endOperation.bind(this, true));
-        this.on("change", function() {
+        this.on("change", (function() {
           if (!this.curOp) {
             this.startOperation();
             this.curOp.selectionBefore = this.$lastSel;
           }
           this.curOp.docChanged = true;
-        }.bind(this), true);
-        this.on("changeSelection", function() {
+        }).bind(this), true);
+        this.on("changeSelection", (function() {
           if (!this.curOp) {
             this.startOperation();
             this.curOp.selectionBefore = this.$lastSel;
           }
           this.curOp.selectionChanged = true;
-        }.bind(this), true);
+        }).bind(this), true);
       };
       this.curOp = null;
       this.prevOp = {};
@@ -16900,15 +16928,15 @@ var ace$2 = { exports: {} };
         this.$moveLines(1, true);
       };
       this.$moveLines = function(dir, copy) {
-        var rows, moved2;
+        var rows, moved;
         var selection = this.selection;
         if (!selection.inMultiSelectMode || this.inVirtualSelectionMode) {
           var range = selection.toOrientedRange();
           rows = this.$getSelectedRows(range);
-          moved2 = this.session.$moveLines(rows.first, rows.last, copy ? 0 : dir);
+          moved = this.session.$moveLines(rows.first, rows.last, copy ? 0 : dir);
           if (copy && dir == -1)
-            moved2 = 0;
-          range.moveBy(moved2, 0);
+            moved = 0;
+          range.moveBy(moved, 0);
           selection.fromOrientedRange(range);
         } else {
           var ranges = selection.rangeList.ranges;
@@ -17537,7 +17565,7 @@ var ace$2 = { exports: {} };
       placeholder: {
         set: function(message) {
           if (!this.$updatePlaceholder) {
-            this.$updatePlaceholder = function() {
+            this.$updatePlaceholder = (function() {
               var value = this.session && (this.renderer.$composition || this.getValue());
               if (value && this.renderer.placeholderNode) {
                 this.renderer.off("afterRender", this.$updatePlaceholder);
@@ -17555,7 +17583,7 @@ var ace$2 = { exports: {} };
               } else if (!value && this.renderer.placeholderNode) {
                 this.renderer.placeholderNode.textContent = this.$placeholder || "";
               }
-            }.bind(this);
+            }).bind(this);
             this.on("input", this.$updatePlaceholder);
           }
           this.$updatePlaceholder();
@@ -17604,7 +17632,7 @@ var ace$2 = { exports: {} };
     });
     var relativeNumberRenderer = {
       getText: function(session, row) {
-        return (Math.abs(session.selection.lead.row - row) || row + 1 + (row < 9 ? "\xB7" : "")) + "";
+        return (Math.abs(session.selection.lead.row - row) || row + 1 + (row < 9 ? "·" : "")) + "";
       },
       getWidth: function(session, lastLineNumber, config2) {
         return Math.max(lastLineNumber.toString().length, (config2.lastRow + 1).toString().length, 2) * config2.characterWidth;
@@ -17626,7 +17654,7 @@ var ace$2 = { exports: {} };
     };
     exports2.Editor = Editor;
   });
-  ace.define("ace/undomanager", ["require", "exports", "module", "ace/range"], function(require, exports2, module2) {
+  ace.define("ace/undomanager", ["require", "exports", "module", "ace/range"], function(require2, exports2, module2) {
     var UndoManager = function() {
       this.$maxRev = 0;
       this.$fromUndo = false;
@@ -17820,7 +17848,7 @@ var ace$2 = { exports: {} };
         }
       }
     }
-    var Range = require("./range").Range;
+    var Range = require2("./range").Range;
     var cmp = Range.comparePoints;
     Range.comparePoints;
     function clonePos(pos) {
@@ -18031,8 +18059,8 @@ var ace$2 = { exports: {} };
     }
     exports2.UndoManager = UndoManager;
   });
-  ace.define("ace/layer/lines", ["require", "exports", "module", "ace/lib/dom"], function(require, exports2, module2) {
-    var dom = require("../lib/dom");
+  ace.define("ace/layer/lines", ["require", "exports", "module", "ace/lib/dom"], function(require2, exports2, module2) {
+    var dom = require2("../lib/dom");
     var Lines = function(element, canvasHeight) {
       this.element = element;
       this.canvasHeight = canvasHeight || 5e5;
@@ -18129,16 +18157,16 @@ var ace$2 = { exports: {} };
     }).call(Lines.prototype);
     exports2.Lines = Lines;
   });
-  ace.define("ace/layer/gutter", ["require", "exports", "module", "ace/lib/dom", "ace/lib/oop", "ace/lib/lang", "ace/lib/event_emitter", "ace/layer/lines"], function(require, exports2, module2) {
-    var dom = require("../lib/dom");
-    var oop = require("../lib/oop");
-    var lang = require("../lib/lang");
-    var EventEmitter = require("../lib/event_emitter").EventEmitter;
-    var Lines = require("./lines").Lines;
-    var Gutter = function(parentEl2) {
+  ace.define("ace/layer/gutter", ["require", "exports", "module", "ace/lib/dom", "ace/lib/oop", "ace/lib/lang", "ace/lib/event_emitter", "ace/layer/lines"], function(require2, exports2, module2) {
+    var dom = require2("../lib/dom");
+    var oop = require2("../lib/oop");
+    var lang = require2("../lib/lang");
+    var EventEmitter = require2("../lib/event_emitter").EventEmitter;
+    var Lines = require2("./lines").Lines;
+    var Gutter = function(parentEl) {
       this.element = dom.createElement("div");
       this.element.className = "ace_layer ace_gutter-layer";
-      parentEl2.appendChild(this.element);
+      parentEl.appendChild(this.element);
       this.setShowFoldWidgets(this.$showFoldWidgets);
       this.gutterWidth = 0;
       this.$annotations = [];
@@ -18210,6 +18238,7 @@ var ace$2 = { exports: {} };
         var firstRow = config.firstRow;
         var lastRow = Math.min(
           config.lastRow + config.gutterOffset,
+          // needed to compensate for hor scollbar
           session.getLength() - 1
         );
         this.oldLastRow = lastRow;
@@ -18305,6 +18334,7 @@ var ace$2 = { exports: {} };
         this.$lines.moveContainer(config);
         var lastRow = Math.min(
           config.lastRow + config.gutterOffset,
+          // needed to compensate for hor scollbar
           this.session.getLength() - 1
         );
         var oldLastRow = this.oldLastRow;
@@ -18469,13 +18499,13 @@ var ace$2 = { exports: {} };
     }
     exports2.Gutter = Gutter;
   });
-  ace.define("ace/layer/marker", ["require", "exports", "module", "ace/range", "ace/lib/dom"], function(require, exports2, module2) {
-    var Range = require("../range").Range;
-    var dom = require("../lib/dom");
-    var Marker = function(parentEl2) {
+  ace.define("ace/layer/marker", ["require", "exports", "module", "ace/range", "ace/lib/dom"], function(require2, exports2, module2) {
+    var Range = require2("../range").Range;
+    var dom = require2("../lib/dom");
+    var Marker = function(parentEl) {
       this.element = dom.createElement("div");
       this.element.className = "ace_layer ace_marker-layer";
-      parentEl2.appendChild(this.element);
+      parentEl.appendChild(this.element);
     };
     (function() {
       this.$padding = 0;
@@ -18488,7 +18518,7 @@ var ace$2 = { exports: {} };
       this.setMarkers = function(markers) {
         this.markers = markers;
       };
-      this.elt = function(className, css2) {
+      this.elt = function(className, css) {
         var x = this.i != -1 && this.element.childNodes[this.i];
         if (!x) {
           x = document.createElement("div");
@@ -18497,7 +18527,7 @@ var ace$2 = { exports: {} };
         } else {
           this.i++;
         }
-        x.style.cssText = css2;
+        x.style.cssText = css;
         x.className = className;
       };
       this.update = function(config) {
@@ -18625,28 +18655,28 @@ var ace$2 = { exports: {} };
     }).call(Marker.prototype);
     exports2.Marker = Marker;
   });
-  ace.define("ace/layer/text", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/lib/lang", "ace/layer/lines", "ace/lib/event_emitter"], function(require, exports2, module2) {
-    var oop = require("../lib/oop");
-    var dom = require("../lib/dom");
-    var lang = require("../lib/lang");
-    var Lines = require("./lines").Lines;
-    var EventEmitter = require("../lib/event_emitter").EventEmitter;
-    var Text = function(parentEl2) {
+  ace.define("ace/layer/text", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/lib/lang", "ace/layer/lines", "ace/lib/event_emitter"], function(require2, exports2, module2) {
+    var oop = require2("../lib/oop");
+    var dom = require2("../lib/dom");
+    var lang = require2("../lib/lang");
+    var Lines = require2("./lines").Lines;
+    var EventEmitter = require2("../lib/event_emitter").EventEmitter;
+    var Text = function(parentEl) {
       this.dom = dom;
       this.element = this.dom.createElement("div");
       this.element.className = "ace_layer ace_text-layer";
-      parentEl2.appendChild(this.element);
+      parentEl.appendChild(this.element);
       this.$updateEolChar = this.$updateEolChar.bind(this);
       this.$lines = new Lines(this.element);
     };
     (function() {
       oop.implement(this, EventEmitter);
-      this.EOF_CHAR = "\xB6";
-      this.EOL_CHAR_LF = "\xAC";
-      this.EOL_CHAR_CRLF = "\xA4";
+      this.EOF_CHAR = "¶";
+      this.EOL_CHAR_LF = "¬";
+      this.EOL_CHAR_CRLF = "¤";
       this.EOL_CHAR = this.EOL_CHAR_LF;
-      this.TAB_CHAR = "\u2014";
-      this.SPACE_CHAR = "\xB7";
+      this.TAB_CHAR = "—";
+      this.SPACE_CHAR = "·";
       this.$padding = 0;
       this.MAX_LINE_LENGTH = 1e4;
       this.$updateEolChar = function() {
@@ -18670,9 +18700,9 @@ var ace$2 = { exports: {} };
       };
       this.$setFontMetrics = function(measure) {
         this.$fontMetrics = measure;
-        this.$fontMetrics.on("changeCharacterSize", function(e) {
+        this.$fontMetrics.on("changeCharacterSize", (function(e) {
           this._signal("changeCharacterSize", e);
-        }.bind(this));
+        }).bind(this));
         this.$pollSizeChanges();
       };
       this.checkForSizeChanges = function() {
@@ -19103,7 +19133,7 @@ var ace$2 = { exports: {} };
               chars = splitChars;
               lineEl = this.$createLineElement();
               parent.appendChild(lineEl);
-              lineEl.appendChild(this.dom.createTextNode(lang.stringRepeat("\xA0", splits.indent), this.element));
+              lineEl.appendChild(this.dom.createTextNode(lang.stringRepeat(" ", splits.indent), this.element));
               split++;
               screenColumn = 0;
               splitChars = splits[split] || Number.MAX_VALUE;
@@ -19232,12 +19262,12 @@ var ace$2 = { exports: {} };
     }).call(Text.prototype);
     exports2.Text = Text;
   });
-  ace.define("ace/layer/cursor", ["require", "exports", "module", "ace/lib/dom"], function(require, exports2, module2) {
-    var dom = require("../lib/dom");
-    var Cursor = function(parentEl2) {
+  ace.define("ace/layer/cursor", ["require", "exports", "module", "ace/lib/dom"], function(require2, exports2, module2) {
+    var dom = require2("../lib/dom");
+    var Cursor = function(parentEl) {
       this.element = dom.createElement("div");
       this.element.className = "ace_layer ace_cursor-layer";
-      parentEl2.appendChild(this.element);
+      parentEl.appendChild(this.element);
       this.isVisible = false;
       this.isBlinking = true;
       this.blinkInterval = 1e3;
@@ -19258,11 +19288,11 @@ var ace$2 = { exports: {} };
         for (var i = cursors.length; i--; )
           cursors[i].style.animationDuration = this.blinkInterval + "ms";
         this.$isAnimating = true;
-        setTimeout(function() {
+        setTimeout((function() {
           if (this.$isAnimating) {
             dom.addCssClass(this.element, "ace_animate-blinking");
           }
-        }.bind(this));
+        }).bind(this));
       };
       this.$stopCssAnimation = function() {
         this.$isAnimating = false;
@@ -19335,20 +19365,20 @@ var ace$2 = { exports: {} };
         }
         if (this.smoothBlinking) {
           this.$isSmoothBlinking = true;
-          setTimeout(function() {
+          setTimeout((function() {
             if (this.$isSmoothBlinking) {
               dom.addCssClass(this.element, "ace_smooth-blinking");
             }
-          }.bind(this));
+          }).bind(this));
         }
         if (dom.HAS_CSS_ANIMATION) {
           this.$startCssAnimation();
         } else {
-          var blink = function() {
+          var blink = (function() {
             this.timeoutId = setTimeout(function() {
               update(false);
             }, 0.6 * this.blinkInterval);
-          }.bind(this);
+          }).bind(this);
           this.intervalId = setInterval(function() {
             update(true);
             blink();
@@ -19420,18 +19450,18 @@ var ace$2 = { exports: {} };
     }).call(Cursor.prototype);
     exports2.Cursor = Cursor;
   });
-  ace.define("ace/scrollbar", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/lib/event", "ace/lib/event_emitter"], function(require, exports2, module2) {
-    var oop = require("./lib/oop");
-    var dom = require("./lib/dom");
-    var event = require("./lib/event");
-    var EventEmitter = require("./lib/event_emitter").EventEmitter;
+  ace.define("ace/scrollbar", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/lib/event", "ace/lib/event_emitter"], function(require2, exports2, module2) {
+    var oop = require2("./lib/oop");
+    var dom = require2("./lib/dom");
+    var event = require2("./lib/event");
+    var EventEmitter = require2("./lib/event_emitter").EventEmitter;
     var MAX_SCROLL_H = 32768;
     var ScrollBar = function(parent) {
       this.element = dom.createElement("div");
       this.element.className = "ace_scrollbar ace_scrollbar" + this.classSuffix;
       this.inner = dom.createElement("div");
       this.inner.className = "ace_scrollbar-inner";
-      this.inner.textContent = "\xA0";
+      this.inner.textContent = " ";
       this.element.appendChild(this.inner);
       parent.appendChild(this.element);
       this.setVisible(false);
@@ -19534,11 +19564,11 @@ var ace$2 = { exports: {} };
     exports2.VScrollBar = VScrollBar;
     exports2.HScrollBar = HScrollBar;
   });
-  ace.define("ace/scrollbar_custom", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/lib/event", "ace/lib/event_emitter"], function(require, exports2, module2) {
-    var oop = require("./lib/oop");
-    var dom = require("./lib/dom");
-    var event = require("./lib/event");
-    var EventEmitter = require("./lib/event_emitter").EventEmitter;
+  ace.define("ace/scrollbar_custom", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/lib/event", "ace/lib/event_emitter"], function(require2, exports2, module2) {
+    var oop = require2("./lib/oop");
+    var dom = require2("./lib/dom");
+    var event = require2("./lib/event");
+    var EventEmitter = require2("./lib/event_emitter").EventEmitter;
     dom.importCssString(".ace_editor>.ace_sb-v div, .ace_editor>.ace_sb-h div{\n  position: absolute;\n  background: rgba(128, 128, 128, 0.6);\n  -moz-box-sizing: border-box;\n  box-sizing: border-box;\n  border: 1px solid #bbb;\n  border-radius: 2px;\n  z-index: 8;\n}\n.ace_editor>.ace_sb-v, .ace_editor>.ace_sb-h {\n  position: absolute;\n  z-index: 6;\n  background: none;  overflow: hidden!important;\n}\n.ace_editor>.ace_sb-v {\n  z-index: 6;\n  right: 0;\n  top: 0;\n  width: 12px;\n}.ace_editor>.ace_sb-v div {\n  z-index: 8;\n  right: 0;\n  width: 100%;\n}.ace_editor>.ace_sb-h {\n  bottom: 0;\n  left: 0;\n  height: 12px;\n}.ace_editor>.ace_sb-h div {\n  bottom: 0;\n  height: 100%;\n}.ace_editor>.ace_sb_grabbed {\n  z-index: 8;\n  background: #000;\n}");
     var ScrollBar = function(parent) {
       this.element = dom.createElement("div");
@@ -19751,8 +19781,8 @@ var ace$2 = { exports: {} };
     exports2.VScrollBar = VScrollBar;
     exports2.HScrollBar = HScrollBar;
   });
-  ace.define("ace/renderloop", ["require", "exports", "module", "ace/lib/event"], function(require, exports2, module2) {
-    var event = require("./lib/event");
+  ace.define("ace/renderloop", ["require", "exports", "module", "ace/lib/event"], function(require2, exports2, module2) {
+    var event = require2("./lib/event");
     var RenderLoop = function(onRender, win) {
       this.onRender = onRender;
       this.pending = false;
@@ -19793,17 +19823,17 @@ var ace$2 = { exports: {} };
     }).call(RenderLoop.prototype);
     exports2.RenderLoop = RenderLoop;
   });
-  ace.define("ace/layer/font_metrics", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/lib/lang", "ace/lib/event", "ace/lib/useragent", "ace/lib/event_emitter"], function(require, exports2, module2) {
-    var oop = require("../lib/oop");
-    var dom = require("../lib/dom");
-    var lang = require("../lib/lang");
-    var event = require("../lib/event");
-    var useragent = require("../lib/useragent");
-    var EventEmitter = require("../lib/event_emitter").EventEmitter;
+  ace.define("ace/layer/font_metrics", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/lib/lang", "ace/lib/event", "ace/lib/useragent", "ace/lib/event_emitter"], function(require2, exports2, module2) {
+    var oop = require2("../lib/oop");
+    var dom = require2("../lib/dom");
+    var lang = require2("../lib/lang");
+    var event = require2("../lib/event");
+    var useragent = require2("../lib/useragent");
+    var EventEmitter = require2("../lib/event_emitter").EventEmitter;
     var CHAR_COUNT = 256;
     var USE_OBSERVER = typeof ResizeObserver == "function";
     var L = 200;
-    var FontMetrics = exports2.FontMetrics = function(parentEl2) {
+    var FontMetrics = exports2.FontMetrics = function(parentEl) {
       this.el = dom.createElement("div");
       this.$setMeasureNodeStyles(this.el.style, true);
       this.$main = dom.createElement("div");
@@ -19812,7 +19842,7 @@ var ace$2 = { exports: {} };
       this.$setMeasureNodeStyles(this.$measureNode.style);
       this.el.appendChild(this.$main);
       this.el.appendChild(this.$measureNode);
-      parentEl2.appendChild(this.el);
+      parentEl.appendChild(this.el);
       this.$measureNode.textContent = lang.stringRepeat("X", CHAR_COUNT);
       this.$characterSize = { width: 0, height: 0 };
       if (USE_OBSERVER)
@@ -19960,7 +19990,7 @@ var ace$2 = { exports: {} };
       };
     }).call(FontMetrics.prototype);
   });
-  ace.define("ace/css/editor.css", ["require", "exports", "module"], function(require, exports2, module2) {
+  ace.define("ace/css/editor.css", ["require", "exports", "module"], function(require2, exports2, module2) {
     module2.exports = `/*
 styles = []
 for (var i = 1; i < 16; i++) {
@@ -20541,10 +20571,10 @@ styles.join("\\n")
     margin: 0 10px;
 }`;
   });
-  ace.define("ace/layer/decorators", ["require", "exports", "module", "ace/lib/dom", "ace/lib/oop", "ace/lib/event_emitter"], function(require, exports2, module2) {
-    var dom = require("../lib/dom");
-    var oop = require("../lib/oop");
-    var EventEmitter = require("../lib/event_emitter").EventEmitter;
+  ace.define("ace/layer/decorators", ["require", "exports", "module", "ace/lib/dom", "ace/lib/oop", "ace/lib/event_emitter"], function(require2, exports2, module2) {
+    var dom = require2("../lib/dom");
+    var oop = require2("../lib/oop");
+    var EventEmitter = require2("../lib/event_emitter").EventEmitter;
     var Decorator = function(parent, renderer) {
       this.canvas = dom.createElement("canvas");
       this.renderer = renderer;
@@ -20558,9 +20588,9 @@ styles.join("\\n")
       this.halfMinDecorationHeight = this.minDecorationHeight / 2 | 0;
       this.canvas.width = this.canvasWidth;
       this.canvas.height = this.canvasHeight;
-      this.canvas.style.top = 0 + "px";
-      this.canvas.style.right = 0 + "px";
-      this.canvas.style.zIndex = 7 + "px";
+      this.canvas.style.top = "0px";
+      this.canvas.style.right = "0px";
+      this.canvas.style.zIndex = "7px";
       this.canvas.style.position = "absolute";
       this.colors = {};
       this.colors.dark = {
@@ -20656,24 +20686,24 @@ styles.join("\\n")
     }).call(Decorator.prototype);
     exports2.Decorator = Decorator;
   });
-  ace.define("ace/virtual_renderer", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/config", "ace/layer/gutter", "ace/layer/marker", "ace/layer/text", "ace/layer/cursor", "ace/scrollbar", "ace/scrollbar", "ace/scrollbar_custom", "ace/scrollbar_custom", "ace/renderloop", "ace/layer/font_metrics", "ace/lib/event_emitter", "ace/css/editor.css", "ace/layer/decorators", "ace/lib/useragent"], function(require, exports2, module2) {
-    var oop = require("./lib/oop");
-    var dom = require("./lib/dom");
-    var config = require("./config");
-    var GutterLayer = require("./layer/gutter").Gutter;
-    var MarkerLayer = require("./layer/marker").Marker;
-    var TextLayer = require("./layer/text").Text;
-    var CursorLayer = require("./layer/cursor").Cursor;
-    var HScrollBar = require("./scrollbar").HScrollBar;
-    var VScrollBar = require("./scrollbar").VScrollBar;
-    var HScrollBarCustom = require("./scrollbar_custom").HScrollBar;
-    var VScrollBarCustom = require("./scrollbar_custom").VScrollBar;
-    var RenderLoop = require("./renderloop").RenderLoop;
-    var FontMetrics = require("./layer/font_metrics").FontMetrics;
-    var EventEmitter = require("./lib/event_emitter").EventEmitter;
-    var editorCss = require("./css/editor.css");
-    var Decorator = require("./layer/decorators").Decorator;
-    var useragent = require("./lib/useragent");
+  ace.define("ace/virtual_renderer", ["require", "exports", "module", "ace/lib/oop", "ace/lib/dom", "ace/config", "ace/layer/gutter", "ace/layer/marker", "ace/layer/text", "ace/layer/cursor", "ace/scrollbar", "ace/scrollbar", "ace/scrollbar_custom", "ace/scrollbar_custom", "ace/renderloop", "ace/layer/font_metrics", "ace/lib/event_emitter", "ace/css/editor.css", "ace/layer/decorators", "ace/lib/useragent"], function(require2, exports2, module2) {
+    var oop = require2("./lib/oop");
+    var dom = require2("./lib/dom");
+    var config = require2("./config");
+    var GutterLayer = require2("./layer/gutter").Gutter;
+    var MarkerLayer = require2("./layer/marker").Marker;
+    var TextLayer = require2("./layer/text").Text;
+    var CursorLayer = require2("./layer/cursor").Cursor;
+    var HScrollBar = require2("./scrollbar").HScrollBar;
+    var VScrollBar = require2("./scrollbar").VScrollBar;
+    var HScrollBarCustom = require2("./scrollbar_custom").HScrollBar;
+    var VScrollBarCustom = require2("./scrollbar_custom").VScrollBar;
+    var RenderLoop = require2("./renderloop").RenderLoop;
+    var FontMetrics = require2("./layer/font_metrics").FontMetrics;
+    var EventEmitter = require2("./lib/event_emitter").EventEmitter;
+    var editorCss = require2("./css/editor.css");
+    var Decorator = require2("./layer/decorators").Decorator;
+    var useragent = require2("./lib/useragent");
     var HIDE_TEXTAREA = useragent.isIE;
     dom.importCssString(editorCss, "ace_editor.css", false);
     var VirtualRenderer = function(container, theme) {
@@ -21954,11 +21984,11 @@ styles.join("\\n")
     });
     exports2.VirtualRenderer = VirtualRenderer;
   });
-  ace.define("ace/worker/worker_client", ["require", "exports", "module", "ace/lib/oop", "ace/lib/net", "ace/lib/event_emitter", "ace/config"], function(require, exports2, module2) {
-    var oop = require("../lib/oop");
-    var net = require("../lib/net");
-    var EventEmitter = require("../lib/event_emitter").EventEmitter;
-    var config = require("../config");
+  ace.define("ace/worker/worker_client", ["require", "exports", "module", "ace/lib/oop", "ace/lib/net", "ace/lib/event_emitter", "ace/config"], function(require2, exports2, module2) {
+    var oop = require2("../lib/oop");
+    var net = require2("../lib/net");
+    var EventEmitter = require2("../lib/event_emitter").EventEmitter;
+    var config = require2("../config");
     function $workerBlob(workerUrl) {
       var script = "importScripts('" + net.qualifyURL(workerUrl) + "');";
       try {
@@ -21997,16 +22027,16 @@ styles.join("\\n")
     (function() {
       oop.implement(this, EventEmitter);
       this.$createWorkerFromOldConfig = function(topLevelNamespaces, mod, classname, workerUrl, importScripts) {
-        if (require.nameToUrl && !require.toUrl)
-          require.toUrl = require.nameToUrl;
-        if (config.get("packaged") || !require.toUrl) {
+        if (require2.nameToUrl && !require2.toUrl)
+          require2.toUrl = require2.nameToUrl;
+        if (config.get("packaged") || !require2.toUrl) {
           workerUrl = workerUrl || config.moduleUrl(mod, "worker");
         } else {
           var normalizePath = this.$normalizePath;
-          workerUrl = workerUrl || normalizePath(require.toUrl("ace/worker/worker.js", null, "_"));
+          workerUrl = workerUrl || normalizePath(require2.toUrl("ace/worker/worker.js", null, "_"));
           var tlns = {};
           topLevelNamespaces.forEach(function(ns) {
-            tlns[ns] = normalizePath(require.toUrl(ns, null, "_").replace(/(\.js)?(\?.*)?$/, ""));
+            tlns[ns] = normalizePath(require2.toUrl(ns, null, "_").replace(/(\.js)?(\?.*)?$/, ""));
           });
         }
         this.$worker = createWorker(workerUrl);
@@ -22154,10 +22184,10 @@ styles.join("\\n")
     exports2.WorkerClient = WorkerClient;
     exports2.createWorker = createWorker;
   });
-  ace.define("ace/placeholder", ["require", "exports", "module", "ace/range", "ace/lib/event_emitter", "ace/lib/oop"], function(require, exports2, module2) {
-    var Range = require("./range").Range;
-    var EventEmitter = require("./lib/event_emitter").EventEmitter;
-    var oop = require("./lib/oop");
+  ace.define("ace/placeholder", ["require", "exports", "module", "ace/range", "ace/lib/event_emitter", "ace/lib/oop"], function(require2, exports2, module2) {
+    var Range = require2("./range").Range;
+    var EventEmitter = require2("./lib/event_emitter").EventEmitter;
+    var oop = require2("./lib/oop");
     var PlaceHolder = function(session, length, pos, others, mainClass, othersClass) {
       var _self = this;
       this.length = length;
@@ -22306,9 +22336,9 @@ styles.join("\\n")
     }).call(PlaceHolder.prototype);
     exports2.PlaceHolder = PlaceHolder;
   });
-  ace.define("ace/mouse/multi_select_handler", ["require", "exports", "module", "ace/lib/event", "ace/lib/useragent"], function(require, exports2, module2) {
-    var event = require("../lib/event");
-    var useragent = require("../lib/useragent");
+  ace.define("ace/mouse/multi_select_handler", ["require", "exports", "module", "ace/lib/event", "ace/lib/useragent"], function(require2, exports2, module2) {
+    var event = require2("../lib/event");
+    var useragent = require2("../lib/useragent");
     function isSamePoint(p1, p2) {
       return p1.row == p2.row && p1.column == p2.column;
     }
@@ -22449,7 +22479,7 @@ styles.join("\\n")
     }
     exports2.onMouseDown = onMouseDown;
   });
-  ace.define("ace/commands/multi_select_commands", ["require", "exports", "module", "ace/keyboard/hash_handler"], function(require, exports2, module2) {
+  ace.define("ace/commands/multi_select_commands", ["require", "exports", "module", "ace/keyboard/hash_handler"], function(require2, exports2, module2) {
     exports2.defaultCommands = [{
       name: "addCursorAbove",
       description: "Add cursor above",
@@ -22571,27 +22601,27 @@ styles.join("\\n")
         return editor && editor.inMultiSelectMode;
       }
     }];
-    var HashHandler = require("../keyboard/hash_handler").HashHandler;
+    var HashHandler = require2("../keyboard/hash_handler").HashHandler;
     exports2.keyboardHandler = new HashHandler(exports2.multiSelectCommands);
   });
-  ace.define("ace/multi_select", ["require", "exports", "module", "ace/range_list", "ace/range", "ace/selection", "ace/mouse/multi_select_handler", "ace/lib/event", "ace/lib/lang", "ace/commands/multi_select_commands", "ace/search", "ace/edit_session", "ace/editor", "ace/config"], function(require, exports2, module2) {
-    var RangeList = require("./range_list").RangeList;
-    var Range = require("./range").Range;
-    var Selection = require("./selection").Selection;
-    var onMouseDown = require("./mouse/multi_select_handler").onMouseDown;
-    var event = require("./lib/event");
-    var lang = require("./lib/lang");
-    var commands = require("./commands/multi_select_commands");
+  ace.define("ace/multi_select", ["require", "exports", "module", "ace/range_list", "ace/range", "ace/selection", "ace/mouse/multi_select_handler", "ace/lib/event", "ace/lib/lang", "ace/commands/multi_select_commands", "ace/search", "ace/edit_session", "ace/editor", "ace/config"], function(require2, exports2, module2) {
+    var RangeList = require2("./range_list").RangeList;
+    var Range = require2("./range").Range;
+    var Selection = require2("./selection").Selection;
+    var onMouseDown = require2("./mouse/multi_select_handler").onMouseDown;
+    var event = require2("./lib/event");
+    var lang = require2("./lib/lang");
+    var commands = require2("./commands/multi_select_commands");
     exports2.commands = commands.defaultCommands.concat(commands.multiSelectCommands);
-    var Search = require("./search").Search;
+    var Search = require2("./search").Search;
     var search = new Search();
-    function find2(session, needle, dir) {
+    function find(session, needle, dir) {
       search.$options.wrap = true;
       search.$options.needle = needle;
       search.$options.backwards = dir == -1;
       return search.find(session);
     }
-    var EditSession = require("./edit_session").EditSession;
+    var EditSession = require2("./edit_session").EditSession;
     (function() {
       this.getSelectionMarkers = function() {
         return this.$selectionMarkers;
@@ -22786,7 +22816,7 @@ styles.join("\\n")
         return rectSel;
       };
     }).call(Selection.prototype);
-    var Editor = require("./editor").Editor;
+    var Editor = require2("./editor").Editor;
     (function() {
       this.updateSelectionMarkers = function() {
         this.renderer.updateCursor();
@@ -23048,7 +23078,7 @@ styles.join("\\n")
             return;
         }
         var needle = session.getTextRange(range);
-        var newRange = find2(session, needle, dir);
+        var newRange = find(session, needle, dir);
         if (newRange) {
           newRange.cursor = dir == -1 ? newRange.start : newRange.end;
           this.session.unfold(newRange);
@@ -23244,7 +23274,7 @@ styles.join("\\n")
       }
     }
     exports2.MultiSelect = MultiSelect;
-    require("./config").defineOptions(Editor.prototype, "editor", {
+    require2("./config").defineOptions(Editor.prototype, "editor", {
       enableMultiselect: {
         set: function(val) {
           MultiSelect(this);
@@ -23266,8 +23296,8 @@ styles.join("\\n")
       }
     });
   });
-  ace.define("ace/mode/folding/fold_mode", ["require", "exports", "module", "ace/range"], function(require, exports2, module2) {
-    var Range = require("../../range").Range;
+  ace.define("ace/mode/folding/fold_mode", ["require", "exports", "module", "ace/range"], function(require2, exports2, module2) {
+    var Range = require2("../../range").Range;
     var FoldMode = exports2.FoldMode = function() {
     };
     (function() {
@@ -23335,8 +23365,8 @@ styles.join("\\n")
       };
     }).call(FoldMode.prototype);
   });
-  ace.define("ace/line_widgets", ["require", "exports", "module", "ace/lib/dom"], function(require, exports2, module2) {
-    var dom = require("./lib/dom");
+  ace.define("ace/line_widgets", ["require", "exports", "module", "ace/lib/dom"], function(require2, exports2, module2) {
+    var dom = require2("./lib/dom");
     function LineWidgets(session) {
       this.session = session;
       this.session.widgetManager = this;
@@ -23659,10 +23689,10 @@ styles.join("\\n")
     }).call(LineWidgets.prototype);
     exports2.LineWidgets = LineWidgets;
   });
-  ace.define("ace/ext/error_marker", ["require", "exports", "module", "ace/line_widgets", "ace/lib/dom", "ace/range"], function(require, exports2, module2) {
-    var LineWidgets = require("../line_widgets").LineWidgets;
-    var dom = require("../lib/dom");
-    var Range = require("../range").Range;
+  ace.define("ace/ext/error_marker", ["require", "exports", "module", "ace/line_widgets", "ace/lib/dom", "ace/range"], function(require2, exports2, module2) {
+    var LineWidgets = require2("../line_widgets").LineWidgets;
+    var dom = require2("../lib/dom");
+    var Range = require2("../range").Range;
     function binarySearch(array, needle, comparator) {
       var first = 0;
       var last = array.length - 1;
@@ -23783,23 +23813,23 @@ styles.join("\\n")
     };
     dom.importCssString("\n    .error_widget_wrapper {\n        background: inherit;\n        color: inherit;\n        border:none\n    }\n    .error_widget {\n        border-top: solid 2px;\n        border-bottom: solid 2px;\n        margin: 5px 0;\n        padding: 10px 40px;\n        white-space: pre-wrap;\n    }\n    .error_widget.ace_error, .error_widget_arrow.ace_error{\n        border-color: #ff5a5a\n    }\n    .error_widget.ace_warning, .error_widget_arrow.ace_warning{\n        border-color: #F1D817\n    }\n    .error_widget.ace_info, .error_widget_arrow.ace_info{\n        border-color: #5a5a5a\n    }\n    .error_widget.ace_ok, .error_widget_arrow.ace_ok{\n        border-color: #5aaa5a\n    }\n    .error_widget_arrow {\n        position: absolute;\n        border: solid 5px;\n        border-top-color: transparent!important;\n        border-right-color: transparent!important;\n        border-left-color: transparent!important;\n        top: -5px;\n    }\n", "error_marker.css", false);
   });
-  ace.define("ace/ace", ["require", "exports", "module", "ace/lib/dom", "ace/lib/event", "ace/range", "ace/editor", "ace/edit_session", "ace/undomanager", "ace/virtual_renderer", "ace/worker/worker_client", "ace/keyboard/hash_handler", "ace/placeholder", "ace/multi_select", "ace/mode/folding/fold_mode", "ace/theme/textmate", "ace/ext/error_marker", "ace/config", "ace/loader_build"], function(require, exports2, module2) {
-    require("./loader_build")(exports2);
-    var dom = require("./lib/dom");
-    var event = require("./lib/event");
-    var Range = require("./range").Range;
-    var Editor = require("./editor").Editor;
-    var EditSession = require("./edit_session").EditSession;
-    var UndoManager = require("./undomanager").UndoManager;
-    var Renderer = require("./virtual_renderer").VirtualRenderer;
-    require("./worker/worker_client");
-    require("./keyboard/hash_handler");
-    require("./placeholder");
-    require("./multi_select");
-    require("./mode/folding/fold_mode");
-    require("./theme/textmate");
-    require("./ext/error_marker");
-    exports2.config = require("./config");
+  ace.define("ace/ace", ["require", "exports", "module", "ace/lib/dom", "ace/lib/event", "ace/range", "ace/editor", "ace/edit_session", "ace/undomanager", "ace/virtual_renderer", "ace/worker/worker_client", "ace/keyboard/hash_handler", "ace/placeholder", "ace/multi_select", "ace/mode/folding/fold_mode", "ace/theme/textmate", "ace/ext/error_marker", "ace/config", "ace/loader_build"], function(require2, exports2, module2) {
+    require2("./loader_build")(exports2);
+    var dom = require2("./lib/dom");
+    var event = require2("./lib/event");
+    var Range = require2("./range").Range;
+    var Editor = require2("./editor").Editor;
+    var EditSession = require2("./edit_session").EditSession;
+    var UndoManager = require2("./undomanager").UndoManager;
+    var Renderer = require2("./virtual_renderer").VirtualRenderer;
+    require2("./worker/worker_client");
+    require2("./keyboard/hash_handler");
+    require2("./placeholder");
+    require2("./multi_select");
+    require2("./mode/folding/fold_mode");
+    require2("./theme/textmate");
+    require2("./ext/error_marker");
+    exports2.config = require2("./config");
     exports2.edit = function(el, options) {
       if (typeof el == "string") {
         var _id = el;
@@ -23866,7 +23896,8 @@ styles.join("\\n")
     });
   })();
 })(ace$2);
-var ace$1 = ace$2.exports;
+var aceExports = ace$2.exports;
+const ace$1 = /* @__PURE__ */ getDefaultExportFromCjs(aceExports);
 var themeSqlserver = { exports: {} };
 (function(module, exports) {
   ace.define("ace/theme/sqlserver.css", ["require", "exports", "module"], function(e, t, n) {
@@ -23919,7 +23950,7 @@ var modeJavascript = { exports: {} };
     function f(e2) {
       return [{ token: "comment", regex: /\/\*/, next: [i.getTagRule(), { token: "comment", regex: "\\*\\/", next: e2 || "pop" }, { defaultToken: "comment", caseInsensitive: true }] }, { token: "comment", regex: "\\/\\/", next: [i.getTagRule(), { token: "comment", regex: "$|^", next: e2 || "pop" }, { defaultToken: "comment", caseInsensitive: true }] }];
     }
-    var r = e("../lib/oop"), i = e("./doc_comment_highlight_rules").DocCommentHighlightRules, s = e("./text_highlight_rules").TextHighlightRules, o = "[a-zA-Z\\$_\xA1-\uFFFF][a-zA-Z\\d\\$_\xA1-\uFFFF]*", u = function(e2) {
+    var r = e("../lib/oop"), i = e("./doc_comment_highlight_rules").DocCommentHighlightRules, s = e("./text_highlight_rules").TextHighlightRules, o = "[a-zA-Z\\$_¡-￿][a-zA-Z\\d\\$_¡-￿]*", u = function(e2) {
       var t2 = this.createKeywordMapper({ "variable.language": "Array|Boolean|Date|Function|Iterator|Number|Object|RegExp|String|Proxy|Namespace|QName|XML|XMLList|ArrayBuffer|Float32Array|Float64Array|Int16Array|Int32Array|Int8Array|Uint16Array|Uint32Array|Uint8Array|Uint8ClampedArray|Error|EvalError|InternalError|RangeError|ReferenceError|StopIteration|SyntaxError|TypeError|URIError|decodeURI|decodeURIComponent|encodeURI|encodeURIComponent|eval|isFinite|isNaN|parseFloat|parseInt|JSON|Math|this|arguments|prototype|window|document", keyword: "const|yield|import|get|set|async|await|break|case|catch|continue|default|delete|do|else|finally|for|function|if|in|of|instanceof|new|return|switch|throw|try|typeof|let|var|while|with|debugger|__parent__|__count__|escape|unescape|with|__proto__|class|enum|extends|super|export|implements|private|public|interface|package|protected|static", "storage.type": "const|let|var|function", "constant.language": "null|Infinity|NaN|undefined", "support.function": "alert", "constant.language.boolean": "true|false" }, "identifier"), n2 = "case|do|else|finally|in|instanceof|return|throw|try|typeof|yield|void", r2 = "\\\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|u{[0-9a-fA-F]{1,6}}|[0-2][0-7]{0,2}|3[0-7][0-7]?|[4-7][0-7]?|.)";
       this.$rules = { no_regex: [i.getStartRule("doc-start"), f("no_regex"), { token: "string", regex: "'(?=.)", next: "qstring" }, { token: "string", regex: '"(?=.)', next: "qqstring" }, { token: "constant.numeric", regex: /0(?:[xX][0-9a-fA-F]+|[oO][0-7]+|[bB][01]+)\b/ }, { token: "constant.numeric", regex: /(?:\d\d*(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+\b)?/ }, { token: ["storage.type", "punctuation.operator", "support.function", "punctuation.operator", "entity.name.function", "text", "keyword.operator"], regex: "(" + o + ")(\\.)(prototype)(\\.)(" + o + ")(\\s*)(=)", next: "function_arguments" }, { token: ["storage.type", "punctuation.operator", "entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "paren.lparen"], regex: "(" + o + ")(\\.)(" + o + ")(\\s*)(=)(\\s*)(function)(\\s*)(\\()", next: "function_arguments" }, { token: ["entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "paren.lparen"], regex: "(" + o + ")(\\s*)(=)(\\s*)(function)(\\s*)(\\()", next: "function_arguments" }, { token: ["storage.type", "punctuation.operator", "entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "entity.name.function", "text", "paren.lparen"], regex: "(" + o + ")(\\.)(" + o + ")(\\s*)(=)(\\s*)(function)(\\s+)(\\w+)(\\s*)(\\()", next: "function_arguments" }, { token: ["storage.type", "text", "entity.name.function", "text", "paren.lparen"], regex: "(function)(\\s+)(" + o + ")(\\s*)(\\()", next: "function_arguments" }, { token: ["entity.name.function", "text", "punctuation.operator", "text", "storage.type", "text", "paren.lparen"], regex: "(" + o + ")(\\s*)(:)(\\s*)(function)(\\s*)(\\()", next: "function_arguments" }, { token: ["text", "text", "storage.type", "text", "paren.lparen"], regex: "(:)(\\s*)(function)(\\s*)(\\()", next: "function_arguments" }, { token: "keyword", regex: `from(?=\\s*('|"))` }, { token: "keyword", regex: "(?:" + n2 + ")\\b", next: "start" }, { token: ["support.constant"], regex: /that\b/ }, { token: ["storage.type", "punctuation.operator", "support.function.firebug"], regex: /(console)(\.)(warn|info|log|error|time|trace|timeEnd|assert)\b/ }, { token: t2, regex: o }, { token: "punctuation.operator", regex: /[.](?![.])/, next: "property" }, { token: "storage.type", regex: /=>/, next: "start" }, { token: "keyword.operator", regex: /--|\+\+|\.{3}|===|==|=|!=|!==|<+=?|>+=?|!|&&|\|\||\?:|[!$%&*+\-~\/^]=?/, next: "start" }, { token: "punctuation.operator", regex: /[?:,;.]/, next: "start" }, { token: "paren.lparen", regex: /[\[({]/, next: "start" }, { token: "paren.rparen", regex: /[\])}]/ }, { token: "comment", regex: /^#!.*$/ }], property: [{ token: "text", regex: "\\s+" }, { token: ["storage.type", "punctuation.operator", "entity.name.function", "text", "keyword.operator", "text", "storage.type", "text", "entity.name.function", "text", "paren.lparen"], regex: "(" + o + ")(\\.)(" + o + ")(\\s*)(=)(\\s*)(function)(?:(\\s+)(\\w+))?(\\s*)(\\()", next: "function_arguments" }, { token: "punctuation.operator", regex: /[.](?![.])/ }, { token: "support.function", regex: /(s(?:h(?:ift|ow(?:Mod(?:elessDialog|alDialog)|Help))|croll(?:X|By(?:Pages|Lines)?|Y|To)?|t(?:op|rike)|i(?:n|zeToContent|debar|gnText)|ort|u(?:p|b(?:str(?:ing)?)?)|pli(?:ce|t)|e(?:nd|t(?:Re(?:sizable|questHeader)|M(?:i(?:nutes|lliseconds)|onth)|Seconds|Ho(?:tKeys|urs)|Year|Cursor|Time(?:out)?|Interval|ZOptions|Date|UTC(?:M(?:i(?:nutes|lliseconds)|onth)|Seconds|Hours|Date|FullYear)|FullYear|Active)|arch)|qrt|lice|avePreferences|mall)|h(?:ome|andleEvent)|navigate|c(?:har(?:CodeAt|At)|o(?:s|n(?:cat|textual|firm)|mpile)|eil|lear(?:Timeout|Interval)?|a(?:ptureEvents|ll)|reate(?:StyleSheet|Popup|EventObject))|t(?:o(?:GMTString|S(?:tring|ource)|U(?:TCString|pperCase)|Lo(?:caleString|werCase))|est|a(?:n|int(?:Enabled)?))|i(?:s(?:NaN|Finite)|ndexOf|talics)|d(?:isableExternalCapture|ump|etachEvent)|u(?:n(?:shift|taint|escape|watch)|pdateCommands)|j(?:oin|avaEnabled)|p(?:o(?:p|w)|ush|lugins.refresh|a(?:ddings|rse(?:Int|Float)?)|r(?:int|ompt|eference))|e(?:scape|nableExternalCapture|val|lementFromPoint|x(?:p|ec(?:Script|Command)?))|valueOf|UTC|queryCommand(?:State|Indeterm|Enabled|Value)|f(?:i(?:nd|le(?:ModifiedDate|Size|CreatedDate|UpdatedDate)|xed)|o(?:nt(?:size|color)|rward)|loor|romCharCode)|watch|l(?:ink|o(?:ad|g)|astIndexOf)|a(?:sin|nchor|cos|t(?:tachEvent|ob|an(?:2)?)|pply|lert|b(?:s|ort))|r(?:ou(?:nd|teEvents)|e(?:size(?:By|To)|calc|turnValue|place|verse|l(?:oad|ease(?:Capture|Events)))|andom)|g(?:o|et(?:ResponseHeader|M(?:i(?:nutes|lliseconds)|onth)|Se(?:conds|lection)|Hours|Year|Time(?:zoneOffset)?|Da(?:y|te)|UTC(?:M(?:i(?:nutes|lliseconds)|onth)|Seconds|Hours|Da(?:y|te)|FullYear)|FullYear|A(?:ttention|llResponseHeaders)))|m(?:in|ove(?:B(?:y|elow)|To(?:Absolute)?|Above)|ergeAttributes|a(?:tch|rgins|x))|b(?:toa|ig|o(?:ld|rderWidths)|link|ack))\b(?=\()/ }, { token: "support.function.dom", regex: /(s(?:ub(?:stringData|mit)|plitText|e(?:t(?:NamedItem|Attribute(?:Node)?)|lect))|has(?:ChildNodes|Feature)|namedItem|c(?:l(?:ick|o(?:se|neNode))|reate(?:C(?:omment|DATASection|aption)|T(?:Head|extNode|Foot)|DocumentFragment|ProcessingInstruction|E(?:ntityReference|lement)|Attribute))|tabIndex|i(?:nsert(?:Row|Before|Cell|Data)|tem)|open|delete(?:Row|C(?:ell|aption)|T(?:Head|Foot)|Data)|focus|write(?:ln)?|a(?:dd|ppend(?:Child|Data))|re(?:set|place(?:Child|Data)|move(?:NamedItem|Child|Attribute(?:Node)?)?)|get(?:NamedItem|Element(?:sBy(?:Name|TagName|ClassName)|ById)|Attribute(?:Node)?)|blur)\b(?=\()/ }, { token: "support.constant", regex: /(s(?:ystemLanguage|cr(?:ipts|ollbars|een(?:X|Y|Top|Left))|t(?:yle(?:Sheets)?|atus(?:Text|bar)?)|ibling(?:Below|Above)|ource|uffixes|e(?:curity(?:Policy)?|l(?:ection|f)))|h(?:istory|ost(?:name)?|as(?:h|Focus))|y|X(?:MLDocument|SLDocument)|n(?:ext|ame(?:space(?:s|URI)|Prop))|M(?:IN_VALUE|AX_VALUE)|c(?:haracterSet|o(?:n(?:structor|trollers)|okieEnabled|lorDepth|mp(?:onents|lete))|urrent|puClass|l(?:i(?:p(?:boardData)?|entInformation)|osed|asses)|alle(?:e|r)|rypto)|t(?:o(?:olbar|p)|ext(?:Transform|Indent|Decoration|Align)|ags)|SQRT(?:1_2|2)|i(?:n(?:ner(?:Height|Width)|put)|ds|gnoreCase)|zIndex|o(?:scpu|n(?:readystatechange|Line)|uter(?:Height|Width)|p(?:sProfile|ener)|ffscreenBuffering)|NEGATIVE_INFINITY|d(?:i(?:splay|alog(?:Height|Top|Width|Left|Arguments)|rectories)|e(?:scription|fault(?:Status|Ch(?:ecked|arset)|View)))|u(?:ser(?:Profile|Language|Agent)|n(?:iqueID|defined)|pdateInterval)|_content|p(?:ixelDepth|ort|ersonalbar|kcs11|l(?:ugins|atform)|a(?:thname|dding(?:Right|Bottom|Top|Left)|rent(?:Window|Layer)?|ge(?:X(?:Offset)?|Y(?:Offset)?))|r(?:o(?:to(?:col|type)|duct(?:Sub)?|mpter)|e(?:vious|fix)))|e(?:n(?:coding|abledPlugin)|x(?:ternal|pando)|mbeds)|v(?:isibility|endor(?:Sub)?|Linkcolor)|URLUnencoded|P(?:I|OSITIVE_INFINITY)|f(?:ilename|o(?:nt(?:Size|Family|Weight)|rmName)|rame(?:s|Element)|gColor)|E|whiteSpace|l(?:i(?:stStyleType|n(?:eHeight|kColor))|o(?:ca(?:tion(?:bar)?|lName)|wsrc)|e(?:ngth|ft(?:Context)?)|a(?:st(?:M(?:odified|atch)|Index|Paren)|yer(?:s|X)|nguage))|a(?:pp(?:MinorVersion|Name|Co(?:deName|re)|Version)|vail(?:Height|Top|Width|Left)|ll|r(?:ity|guments)|Linkcolor|bove)|r(?:ight(?:Context)?|e(?:sponse(?:XML|Text)|adyState))|global|x|m(?:imeTypes|ultiline|enubar|argin(?:Right|Bottom|Top|Left))|L(?:N(?:10|2)|OG(?:10E|2E))|b(?:o(?:ttom|rder(?:Width|RightWidth|BottomWidth|Style|Color|TopWidth|LeftWidth))|ufferDepth|elow|ackground(?:Color|Image)))\b/ }, { token: "identifier", regex: o }, { regex: "", token: "empty", next: "no_regex" }], start: [i.getStartRule("doc-start"), f("start"), { token: "string.regexp", regex: "\\/", next: "regex" }, { token: "text", regex: "\\s+|^$", next: "start" }, { token: "empty", regex: "", next: "no_regex" }], regex: [{ token: "regexp.keyword.operator", regex: "\\\\(?:u[\\da-fA-F]{4}|x[\\da-fA-F]{2}|.)" }, { token: "string.regexp", regex: "/[sxngimy]*", next: "no_regex" }, { token: "invalid", regex: /\{\d+\b,?\d*\}[+*]|[+*$^?][+*]|[$^][?]|\?{3,}/ }, { token: "constant.language.escape", regex: /\(\?[:=!]|\)|\{\d+\b,?\d*\}|[+*]\?|[()$^+*?.]/ }, { token: "constant.language.delimiter", regex: /\|/ }, { token: "constant.language.escape", regex: /\[\^?/, next: "regex_character_class" }, { token: "empty", regex: "$", next: "no_regex" }, { defaultToken: "string.regexp" }], regex_character_class: [{ token: "regexp.charclass.keyword.operator", regex: "\\\\(?:u[\\da-fA-F]{4}|x[\\da-fA-F]{2}|.)" }, { token: "constant.language.escape", regex: "]", next: "regex" }, { token: "constant.language.escape", regex: "-" }, { token: "empty", regex: "$", next: "no_regex" }, { defaultToken: "string.regexp.charachterclass" }], function_arguments: [{ token: "variable.parameter", regex: o }, { token: "punctuation.operator", regex: "[, ]+" }, { token: "punctuation.operator", regex: "$" }, { token: "empty", regex: "", next: "no_regex" }], qqstring: [{ token: "constant.language.escape", regex: r2 }, { token: "string", regex: "\\\\$", consumeLineEnd: true }, { token: "string", regex: '"|$', next: "no_regex" }, { defaultToken: "string" }], qstring: [{ token: "constant.language.escape", regex: r2 }, { token: "string", regex: "\\\\$", consumeLineEnd: true }, { token: "string", regex: "'|$", next: "no_regex" }, { defaultToken: "string" }] };
       if (!e2 || !e2.noES6)
@@ -23960,7 +23991,7 @@ var modeJavascript = { exports: {} };
     var r = e("../../lib/oop"), i = e("../../range").Range, s = e("./fold_mode").FoldMode, o = t.FoldMode = function(e2) {
       e2 && (this.foldingStartMarker = new RegExp(this.foldingStartMarker.source.replace(/\|[^|]*?$/, "|" + e2.start)), this.foldingStopMarker = new RegExp(this.foldingStopMarker.source.replace(/\|[^|]*?$/, "|" + e2.end)));
     };
-    r.inherits(o, s), function() {
+    r.inherits(o, s), (function() {
       this.foldingStartMarker = /([\{\[\(])[^\}\]\)]*$|^\s*(\/\*)/, this.foldingStopMarker = /^[^\[\{\(]*([\}\]\)])|^[\s\*]*(\*\/)/, this.singleLineBlockCommentRe = /^\s*(\/\*).*\*\/\s*$/, this.tripleStarBlockCommentRe = /^\s*(\/\*\*\*).*\*\/\s*$/, this.startRegionRe = /^\s*(\/\*|\/\/)#?region\b/, this._getFoldWidgetBase = this.getFoldWidget, this.getFoldWidget = function(e2, t2, n2) {
         var r2 = e2.getLine(n2);
         if (this.singleLineBlockCommentRe.test(r2) && !this.startRegionRe.test(r2) && !this.tripleStarBlockCommentRe.test(r2))
@@ -24024,12 +24055,12 @@ var modeJavascript = { exports: {} };
         if (l > o2)
           return new i(o2, r2, l, t2.length);
       };
-    }.call(o.prototype);
+    }).call(o.prototype);
   }), ace.define("ace/mode/javascript", ["require", "exports", "module", "ace/lib/oop", "ace/mode/text", "ace/mode/javascript_highlight_rules", "ace/mode/matching_brace_outdent", "ace/worker/worker_client", "ace/mode/behaviour/cstyle", "ace/mode/folding/cstyle"], function(e, t, n) {
     var r = e("../lib/oop"), i = e("./text").Mode, s = e("./javascript_highlight_rules").JavaScriptHighlightRules, o = e("./matching_brace_outdent").MatchingBraceOutdent, u = e("../worker/worker_client").WorkerClient, a = e("./behaviour/cstyle").CstyleBehaviour, f = e("./folding/cstyle").FoldMode, l = function() {
       this.HighlightRules = s, this.$outdent = new o(), this.$behaviour = new a(), this.foldingRules = new f();
     };
-    r.inherits(l, i), function() {
+    r.inherits(l, i), (function() {
       this.lineCommentStart = "//", this.blockComment = { start: "/*", end: "*/" }, this.$quotes = { '"': '"', "'": "'", "`": "`" }, this.getNextLineIndent = function(e2, t2, n2) {
         var r2 = this.$getIndent(t2), i2 = this.getTokenizer().getLineTokens(t2, e2), s2 = i2.tokens, o2 = i2.state;
         if (s2.length && s2[s2.length - 1].type == "comment")
@@ -24056,7 +24087,7 @@ var modeJavascript = { exports: {} };
           e2.clearAnnotations();
         }), t2;
       }, this.$id = "ace/mode/javascript", this.snippetFileId = "ace/snippets/javascript";
-    }.call(l.prototype), t.Mode = l;
+    }).call(l.prototype), t.Mode = l;
   });
   (function() {
     ace.require(["ace/mode/javascript"], function(m) {
@@ -24096,7 +24127,7 @@ var modeJson = { exports: {} };
     var r = e("../../lib/oop"), i = e("../../range").Range, s = e("./fold_mode").FoldMode, o = t.FoldMode = function(e2) {
       e2 && (this.foldingStartMarker = new RegExp(this.foldingStartMarker.source.replace(/\|[^|]*?$/, "|" + e2.start)), this.foldingStopMarker = new RegExp(this.foldingStopMarker.source.replace(/\|[^|]*?$/, "|" + e2.end)));
     };
-    r.inherits(o, s), function() {
+    r.inherits(o, s), (function() {
       this.foldingStartMarker = /([\{\[\(])[^\}\]\)]*$|^\s*(\/\*)/, this.foldingStopMarker = /^[^\[\{\(]*([\}\]\)])|^[\s\*]*(\*\/)/, this.singleLineBlockCommentRe = /^\s*(\/\*).*\*\/\s*$/, this.tripleStarBlockCommentRe = /^\s*(\/\*\*\*).*\*\/\s*$/, this.startRegionRe = /^\s*(\/\*|\/\/)#?region\b/, this._getFoldWidgetBase = this.getFoldWidget, this.getFoldWidget = function(e2, t2, n2) {
         var r2 = e2.getLine(n2);
         if (this.singleLineBlockCommentRe.test(r2) && !this.startRegionRe.test(r2) && !this.tripleStarBlockCommentRe.test(r2))
@@ -24160,12 +24191,12 @@ var modeJson = { exports: {} };
         if (l > o2)
           return new i(o2, r2, l, t2.length);
       };
-    }.call(o.prototype);
+    }).call(o.prototype);
   }), ace.define("ace/mode/json", ["require", "exports", "module", "ace/lib/oop", "ace/mode/text", "ace/mode/json_highlight_rules", "ace/mode/matching_brace_outdent", "ace/mode/behaviour/cstyle", "ace/mode/folding/cstyle", "ace/worker/worker_client"], function(e, t, n) {
     var r = e("../lib/oop"), i = e("./text").Mode, s = e("./json_highlight_rules").JsonHighlightRules, o = e("./matching_brace_outdent").MatchingBraceOutdent, u = e("./behaviour/cstyle").CstyleBehaviour, a = e("./folding/cstyle").FoldMode, f = e("../worker/worker_client").WorkerClient, l = function() {
       this.HighlightRules = s, this.$outdent = new o(), this.$behaviour = new u(), this.foldingRules = new a();
     };
-    r.inherits(l, i), function() {
+    r.inherits(l, i), (function() {
       this.lineCommentStart = "//", this.blockComment = { start: "/*", end: "*/" }, this.getNextLineIndent = function(e2, t2, n2) {
         var r2 = this.$getIndent(t2);
         if (e2 == "start") {
@@ -24185,7 +24216,7 @@ var modeJson = { exports: {} };
           e2.clearAnnotations();
         }), t2;
       }, this.$id = "ace/mode/json";
-    }.call(l.prototype), t.Mode = l;
+    }).call(l.prototype), t.Mode = l;
   });
   (function() {
     ace.require(["ace/mode/json"], function(m) {
@@ -24245,7 +24276,7 @@ var modeCss = { exports: {} };
         this.completionsDefined || this.defineCompletions();
         if (e2 === "ruleset" || t2.$mode.$id == "ace/mode/scss") {
           var i2 = t2.getLine(n2.row).substr(0, n2.column), s = /\([^)]*$/.test(i2);
-          return s && (i2 = i2.substr(i2.lastIndexOf("(") + 1)), /:[^;]+$/.test(i2) ? (/([\w\-]+):[^:]*$/.test(i2), this.getPropertyValueCompletions(e2, t2, n2, r2)) : this.getPropertyCompletions(e2, t2, n2, r2, s);
+          return s && (i2 = i2.substr(i2.lastIndexOf("(") + 1)), /:[^;]+$/.test(i2) ? this.getPropertyValueCompletions(e2, t2, n2, r2) : this.getPropertyCompletions(e2, t2, n2, r2, s);
         }
         return [];
       }, this.getPropertyCompletions = function(e2, t2, n2, i2, s) {
@@ -24310,7 +24341,7 @@ var modeCss = { exports: {} };
     var r = e("../../lib/oop"), i = e("../../range").Range, s = e("./fold_mode").FoldMode, o = t.FoldMode = function(e2) {
       e2 && (this.foldingStartMarker = new RegExp(this.foldingStartMarker.source.replace(/\|[^|]*?$/, "|" + e2.start)), this.foldingStopMarker = new RegExp(this.foldingStopMarker.source.replace(/\|[^|]*?$/, "|" + e2.end)));
     };
-    r.inherits(o, s), function() {
+    r.inherits(o, s), (function() {
       this.foldingStartMarker = /([\{\[\(])[^\}\]\)]*$|^\s*(\/\*)/, this.foldingStopMarker = /^[^\[\{\(]*([\}\]\)])|^[\s\*]*(\*\/)/, this.singleLineBlockCommentRe = /^\s*(\/\*).*\*\/\s*$/, this.tripleStarBlockCommentRe = /^\s*(\/\*\*\*).*\*\/\s*$/, this.startRegionRe = /^\s*(\/\*|\/\/)#?region\b/, this._getFoldWidgetBase = this.getFoldWidget, this.getFoldWidget = function(e2, t2, n2) {
         var r2 = e2.getLine(n2);
         if (this.singleLineBlockCommentRe.test(r2) && !this.startRegionRe.test(r2) && !this.tripleStarBlockCommentRe.test(r2))
@@ -24374,12 +24405,12 @@ var modeCss = { exports: {} };
         if (l > o2)
           return new i(o2, r2, l, t2.length);
       };
-    }.call(o.prototype);
+    }).call(o.prototype);
   }), ace.define("ace/mode/css", ["require", "exports", "module", "ace/lib/oop", "ace/mode/text", "ace/mode/css_highlight_rules", "ace/mode/matching_brace_outdent", "ace/worker/worker_client", "ace/mode/css_completions", "ace/mode/behaviour/css", "ace/mode/folding/cstyle"], function(e, t, n) {
     var r = e("../lib/oop"), i = e("./text").Mode, s = e("./css_highlight_rules").CssHighlightRules, o = e("./matching_brace_outdent").MatchingBraceOutdent, u = e("../worker/worker_client").WorkerClient, a = e("./css_completions").CssCompletions, f = e("./behaviour/css").CssBehaviour, l = e("./folding/cstyle").FoldMode, c = function() {
       this.HighlightRules = s, this.$outdent = new o(), this.$behaviour = new f(), this.$completer = new a(), this.foldingRules = new l();
     };
-    r.inherits(c, i), function() {
+    r.inherits(c, i), (function() {
       this.foldingRules = "cStyle", this.blockComment = { start: "/*", end: "*/" }, this.getNextLineIndent = function(e2, t2, n2) {
         var r2 = this.$getIndent(t2), i2 = this.getTokenizer().getLineTokens(t2, e2).tokens;
         if (i2.length && i2[i2.length - 1].type == "comment")
@@ -24400,7 +24431,7 @@ var modeCss = { exports: {} };
           e2.clearAnnotations();
         }), t2;
       }, this.$id = "ace/mode/css", this.snippetFileId = "ace/snippets/css";
-    }.call(c.prototype), t.Mode = c;
+    }).call(c.prototype), t.Mode = c;
   });
   (function() {
     ace.require(["ace/mode/css"], function(m) {
@@ -24414,7 +24445,7 @@ var extLanguage_tools = { exports: {} };
 (function(module, exports) {
   ace.define("ace/snippets", ["require", "exports", "module", "ace/lib/dom", "ace/lib/oop", "ace/lib/event_emitter", "ace/lib/lang", "ace/range", "ace/range_list", "ace/keyboard/hash_handler", "ace/tokenizer", "ace/clipboard", "ace/editor"], function(e, t, n) {
     function p(e2) {
-      var t2 = new Date().toLocaleString("en-us", e2);
+      var t2 = (/* @__PURE__ */ new Date()).toLocaleString("en-us", e2);
       return t2.length == 1 ? "0" + t2 : t2;
     }
     var r = e("./lib/dom"), i = e("./lib/oop"), s = e("./lib/event_emitter").EventEmitter, o = e("./lib/lang"), u = e("./range").Range, a = e("./range_list").RangeList, f = e("./keyboard/hash_handler").HashHandler, l = e("./tokenizer").Tokenizer, c = e("./clipboard"), h = { CURRENT_WORD: function(e2) {
@@ -25024,23 +25055,23 @@ var extLanguage_tools = { exports: {} };
       return i;
     }, t.getCompletionPrefix = function(e2) {
       var t2 = e2.getCursorPosition(), n2 = e2.session.getLine(t2.row), r2;
-      return e2.completers.forEach(function(e3) {
-        e3.identifierRegexps && e3.identifierRegexps.forEach(function(e4) {
+      return e2.completers.forEach((function(e3) {
+        e3.identifierRegexps && e3.identifierRegexps.forEach((function(e4) {
           !r2 && e4 && (r2 = this.retrievePrecedingIdentifier(n2, t2.column, e4));
-        }.bind(this));
-      }.bind(this)), r2 || this.retrievePrecedingIdentifier(n2, t2.column);
+        }).bind(this));
+      }).bind(this)), r2 || this.retrievePrecedingIdentifier(n2, t2.column);
     };
   }), ace.define("ace/autocomplete", ["require", "exports", "module", "ace/keyboard/hash_handler", "ace/autocomplete/popup", "ace/autocomplete/util", "ace/lib/lang", "ace/lib/dom", "ace/snippets", "ace/config"], function(e, t, n) {
     var r = e("./keyboard/hash_handler").HashHandler, i = e("./autocomplete/popup").AcePopup, s = e("./autocomplete/util"), o = e("./lib/lang"), u = e("./lib/dom"), a = e("./snippets").snippetManager, f = e("./config"), l = function() {
-      this.autoInsert = false, this.autoSelect = true, this.exactMatch = false, this.gatherCompletionsId = 0, this.keyboardHandler = new r(), this.keyboardHandler.bindKeys(this.commands), this.blurListener = this.blurListener.bind(this), this.changeListener = this.changeListener.bind(this), this.mousedownListener = this.mousedownListener.bind(this), this.mousewheelListener = this.mousewheelListener.bind(this), this.changeTimer = o.delayedCall(function() {
+      this.autoInsert = false, this.autoSelect = true, this.exactMatch = false, this.gatherCompletionsId = 0, this.keyboardHandler = new r(), this.keyboardHandler.bindKeys(this.commands), this.blurListener = this.blurListener.bind(this), this.changeListener = this.changeListener.bind(this), this.mousedownListener = this.mousedownListener.bind(this), this.mousewheelListener = this.mousewheelListener.bind(this), this.changeTimer = o.delayedCall((function() {
         this.updateCompletions(true);
-      }.bind(this)), this.tooltipTimer = o.delayedCall(this.updateDocTooltip.bind(this), 50);
+      }).bind(this)), this.tooltipTimer = o.delayedCall(this.updateDocTooltip.bind(this), 50);
     };
     (function() {
       this.$init = function() {
-        return this.popup = new i(document.body || document.documentElement), this.popup.on("click", function(e2) {
+        return this.popup = new i(document.body || document.documentElement), this.popup.on("click", (function(e2) {
           this.insertMatch(), e2.stop();
-        }.bind(this)), this.popup.focus = this.editor.focus.bind(this.editor), this.popup.on("show", this.tooltipTimer.bind(null, null)), this.popup.on("select", this.tooltipTimer.bind(null, null)), this.popup.on("changeHoverMarker", this.tooltipTimer.bind(null, null)), this.popup;
+        }).bind(this)), this.popup.focus = this.editor.focus.bind(this.editor), this.popup.on("show", this.tooltipTimer.bind(null, null)), this.popup.on("select", this.tooltipTimer.bind(null, null)), this.popup.on("changeHoverMarker", this.tooltipTimer.bind(null, null)), this.popup;
       }, this.getPopup = function() {
         return this.popup || this.$init();
       }, this.openPopup = function(e2, t2, n2) {
@@ -25140,11 +25171,11 @@ var extLanguage_tools = { exports: {} };
           var n2 = this.editor.getSelectionRange().start;
           return this.base = this.editor.session.doc.createAnchor(n2.row, n2.column), this.base.$insertRight = true, this.completions = new c(t2.matches), this.openPopup(this.editor, "", e2);
         }
-        var i2 = this.gatherCompletionsId, s2 = function(e3) {
+        var i2 = this.gatherCompletionsId, s2 = (function(e3) {
           if (!e3.finished)
             return;
           return this.detach();
-        }.bind(this), o2 = function(t3) {
+        }).bind(this), o2 = (function(t3) {
           var n3 = t3.prefix, r3 = t3.matches;
           this.completions = new c(r3), this.exactMatch && (this.completions.exactMatch = true), this.completions.setFilter(n3);
           var i3 = this.completions.filtered;
@@ -25155,8 +25186,8 @@ var extLanguage_tools = { exports: {} };
           if (this.autoInsert && i3.length == 1 && t3.finished)
             return this.insertMatch(i3[0]);
           this.openPopup(this.editor, n3, e2);
-        }.bind(this), u2 = true, a2 = null;
-        this.gatherCompletions(this.editor, function(e3, t3) {
+        }).bind(this), u2 = true, a2 = null;
+        this.gatherCompletions(this.editor, (function(e3, t3) {
           var n3 = t3.prefix, r3 = t3 && t3.matches;
           if (!r3 || !r3.length)
             return s2(t3);
@@ -25167,7 +25198,7 @@ var extLanguage_tools = { exports: {} };
             return;
           }
           o2(t3);
-        }.bind(this)), u2 = false;
+        }).bind(this)), u2 = false;
         if (a2) {
           var f2 = a2;
           a2 = null, o2(f2);
@@ -25312,7 +25343,7 @@ var extLanguage_tools = { exports: {} };
           var r2 = t3[n3], i3 = r2.name || r2.tabTrigger;
           if (!i3)
             continue;
-          f2.push({ caption: i3, snippet: r2.content, meta: r2.tabTrigger && !r2.name ? r2.tabTrigger + "\u21E5 " : "snippet", type: "snippet" });
+          f2.push({ caption: i3, snippet: r2.content, meta: r2.tabTrigger && !r2.name ? r2.tabTrigger + "⇥ " : "snippet", type: "snippet" });
         }
       }, this), s2(null, f2);
     }, getDocTooltip: function(e2) {
@@ -25370,7 +25401,7 @@ var extLanguage_tools = { exports: {} };
     });
   })();
 })(extLanguage_tools);
-var index_vue_vue_type_style_index_0_scoped_true_lang$1 = "";
+const index_vue_vue_type_style_index_0_scoped_8ef7776f_lang = "";
 const _sfc_main$7 = {
   name: "CodeEditor",
   props: {
@@ -25382,10 +25413,12 @@ const _sfc_main$7 = {
       type: Boolean,
       default: false
     },
+    /** 语言模式支持javascript、json、css */
     mode: {
       type: String,
       default: "javascript"
     },
+    /** 是否开启语法检查 */
     userWorker: {
       type: Boolean,
       default: true
@@ -25398,11 +25431,17 @@ const _sfc_main$7 = {
     const codeValue = computed(() => props2.modelValue);
     const options = {
       maxLines: 20,
+      // 最大行数，超过会自动出现滚动条
       minLines: 5,
+      // 最小行数，还未到最大行数时，编辑器会自动伸缩大小
       fontSize: 12,
+      // 编辑器内字体大小
       theme: "ace/theme/sqlserver",
+      // 默认设置的主题
       mode: "ace/mode/javascript",
+      // 默认设置的语言模式
       tabSize: 2,
+      // 制表符设置为2个空格大小
       readOnly: props2.readonly,
       highlightActiveLine: true,
       value: codeValue.value
@@ -25444,8 +25483,8 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
     createElementVNode("div", _hoisted_2$7, null, 512)
   ]);
 }
-var __unplugin_components_3 = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$7], ["__scopeId", "data-v-1419c532"]]);
-var eventEditor_vue_vue_type_style_index_0_lang = "";
+const __unplugin_components_3 = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$7], ["__scopeId", "data-v-8ef7776f"]]);
+const eventEditor_vue_vue_type_style_index_0_lang = "";
 const _sfc_main$6 = {
   props: {
     name: {
@@ -25495,10 +25534,10 @@ const _sfc_main$6 = {
     };
   }
 };
-const _hoisted_1$6 = /* @__PURE__ */ createElementVNode("span", null, "\u7F16\u5199\u4EE3\u7801", -1);
+const _hoisted_1$6 = /* @__PURE__ */ createElementVNode("span", null, "编写代码", -1);
 const _hoisted_2$6 = { class: "dialog-footer" };
-const _hoisted_3$4 = /* @__PURE__ */ createTextVNode("\u786E\u5B9A");
-const _hoisted_4$4 = /* @__PURE__ */ createTextVNode("\u5173\u95ED");
+const _hoisted_3$4 = /* @__PURE__ */ createTextVNode("确定");
+const _hoisted_4$4 = /* @__PURE__ */ createTextVNode("关闭");
 function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_Edit = resolveComponent("Edit");
   const _component_el_icon = resolveComponent("el-icon");
@@ -25535,7 +25574,7 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
     createVNode(_component_el_dialog, {
       modelValue: $setup.dialogCode,
       "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $setup.dialogCode = $event),
-      title: "\u7EC4\u4EF6\u4E8B\u4EF6\u5904\u7406",
+      title: "组件事件处理",
       "close-on-click-modal": false,
       "close-on-press-escape": false,
       "destroy-on-close": ""
@@ -25583,5712 +25622,8 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["modelValue"])
   ], 64);
 }
-var __unplugin_components_1$1 = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$6]]);
-var vuedraggable_umd = { exports: {} };
-/**!
- * Sortable 1.15.0
- * @author	RubaXa   <trash@rubaxa.org>
- * @author	owenm    <owen23355@gmail.com>
- * @license MIT
- */
-function ownKeys(object, enumerableOnly) {
-  var keys = Object.keys(object);
-  if (Object.getOwnPropertySymbols) {
-    var symbols = Object.getOwnPropertySymbols(object);
-    if (enumerableOnly) {
-      symbols = symbols.filter(function(sym) {
-        return Object.getOwnPropertyDescriptor(object, sym).enumerable;
-      });
-    }
-    keys.push.apply(keys, symbols);
-  }
-  return keys;
-}
-function _objectSpread2(target) {
-  for (var i = 1; i < arguments.length; i++) {
-    var source = arguments[i] != null ? arguments[i] : {};
-    if (i % 2) {
-      ownKeys(Object(source), true).forEach(function(key) {
-        _defineProperty(target, key, source[key]);
-      });
-    } else if (Object.getOwnPropertyDescriptors) {
-      Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));
-    } else {
-      ownKeys(Object(source)).forEach(function(key) {
-        Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
-      });
-    }
-  }
-  return target;
-}
-function _typeof(obj) {
-  "@babel/helpers - typeof";
-  if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") {
-    _typeof = function(obj2) {
-      return typeof obj2;
-    };
-  } else {
-    _typeof = function(obj2) {
-      return obj2 && typeof Symbol === "function" && obj2.constructor === Symbol && obj2 !== Symbol.prototype ? "symbol" : typeof obj2;
-    };
-  }
-  return _typeof(obj);
-}
-function _defineProperty(obj, key, value) {
-  if (key in obj) {
-    Object.defineProperty(obj, key, {
-      value,
-      enumerable: true,
-      configurable: true,
-      writable: true
-    });
-  } else {
-    obj[key] = value;
-  }
-  return obj;
-}
-function _extends() {
-  _extends = Object.assign || function(target) {
-    for (var i = 1; i < arguments.length; i++) {
-      var source = arguments[i];
-      for (var key in source) {
-        if (Object.prototype.hasOwnProperty.call(source, key)) {
-          target[key] = source[key];
-        }
-      }
-    }
-    return target;
-  };
-  return _extends.apply(this, arguments);
-}
-function _objectWithoutPropertiesLoose(source, excluded) {
-  if (source == null)
-    return {};
-  var target = {};
-  var sourceKeys = Object.keys(source);
-  var key, i;
-  for (i = 0; i < sourceKeys.length; i++) {
-    key = sourceKeys[i];
-    if (excluded.indexOf(key) >= 0)
-      continue;
-    target[key] = source[key];
-  }
-  return target;
-}
-function _objectWithoutProperties(source, excluded) {
-  if (source == null)
-    return {};
-  var target = _objectWithoutPropertiesLoose(source, excluded);
-  var key, i;
-  if (Object.getOwnPropertySymbols) {
-    var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
-    for (i = 0; i < sourceSymbolKeys.length; i++) {
-      key = sourceSymbolKeys[i];
-      if (excluded.indexOf(key) >= 0)
-        continue;
-      if (!Object.prototype.propertyIsEnumerable.call(source, key))
-        continue;
-      target[key] = source[key];
-    }
-  }
-  return target;
-}
-var version = "1.15.0";
-function userAgent(pattern) {
-  if (typeof window !== "undefined" && window.navigator) {
-    return !!/* @__PURE__ */ navigator.userAgent.match(pattern);
-  }
-}
-var IE11OrLess = userAgent(/(?:Trident.*rv[ :]?11\.|msie|iemobile|Windows Phone)/i);
-var Edge = userAgent(/Edge/i);
-var FireFox = userAgent(/firefox/i);
-var Safari = userAgent(/safari/i) && !userAgent(/chrome/i) && !userAgent(/android/i);
-var IOS = userAgent(/iP(ad|od|hone)/i);
-var ChromeForAndroid = userAgent(/chrome/i) && userAgent(/android/i);
-var captureMode = {
-  capture: false,
-  passive: false
-};
-function on(el, event, fn) {
-  el.addEventListener(event, fn, !IE11OrLess && captureMode);
-}
-function off(el, event, fn) {
-  el.removeEventListener(event, fn, !IE11OrLess && captureMode);
-}
-function matches(el, selector) {
-  if (!selector)
-    return;
-  selector[0] === ">" && (selector = selector.substring(1));
-  if (el) {
-    try {
-      if (el.matches) {
-        return el.matches(selector);
-      } else if (el.msMatchesSelector) {
-        return el.msMatchesSelector(selector);
-      } else if (el.webkitMatchesSelector) {
-        return el.webkitMatchesSelector(selector);
-      }
-    } catch (_2) {
-      return false;
-    }
-  }
-  return false;
-}
-function getParentOrHost(el) {
-  return el.host && el !== document && el.host.nodeType ? el.host : el.parentNode;
-}
-function closest(el, selector, ctx, includeCTX) {
-  if (el) {
-    ctx = ctx || document;
-    do {
-      if (selector != null && (selector[0] === ">" ? el.parentNode === ctx && matches(el, selector) : matches(el, selector)) || includeCTX && el === ctx) {
-        return el;
-      }
-      if (el === ctx)
-        break;
-    } while (el = getParentOrHost(el));
-  }
-  return null;
-}
-var R_SPACE = /\s+/g;
-function toggleClass(el, name, state) {
-  if (el && name) {
-    if (el.classList) {
-      el.classList[state ? "add" : "remove"](name);
-    } else {
-      var className = (" " + el.className + " ").replace(R_SPACE, " ").replace(" " + name + " ", " ");
-      el.className = (className + (state ? " " + name : "")).replace(R_SPACE, " ");
-    }
-  }
-}
-function css(el, prop, val) {
-  var style = el && el.style;
-  if (style) {
-    if (val === void 0) {
-      if (document.defaultView && document.defaultView.getComputedStyle) {
-        val = document.defaultView.getComputedStyle(el, "");
-      } else if (el.currentStyle) {
-        val = el.currentStyle;
-      }
-      return prop === void 0 ? val : val[prop];
-    } else {
-      if (!(prop in style) && prop.indexOf("webkit") === -1) {
-        prop = "-webkit-" + prop;
-      }
-      style[prop] = val + (typeof val === "string" ? "" : "px");
-    }
-  }
-}
-function matrix(el, selfOnly) {
-  var appliedTransforms = "";
-  if (typeof el === "string") {
-    appliedTransforms = el;
-  } else {
-    do {
-      var transform = css(el, "transform");
-      if (transform && transform !== "none") {
-        appliedTransforms = transform + " " + appliedTransforms;
-      }
-    } while (!selfOnly && (el = el.parentNode));
-  }
-  var matrixFn = window.DOMMatrix || window.WebKitCSSMatrix || window.CSSMatrix || window.MSCSSMatrix;
-  return matrixFn && new matrixFn(appliedTransforms);
-}
-function find(ctx, tagName, iterator) {
-  if (ctx) {
-    var list = ctx.getElementsByTagName(tagName), i = 0, n = list.length;
-    if (iterator) {
-      for (; i < n; i++) {
-        iterator(list[i], i);
-      }
-    }
-    return list;
-  }
-  return [];
-}
-function getWindowScrollingElement() {
-  var scrollingElement = document.scrollingElement;
-  if (scrollingElement) {
-    return scrollingElement;
-  } else {
-    return document.documentElement;
-  }
-}
-function getRect(el, relativeToContainingBlock, relativeToNonStaticParent, undoScale, container) {
-  if (!el.getBoundingClientRect && el !== window)
-    return;
-  var elRect, top, left, bottom, right, height, width;
-  if (el !== window && el.parentNode && el !== getWindowScrollingElement()) {
-    elRect = el.getBoundingClientRect();
-    top = elRect.top;
-    left = elRect.left;
-    bottom = elRect.bottom;
-    right = elRect.right;
-    height = elRect.height;
-    width = elRect.width;
-  } else {
-    top = 0;
-    left = 0;
-    bottom = window.innerHeight;
-    right = window.innerWidth;
-    height = window.innerHeight;
-    width = window.innerWidth;
-  }
-  if ((relativeToContainingBlock || relativeToNonStaticParent) && el !== window) {
-    container = container || el.parentNode;
-    if (!IE11OrLess) {
-      do {
-        if (container && container.getBoundingClientRect && (css(container, "transform") !== "none" || relativeToNonStaticParent && css(container, "position") !== "static")) {
-          var containerRect = container.getBoundingClientRect();
-          top -= containerRect.top + parseInt(css(container, "border-top-width"));
-          left -= containerRect.left + parseInt(css(container, "border-left-width"));
-          bottom = top + elRect.height;
-          right = left + elRect.width;
-          break;
-        }
-      } while (container = container.parentNode);
-    }
-  }
-  if (undoScale && el !== window) {
-    var elMatrix = matrix(container || el), scaleX = elMatrix && elMatrix.a, scaleY = elMatrix && elMatrix.d;
-    if (elMatrix) {
-      top /= scaleY;
-      left /= scaleX;
-      width /= scaleX;
-      height /= scaleY;
-      bottom = top + height;
-      right = left + width;
-    }
-  }
-  return {
-    top,
-    left,
-    bottom,
-    right,
-    width,
-    height
-  };
-}
-function isScrolledPast(el, elSide, parentSide) {
-  var parent = getParentAutoScrollElement(el, true), elSideVal = getRect(el)[elSide];
-  while (parent) {
-    var parentSideVal = getRect(parent)[parentSide], visible = void 0;
-    if (parentSide === "top" || parentSide === "left") {
-      visible = elSideVal >= parentSideVal;
-    } else {
-      visible = elSideVal <= parentSideVal;
-    }
-    if (!visible)
-      return parent;
-    if (parent === getWindowScrollingElement())
-      break;
-    parent = getParentAutoScrollElement(parent, false);
-  }
-  return false;
-}
-function getChild(el, childNum, options, includeDragEl) {
-  var currentChild = 0, i = 0, children = el.children;
-  while (i < children.length) {
-    if (children[i].style.display !== "none" && children[i] !== Sortable.ghost && (includeDragEl || children[i] !== Sortable.dragged) && closest(children[i], options.draggable, el, false)) {
-      if (currentChild === childNum) {
-        return children[i];
-      }
-      currentChild++;
-    }
-    i++;
-  }
-  return null;
-}
-function lastChild(el, selector) {
-  var last = el.lastElementChild;
-  while (last && (last === Sortable.ghost || css(last, "display") === "none" || selector && !matches(last, selector))) {
-    last = last.previousElementSibling;
-  }
-  return last || null;
-}
-function index$2(el, selector) {
-  var index2 = 0;
-  if (!el || !el.parentNode) {
-    return -1;
-  }
-  while (el = el.previousElementSibling) {
-    if (el.nodeName.toUpperCase() !== "TEMPLATE" && el !== Sortable.clone && (!selector || matches(el, selector))) {
-      index2++;
-    }
-  }
-  return index2;
-}
-function getRelativeScrollOffset(el) {
-  var offsetLeft = 0, offsetTop = 0, winScroller = getWindowScrollingElement();
-  if (el) {
-    do {
-      var elMatrix = matrix(el), scaleX = elMatrix.a, scaleY = elMatrix.d;
-      offsetLeft += el.scrollLeft * scaleX;
-      offsetTop += el.scrollTop * scaleY;
-    } while (el !== winScroller && (el = el.parentNode));
-  }
-  return [offsetLeft, offsetTop];
-}
-function indexOfObject(arr, obj) {
-  for (var i in arr) {
-    if (!arr.hasOwnProperty(i))
-      continue;
-    for (var key in obj) {
-      if (obj.hasOwnProperty(key) && obj[key] === arr[i][key])
-        return Number(i);
-    }
-  }
-  return -1;
-}
-function getParentAutoScrollElement(el, includeSelf) {
-  if (!el || !el.getBoundingClientRect)
-    return getWindowScrollingElement();
-  var elem = el;
-  var gotSelf = false;
-  do {
-    if (elem.clientWidth < elem.scrollWidth || elem.clientHeight < elem.scrollHeight) {
-      var elemCSS = css(elem);
-      if (elem.clientWidth < elem.scrollWidth && (elemCSS.overflowX == "auto" || elemCSS.overflowX == "scroll") || elem.clientHeight < elem.scrollHeight && (elemCSS.overflowY == "auto" || elemCSS.overflowY == "scroll")) {
-        if (!elem.getBoundingClientRect || elem === document.body)
-          return getWindowScrollingElement();
-        if (gotSelf || includeSelf)
-          return elem;
-        gotSelf = true;
-      }
-    }
-  } while (elem = elem.parentNode);
-  return getWindowScrollingElement();
-}
-function extend(dst, src2) {
-  if (dst && src2) {
-    for (var key in src2) {
-      if (src2.hasOwnProperty(key)) {
-        dst[key] = src2[key];
-      }
-    }
-  }
-  return dst;
-}
-function isRectEqual(rect1, rect2) {
-  return Math.round(rect1.top) === Math.round(rect2.top) && Math.round(rect1.left) === Math.round(rect2.left) && Math.round(rect1.height) === Math.round(rect2.height) && Math.round(rect1.width) === Math.round(rect2.width);
-}
-var _throttleTimeout;
-function throttle(callback, ms) {
-  return function() {
-    if (!_throttleTimeout) {
-      var args = arguments, _this = this;
-      if (args.length === 1) {
-        callback.call(_this, args[0]);
-      } else {
-        callback.apply(_this, args);
-      }
-      _throttleTimeout = setTimeout(function() {
-        _throttleTimeout = void 0;
-      }, ms);
-    }
-  };
-}
-function cancelThrottle() {
-  clearTimeout(_throttleTimeout);
-  _throttleTimeout = void 0;
-}
-function scrollBy(el, x, y) {
-  el.scrollLeft += x;
-  el.scrollTop += y;
-}
-function clone(el) {
-  var Polymer = window.Polymer;
-  var $ = window.jQuery || window.Zepto;
-  if (Polymer && Polymer.dom) {
-    return Polymer.dom(el).cloneNode(true);
-  } else if ($) {
-    return $(el).clone(true)[0];
-  } else {
-    return el.cloneNode(true);
-  }
-}
-var expando = "Sortable" + new Date().getTime();
-function AnimationStateManager() {
-  var animationStates = [], animationCallbackId;
-  return {
-    captureAnimationState: function captureAnimationState() {
-      animationStates = [];
-      if (!this.options.animation)
-        return;
-      var children = [].slice.call(this.el.children);
-      children.forEach(function(child) {
-        if (css(child, "display") === "none" || child === Sortable.ghost)
-          return;
-        animationStates.push({
-          target: child,
-          rect: getRect(child)
-        });
-        var fromRect = _objectSpread2({}, animationStates[animationStates.length - 1].rect);
-        if (child.thisAnimationDuration) {
-          var childMatrix = matrix(child, true);
-          if (childMatrix) {
-            fromRect.top -= childMatrix.f;
-            fromRect.left -= childMatrix.e;
-          }
-        }
-        child.fromRect = fromRect;
-      });
-    },
-    addAnimationState: function addAnimationState(state) {
-      animationStates.push(state);
-    },
-    removeAnimationState: function removeAnimationState(target) {
-      animationStates.splice(indexOfObject(animationStates, {
-        target
-      }), 1);
-    },
-    animateAll: function animateAll(callback) {
-      var _this = this;
-      if (!this.options.animation) {
-        clearTimeout(animationCallbackId);
-        if (typeof callback === "function")
-          callback();
-        return;
-      }
-      var animating = false, animationTime = 0;
-      animationStates.forEach(function(state) {
-        var time = 0, target = state.target, fromRect = target.fromRect, toRect = getRect(target), prevFromRect = target.prevFromRect, prevToRect = target.prevToRect, animatingRect = state.rect, targetMatrix = matrix(target, true);
-        if (targetMatrix) {
-          toRect.top -= targetMatrix.f;
-          toRect.left -= targetMatrix.e;
-        }
-        target.toRect = toRect;
-        if (target.thisAnimationDuration) {
-          if (isRectEqual(prevFromRect, toRect) && !isRectEqual(fromRect, toRect) && (animatingRect.top - toRect.top) / (animatingRect.left - toRect.left) === (fromRect.top - toRect.top) / (fromRect.left - toRect.left)) {
-            time = calculateRealTime(animatingRect, prevFromRect, prevToRect, _this.options);
-          }
-        }
-        if (!isRectEqual(toRect, fromRect)) {
-          target.prevFromRect = fromRect;
-          target.prevToRect = toRect;
-          if (!time) {
-            time = _this.options.animation;
-          }
-          _this.animate(target, animatingRect, toRect, time);
-        }
-        if (time) {
-          animating = true;
-          animationTime = Math.max(animationTime, time);
-          clearTimeout(target.animationResetTimer);
-          target.animationResetTimer = setTimeout(function() {
-            target.animationTime = 0;
-            target.prevFromRect = null;
-            target.fromRect = null;
-            target.prevToRect = null;
-            target.thisAnimationDuration = null;
-          }, time);
-          target.thisAnimationDuration = time;
-        }
-      });
-      clearTimeout(animationCallbackId);
-      if (!animating) {
-        if (typeof callback === "function")
-          callback();
-      } else {
-        animationCallbackId = setTimeout(function() {
-          if (typeof callback === "function")
-            callback();
-        }, animationTime);
-      }
-      animationStates = [];
-    },
-    animate: function animate(target, currentRect, toRect, duration2) {
-      if (duration2) {
-        css(target, "transition", "");
-        css(target, "transform", "");
-        var elMatrix = matrix(this.el), scaleX = elMatrix && elMatrix.a, scaleY = elMatrix && elMatrix.d, translateX = (currentRect.left - toRect.left) / (scaleX || 1), translateY = (currentRect.top - toRect.top) / (scaleY || 1);
-        target.animatingX = !!translateX;
-        target.animatingY = !!translateY;
-        css(target, "transform", "translate3d(" + translateX + "px," + translateY + "px,0)");
-        this.forRepaintDummy = repaint(target);
-        css(target, "transition", "transform " + duration2 + "ms" + (this.options.easing ? " " + this.options.easing : ""));
-        css(target, "transform", "translate3d(0,0,0)");
-        typeof target.animated === "number" && clearTimeout(target.animated);
-        target.animated = setTimeout(function() {
-          css(target, "transition", "");
-          css(target, "transform", "");
-          target.animated = false;
-          target.animatingX = false;
-          target.animatingY = false;
-        }, duration2);
-      }
-    }
-  };
-}
-function repaint(target) {
-  return target.offsetWidth;
-}
-function calculateRealTime(animatingRect, fromRect, toRect, options) {
-  return Math.sqrt(Math.pow(fromRect.top - animatingRect.top, 2) + Math.pow(fromRect.left - animatingRect.left, 2)) / Math.sqrt(Math.pow(fromRect.top - toRect.top, 2) + Math.pow(fromRect.left - toRect.left, 2)) * options.animation;
-}
-var plugins = [];
-var defaults$2 = {
-  initializeByDefault: true
-};
-var PluginManager = {
-  mount: function mount(plugin) {
-    for (var option2 in defaults$2) {
-      if (defaults$2.hasOwnProperty(option2) && !(option2 in plugin)) {
-        plugin[option2] = defaults$2[option2];
-      }
-    }
-    plugins.forEach(function(p) {
-      if (p.pluginName === plugin.pluginName) {
-        throw "Sortable: Cannot mount plugin ".concat(plugin.pluginName, " more than once");
-      }
-    });
-    plugins.push(plugin);
-  },
-  pluginEvent: function pluginEvent(eventName, sortable, evt) {
-    var _this = this;
-    this.eventCanceled = false;
-    evt.cancel = function() {
-      _this.eventCanceled = true;
-    };
-    var eventNameGlobal = eventName + "Global";
-    plugins.forEach(function(plugin) {
-      if (!sortable[plugin.pluginName])
-        return;
-      if (sortable[plugin.pluginName][eventNameGlobal]) {
-        sortable[plugin.pluginName][eventNameGlobal](_objectSpread2({
-          sortable
-        }, evt));
-      }
-      if (sortable.options[plugin.pluginName] && sortable[plugin.pluginName][eventName]) {
-        sortable[plugin.pluginName][eventName](_objectSpread2({
-          sortable
-        }, evt));
-      }
-    });
-  },
-  initializePlugins: function initializePlugins(sortable, el, defaults2, options) {
-    plugins.forEach(function(plugin) {
-      var pluginName = plugin.pluginName;
-      if (!sortable.options[pluginName] && !plugin.initializeByDefault)
-        return;
-      var initialized = new plugin(sortable, el, sortable.options);
-      initialized.sortable = sortable;
-      initialized.options = sortable.options;
-      sortable[pluginName] = initialized;
-      _extends(defaults2, initialized.defaults);
-    });
-    for (var option2 in sortable.options) {
-      if (!sortable.options.hasOwnProperty(option2))
-        continue;
-      var modified = this.modifyOption(sortable, option2, sortable.options[option2]);
-      if (typeof modified !== "undefined") {
-        sortable.options[option2] = modified;
-      }
-    }
-  },
-  getEventProperties: function getEventProperties(name, sortable) {
-    var eventProperties = {};
-    plugins.forEach(function(plugin) {
-      if (typeof plugin.eventProperties !== "function")
-        return;
-      _extends(eventProperties, plugin.eventProperties.call(sortable[plugin.pluginName], name));
-    });
-    return eventProperties;
-  },
-  modifyOption: function modifyOption(sortable, name, value) {
-    var modifiedValue;
-    plugins.forEach(function(plugin) {
-      if (!sortable[plugin.pluginName])
-        return;
-      if (plugin.optionListeners && typeof plugin.optionListeners[name] === "function") {
-        modifiedValue = plugin.optionListeners[name].call(sortable[plugin.pluginName], value);
-      }
-    });
-    return modifiedValue;
-  }
-};
-function dispatchEvent(_ref) {
-  var sortable = _ref.sortable, rootEl2 = _ref.rootEl, name = _ref.name, targetEl = _ref.targetEl, cloneEl2 = _ref.cloneEl, toEl = _ref.toEl, fromEl = _ref.fromEl, oldIndex2 = _ref.oldIndex, newIndex2 = _ref.newIndex, oldDraggableIndex2 = _ref.oldDraggableIndex, newDraggableIndex2 = _ref.newDraggableIndex, originalEvent = _ref.originalEvent, putSortable2 = _ref.putSortable, extraEventProperties = _ref.extraEventProperties;
-  sortable = sortable || rootEl2 && rootEl2[expando];
-  if (!sortable)
-    return;
-  var evt, options = sortable.options, onName = "on" + name.charAt(0).toUpperCase() + name.substr(1);
-  if (window.CustomEvent && !IE11OrLess && !Edge) {
-    evt = new CustomEvent(name, {
-      bubbles: true,
-      cancelable: true
-    });
-  } else {
-    evt = document.createEvent("Event");
-    evt.initEvent(name, true, true);
-  }
-  evt.to = toEl || rootEl2;
-  evt.from = fromEl || rootEl2;
-  evt.item = targetEl || rootEl2;
-  evt.clone = cloneEl2;
-  evt.oldIndex = oldIndex2;
-  evt.newIndex = newIndex2;
-  evt.oldDraggableIndex = oldDraggableIndex2;
-  evt.newDraggableIndex = newDraggableIndex2;
-  evt.originalEvent = originalEvent;
-  evt.pullMode = putSortable2 ? putSortable2.lastPutMode : void 0;
-  var allEventProperties = _objectSpread2(_objectSpread2({}, extraEventProperties), PluginManager.getEventProperties(name, sortable));
-  for (var option2 in allEventProperties) {
-    evt[option2] = allEventProperties[option2];
-  }
-  if (rootEl2) {
-    rootEl2.dispatchEvent(evt);
-  }
-  if (options[onName]) {
-    options[onName].call(sortable, evt);
-  }
-}
-var _excluded = ["evt"];
-var pluginEvent2 = function pluginEvent3(eventName, sortable) {
-  var _ref = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {}, originalEvent = _ref.evt, data = _objectWithoutProperties(_ref, _excluded);
-  PluginManager.pluginEvent.bind(Sortable)(eventName, sortable, _objectSpread2({
-    dragEl,
-    parentEl,
-    ghostEl,
-    rootEl,
-    nextEl,
-    lastDownEl,
-    cloneEl,
-    cloneHidden,
-    dragStarted: moved,
-    putSortable,
-    activeSortable: Sortable.active,
-    originalEvent,
-    oldIndex,
-    oldDraggableIndex,
-    newIndex,
-    newDraggableIndex,
-    hideGhostForTarget: _hideGhostForTarget,
-    unhideGhostForTarget: _unhideGhostForTarget,
-    cloneNowHidden: function cloneNowHidden() {
-      cloneHidden = true;
-    },
-    cloneNowShown: function cloneNowShown() {
-      cloneHidden = false;
-    },
-    dispatchSortableEvent: function dispatchSortableEvent(name) {
-      _dispatchEvent({
-        sortable,
-        name,
-        originalEvent
-      });
-    }
-  }, data));
-};
-function _dispatchEvent(info) {
-  dispatchEvent(_objectSpread2({
-    putSortable,
-    cloneEl,
-    targetEl: dragEl,
-    rootEl,
-    oldIndex,
-    oldDraggableIndex,
-    newIndex,
-    newDraggableIndex
-  }, info));
-}
-var dragEl, parentEl, ghostEl, rootEl, nextEl, lastDownEl, cloneEl, cloneHidden, oldIndex, newIndex, oldDraggableIndex, newDraggableIndex, activeGroup, putSortable, awaitingDragStarted = false, ignoreNextClick = false, sortables = [], tapEvt, touchEvt, lastDx, lastDy, tapDistanceLeft, tapDistanceTop, moved, lastTarget, lastDirection, pastFirstInvertThresh = false, isCircumstantialInvert = false, targetMoveDistance, ghostRelativeParent, ghostRelativeParentInitialScroll = [], _silent = false, savedInputChecked = [];
-var documentExists = typeof document !== "undefined", PositionGhostAbsolutely = IOS, CSSFloatProperty = Edge || IE11OrLess ? "cssFloat" : "float", supportDraggable = documentExists && !ChromeForAndroid && !IOS && "draggable" in document.createElement("div"), supportCssPointerEvents = function() {
-  if (!documentExists)
-    return;
-  if (IE11OrLess) {
-    return false;
-  }
-  var el = document.createElement("x");
-  el.style.cssText = "pointer-events:auto";
-  return el.style.pointerEvents === "auto";
-}(), _detectDirection = function _detectDirection2(el, options) {
-  var elCSS = css(el), elWidth = parseInt(elCSS.width) - parseInt(elCSS.paddingLeft) - parseInt(elCSS.paddingRight) - parseInt(elCSS.borderLeftWidth) - parseInt(elCSS.borderRightWidth), child1 = getChild(el, 0, options), child2 = getChild(el, 1, options), firstChildCSS = child1 && css(child1), secondChildCSS = child2 && css(child2), firstChildWidth = firstChildCSS && parseInt(firstChildCSS.marginLeft) + parseInt(firstChildCSS.marginRight) + getRect(child1).width, secondChildWidth = secondChildCSS && parseInt(secondChildCSS.marginLeft) + parseInt(secondChildCSS.marginRight) + getRect(child2).width;
-  if (elCSS.display === "flex") {
-    return elCSS.flexDirection === "column" || elCSS.flexDirection === "column-reverse" ? "vertical" : "horizontal";
-  }
-  if (elCSS.display === "grid") {
-    return elCSS.gridTemplateColumns.split(" ").length <= 1 ? "vertical" : "horizontal";
-  }
-  if (child1 && firstChildCSS["float"] && firstChildCSS["float"] !== "none") {
-    var touchingSideChild2 = firstChildCSS["float"] === "left" ? "left" : "right";
-    return child2 && (secondChildCSS.clear === "both" || secondChildCSS.clear === touchingSideChild2) ? "vertical" : "horizontal";
-  }
-  return child1 && (firstChildCSS.display === "block" || firstChildCSS.display === "flex" || firstChildCSS.display === "table" || firstChildCSS.display === "grid" || firstChildWidth >= elWidth && elCSS[CSSFloatProperty] === "none" || child2 && elCSS[CSSFloatProperty] === "none" && firstChildWidth + secondChildWidth > elWidth) ? "vertical" : "horizontal";
-}, _dragElInRowColumn = function _dragElInRowColumn2(dragRect, targetRect, vertical) {
-  var dragElS1Opp = vertical ? dragRect.left : dragRect.top, dragElS2Opp = vertical ? dragRect.right : dragRect.bottom, dragElOppLength = vertical ? dragRect.width : dragRect.height, targetS1Opp = vertical ? targetRect.left : targetRect.top, targetS2Opp = vertical ? targetRect.right : targetRect.bottom, targetOppLength = vertical ? targetRect.width : targetRect.height;
-  return dragElS1Opp === targetS1Opp || dragElS2Opp === targetS2Opp || dragElS1Opp + dragElOppLength / 2 === targetS1Opp + targetOppLength / 2;
-}, _detectNearestEmptySortable = function _detectNearestEmptySortable2(x, y) {
-  var ret;
-  sortables.some(function(sortable) {
-    var threshold = sortable[expando].options.emptyInsertThreshold;
-    if (!threshold || lastChild(sortable))
-      return;
-    var rect = getRect(sortable), insideHorizontally = x >= rect.left - threshold && x <= rect.right + threshold, insideVertically = y >= rect.top - threshold && y <= rect.bottom + threshold;
-    if (insideHorizontally && insideVertically) {
-      return ret = sortable;
-    }
-  });
-  return ret;
-}, _prepareGroup = function _prepareGroup2(options) {
-  function toFn(value, pull) {
-    return function(to, from, dragEl2, evt) {
-      var sameGroup = to.options.group.name && from.options.group.name && to.options.group.name === from.options.group.name;
-      if (value == null && (pull || sameGroup)) {
-        return true;
-      } else if (value == null || value === false) {
-        return false;
-      } else if (pull && value === "clone") {
-        return value;
-      } else if (typeof value === "function") {
-        return toFn(value(to, from, dragEl2, evt), pull)(to, from, dragEl2, evt);
-      } else {
-        var otherGroup = (pull ? to : from).options.group.name;
-        return value === true || typeof value === "string" && value === otherGroup || value.join && value.indexOf(otherGroup) > -1;
-      }
-    };
-  }
-  var group = {};
-  var originalGroup = options.group;
-  if (!originalGroup || _typeof(originalGroup) != "object") {
-    originalGroup = {
-      name: originalGroup
-    };
-  }
-  group.name = originalGroup.name;
-  group.checkPull = toFn(originalGroup.pull, true);
-  group.checkPut = toFn(originalGroup.put);
-  group.revertClone = originalGroup.revertClone;
-  options.group = group;
-}, _hideGhostForTarget = function _hideGhostForTarget2() {
-  if (!supportCssPointerEvents && ghostEl) {
-    css(ghostEl, "display", "none");
-  }
-}, _unhideGhostForTarget = function _unhideGhostForTarget2() {
-  if (!supportCssPointerEvents && ghostEl) {
-    css(ghostEl, "display", "");
-  }
-};
-if (documentExists && !ChromeForAndroid) {
-  document.addEventListener("click", function(evt) {
-    if (ignoreNextClick) {
-      evt.preventDefault();
-      evt.stopPropagation && evt.stopPropagation();
-      evt.stopImmediatePropagation && evt.stopImmediatePropagation();
-      ignoreNextClick = false;
-      return false;
-    }
-  }, true);
-}
-var nearestEmptyInsertDetectEvent = function nearestEmptyInsertDetectEvent2(evt) {
-  if (dragEl) {
-    evt = evt.touches ? evt.touches[0] : evt;
-    var nearest = _detectNearestEmptySortable(evt.clientX, evt.clientY);
-    if (nearest) {
-      var event = {};
-      for (var i in evt) {
-        if (evt.hasOwnProperty(i)) {
-          event[i] = evt[i];
-        }
-      }
-      event.target = event.rootEl = nearest;
-      event.preventDefault = void 0;
-      event.stopPropagation = void 0;
-      nearest[expando]._onDragOver(event);
-    }
-  }
-};
-var _checkOutsideTargetEl = function _checkOutsideTargetEl2(evt) {
-  if (dragEl) {
-    dragEl.parentNode[expando]._isOutsideThisEl(evt.target);
-  }
-};
-function Sortable(el, options) {
-  if (!(el && el.nodeType && el.nodeType === 1)) {
-    throw "Sortable: `el` must be an HTMLElement, not ".concat({}.toString.call(el));
-  }
-  this.el = el;
-  this.options = options = _extends({}, options);
-  el[expando] = this;
-  var defaults2 = {
-    group: null,
-    sort: true,
-    disabled: false,
-    store: null,
-    handle: null,
-    draggable: /^[uo]l$/i.test(el.nodeName) ? ">li" : ">*",
-    swapThreshold: 1,
-    invertSwap: false,
-    invertedSwapThreshold: null,
-    removeCloneOnHide: true,
-    direction: function direction() {
-      return _detectDirection(el, this.options);
-    },
-    ghostClass: "sortable-ghost",
-    chosenClass: "sortable-chosen",
-    dragClass: "sortable-drag",
-    ignore: "a, img",
-    filter: null,
-    preventOnFilter: true,
-    animation: 0,
-    easing: null,
-    setData: function setData(dataTransfer, dragEl2) {
-      dataTransfer.setData("Text", dragEl2.textContent);
-    },
-    dropBubble: false,
-    dragoverBubble: false,
-    dataIdAttr: "data-id",
-    delay: 0,
-    delayOnTouchOnly: false,
-    touchStartThreshold: (Number.parseInt ? Number : window).parseInt(window.devicePixelRatio, 10) || 1,
-    forceFallback: false,
-    fallbackClass: "sortable-fallback",
-    fallbackOnBody: false,
-    fallbackTolerance: 0,
-    fallbackOffset: {
-      x: 0,
-      y: 0
-    },
-    supportPointer: Sortable.supportPointer !== false && "PointerEvent" in window && !Safari,
-    emptyInsertThreshold: 5
-  };
-  PluginManager.initializePlugins(this, el, defaults2);
-  for (var name in defaults2) {
-    !(name in options) && (options[name] = defaults2[name]);
-  }
-  _prepareGroup(options);
-  for (var fn in this) {
-    if (fn.charAt(0) === "_" && typeof this[fn] === "function") {
-      this[fn] = this[fn].bind(this);
-    }
-  }
-  this.nativeDraggable = options.forceFallback ? false : supportDraggable;
-  if (this.nativeDraggable) {
-    this.options.touchStartThreshold = 1;
-  }
-  if (options.supportPointer) {
-    on(el, "pointerdown", this._onTapStart);
-  } else {
-    on(el, "mousedown", this._onTapStart);
-    on(el, "touchstart", this._onTapStart);
-  }
-  if (this.nativeDraggable) {
-    on(el, "dragover", this);
-    on(el, "dragenter", this);
-  }
-  sortables.push(this.el);
-  options.store && options.store.get && this.sort(options.store.get(this) || []);
-  _extends(this, AnimationStateManager());
-}
-Sortable.prototype = {
-  constructor: Sortable,
-  _isOutsideThisEl: function _isOutsideThisEl(target) {
-    if (!this.el.contains(target) && target !== this.el) {
-      lastTarget = null;
-    }
-  },
-  _getDirection: function _getDirection(evt, target) {
-    return typeof this.options.direction === "function" ? this.options.direction.call(this, evt, target, dragEl) : this.options.direction;
-  },
-  _onTapStart: function _onTapStart(evt) {
-    if (!evt.cancelable)
-      return;
-    var _this = this, el = this.el, options = this.options, preventOnFilter = options.preventOnFilter, type = evt.type, touch = evt.touches && evt.touches[0] || evt.pointerType && evt.pointerType === "touch" && evt, target = (touch || evt).target, originalTarget = evt.target.shadowRoot && (evt.path && evt.path[0] || evt.composedPath && evt.composedPath()[0]) || target, filter = options.filter;
-    _saveInputCheckedState(el);
-    if (dragEl) {
-      return;
-    }
-    if (/mousedown|pointerdown/.test(type) && evt.button !== 0 || options.disabled) {
-      return;
-    }
-    if (originalTarget.isContentEditable) {
-      return;
-    }
-    if (!this.nativeDraggable && Safari && target && target.tagName.toUpperCase() === "SELECT") {
-      return;
-    }
-    target = closest(target, options.draggable, el, false);
-    if (target && target.animated) {
-      return;
-    }
-    if (lastDownEl === target) {
-      return;
-    }
-    oldIndex = index$2(target);
-    oldDraggableIndex = index$2(target, options.draggable);
-    if (typeof filter === "function") {
-      if (filter.call(this, evt, target, this)) {
-        _dispatchEvent({
-          sortable: _this,
-          rootEl: originalTarget,
-          name: "filter",
-          targetEl: target,
-          toEl: el,
-          fromEl: el
-        });
-        pluginEvent2("filter", _this, {
-          evt
-        });
-        preventOnFilter && evt.cancelable && evt.preventDefault();
-        return;
-      }
-    } else if (filter) {
-      filter = filter.split(",").some(function(criteria) {
-        criteria = closest(originalTarget, criteria.trim(), el, false);
-        if (criteria) {
-          _dispatchEvent({
-            sortable: _this,
-            rootEl: criteria,
-            name: "filter",
-            targetEl: target,
-            fromEl: el,
-            toEl: el
-          });
-          pluginEvent2("filter", _this, {
-            evt
-          });
-          return true;
-        }
-      });
-      if (filter) {
-        preventOnFilter && evt.cancelable && evt.preventDefault();
-        return;
-      }
-    }
-    if (options.handle && !closest(originalTarget, options.handle, el, false)) {
-      return;
-    }
-    this._prepareDragStart(evt, touch, target);
-  },
-  _prepareDragStart: function _prepareDragStart(evt, touch, target) {
-    var _this = this, el = _this.el, options = _this.options, ownerDocument = el.ownerDocument, dragStartFn;
-    if (target && !dragEl && target.parentNode === el) {
-      var dragRect = getRect(target);
-      rootEl = el;
-      dragEl = target;
-      parentEl = dragEl.parentNode;
-      nextEl = dragEl.nextSibling;
-      lastDownEl = target;
-      activeGroup = options.group;
-      Sortable.dragged = dragEl;
-      tapEvt = {
-        target: dragEl,
-        clientX: (touch || evt).clientX,
-        clientY: (touch || evt).clientY
-      };
-      tapDistanceLeft = tapEvt.clientX - dragRect.left;
-      tapDistanceTop = tapEvt.clientY - dragRect.top;
-      this._lastX = (touch || evt).clientX;
-      this._lastY = (touch || evt).clientY;
-      dragEl.style["will-change"] = "all";
-      dragStartFn = function dragStartFn2() {
-        pluginEvent2("delayEnded", _this, {
-          evt
-        });
-        if (Sortable.eventCanceled) {
-          _this._onDrop();
-          return;
-        }
-        _this._disableDelayedDragEvents();
-        if (!FireFox && _this.nativeDraggable) {
-          dragEl.draggable = true;
-        }
-        _this._triggerDragStart(evt, touch);
-        _dispatchEvent({
-          sortable: _this,
-          name: "choose",
-          originalEvent: evt
-        });
-        toggleClass(dragEl, options.chosenClass, true);
-      };
-      options.ignore.split(",").forEach(function(criteria) {
-        find(dragEl, criteria.trim(), _disableDraggable);
-      });
-      on(ownerDocument, "dragover", nearestEmptyInsertDetectEvent);
-      on(ownerDocument, "mousemove", nearestEmptyInsertDetectEvent);
-      on(ownerDocument, "touchmove", nearestEmptyInsertDetectEvent);
-      on(ownerDocument, "mouseup", _this._onDrop);
-      on(ownerDocument, "touchend", _this._onDrop);
-      on(ownerDocument, "touchcancel", _this._onDrop);
-      if (FireFox && this.nativeDraggable) {
-        this.options.touchStartThreshold = 4;
-        dragEl.draggable = true;
-      }
-      pluginEvent2("delayStart", this, {
-        evt
-      });
-      if (options.delay && (!options.delayOnTouchOnly || touch) && (!this.nativeDraggable || !(Edge || IE11OrLess))) {
-        if (Sortable.eventCanceled) {
-          this._onDrop();
-          return;
-        }
-        on(ownerDocument, "mouseup", _this._disableDelayedDrag);
-        on(ownerDocument, "touchend", _this._disableDelayedDrag);
-        on(ownerDocument, "touchcancel", _this._disableDelayedDrag);
-        on(ownerDocument, "mousemove", _this._delayedDragTouchMoveHandler);
-        on(ownerDocument, "touchmove", _this._delayedDragTouchMoveHandler);
-        options.supportPointer && on(ownerDocument, "pointermove", _this._delayedDragTouchMoveHandler);
-        _this._dragStartTimer = setTimeout(dragStartFn, options.delay);
-      } else {
-        dragStartFn();
-      }
-    }
-  },
-  _delayedDragTouchMoveHandler: function _delayedDragTouchMoveHandler(e) {
-    var touch = e.touches ? e.touches[0] : e;
-    if (Math.max(Math.abs(touch.clientX - this._lastX), Math.abs(touch.clientY - this._lastY)) >= Math.floor(this.options.touchStartThreshold / (this.nativeDraggable && window.devicePixelRatio || 1))) {
-      this._disableDelayedDrag();
-    }
-  },
-  _disableDelayedDrag: function _disableDelayedDrag() {
-    dragEl && _disableDraggable(dragEl);
-    clearTimeout(this._dragStartTimer);
-    this._disableDelayedDragEvents();
-  },
-  _disableDelayedDragEvents: function _disableDelayedDragEvents() {
-    var ownerDocument = this.el.ownerDocument;
-    off(ownerDocument, "mouseup", this._disableDelayedDrag);
-    off(ownerDocument, "touchend", this._disableDelayedDrag);
-    off(ownerDocument, "touchcancel", this._disableDelayedDrag);
-    off(ownerDocument, "mousemove", this._delayedDragTouchMoveHandler);
-    off(ownerDocument, "touchmove", this._delayedDragTouchMoveHandler);
-    off(ownerDocument, "pointermove", this._delayedDragTouchMoveHandler);
-  },
-  _triggerDragStart: function _triggerDragStart(evt, touch) {
-    touch = touch || evt.pointerType == "touch" && evt;
-    if (!this.nativeDraggable || touch) {
-      if (this.options.supportPointer) {
-        on(document, "pointermove", this._onTouchMove);
-      } else if (touch) {
-        on(document, "touchmove", this._onTouchMove);
-      } else {
-        on(document, "mousemove", this._onTouchMove);
-      }
-    } else {
-      on(dragEl, "dragend", this);
-      on(rootEl, "dragstart", this._onDragStart);
-    }
-    try {
-      if (document.selection) {
-        _nextTick(function() {
-          document.selection.empty();
-        });
-      } else {
-        window.getSelection().removeAllRanges();
-      }
-    } catch (err) {
-    }
-  },
-  _dragStarted: function _dragStarted(fallback, evt) {
-    awaitingDragStarted = false;
-    if (rootEl && dragEl) {
-      pluginEvent2("dragStarted", this, {
-        evt
-      });
-      if (this.nativeDraggable) {
-        on(document, "dragover", _checkOutsideTargetEl);
-      }
-      var options = this.options;
-      !fallback && toggleClass(dragEl, options.dragClass, false);
-      toggleClass(dragEl, options.ghostClass, true);
-      Sortable.active = this;
-      fallback && this._appendGhost();
-      _dispatchEvent({
-        sortable: this,
-        name: "start",
-        originalEvent: evt
-      });
-    } else {
-      this._nulling();
-    }
-  },
-  _emulateDragOver: function _emulateDragOver() {
-    if (touchEvt) {
-      this._lastX = touchEvt.clientX;
-      this._lastY = touchEvt.clientY;
-      _hideGhostForTarget();
-      var target = document.elementFromPoint(touchEvt.clientX, touchEvt.clientY);
-      var parent = target;
-      while (target && target.shadowRoot) {
-        target = target.shadowRoot.elementFromPoint(touchEvt.clientX, touchEvt.clientY);
-        if (target === parent)
-          break;
-        parent = target;
-      }
-      dragEl.parentNode[expando]._isOutsideThisEl(target);
-      if (parent) {
-        do {
-          if (parent[expando]) {
-            var inserted = void 0;
-            inserted = parent[expando]._onDragOver({
-              clientX: touchEvt.clientX,
-              clientY: touchEvt.clientY,
-              target,
-              rootEl: parent
-            });
-            if (inserted && !this.options.dragoverBubble) {
-              break;
-            }
-          }
-          target = parent;
-        } while (parent = parent.parentNode);
-      }
-      _unhideGhostForTarget();
-    }
-  },
-  _onTouchMove: function _onTouchMove(evt) {
-    if (tapEvt) {
-      var options = this.options, fallbackTolerance = options.fallbackTolerance, fallbackOffset = options.fallbackOffset, touch = evt.touches ? evt.touches[0] : evt, ghostMatrix = ghostEl && matrix(ghostEl, true), scaleX = ghostEl && ghostMatrix && ghostMatrix.a, scaleY = ghostEl && ghostMatrix && ghostMatrix.d, relativeScrollOffset = PositionGhostAbsolutely && ghostRelativeParent && getRelativeScrollOffset(ghostRelativeParent), dx = (touch.clientX - tapEvt.clientX + fallbackOffset.x) / (scaleX || 1) + (relativeScrollOffset ? relativeScrollOffset[0] - ghostRelativeParentInitialScroll[0] : 0) / (scaleX || 1), dy = (touch.clientY - tapEvt.clientY + fallbackOffset.y) / (scaleY || 1) + (relativeScrollOffset ? relativeScrollOffset[1] - ghostRelativeParentInitialScroll[1] : 0) / (scaleY || 1);
-      if (!Sortable.active && !awaitingDragStarted) {
-        if (fallbackTolerance && Math.max(Math.abs(touch.clientX - this._lastX), Math.abs(touch.clientY - this._lastY)) < fallbackTolerance) {
-          return;
-        }
-        this._onDragStart(evt, true);
-      }
-      if (ghostEl) {
-        if (ghostMatrix) {
-          ghostMatrix.e += dx - (lastDx || 0);
-          ghostMatrix.f += dy - (lastDy || 0);
-        } else {
-          ghostMatrix = {
-            a: 1,
-            b: 0,
-            c: 0,
-            d: 1,
-            e: dx,
-            f: dy
-          };
-        }
-        var cssMatrix = "matrix(".concat(ghostMatrix.a, ",").concat(ghostMatrix.b, ",").concat(ghostMatrix.c, ",").concat(ghostMatrix.d, ",").concat(ghostMatrix.e, ",").concat(ghostMatrix.f, ")");
-        css(ghostEl, "webkitTransform", cssMatrix);
-        css(ghostEl, "mozTransform", cssMatrix);
-        css(ghostEl, "msTransform", cssMatrix);
-        css(ghostEl, "transform", cssMatrix);
-        lastDx = dx;
-        lastDy = dy;
-        touchEvt = touch;
-      }
-      evt.cancelable && evt.preventDefault();
-    }
-  },
-  _appendGhost: function _appendGhost() {
-    if (!ghostEl) {
-      var container = this.options.fallbackOnBody ? document.body : rootEl, rect = getRect(dragEl, true, PositionGhostAbsolutely, true, container), options = this.options;
-      if (PositionGhostAbsolutely) {
-        ghostRelativeParent = container;
-        while (css(ghostRelativeParent, "position") === "static" && css(ghostRelativeParent, "transform") === "none" && ghostRelativeParent !== document) {
-          ghostRelativeParent = ghostRelativeParent.parentNode;
-        }
-        if (ghostRelativeParent !== document.body && ghostRelativeParent !== document.documentElement) {
-          if (ghostRelativeParent === document)
-            ghostRelativeParent = getWindowScrollingElement();
-          rect.top += ghostRelativeParent.scrollTop;
-          rect.left += ghostRelativeParent.scrollLeft;
-        } else {
-          ghostRelativeParent = getWindowScrollingElement();
-        }
-        ghostRelativeParentInitialScroll = getRelativeScrollOffset(ghostRelativeParent);
-      }
-      ghostEl = dragEl.cloneNode(true);
-      toggleClass(ghostEl, options.ghostClass, false);
-      toggleClass(ghostEl, options.fallbackClass, true);
-      toggleClass(ghostEl, options.dragClass, true);
-      css(ghostEl, "transition", "");
-      css(ghostEl, "transform", "");
-      css(ghostEl, "box-sizing", "border-box");
-      css(ghostEl, "margin", 0);
-      css(ghostEl, "top", rect.top);
-      css(ghostEl, "left", rect.left);
-      css(ghostEl, "width", rect.width);
-      css(ghostEl, "height", rect.height);
-      css(ghostEl, "opacity", "0.8");
-      css(ghostEl, "position", PositionGhostAbsolutely ? "absolute" : "fixed");
-      css(ghostEl, "zIndex", "100000");
-      css(ghostEl, "pointerEvents", "none");
-      Sortable.ghost = ghostEl;
-      container.appendChild(ghostEl);
-      css(ghostEl, "transform-origin", tapDistanceLeft / parseInt(ghostEl.style.width) * 100 + "% " + tapDistanceTop / parseInt(ghostEl.style.height) * 100 + "%");
-    }
-  },
-  _onDragStart: function _onDragStart(evt, fallback) {
-    var _this = this;
-    var dataTransfer = evt.dataTransfer;
-    var options = _this.options;
-    pluginEvent2("dragStart", this, {
-      evt
-    });
-    if (Sortable.eventCanceled) {
-      this._onDrop();
-      return;
-    }
-    pluginEvent2("setupClone", this);
-    if (!Sortable.eventCanceled) {
-      cloneEl = clone(dragEl);
-      cloneEl.removeAttribute("id");
-      cloneEl.draggable = false;
-      cloneEl.style["will-change"] = "";
-      this._hideClone();
-      toggleClass(cloneEl, this.options.chosenClass, false);
-      Sortable.clone = cloneEl;
-    }
-    _this.cloneId = _nextTick(function() {
-      pluginEvent2("clone", _this);
-      if (Sortable.eventCanceled)
-        return;
-      if (!_this.options.removeCloneOnHide) {
-        rootEl.insertBefore(cloneEl, dragEl);
-      }
-      _this._hideClone();
-      _dispatchEvent({
-        sortable: _this,
-        name: "clone"
-      });
-    });
-    !fallback && toggleClass(dragEl, options.dragClass, true);
-    if (fallback) {
-      ignoreNextClick = true;
-      _this._loopId = setInterval(_this._emulateDragOver, 50);
-    } else {
-      off(document, "mouseup", _this._onDrop);
-      off(document, "touchend", _this._onDrop);
-      off(document, "touchcancel", _this._onDrop);
-      if (dataTransfer) {
-        dataTransfer.effectAllowed = "move";
-        options.setData && options.setData.call(_this, dataTransfer, dragEl);
-      }
-      on(document, "drop", _this);
-      css(dragEl, "transform", "translateZ(0)");
-    }
-    awaitingDragStarted = true;
-    _this._dragStartId = _nextTick(_this._dragStarted.bind(_this, fallback, evt));
-    on(document, "selectstart", _this);
-    moved = true;
-    if (Safari) {
-      css(document.body, "user-select", "none");
-    }
-  },
-  _onDragOver: function _onDragOver(evt) {
-    var el = this.el, target = evt.target, dragRect, targetRect, revert, options = this.options, group = options.group, activeSortable = Sortable.active, isOwner = activeGroup === group, canSort = options.sort, fromSortable = putSortable || activeSortable, vertical, _this = this, completedFired = false;
-    if (_silent)
-      return;
-    function dragOverEvent(name, extra) {
-      pluginEvent2(name, _this, _objectSpread2({
-        evt,
-        isOwner,
-        axis: vertical ? "vertical" : "horizontal",
-        revert,
-        dragRect,
-        targetRect,
-        canSort,
-        fromSortable,
-        target,
-        completed,
-        onMove: function onMove(target2, after2) {
-          return _onMove(rootEl, el, dragEl, dragRect, target2, getRect(target2), evt, after2);
-        },
-        changed
-      }, extra));
-    }
-    function capture() {
-      dragOverEvent("dragOverAnimationCapture");
-      _this.captureAnimationState();
-      if (_this !== fromSortable) {
-        fromSortable.captureAnimationState();
-      }
-    }
-    function completed(insertion) {
-      dragOverEvent("dragOverCompleted", {
-        insertion
-      });
-      if (insertion) {
-        if (isOwner) {
-          activeSortable._hideClone();
-        } else {
-          activeSortable._showClone(_this);
-        }
-        if (_this !== fromSortable) {
-          toggleClass(dragEl, putSortable ? putSortable.options.ghostClass : activeSortable.options.ghostClass, false);
-          toggleClass(dragEl, options.ghostClass, true);
-        }
-        if (putSortable !== _this && _this !== Sortable.active) {
-          putSortable = _this;
-        } else if (_this === Sortable.active && putSortable) {
-          putSortable = null;
-        }
-        if (fromSortable === _this) {
-          _this._ignoreWhileAnimating = target;
-        }
-        _this.animateAll(function() {
-          dragOverEvent("dragOverAnimationComplete");
-          _this._ignoreWhileAnimating = null;
-        });
-        if (_this !== fromSortable) {
-          fromSortable.animateAll();
-          fromSortable._ignoreWhileAnimating = null;
-        }
-      }
-      if (target === dragEl && !dragEl.animated || target === el && !target.animated) {
-        lastTarget = null;
-      }
-      if (!options.dragoverBubble && !evt.rootEl && target !== document) {
-        dragEl.parentNode[expando]._isOutsideThisEl(evt.target);
-        !insertion && nearestEmptyInsertDetectEvent(evt);
-      }
-      !options.dragoverBubble && evt.stopPropagation && evt.stopPropagation();
-      return completedFired = true;
-    }
-    function changed() {
-      newIndex = index$2(dragEl);
-      newDraggableIndex = index$2(dragEl, options.draggable);
-      _dispatchEvent({
-        sortable: _this,
-        name: "change",
-        toEl: el,
-        newIndex,
-        newDraggableIndex,
-        originalEvent: evt
-      });
-    }
-    if (evt.preventDefault !== void 0) {
-      evt.cancelable && evt.preventDefault();
-    }
-    target = closest(target, options.draggable, el, true);
-    dragOverEvent("dragOver");
-    if (Sortable.eventCanceled)
-      return completedFired;
-    if (dragEl.contains(evt.target) || target.animated && target.animatingX && target.animatingY || _this._ignoreWhileAnimating === target) {
-      return completed(false);
-    }
-    ignoreNextClick = false;
-    if (activeSortable && !options.disabled && (isOwner ? canSort || (revert = parentEl !== rootEl) : putSortable === this || (this.lastPutMode = activeGroup.checkPull(this, activeSortable, dragEl, evt)) && group.checkPut(this, activeSortable, dragEl, evt))) {
-      vertical = this._getDirection(evt, target) === "vertical";
-      dragRect = getRect(dragEl);
-      dragOverEvent("dragOverValid");
-      if (Sortable.eventCanceled)
-        return completedFired;
-      if (revert) {
-        parentEl = rootEl;
-        capture();
-        this._hideClone();
-        dragOverEvent("revert");
-        if (!Sortable.eventCanceled) {
-          if (nextEl) {
-            rootEl.insertBefore(dragEl, nextEl);
-          } else {
-            rootEl.appendChild(dragEl);
-          }
-        }
-        return completed(true);
-      }
-      var elLastChild = lastChild(el, options.draggable);
-      if (!elLastChild || _ghostIsLast(evt, vertical, this) && !elLastChild.animated) {
-        if (elLastChild === dragEl) {
-          return completed(false);
-        }
-        if (elLastChild && el === evt.target) {
-          target = elLastChild;
-        }
-        if (target) {
-          targetRect = getRect(target);
-        }
-        if (_onMove(rootEl, el, dragEl, dragRect, target, targetRect, evt, !!target) !== false) {
-          capture();
-          if (elLastChild && elLastChild.nextSibling) {
-            el.insertBefore(dragEl, elLastChild.nextSibling);
-          } else {
-            el.appendChild(dragEl);
-          }
-          parentEl = el;
-          changed();
-          return completed(true);
-        }
-      } else if (elLastChild && _ghostIsFirst(evt, vertical, this)) {
-        var firstChild = getChild(el, 0, options, true);
-        if (firstChild === dragEl) {
-          return completed(false);
-        }
-        target = firstChild;
-        targetRect = getRect(target);
-        if (_onMove(rootEl, el, dragEl, dragRect, target, targetRect, evt, false) !== false) {
-          capture();
-          el.insertBefore(dragEl, firstChild);
-          parentEl = el;
-          changed();
-          return completed(true);
-        }
-      } else if (target.parentNode === el) {
-        targetRect = getRect(target);
-        var direction = 0, targetBeforeFirstSwap, differentLevel = dragEl.parentNode !== el, differentRowCol = !_dragElInRowColumn(dragEl.animated && dragEl.toRect || dragRect, target.animated && target.toRect || targetRect, vertical), side1 = vertical ? "top" : "left", scrolledPastTop = isScrolledPast(target, "top", "top") || isScrolledPast(dragEl, "top", "top"), scrollBefore = scrolledPastTop ? scrolledPastTop.scrollTop : void 0;
-        if (lastTarget !== target) {
-          targetBeforeFirstSwap = targetRect[side1];
-          pastFirstInvertThresh = false;
-          isCircumstantialInvert = !differentRowCol && options.invertSwap || differentLevel;
-        }
-        direction = _getSwapDirection(evt, target, targetRect, vertical, differentRowCol ? 1 : options.swapThreshold, options.invertedSwapThreshold == null ? options.swapThreshold : options.invertedSwapThreshold, isCircumstantialInvert, lastTarget === target);
-        var sibling;
-        if (direction !== 0) {
-          var dragIndex = index$2(dragEl);
-          do {
-            dragIndex -= direction;
-            sibling = parentEl.children[dragIndex];
-          } while (sibling && (css(sibling, "display") === "none" || sibling === ghostEl));
-        }
-        if (direction === 0 || sibling === target) {
-          return completed(false);
-        }
-        lastTarget = target;
-        lastDirection = direction;
-        var nextSibling = target.nextElementSibling, after = false;
-        after = direction === 1;
-        var moveVector = _onMove(rootEl, el, dragEl, dragRect, target, targetRect, evt, after);
-        if (moveVector !== false) {
-          if (moveVector === 1 || moveVector === -1) {
-            after = moveVector === 1;
-          }
-          _silent = true;
-          setTimeout(_unsilent, 30);
-          capture();
-          if (after && !nextSibling) {
-            el.appendChild(dragEl);
-          } else {
-            target.parentNode.insertBefore(dragEl, after ? nextSibling : target);
-          }
-          if (scrolledPastTop) {
-            scrollBy(scrolledPastTop, 0, scrollBefore - scrolledPastTop.scrollTop);
-          }
-          parentEl = dragEl.parentNode;
-          if (targetBeforeFirstSwap !== void 0 && !isCircumstantialInvert) {
-            targetMoveDistance = Math.abs(targetBeforeFirstSwap - getRect(target)[side1]);
-          }
-          changed();
-          return completed(true);
-        }
-      }
-      if (el.contains(dragEl)) {
-        return completed(false);
-      }
-    }
-    return false;
-  },
-  _ignoreWhileAnimating: null,
-  _offMoveEvents: function _offMoveEvents() {
-    off(document, "mousemove", this._onTouchMove);
-    off(document, "touchmove", this._onTouchMove);
-    off(document, "pointermove", this._onTouchMove);
-    off(document, "dragover", nearestEmptyInsertDetectEvent);
-    off(document, "mousemove", nearestEmptyInsertDetectEvent);
-    off(document, "touchmove", nearestEmptyInsertDetectEvent);
-  },
-  _offUpEvents: function _offUpEvents() {
-    var ownerDocument = this.el.ownerDocument;
-    off(ownerDocument, "mouseup", this._onDrop);
-    off(ownerDocument, "touchend", this._onDrop);
-    off(ownerDocument, "pointerup", this._onDrop);
-    off(ownerDocument, "touchcancel", this._onDrop);
-    off(document, "selectstart", this);
-  },
-  _onDrop: function _onDrop(evt) {
-    var el = this.el, options = this.options;
-    newIndex = index$2(dragEl);
-    newDraggableIndex = index$2(dragEl, options.draggable);
-    pluginEvent2("drop", this, {
-      evt
-    });
-    parentEl = dragEl && dragEl.parentNode;
-    newIndex = index$2(dragEl);
-    newDraggableIndex = index$2(dragEl, options.draggable);
-    if (Sortable.eventCanceled) {
-      this._nulling();
-      return;
-    }
-    awaitingDragStarted = false;
-    isCircumstantialInvert = false;
-    pastFirstInvertThresh = false;
-    clearInterval(this._loopId);
-    clearTimeout(this._dragStartTimer);
-    _cancelNextTick(this.cloneId);
-    _cancelNextTick(this._dragStartId);
-    if (this.nativeDraggable) {
-      off(document, "drop", this);
-      off(el, "dragstart", this._onDragStart);
-    }
-    this._offMoveEvents();
-    this._offUpEvents();
-    if (Safari) {
-      css(document.body, "user-select", "");
-    }
-    css(dragEl, "transform", "");
-    if (evt) {
-      if (moved) {
-        evt.cancelable && evt.preventDefault();
-        !options.dropBubble && evt.stopPropagation();
-      }
-      ghostEl && ghostEl.parentNode && ghostEl.parentNode.removeChild(ghostEl);
-      if (rootEl === parentEl || putSortable && putSortable.lastPutMode !== "clone") {
-        cloneEl && cloneEl.parentNode && cloneEl.parentNode.removeChild(cloneEl);
-      }
-      if (dragEl) {
-        if (this.nativeDraggable) {
-          off(dragEl, "dragend", this);
-        }
-        _disableDraggable(dragEl);
-        dragEl.style["will-change"] = "";
-        if (moved && !awaitingDragStarted) {
-          toggleClass(dragEl, putSortable ? putSortable.options.ghostClass : this.options.ghostClass, false);
-        }
-        toggleClass(dragEl, this.options.chosenClass, false);
-        _dispatchEvent({
-          sortable: this,
-          name: "unchoose",
-          toEl: parentEl,
-          newIndex: null,
-          newDraggableIndex: null,
-          originalEvent: evt
-        });
-        if (rootEl !== parentEl) {
-          if (newIndex >= 0) {
-            _dispatchEvent({
-              rootEl: parentEl,
-              name: "add",
-              toEl: parentEl,
-              fromEl: rootEl,
-              originalEvent: evt
-            });
-            _dispatchEvent({
-              sortable: this,
-              name: "remove",
-              toEl: parentEl,
-              originalEvent: evt
-            });
-            _dispatchEvent({
-              rootEl: parentEl,
-              name: "sort",
-              toEl: parentEl,
-              fromEl: rootEl,
-              originalEvent: evt
-            });
-            _dispatchEvent({
-              sortable: this,
-              name: "sort",
-              toEl: parentEl,
-              originalEvent: evt
-            });
-          }
-          putSortable && putSortable.save();
-        } else {
-          if (newIndex !== oldIndex) {
-            if (newIndex >= 0) {
-              _dispatchEvent({
-                sortable: this,
-                name: "update",
-                toEl: parentEl,
-                originalEvent: evt
-              });
-              _dispatchEvent({
-                sortable: this,
-                name: "sort",
-                toEl: parentEl,
-                originalEvent: evt
-              });
-            }
-          }
-        }
-        if (Sortable.active) {
-          if (newIndex == null || newIndex === -1) {
-            newIndex = oldIndex;
-            newDraggableIndex = oldDraggableIndex;
-          }
-          _dispatchEvent({
-            sortable: this,
-            name: "end",
-            toEl: parentEl,
-            originalEvent: evt
-          });
-          this.save();
-        }
-      }
-    }
-    this._nulling();
-  },
-  _nulling: function _nulling() {
-    pluginEvent2("nulling", this);
-    rootEl = dragEl = parentEl = ghostEl = nextEl = cloneEl = lastDownEl = cloneHidden = tapEvt = touchEvt = moved = newIndex = newDraggableIndex = oldIndex = oldDraggableIndex = lastTarget = lastDirection = putSortable = activeGroup = Sortable.dragged = Sortable.ghost = Sortable.clone = Sortable.active = null;
-    savedInputChecked.forEach(function(el) {
-      el.checked = true;
-    });
-    savedInputChecked.length = lastDx = lastDy = 0;
-  },
-  handleEvent: function handleEvent(evt) {
-    switch (evt.type) {
-      case "drop":
-      case "dragend":
-        this._onDrop(evt);
-        break;
-      case "dragenter":
-      case "dragover":
-        if (dragEl) {
-          this._onDragOver(evt);
-          _globalDragOver(evt);
-        }
-        break;
-      case "selectstart":
-        evt.preventDefault();
-        break;
-    }
-  },
-  toArray: function toArray() {
-    var order = [], el, children = this.el.children, i = 0, n = children.length, options = this.options;
-    for (; i < n; i++) {
-      el = children[i];
-      if (closest(el, options.draggable, this.el, false)) {
-        order.push(el.getAttribute(options.dataIdAttr) || _generateId(el));
-      }
-    }
-    return order;
-  },
-  sort: function sort(order, useAnimation) {
-    var items = {}, rootEl2 = this.el;
-    this.toArray().forEach(function(id, i) {
-      var el = rootEl2.children[i];
-      if (closest(el, this.options.draggable, rootEl2, false)) {
-        items[id] = el;
-      }
-    }, this);
-    useAnimation && this.captureAnimationState();
-    order.forEach(function(id) {
-      if (items[id]) {
-        rootEl2.removeChild(items[id]);
-        rootEl2.appendChild(items[id]);
-      }
-    });
-    useAnimation && this.animateAll();
-  },
-  save: function save() {
-    var store = this.options.store;
-    store && store.set && store.set(this);
-  },
-  closest: function closest$1(el, selector) {
-    return closest(el, selector || this.options.draggable, this.el, false);
-  },
-  option: function option(name, value) {
-    var options = this.options;
-    if (value === void 0) {
-      return options[name];
-    } else {
-      var modifiedValue = PluginManager.modifyOption(this, name, value);
-      if (typeof modifiedValue !== "undefined") {
-        options[name] = modifiedValue;
-      } else {
-        options[name] = value;
-      }
-      if (name === "group") {
-        _prepareGroup(options);
-      }
-    }
-  },
-  destroy: function destroy() {
-    pluginEvent2("destroy", this);
-    var el = this.el;
-    el[expando] = null;
-    off(el, "mousedown", this._onTapStart);
-    off(el, "touchstart", this._onTapStart);
-    off(el, "pointerdown", this._onTapStart);
-    if (this.nativeDraggable) {
-      off(el, "dragover", this);
-      off(el, "dragenter", this);
-    }
-    Array.prototype.forEach.call(el.querySelectorAll("[draggable]"), function(el2) {
-      el2.removeAttribute("draggable");
-    });
-    this._onDrop();
-    this._disableDelayedDragEvents();
-    sortables.splice(sortables.indexOf(this.el), 1);
-    this.el = el = null;
-  },
-  _hideClone: function _hideClone() {
-    if (!cloneHidden) {
-      pluginEvent2("hideClone", this);
-      if (Sortable.eventCanceled)
-        return;
-      css(cloneEl, "display", "none");
-      if (this.options.removeCloneOnHide && cloneEl.parentNode) {
-        cloneEl.parentNode.removeChild(cloneEl);
-      }
-      cloneHidden = true;
-    }
-  },
-  _showClone: function _showClone(putSortable2) {
-    if (putSortable2.lastPutMode !== "clone") {
-      this._hideClone();
-      return;
-    }
-    if (cloneHidden) {
-      pluginEvent2("showClone", this);
-      if (Sortable.eventCanceled)
-        return;
-      if (dragEl.parentNode == rootEl && !this.options.group.revertClone) {
-        rootEl.insertBefore(cloneEl, dragEl);
-      } else if (nextEl) {
-        rootEl.insertBefore(cloneEl, nextEl);
-      } else {
-        rootEl.appendChild(cloneEl);
-      }
-      if (this.options.group.revertClone) {
-        this.animate(dragEl, cloneEl);
-      }
-      css(cloneEl, "display", "");
-      cloneHidden = false;
-    }
-  }
-};
-function _globalDragOver(evt) {
-  if (evt.dataTransfer) {
-    evt.dataTransfer.dropEffect = "move";
-  }
-  evt.cancelable && evt.preventDefault();
-}
-function _onMove(fromEl, toEl, dragEl2, dragRect, targetEl, targetRect, originalEvent, willInsertAfter) {
-  var evt, sortable = fromEl[expando], onMoveFn = sortable.options.onMove, retVal;
-  if (window.CustomEvent && !IE11OrLess && !Edge) {
-    evt = new CustomEvent("move", {
-      bubbles: true,
-      cancelable: true
-    });
-  } else {
-    evt = document.createEvent("Event");
-    evt.initEvent("move", true, true);
-  }
-  evt.to = toEl;
-  evt.from = fromEl;
-  evt.dragged = dragEl2;
-  evt.draggedRect = dragRect;
-  evt.related = targetEl || toEl;
-  evt.relatedRect = targetRect || getRect(toEl);
-  evt.willInsertAfter = willInsertAfter;
-  evt.originalEvent = originalEvent;
-  fromEl.dispatchEvent(evt);
-  if (onMoveFn) {
-    retVal = onMoveFn.call(sortable, evt, originalEvent);
-  }
-  return retVal;
-}
-function _disableDraggable(el) {
-  el.draggable = false;
-}
-function _unsilent() {
-  _silent = false;
-}
-function _ghostIsFirst(evt, vertical, sortable) {
-  var rect = getRect(getChild(sortable.el, 0, sortable.options, true));
-  var spacer = 10;
-  return vertical ? evt.clientX < rect.left - spacer || evt.clientY < rect.top && evt.clientX < rect.right : evt.clientY < rect.top - spacer || evt.clientY < rect.bottom && evt.clientX < rect.left;
-}
-function _ghostIsLast(evt, vertical, sortable) {
-  var rect = getRect(lastChild(sortable.el, sortable.options.draggable));
-  var spacer = 10;
-  return vertical ? evt.clientX > rect.right + spacer || evt.clientX <= rect.right && evt.clientY > rect.bottom && evt.clientX >= rect.left : evt.clientX > rect.right && evt.clientY > rect.top || evt.clientX <= rect.right && evt.clientY > rect.bottom + spacer;
-}
-function _getSwapDirection(evt, target, targetRect, vertical, swapThreshold, invertedSwapThreshold, invertSwap, isLastTarget) {
-  var mouseOnAxis = vertical ? evt.clientY : evt.clientX, targetLength = vertical ? targetRect.height : targetRect.width, targetS1 = vertical ? targetRect.top : targetRect.left, targetS2 = vertical ? targetRect.bottom : targetRect.right, invert = false;
-  if (!invertSwap) {
-    if (isLastTarget && targetMoveDistance < targetLength * swapThreshold) {
-      if (!pastFirstInvertThresh && (lastDirection === 1 ? mouseOnAxis > targetS1 + targetLength * invertedSwapThreshold / 2 : mouseOnAxis < targetS2 - targetLength * invertedSwapThreshold / 2)) {
-        pastFirstInvertThresh = true;
-      }
-      if (!pastFirstInvertThresh) {
-        if (lastDirection === 1 ? mouseOnAxis < targetS1 + targetMoveDistance : mouseOnAxis > targetS2 - targetMoveDistance) {
-          return -lastDirection;
-        }
-      } else {
-        invert = true;
-      }
-    } else {
-      if (mouseOnAxis > targetS1 + targetLength * (1 - swapThreshold) / 2 && mouseOnAxis < targetS2 - targetLength * (1 - swapThreshold) / 2) {
-        return _getInsertDirection(target);
-      }
-    }
-  }
-  invert = invert || invertSwap;
-  if (invert) {
-    if (mouseOnAxis < targetS1 + targetLength * invertedSwapThreshold / 2 || mouseOnAxis > targetS2 - targetLength * invertedSwapThreshold / 2) {
-      return mouseOnAxis > targetS1 + targetLength / 2 ? 1 : -1;
-    }
-  }
-  return 0;
-}
-function _getInsertDirection(target) {
-  if (index$2(dragEl) < index$2(target)) {
-    return 1;
-  } else {
-    return -1;
-  }
-}
-function _generateId(el) {
-  var str = el.tagName + el.className + el.src + el.href + el.textContent, i = str.length, sum = 0;
-  while (i--) {
-    sum += str.charCodeAt(i);
-  }
-  return sum.toString(36);
-}
-function _saveInputCheckedState(root2) {
-  savedInputChecked.length = 0;
-  var inputs = root2.getElementsByTagName("input");
-  var idx = inputs.length;
-  while (idx--) {
-    var el = inputs[idx];
-    el.checked && savedInputChecked.push(el);
-  }
-}
-function _nextTick(fn) {
-  return setTimeout(fn, 0);
-}
-function _cancelNextTick(id) {
-  return clearTimeout(id);
-}
-if (documentExists) {
-  on(document, "touchmove", function(evt) {
-    if ((Sortable.active || awaitingDragStarted) && evt.cancelable) {
-      evt.preventDefault();
-    }
-  });
-}
-Sortable.utils = {
-  on,
-  off,
-  css,
-  find,
-  is: function is(el, selector) {
-    return !!closest(el, selector, el, false);
-  },
-  extend,
-  throttle,
-  closest,
-  toggleClass,
-  clone,
-  index: index$2,
-  nextTick: _nextTick,
-  cancelNextTick: _cancelNextTick,
-  detectDirection: _detectDirection,
-  getChild
-};
-Sortable.get = function(element) {
-  return element[expando];
-};
-Sortable.mount = function() {
-  for (var _len = arguments.length, plugins2 = new Array(_len), _key = 0; _key < _len; _key++) {
-    plugins2[_key] = arguments[_key];
-  }
-  if (plugins2[0].constructor === Array)
-    plugins2 = plugins2[0];
-  plugins2.forEach(function(plugin) {
-    if (!plugin.prototype || !plugin.prototype.constructor) {
-      throw "Sortable: Mounted plugin must be a constructor function, not ".concat({}.toString.call(plugin));
-    }
-    if (plugin.utils)
-      Sortable.utils = _objectSpread2(_objectSpread2({}, Sortable.utils), plugin.utils);
-    PluginManager.mount(plugin);
-  });
-};
-Sortable.create = function(el, options) {
-  return new Sortable(el, options);
-};
-Sortable.version = version;
-var autoScrolls = [], scrollEl, scrollRootEl, scrolling = false, lastAutoScrollX, lastAutoScrollY, touchEvt$1, pointerElemChangedInterval;
-function AutoScrollPlugin() {
-  function AutoScroll() {
-    this.defaults = {
-      scroll: true,
-      forceAutoScrollFallback: false,
-      scrollSensitivity: 30,
-      scrollSpeed: 10,
-      bubbleScroll: true
-    };
-    for (var fn in this) {
-      if (fn.charAt(0) === "_" && typeof this[fn] === "function") {
-        this[fn] = this[fn].bind(this);
-      }
-    }
-  }
-  AutoScroll.prototype = {
-    dragStarted: function dragStarted(_ref) {
-      var originalEvent = _ref.originalEvent;
-      if (this.sortable.nativeDraggable) {
-        on(document, "dragover", this._handleAutoScroll);
-      } else {
-        if (this.options.supportPointer) {
-          on(document, "pointermove", this._handleFallbackAutoScroll);
-        } else if (originalEvent.touches) {
-          on(document, "touchmove", this._handleFallbackAutoScroll);
-        } else {
-          on(document, "mousemove", this._handleFallbackAutoScroll);
-        }
-      }
-    },
-    dragOverCompleted: function dragOverCompleted(_ref2) {
-      var originalEvent = _ref2.originalEvent;
-      if (!this.options.dragOverBubble && !originalEvent.rootEl) {
-        this._handleAutoScroll(originalEvent);
-      }
-    },
-    drop: function drop3() {
-      if (this.sortable.nativeDraggable) {
-        off(document, "dragover", this._handleAutoScroll);
-      } else {
-        off(document, "pointermove", this._handleFallbackAutoScroll);
-        off(document, "touchmove", this._handleFallbackAutoScroll);
-        off(document, "mousemove", this._handleFallbackAutoScroll);
-      }
-      clearPointerElemChangedInterval();
-      clearAutoScrolls();
-      cancelThrottle();
-    },
-    nulling: function nulling() {
-      touchEvt$1 = scrollRootEl = scrollEl = scrolling = pointerElemChangedInterval = lastAutoScrollX = lastAutoScrollY = null;
-      autoScrolls.length = 0;
-    },
-    _handleFallbackAutoScroll: function _handleFallbackAutoScroll(evt) {
-      this._handleAutoScroll(evt, true);
-    },
-    _handleAutoScroll: function _handleAutoScroll(evt, fallback) {
-      var _this = this;
-      var x = (evt.touches ? evt.touches[0] : evt).clientX, y = (evt.touches ? evt.touches[0] : evt).clientY, elem = document.elementFromPoint(x, y);
-      touchEvt$1 = evt;
-      if (fallback || this.options.forceAutoScrollFallback || Edge || IE11OrLess || Safari) {
-        autoScroll(evt, this.options, elem, fallback);
-        var ogElemScroller = getParentAutoScrollElement(elem, true);
-        if (scrolling && (!pointerElemChangedInterval || x !== lastAutoScrollX || y !== lastAutoScrollY)) {
-          pointerElemChangedInterval && clearPointerElemChangedInterval();
-          pointerElemChangedInterval = setInterval(function() {
-            var newElem = getParentAutoScrollElement(document.elementFromPoint(x, y), true);
-            if (newElem !== ogElemScroller) {
-              ogElemScroller = newElem;
-              clearAutoScrolls();
-            }
-            autoScroll(evt, _this.options, newElem, fallback);
-          }, 10);
-          lastAutoScrollX = x;
-          lastAutoScrollY = y;
-        }
-      } else {
-        if (!this.options.bubbleScroll || getParentAutoScrollElement(elem, true) === getWindowScrollingElement()) {
-          clearAutoScrolls();
-          return;
-        }
-        autoScroll(evt, this.options, getParentAutoScrollElement(elem, false), false);
-      }
-    }
-  };
-  return _extends(AutoScroll, {
-    pluginName: "scroll",
-    initializeByDefault: true
-  });
-}
-function clearAutoScrolls() {
-  autoScrolls.forEach(function(autoScroll2) {
-    clearInterval(autoScroll2.pid);
-  });
-  autoScrolls = [];
-}
-function clearPointerElemChangedInterval() {
-  clearInterval(pointerElemChangedInterval);
-}
-var autoScroll = throttle(function(evt, options, rootEl2, isFallback) {
-  if (!options.scroll)
-    return;
-  var x = (evt.touches ? evt.touches[0] : evt).clientX, y = (evt.touches ? evt.touches[0] : evt).clientY, sens = options.scrollSensitivity, speed = options.scrollSpeed, winScroller = getWindowScrollingElement();
-  var scrollThisInstance = false, scrollCustomFn;
-  if (scrollRootEl !== rootEl2) {
-    scrollRootEl = rootEl2;
-    clearAutoScrolls();
-    scrollEl = options.scroll;
-    scrollCustomFn = options.scrollFn;
-    if (scrollEl === true) {
-      scrollEl = getParentAutoScrollElement(rootEl2, true);
-    }
-  }
-  var layersOut = 0;
-  var currentParent = scrollEl;
-  do {
-    var el = currentParent, rect = getRect(el), top = rect.top, bottom = rect.bottom, left = rect.left, right = rect.right, width = rect.width, height = rect.height, canScrollX = void 0, canScrollY = void 0, scrollWidth = el.scrollWidth, scrollHeight = el.scrollHeight, elCSS = css(el), scrollPosX = el.scrollLeft, scrollPosY = el.scrollTop;
-    if (el === winScroller) {
-      canScrollX = width < scrollWidth && (elCSS.overflowX === "auto" || elCSS.overflowX === "scroll" || elCSS.overflowX === "visible");
-      canScrollY = height < scrollHeight && (elCSS.overflowY === "auto" || elCSS.overflowY === "scroll" || elCSS.overflowY === "visible");
-    } else {
-      canScrollX = width < scrollWidth && (elCSS.overflowX === "auto" || elCSS.overflowX === "scroll");
-      canScrollY = height < scrollHeight && (elCSS.overflowY === "auto" || elCSS.overflowY === "scroll");
-    }
-    var vx = canScrollX && (Math.abs(right - x) <= sens && scrollPosX + width < scrollWidth) - (Math.abs(left - x) <= sens && !!scrollPosX);
-    var vy = canScrollY && (Math.abs(bottom - y) <= sens && scrollPosY + height < scrollHeight) - (Math.abs(top - y) <= sens && !!scrollPosY);
-    if (!autoScrolls[layersOut]) {
-      for (var i = 0; i <= layersOut; i++) {
-        if (!autoScrolls[i]) {
-          autoScrolls[i] = {};
-        }
-      }
-    }
-    if (autoScrolls[layersOut].vx != vx || autoScrolls[layersOut].vy != vy || autoScrolls[layersOut].el !== el) {
-      autoScrolls[layersOut].el = el;
-      autoScrolls[layersOut].vx = vx;
-      autoScrolls[layersOut].vy = vy;
-      clearInterval(autoScrolls[layersOut].pid);
-      if (vx != 0 || vy != 0) {
-        scrollThisInstance = true;
-        autoScrolls[layersOut].pid = setInterval(function() {
-          if (isFallback && this.layer === 0) {
-            Sortable.active._onTouchMove(touchEvt$1);
-          }
-          var scrollOffsetY = autoScrolls[this.layer].vy ? autoScrolls[this.layer].vy * speed : 0;
-          var scrollOffsetX = autoScrolls[this.layer].vx ? autoScrolls[this.layer].vx * speed : 0;
-          if (typeof scrollCustomFn === "function") {
-            if (scrollCustomFn.call(Sortable.dragged.parentNode[expando], scrollOffsetX, scrollOffsetY, evt, touchEvt$1, autoScrolls[this.layer].el) !== "continue") {
-              return;
-            }
-          }
-          scrollBy(autoScrolls[this.layer].el, scrollOffsetX, scrollOffsetY);
-        }.bind({
-          layer: layersOut
-        }), 24);
-      }
-    }
-    layersOut++;
-  } while (options.bubbleScroll && currentParent !== winScroller && (currentParent = getParentAutoScrollElement(currentParent, false)));
-  scrolling = scrollThisInstance;
-}, 30);
-var drop = function drop2(_ref) {
-  var originalEvent = _ref.originalEvent, putSortable2 = _ref.putSortable, dragEl2 = _ref.dragEl, activeSortable = _ref.activeSortable, dispatchSortableEvent = _ref.dispatchSortableEvent, hideGhostForTarget = _ref.hideGhostForTarget, unhideGhostForTarget = _ref.unhideGhostForTarget;
-  if (!originalEvent)
-    return;
-  var toSortable = putSortable2 || activeSortable;
-  hideGhostForTarget();
-  var touch = originalEvent.changedTouches && originalEvent.changedTouches.length ? originalEvent.changedTouches[0] : originalEvent;
-  var target = document.elementFromPoint(touch.clientX, touch.clientY);
-  unhideGhostForTarget();
-  if (toSortable && !toSortable.el.contains(target)) {
-    dispatchSortableEvent("spill");
-    this.onSpill({
-      dragEl: dragEl2,
-      putSortable: putSortable2
-    });
-  }
-};
-function Revert() {
-}
-Revert.prototype = {
-  startIndex: null,
-  dragStart: function dragStart(_ref2) {
-    var oldDraggableIndex2 = _ref2.oldDraggableIndex;
-    this.startIndex = oldDraggableIndex2;
-  },
-  onSpill: function onSpill(_ref3) {
-    var dragEl2 = _ref3.dragEl, putSortable2 = _ref3.putSortable;
-    this.sortable.captureAnimationState();
-    if (putSortable2) {
-      putSortable2.captureAnimationState();
-    }
-    var nextSibling = getChild(this.sortable.el, this.startIndex, this.options);
-    if (nextSibling) {
-      this.sortable.el.insertBefore(dragEl2, nextSibling);
-    } else {
-      this.sortable.el.appendChild(dragEl2);
-    }
-    this.sortable.animateAll();
-    if (putSortable2) {
-      putSortable2.animateAll();
-    }
-  },
-  drop
-};
-_extends(Revert, {
-  pluginName: "revertOnSpill"
-});
-function Remove() {
-}
-Remove.prototype = {
-  onSpill: function onSpill2(_ref4) {
-    var dragEl2 = _ref4.dragEl, putSortable2 = _ref4.putSortable;
-    var parentSortable = putSortable2 || this.sortable;
-    parentSortable.captureAnimationState();
-    dragEl2.parentNode && dragEl2.parentNode.removeChild(dragEl2);
-    parentSortable.animateAll();
-  },
-  drop
-};
-_extends(Remove, {
-  pluginName: "removeOnSpill"
-});
-Sortable.mount(new AutoScrollPlugin());
-Sortable.mount(Remove, Revert);
-(function(module, exports) {
-  (function webpackUniversalModuleDefinition(root2, factory) {
-    module.exports = factory(require$$0$1, Sortable);
-  })(typeof self !== "undefined" ? self : commonjsGlobal, function(__WEBPACK_EXTERNAL_MODULE__8bbf__, __WEBPACK_EXTERNAL_MODULE_a352__) {
-    return function(modules2) {
-      var installedModules = {};
-      function __webpack_require__(moduleId) {
-        if (installedModules[moduleId]) {
-          return installedModules[moduleId].exports;
-        }
-        var module2 = installedModules[moduleId] = {
-          i: moduleId,
-          l: false,
-          exports: {}
-        };
-        modules2[moduleId].call(module2.exports, module2, module2.exports, __webpack_require__);
-        module2.l = true;
-        return module2.exports;
-      }
-      __webpack_require__.m = modules2;
-      __webpack_require__.c = installedModules;
-      __webpack_require__.d = function(exports2, name, getter) {
-        if (!__webpack_require__.o(exports2, name)) {
-          Object.defineProperty(exports2, name, { enumerable: true, get: getter });
-        }
-      };
-      __webpack_require__.r = function(exports2) {
-        if (typeof Symbol !== "undefined" && Symbol.toStringTag) {
-          Object.defineProperty(exports2, Symbol.toStringTag, { value: "Module" });
-        }
-        Object.defineProperty(exports2, "__esModule", { value: true });
-      };
-      __webpack_require__.t = function(value, mode) {
-        if (mode & 1)
-          value = __webpack_require__(value);
-        if (mode & 8)
-          return value;
-        if (mode & 4 && typeof value === "object" && value && value.__esModule)
-          return value;
-        var ns = /* @__PURE__ */ Object.create(null);
-        __webpack_require__.r(ns);
-        Object.defineProperty(ns, "default", { enumerable: true, value });
-        if (mode & 2 && typeof value != "string")
-          for (var key in value)
-            __webpack_require__.d(ns, key, function(key2) {
-              return value[key2];
-            }.bind(null, key));
-        return ns;
-      };
-      __webpack_require__.n = function(module2) {
-        var getter = module2 && module2.__esModule ? function getDefault() {
-          return module2["default"];
-        } : function getModuleExports() {
-          return module2;
-        };
-        __webpack_require__.d(getter, "a", getter);
-        return getter;
-      };
-      __webpack_require__.o = function(object, property) {
-        return Object.prototype.hasOwnProperty.call(object, property);
-      };
-      __webpack_require__.p = "";
-      return __webpack_require__(__webpack_require__.s = "fb15");
-    }({
-      "00ee": function(module2, exports2, __webpack_require__) {
-        var wellKnownSymbol = __webpack_require__("b622");
-        var TO_STRING_TAG = wellKnownSymbol("toStringTag");
-        var test = {};
-        test[TO_STRING_TAG] = "z";
-        module2.exports = String(test) === "[object z]";
-      },
-      "0366": function(module2, exports2, __webpack_require__) {
-        var aFunction = __webpack_require__("1c0b");
-        module2.exports = function(fn, that, length) {
-          aFunction(fn);
-          if (that === void 0)
-            return fn;
-          switch (length) {
-            case 0:
-              return function() {
-                return fn.call(that);
-              };
-            case 1:
-              return function(a) {
-                return fn.call(that, a);
-              };
-            case 2:
-              return function(a, b) {
-                return fn.call(that, a, b);
-              };
-            case 3:
-              return function(a, b, c) {
-                return fn.call(that, a, b, c);
-              };
-          }
-          return function() {
-            return fn.apply(that, arguments);
-          };
-        };
-      },
-      "057f": function(module2, exports2, __webpack_require__) {
-        var toIndexedObject = __webpack_require__("fc6a");
-        var nativeGetOwnPropertyNames = __webpack_require__("241c").f;
-        var toString = {}.toString;
-        var windowNames = typeof window == "object" && window && Object.getOwnPropertyNames ? Object.getOwnPropertyNames(window) : [];
-        var getWindowNames = function(it) {
-          try {
-            return nativeGetOwnPropertyNames(it);
-          } catch (error) {
-            return windowNames.slice();
-          }
-        };
-        module2.exports.f = function getOwnPropertyNames(it) {
-          return windowNames && toString.call(it) == "[object Window]" ? getWindowNames(it) : nativeGetOwnPropertyNames(toIndexedObject(it));
-        };
-      },
-      "06cf": function(module2, exports2, __webpack_require__) {
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var propertyIsEnumerableModule = __webpack_require__("d1e7");
-        var createPropertyDescriptor = __webpack_require__("5c6c");
-        var toIndexedObject = __webpack_require__("fc6a");
-        var toPrimitive = __webpack_require__("c04e");
-        var has2 = __webpack_require__("5135");
-        var IE8_DOM_DEFINE = __webpack_require__("0cfb");
-        var nativeGetOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-        exports2.f = DESCRIPTORS ? nativeGetOwnPropertyDescriptor : function getOwnPropertyDescriptor(O, P) {
-          O = toIndexedObject(O);
-          P = toPrimitive(P, true);
-          if (IE8_DOM_DEFINE)
-            try {
-              return nativeGetOwnPropertyDescriptor(O, P);
-            } catch (error) {
-            }
-          if (has2(O, P))
-            return createPropertyDescriptor(!propertyIsEnumerableModule.f.call(O, P), O[P]);
-        };
-      },
-      "0cfb": function(module2, exports2, __webpack_require__) {
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var fails = __webpack_require__("d039");
-        var createElement = __webpack_require__("cc12");
-        module2.exports = !DESCRIPTORS && !fails(function() {
-          return Object.defineProperty(createElement("div"), "a", {
-            get: function() {
-              return 7;
-            }
-          }).a != 7;
-        });
-      },
-      "13d5": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var $reduce = __webpack_require__("d58f").left;
-        var arrayMethodIsStrict = __webpack_require__("a640");
-        var arrayMethodUsesToLength = __webpack_require__("ae40");
-        var STRICT_METHOD = arrayMethodIsStrict("reduce");
-        var USES_TO_LENGTH = arrayMethodUsesToLength("reduce", { 1: 0 });
-        $({ target: "Array", proto: true, forced: !STRICT_METHOD || !USES_TO_LENGTH }, {
-          reduce: function reduce(callbackfn) {
-            return $reduce(this, callbackfn, arguments.length, arguments.length > 1 ? arguments[1] : void 0);
-          }
-        });
-      },
-      "14c3": function(module2, exports2, __webpack_require__) {
-        var classof = __webpack_require__("c6b6");
-        var regexpExec = __webpack_require__("9263");
-        module2.exports = function(R, S) {
-          var exec = R.exec;
-          if (typeof exec === "function") {
-            var result = exec.call(R, S);
-            if (typeof result !== "object") {
-              throw TypeError("RegExp exec method returned something other than an Object or null");
-            }
-            return result;
-          }
-          if (classof(R) !== "RegExp") {
-            throw TypeError("RegExp#exec called on incompatible receiver");
-          }
-          return regexpExec.call(R, S);
-        };
-      },
-      "159b": function(module2, exports2, __webpack_require__) {
-        var global2 = __webpack_require__("da84");
-        var DOMIterables = __webpack_require__("fdbc");
-        var forEach = __webpack_require__("17c2");
-        var createNonEnumerableProperty = __webpack_require__("9112");
-        for (var COLLECTION_NAME in DOMIterables) {
-          var Collection = global2[COLLECTION_NAME];
-          var CollectionPrototype = Collection && Collection.prototype;
-          if (CollectionPrototype && CollectionPrototype.forEach !== forEach)
-            try {
-              createNonEnumerableProperty(CollectionPrototype, "forEach", forEach);
-            } catch (error) {
-              CollectionPrototype.forEach = forEach;
-            }
-        }
-      },
-      "17c2": function(module2, exports2, __webpack_require__) {
-        var $forEach = __webpack_require__("b727").forEach;
-        var arrayMethodIsStrict = __webpack_require__("a640");
-        var arrayMethodUsesToLength = __webpack_require__("ae40");
-        var STRICT_METHOD = arrayMethodIsStrict("forEach");
-        var USES_TO_LENGTH = arrayMethodUsesToLength("forEach");
-        module2.exports = !STRICT_METHOD || !USES_TO_LENGTH ? function forEach(callbackfn) {
-          return $forEach(this, callbackfn, arguments.length > 1 ? arguments[1] : void 0);
-        } : [].forEach;
-      },
-      "1be4": function(module2, exports2, __webpack_require__) {
-        var getBuiltIn = __webpack_require__("d066");
-        module2.exports = getBuiltIn("document", "documentElement");
-      },
-      "1c0b": function(module2, exports2) {
-        module2.exports = function(it) {
-          if (typeof it != "function") {
-            throw TypeError(String(it) + " is not a function");
-          }
-          return it;
-        };
-      },
-      "1c7e": function(module2, exports2, __webpack_require__) {
-        var wellKnownSymbol = __webpack_require__("b622");
-        var ITERATOR = wellKnownSymbol("iterator");
-        var SAFE_CLOSING = false;
-        try {
-          var called = 0;
-          var iteratorWithReturn = {
-            next: function() {
-              return { done: !!called++ };
-            },
-            "return": function() {
-              SAFE_CLOSING = true;
-            }
-          };
-          iteratorWithReturn[ITERATOR] = function() {
-            return this;
-          };
-          Array.from(iteratorWithReturn, function() {
-            throw 2;
-          });
-        } catch (error) {
-        }
-        module2.exports = function(exec, SKIP_CLOSING) {
-          if (!SKIP_CLOSING && !SAFE_CLOSING)
-            return false;
-          var ITERATION_SUPPORT = false;
-          try {
-            var object = {};
-            object[ITERATOR] = function() {
-              return {
-                next: function() {
-                  return { done: ITERATION_SUPPORT = true };
-                }
-              };
-            };
-            exec(object);
-          } catch (error) {
-          }
-          return ITERATION_SUPPORT;
-        };
-      },
-      "1d80": function(module2, exports2) {
-        module2.exports = function(it) {
-          if (it == void 0)
-            throw TypeError("Can't call method on " + it);
-          return it;
-        };
-      },
-      "1dde": function(module2, exports2, __webpack_require__) {
-        var fails = __webpack_require__("d039");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var V8_VERSION = __webpack_require__("2d00");
-        var SPECIES = wellKnownSymbol("species");
-        module2.exports = function(METHOD_NAME) {
-          return V8_VERSION >= 51 || !fails(function() {
-            var array = [];
-            var constructor = array.constructor = {};
-            constructor[SPECIES] = function() {
-              return { foo: 1 };
-            };
-            return array[METHOD_NAME](Boolean).foo !== 1;
-          });
-        };
-      },
-      "23cb": function(module2, exports2, __webpack_require__) {
-        var toInteger = __webpack_require__("a691");
-        var max = Math.max;
-        var min = Math.min;
-        module2.exports = function(index2, length) {
-          var integer = toInteger(index2);
-          return integer < 0 ? max(integer + length, 0) : min(integer, length);
-        };
-      },
-      "23e7": function(module2, exports2, __webpack_require__) {
-        var global2 = __webpack_require__("da84");
-        var getOwnPropertyDescriptor = __webpack_require__("06cf").f;
-        var createNonEnumerableProperty = __webpack_require__("9112");
-        var redefine = __webpack_require__("6eeb");
-        var setGlobal = __webpack_require__("ce4e");
-        var copyConstructorProperties = __webpack_require__("e893");
-        var isForced = __webpack_require__("94ca");
-        module2.exports = function(options, source) {
-          var TARGET = options.target;
-          var GLOBAL = options.global;
-          var STATIC = options.stat;
-          var FORCED, target, key, targetProperty, sourceProperty, descriptor;
-          if (GLOBAL) {
-            target = global2;
-          } else if (STATIC) {
-            target = global2[TARGET] || setGlobal(TARGET, {});
-          } else {
-            target = (global2[TARGET] || {}).prototype;
-          }
-          if (target)
-            for (key in source) {
-              sourceProperty = source[key];
-              if (options.noTargetGet) {
-                descriptor = getOwnPropertyDescriptor(target, key);
-                targetProperty = descriptor && descriptor.value;
-              } else
-                targetProperty = target[key];
-              FORCED = isForced(GLOBAL ? key : TARGET + (STATIC ? "." : "#") + key, options.forced);
-              if (!FORCED && targetProperty !== void 0) {
-                if (typeof sourceProperty === typeof targetProperty)
-                  continue;
-                copyConstructorProperties(sourceProperty, targetProperty);
-              }
-              if (options.sham || targetProperty && targetProperty.sham) {
-                createNonEnumerableProperty(sourceProperty, "sham", true);
-              }
-              redefine(target, key, sourceProperty, options);
-            }
-        };
-      },
-      "241c": function(module2, exports2, __webpack_require__) {
-        var internalObjectKeys = __webpack_require__("ca84");
-        var enumBugKeys = __webpack_require__("7839");
-        var hiddenKeys = enumBugKeys.concat("length", "prototype");
-        exports2.f = Object.getOwnPropertyNames || function getOwnPropertyNames(O) {
-          return internalObjectKeys(O, hiddenKeys);
-        };
-      },
-      "25f0": function(module2, exports2, __webpack_require__) {
-        var redefine = __webpack_require__("6eeb");
-        var anObject = __webpack_require__("825a");
-        var fails = __webpack_require__("d039");
-        var flags = __webpack_require__("ad6d");
-        var TO_STRING = "toString";
-        var RegExpPrototype = RegExp.prototype;
-        var nativeToString = RegExpPrototype[TO_STRING];
-        var NOT_GENERIC = fails(function() {
-          return nativeToString.call({ source: "a", flags: "b" }) != "/a/b";
-        });
-        var INCORRECT_NAME = nativeToString.name != TO_STRING;
-        if (NOT_GENERIC || INCORRECT_NAME) {
-          redefine(RegExp.prototype, TO_STRING, function toString() {
-            var R = anObject(this);
-            var p = String(R.source);
-            var rf = R.flags;
-            var f = String(rf === void 0 && R instanceof RegExp && !("flags" in RegExpPrototype) ? flags.call(R) : rf);
-            return "/" + p + "/" + f;
-          }, { unsafe: true });
-        }
-      },
-      "2ca0": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var getOwnPropertyDescriptor = __webpack_require__("06cf").f;
-        var toLength = __webpack_require__("50c4");
-        var notARegExp = __webpack_require__("5a34");
-        var requireObjectCoercible = __webpack_require__("1d80");
-        var correctIsRegExpLogic = __webpack_require__("ab13");
-        var IS_PURE = __webpack_require__("c430");
-        var nativeStartsWith = "".startsWith;
-        var min = Math.min;
-        var CORRECT_IS_REGEXP_LOGIC = correctIsRegExpLogic("startsWith");
-        var MDN_POLYFILL_BUG = !IS_PURE && !CORRECT_IS_REGEXP_LOGIC && !!function() {
-          var descriptor = getOwnPropertyDescriptor(String.prototype, "startsWith");
-          return descriptor && !descriptor.writable;
-        }();
-        $({ target: "String", proto: true, forced: !MDN_POLYFILL_BUG && !CORRECT_IS_REGEXP_LOGIC }, {
-          startsWith: function startsWith(searchString) {
-            var that = String(requireObjectCoercible(this));
-            notARegExp(searchString);
-            var index2 = toLength(min(arguments.length > 1 ? arguments[1] : void 0, that.length));
-            var search = String(searchString);
-            return nativeStartsWith ? nativeStartsWith.call(that, search, index2) : that.slice(index2, index2 + search.length) === search;
-          }
-        });
-      },
-      "2d00": function(module2, exports2, __webpack_require__) {
-        var global2 = __webpack_require__("da84");
-        var userAgent2 = __webpack_require__("342f");
-        var process = global2.process;
-        var versions = process && process.versions;
-        var v8 = versions && versions.v8;
-        var match, version2;
-        if (v8) {
-          match = v8.split(".");
-          version2 = match[0] + match[1];
-        } else if (userAgent2) {
-          match = userAgent2.match(/Edge\/(\d+)/);
-          if (!match || match[1] >= 74) {
-            match = userAgent2.match(/Chrome\/(\d+)/);
-            if (match)
-              version2 = match[1];
-          }
-        }
-        module2.exports = version2 && +version2;
-      },
-      "342f": function(module2, exports2, __webpack_require__) {
-        var getBuiltIn = __webpack_require__("d066");
-        module2.exports = getBuiltIn("navigator", "userAgent") || "";
-      },
-      "35a1": function(module2, exports2, __webpack_require__) {
-        var classof = __webpack_require__("f5df");
-        var Iterators = __webpack_require__("3f8c");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var ITERATOR = wellKnownSymbol("iterator");
-        module2.exports = function(it) {
-          if (it != void 0)
-            return it[ITERATOR] || it["@@iterator"] || Iterators[classof(it)];
-        };
-      },
-      "37e8": function(module2, exports2, __webpack_require__) {
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var definePropertyModule = __webpack_require__("9bf2");
-        var anObject = __webpack_require__("825a");
-        var objectKeys = __webpack_require__("df75");
-        module2.exports = DESCRIPTORS ? Object.defineProperties : function defineProperties(O, Properties) {
-          anObject(O);
-          var keys = objectKeys(Properties);
-          var length = keys.length;
-          var index2 = 0;
-          var key;
-          while (length > index2)
-            definePropertyModule.f(O, key = keys[index2++], Properties[key]);
-          return O;
-        };
-      },
-      "3bbe": function(module2, exports2, __webpack_require__) {
-        var isObject2 = __webpack_require__("861d");
-        module2.exports = function(it) {
-          if (!isObject2(it) && it !== null) {
-            throw TypeError("Can't set " + String(it) + " as a prototype");
-          }
-          return it;
-        };
-      },
-      "3ca3": function(module2, exports2, __webpack_require__) {
-        var charAt = __webpack_require__("6547").charAt;
-        var InternalStateModule = __webpack_require__("69f3");
-        var defineIterator = __webpack_require__("7dd0");
-        var STRING_ITERATOR = "String Iterator";
-        var setInternalState = InternalStateModule.set;
-        var getInternalState = InternalStateModule.getterFor(STRING_ITERATOR);
-        defineIterator(String, "String", function(iterated) {
-          setInternalState(this, {
-            type: STRING_ITERATOR,
-            string: String(iterated),
-            index: 0
-          });
-        }, function next() {
-          var state = getInternalState(this);
-          var string = state.string;
-          var index2 = state.index;
-          var point;
-          if (index2 >= string.length)
-            return { value: void 0, done: true };
-          point = charAt(string, index2);
-          state.index += point.length;
-          return { value: point, done: false };
-        });
-      },
-      "3f8c": function(module2, exports2) {
-        module2.exports = {};
-      },
-      "4160": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var forEach = __webpack_require__("17c2");
-        $({ target: "Array", proto: true, forced: [].forEach != forEach }, {
-          forEach
-        });
-      },
-      "428f": function(module2, exports2, __webpack_require__) {
-        var global2 = __webpack_require__("da84");
-        module2.exports = global2;
-      },
-      "44ad": function(module2, exports2, __webpack_require__) {
-        var fails = __webpack_require__("d039");
-        var classof = __webpack_require__("c6b6");
-        var split = "".split;
-        module2.exports = fails(function() {
-          return !Object("z").propertyIsEnumerable(0);
-        }) ? function(it) {
-          return classof(it) == "String" ? split.call(it, "") : Object(it);
-        } : Object;
-      },
-      "44d2": function(module2, exports2, __webpack_require__) {
-        var wellKnownSymbol = __webpack_require__("b622");
-        var create = __webpack_require__("7c73");
-        var definePropertyModule = __webpack_require__("9bf2");
-        var UNSCOPABLES = wellKnownSymbol("unscopables");
-        var ArrayPrototype = Array.prototype;
-        if (ArrayPrototype[UNSCOPABLES] == void 0) {
-          definePropertyModule.f(ArrayPrototype, UNSCOPABLES, {
-            configurable: true,
-            value: create(null)
-          });
-        }
-        module2.exports = function(key) {
-          ArrayPrototype[UNSCOPABLES][key] = true;
-        };
-      },
-      "44e7": function(module2, exports2, __webpack_require__) {
-        var isObject2 = __webpack_require__("861d");
-        var classof = __webpack_require__("c6b6");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var MATCH = wellKnownSymbol("match");
-        module2.exports = function(it) {
-          var isRegExp3;
-          return isObject2(it) && ((isRegExp3 = it[MATCH]) !== void 0 ? !!isRegExp3 : classof(it) == "RegExp");
-        };
-      },
-      "4930": function(module2, exports2, __webpack_require__) {
-        var fails = __webpack_require__("d039");
-        module2.exports = !!Object.getOwnPropertySymbols && !fails(function() {
-          return !String(Symbol());
-        });
-      },
-      "4d64": function(module2, exports2, __webpack_require__) {
-        var toIndexedObject = __webpack_require__("fc6a");
-        var toLength = __webpack_require__("50c4");
-        var toAbsoluteIndex = __webpack_require__("23cb");
-        var createMethod = function(IS_INCLUDES) {
-          return function($this, el, fromIndex) {
-            var O = toIndexedObject($this);
-            var length = toLength(O.length);
-            var index2 = toAbsoluteIndex(fromIndex, length);
-            var value;
-            if (IS_INCLUDES && el != el)
-              while (length > index2) {
-                value = O[index2++];
-                if (value != value)
-                  return true;
-              }
-            else
-              for (; length > index2; index2++) {
-                if ((IS_INCLUDES || index2 in O) && O[index2] === el)
-                  return IS_INCLUDES || index2 || 0;
-              }
-            return !IS_INCLUDES && -1;
-          };
-        };
-        module2.exports = {
-          includes: createMethod(true),
-          indexOf: createMethod(false)
-        };
-      },
-      "4de4": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var $filter = __webpack_require__("b727").filter;
-        var arrayMethodHasSpeciesSupport = __webpack_require__("1dde");
-        var arrayMethodUsesToLength = __webpack_require__("ae40");
-        var HAS_SPECIES_SUPPORT = arrayMethodHasSpeciesSupport("filter");
-        var USES_TO_LENGTH = arrayMethodUsesToLength("filter");
-        $({ target: "Array", proto: true, forced: !HAS_SPECIES_SUPPORT || !USES_TO_LENGTH }, {
-          filter: function filter(callbackfn) {
-            return $filter(this, callbackfn, arguments.length > 1 ? arguments[1] : void 0);
-          }
-        });
-      },
-      "4df4": function(module2, exports2, __webpack_require__) {
-        var bind3 = __webpack_require__("0366");
-        var toObject = __webpack_require__("7b0b");
-        var callWithSafeIterationClosing = __webpack_require__("9bdd");
-        var isArrayIteratorMethod = __webpack_require__("e95a");
-        var toLength = __webpack_require__("50c4");
-        var createProperty = __webpack_require__("8418");
-        var getIteratorMethod = __webpack_require__("35a1");
-        module2.exports = function from(arrayLike) {
-          var O = toObject(arrayLike);
-          var C = typeof this == "function" ? this : Array;
-          var argumentsLength = arguments.length;
-          var mapfn = argumentsLength > 1 ? arguments[1] : void 0;
-          var mapping = mapfn !== void 0;
-          var iteratorMethod = getIteratorMethod(O);
-          var index2 = 0;
-          var length, result, step, iterator, next, value;
-          if (mapping)
-            mapfn = bind3(mapfn, argumentsLength > 2 ? arguments[2] : void 0, 2);
-          if (iteratorMethod != void 0 && !(C == Array && isArrayIteratorMethod(iteratorMethod))) {
-            iterator = iteratorMethod.call(O);
-            next = iterator.next;
-            result = new C();
-            for (; !(step = next.call(iterator)).done; index2++) {
-              value = mapping ? callWithSafeIterationClosing(iterator, mapfn, [step.value, index2], true) : step.value;
-              createProperty(result, index2, value);
-            }
-          } else {
-            length = toLength(O.length);
-            result = new C(length);
-            for (; length > index2; index2++) {
-              value = mapping ? mapfn(O[index2], index2) : O[index2];
-              createProperty(result, index2, value);
-            }
-          }
-          result.length = index2;
-          return result;
-        };
-      },
-      "4fad": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var $entries = __webpack_require__("6f53").entries;
-        $({ target: "Object", stat: true }, {
-          entries: function entries(O) {
-            return $entries(O);
-          }
-        });
-      },
-      "50c4": function(module2, exports2, __webpack_require__) {
-        var toInteger = __webpack_require__("a691");
-        var min = Math.min;
-        module2.exports = function(argument) {
-          return argument > 0 ? min(toInteger(argument), 9007199254740991) : 0;
-        };
-      },
-      "5135": function(module2, exports2) {
-        var hasOwnProperty2 = {}.hasOwnProperty;
-        module2.exports = function(it, key) {
-          return hasOwnProperty2.call(it, key);
-        };
-      },
-      "5319": function(module2, exports2, __webpack_require__) {
-        var fixRegExpWellKnownSymbolLogic = __webpack_require__("d784");
-        var anObject = __webpack_require__("825a");
-        var toObject = __webpack_require__("7b0b");
-        var toLength = __webpack_require__("50c4");
-        var toInteger = __webpack_require__("a691");
-        var requireObjectCoercible = __webpack_require__("1d80");
-        var advanceStringIndex = __webpack_require__("8aa5");
-        var regExpExec = __webpack_require__("14c3");
-        var max = Math.max;
-        var min = Math.min;
-        var floor = Math.floor;
-        var SUBSTITUTION_SYMBOLS = /\$([$&'`]|\d\d?|<[^>]*>)/g;
-        var SUBSTITUTION_SYMBOLS_NO_NAMED = /\$([$&'`]|\d\d?)/g;
-        var maybeToString = function(it) {
-          return it === void 0 ? it : String(it);
-        };
-        fixRegExpWellKnownSymbolLogic("replace", 2, function(REPLACE, nativeReplace, maybeCallNative, reason) {
-          var REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE = reason.REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE;
-          var REPLACE_KEEPS_$0 = reason.REPLACE_KEEPS_$0;
-          var UNSAFE_SUBSTITUTE = REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE ? "$" : "$0";
-          return [
-            function replace2(searchValue, replaceValue) {
-              var O = requireObjectCoercible(this);
-              var replacer = searchValue == void 0 ? void 0 : searchValue[REPLACE];
-              return replacer !== void 0 ? replacer.call(searchValue, O, replaceValue) : nativeReplace.call(String(O), searchValue, replaceValue);
-            },
-            function(regexp, replaceValue) {
-              if (!REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE && REPLACE_KEEPS_$0 || typeof replaceValue === "string" && replaceValue.indexOf(UNSAFE_SUBSTITUTE) === -1) {
-                var res = maybeCallNative(nativeReplace, regexp, this, replaceValue);
-                if (res.done)
-                  return res.value;
-              }
-              var rx = anObject(regexp);
-              var S = String(this);
-              var functionalReplace = typeof replaceValue === "function";
-              if (!functionalReplace)
-                replaceValue = String(replaceValue);
-              var global2 = rx.global;
-              if (global2) {
-                var fullUnicode = rx.unicode;
-                rx.lastIndex = 0;
-              }
-              var results = [];
-              while (true) {
-                var result = regExpExec(rx, S);
-                if (result === null)
-                  break;
-                results.push(result);
-                if (!global2)
-                  break;
-                var matchStr = String(result[0]);
-                if (matchStr === "")
-                  rx.lastIndex = advanceStringIndex(S, toLength(rx.lastIndex), fullUnicode);
-              }
-              var accumulatedResult = "";
-              var nextSourcePosition = 0;
-              for (var i = 0; i < results.length; i++) {
-                result = results[i];
-                var matched = String(result[0]);
-                var position = max(min(toInteger(result.index), S.length), 0);
-                var captures = [];
-                for (var j = 1; j < result.length; j++)
-                  captures.push(maybeToString(result[j]));
-                var namedCaptures = result.groups;
-                if (functionalReplace) {
-                  var replacerArgs = [matched].concat(captures, position, S);
-                  if (namedCaptures !== void 0)
-                    replacerArgs.push(namedCaptures);
-                  var replacement = String(replaceValue.apply(void 0, replacerArgs));
-                } else {
-                  replacement = getSubstitution(matched, S, position, captures, namedCaptures, replaceValue);
-                }
-                if (position >= nextSourcePosition) {
-                  accumulatedResult += S.slice(nextSourcePosition, position) + replacement;
-                  nextSourcePosition = position + matched.length;
-                }
-              }
-              return accumulatedResult + S.slice(nextSourcePosition);
-            }
-          ];
-          function getSubstitution(matched, str, position, captures, namedCaptures, replacement) {
-            var tailPos = position + matched.length;
-            var m = captures.length;
-            var symbols = SUBSTITUTION_SYMBOLS_NO_NAMED;
-            if (namedCaptures !== void 0) {
-              namedCaptures = toObject(namedCaptures);
-              symbols = SUBSTITUTION_SYMBOLS;
-            }
-            return nativeReplace.call(replacement, symbols, function(match, ch) {
-              var capture;
-              switch (ch.charAt(0)) {
-                case "$":
-                  return "$";
-                case "&":
-                  return matched;
-                case "`":
-                  return str.slice(0, position);
-                case "'":
-                  return str.slice(tailPos);
-                case "<":
-                  capture = namedCaptures[ch.slice(1, -1)];
-                  break;
-                default:
-                  var n = +ch;
-                  if (n === 0)
-                    return match;
-                  if (n > m) {
-                    var f = floor(n / 10);
-                    if (f === 0)
-                      return match;
-                    if (f <= m)
-                      return captures[f - 1] === void 0 ? ch.charAt(1) : captures[f - 1] + ch.charAt(1);
-                    return match;
-                  }
-                  capture = captures[n - 1];
-              }
-              return capture === void 0 ? "" : capture;
-            });
-          }
-        });
-      },
-      "5692": function(module2, exports2, __webpack_require__) {
-        var IS_PURE = __webpack_require__("c430");
-        var store = __webpack_require__("c6cd");
-        (module2.exports = function(key, value) {
-          return store[key] || (store[key] = value !== void 0 ? value : {});
-        })("versions", []).push({
-          version: "3.6.5",
-          mode: IS_PURE ? "pure" : "global",
-          copyright: "\xA9 2020 Denis Pushkarev (zloirock.ru)"
-        });
-      },
-      "56ef": function(module2, exports2, __webpack_require__) {
-        var getBuiltIn = __webpack_require__("d066");
-        var getOwnPropertyNamesModule = __webpack_require__("241c");
-        var getOwnPropertySymbolsModule = __webpack_require__("7418");
-        var anObject = __webpack_require__("825a");
-        module2.exports = getBuiltIn("Reflect", "ownKeys") || function ownKeys2(it) {
-          var keys = getOwnPropertyNamesModule.f(anObject(it));
-          var getOwnPropertySymbols = getOwnPropertySymbolsModule.f;
-          return getOwnPropertySymbols ? keys.concat(getOwnPropertySymbols(it)) : keys;
-        };
-      },
-      "5a34": function(module2, exports2, __webpack_require__) {
-        var isRegExp3 = __webpack_require__("44e7");
-        module2.exports = function(it) {
-          if (isRegExp3(it)) {
-            throw TypeError("The method doesn't accept regular expressions");
-          }
-          return it;
-        };
-      },
-      "5c6c": function(module2, exports2) {
-        module2.exports = function(bitmap, value) {
-          return {
-            enumerable: !(bitmap & 1),
-            configurable: !(bitmap & 2),
-            writable: !(bitmap & 4),
-            value
-          };
-        };
-      },
-      "5db7": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var flattenIntoArray = __webpack_require__("a2bf");
-        var toObject = __webpack_require__("7b0b");
-        var toLength = __webpack_require__("50c4");
-        var aFunction = __webpack_require__("1c0b");
-        var arraySpeciesCreate = __webpack_require__("65f0");
-        $({ target: "Array", proto: true }, {
-          flatMap: function flatMap(callbackfn) {
-            var O = toObject(this);
-            var sourceLen = toLength(O.length);
-            var A;
-            aFunction(callbackfn);
-            A = arraySpeciesCreate(O, 0);
-            A.length = flattenIntoArray(A, O, O, sourceLen, 0, 1, callbackfn, arguments.length > 1 ? arguments[1] : void 0);
-            return A;
-          }
-        });
-      },
-      "6547": function(module2, exports2, __webpack_require__) {
-        var toInteger = __webpack_require__("a691");
-        var requireObjectCoercible = __webpack_require__("1d80");
-        var createMethod = function(CONVERT_TO_STRING) {
-          return function($this, pos) {
-            var S = String(requireObjectCoercible($this));
-            var position = toInteger(pos);
-            var size = S.length;
-            var first, second;
-            if (position < 0 || position >= size)
-              return CONVERT_TO_STRING ? "" : void 0;
-            first = S.charCodeAt(position);
-            return first < 55296 || first > 56319 || position + 1 === size || (second = S.charCodeAt(position + 1)) < 56320 || second > 57343 ? CONVERT_TO_STRING ? S.charAt(position) : first : CONVERT_TO_STRING ? S.slice(position, position + 2) : (first - 55296 << 10) + (second - 56320) + 65536;
-          };
-        };
-        module2.exports = {
-          codeAt: createMethod(false),
-          charAt: createMethod(true)
-        };
-      },
-      "65f0": function(module2, exports2, __webpack_require__) {
-        var isObject2 = __webpack_require__("861d");
-        var isArray2 = __webpack_require__("e8b5");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var SPECIES = wellKnownSymbol("species");
-        module2.exports = function(originalArray, length) {
-          var C;
-          if (isArray2(originalArray)) {
-            C = originalArray.constructor;
-            if (typeof C == "function" && (C === Array || isArray2(C.prototype)))
-              C = void 0;
-            else if (isObject2(C)) {
-              C = C[SPECIES];
-              if (C === null)
-                C = void 0;
-            }
-          }
-          return new (C === void 0 ? Array : C)(length === 0 ? 0 : length);
-        };
-      },
-      "69f3": function(module2, exports2, __webpack_require__) {
-        var NATIVE_WEAK_MAP = __webpack_require__("7f9a");
-        var global2 = __webpack_require__("da84");
-        var isObject2 = __webpack_require__("861d");
-        var createNonEnumerableProperty = __webpack_require__("9112");
-        var objectHas = __webpack_require__("5135");
-        var sharedKey = __webpack_require__("f772");
-        var hiddenKeys = __webpack_require__("d012");
-        var WeakMap2 = global2.WeakMap;
-        var set, get, has2;
-        var enforce = function(it) {
-          return has2(it) ? get(it) : set(it, {});
-        };
-        var getterFor = function(TYPE) {
-          return function(it) {
-            var state;
-            if (!isObject2(it) || (state = get(it)).type !== TYPE) {
-              throw TypeError("Incompatible receiver, " + TYPE + " required");
-            }
-            return state;
-          };
-        };
-        if (NATIVE_WEAK_MAP) {
-          var store = new WeakMap2();
-          var wmget = store.get;
-          var wmhas = store.has;
-          var wmset = store.set;
-          set = function(it, metadata) {
-            wmset.call(store, it, metadata);
-            return metadata;
-          };
-          get = function(it) {
-            return wmget.call(store, it) || {};
-          };
-          has2 = function(it) {
-            return wmhas.call(store, it);
-          };
-        } else {
-          var STATE = sharedKey("state");
-          hiddenKeys[STATE] = true;
-          set = function(it, metadata) {
-            createNonEnumerableProperty(it, STATE, metadata);
-            return metadata;
-          };
-          get = function(it) {
-            return objectHas(it, STATE) ? it[STATE] : {};
-          };
-          has2 = function(it) {
-            return objectHas(it, STATE);
-          };
-        }
-        module2.exports = {
-          set,
-          get,
-          has: has2,
-          enforce,
-          getterFor
-        };
-      },
-      "6eeb": function(module2, exports2, __webpack_require__) {
-        var global2 = __webpack_require__("da84");
-        var createNonEnumerableProperty = __webpack_require__("9112");
-        var has2 = __webpack_require__("5135");
-        var setGlobal = __webpack_require__("ce4e");
-        var inspectSource = __webpack_require__("8925");
-        var InternalStateModule = __webpack_require__("69f3");
-        var getInternalState = InternalStateModule.get;
-        var enforceInternalState = InternalStateModule.enforce;
-        var TEMPLATE = String(String).split("String");
-        (module2.exports = function(O, key, value, options) {
-          var unsafe = options ? !!options.unsafe : false;
-          var simple = options ? !!options.enumerable : false;
-          var noTargetGet = options ? !!options.noTargetGet : false;
-          if (typeof value == "function") {
-            if (typeof key == "string" && !has2(value, "name"))
-              createNonEnumerableProperty(value, "name", key);
-            enforceInternalState(value).source = TEMPLATE.join(typeof key == "string" ? key : "");
-          }
-          if (O === global2) {
-            if (simple)
-              O[key] = value;
-            else
-              setGlobal(key, value);
-            return;
-          } else if (!unsafe) {
-            delete O[key];
-          } else if (!noTargetGet && O[key]) {
-            simple = true;
-          }
-          if (simple)
-            O[key] = value;
-          else
-            createNonEnumerableProperty(O, key, value);
-        })(Function.prototype, "toString", function toString() {
-          return typeof this == "function" && getInternalState(this).source || inspectSource(this);
-        });
-      },
-      "6f53": function(module2, exports2, __webpack_require__) {
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var objectKeys = __webpack_require__("df75");
-        var toIndexedObject = __webpack_require__("fc6a");
-        var propertyIsEnumerable = __webpack_require__("d1e7").f;
-        var createMethod = function(TO_ENTRIES) {
-          return function(it) {
-            var O = toIndexedObject(it);
-            var keys = objectKeys(O);
-            var length = keys.length;
-            var i = 0;
-            var result = [];
-            var key;
-            while (length > i) {
-              key = keys[i++];
-              if (!DESCRIPTORS || propertyIsEnumerable.call(O, key)) {
-                result.push(TO_ENTRIES ? [key, O[key]] : O[key]);
-              }
-            }
-            return result;
-          };
-        };
-        module2.exports = {
-          entries: createMethod(true),
-          values: createMethod(false)
-        };
-      },
-      "73d9": function(module2, exports2, __webpack_require__) {
-        var addToUnscopables = __webpack_require__("44d2");
-        addToUnscopables("flatMap");
-      },
-      "7418": function(module2, exports2) {
-        exports2.f = Object.getOwnPropertySymbols;
-      },
-      "746f": function(module2, exports2, __webpack_require__) {
-        var path = __webpack_require__("428f");
-        var has2 = __webpack_require__("5135");
-        var wrappedWellKnownSymbolModule = __webpack_require__("e538");
-        var defineProperty = __webpack_require__("9bf2").f;
-        module2.exports = function(NAME) {
-          var Symbol2 = path.Symbol || (path.Symbol = {});
-          if (!has2(Symbol2, NAME))
-            defineProperty(Symbol2, NAME, {
-              value: wrappedWellKnownSymbolModule.f(NAME)
-            });
-        };
-      },
-      "7839": function(module2, exports2) {
-        module2.exports = [
-          "constructor",
-          "hasOwnProperty",
-          "isPrototypeOf",
-          "propertyIsEnumerable",
-          "toLocaleString",
-          "toString",
-          "valueOf"
-        ];
-      },
-      "7b0b": function(module2, exports2, __webpack_require__) {
-        var requireObjectCoercible = __webpack_require__("1d80");
-        module2.exports = function(argument) {
-          return Object(requireObjectCoercible(argument));
-        };
-      },
-      "7c73": function(module2, exports2, __webpack_require__) {
-        var anObject = __webpack_require__("825a");
-        var defineProperties = __webpack_require__("37e8");
-        var enumBugKeys = __webpack_require__("7839");
-        var hiddenKeys = __webpack_require__("d012");
-        var html = __webpack_require__("1be4");
-        var documentCreateElement = __webpack_require__("cc12");
-        var sharedKey = __webpack_require__("f772");
-        var GT = ">";
-        var LT = "<";
-        var PROTOTYPE = "prototype";
-        var SCRIPT = "script";
-        var IE_PROTO = sharedKey("IE_PROTO");
-        var EmptyConstructor = function() {
-        };
-        var scriptTag = function(content) {
-          return LT + SCRIPT + GT + content + LT + "/" + SCRIPT + GT;
-        };
-        var NullProtoObjectViaActiveX = function(activeXDocument2) {
-          activeXDocument2.write(scriptTag(""));
-          activeXDocument2.close();
-          var temp = activeXDocument2.parentWindow.Object;
-          activeXDocument2 = null;
-          return temp;
-        };
-        var NullProtoObjectViaIFrame = function() {
-          var iframe = documentCreateElement("iframe");
-          var JS = "java" + SCRIPT + ":";
-          var iframeDocument;
-          iframe.style.display = "none";
-          html.appendChild(iframe);
-          iframe.src = String(JS);
-          iframeDocument = iframe.contentWindow.document;
-          iframeDocument.open();
-          iframeDocument.write(scriptTag("document.F=Object"));
-          iframeDocument.close();
-          return iframeDocument.F;
-        };
-        var activeXDocument;
-        var NullProtoObject = function() {
-          try {
-            activeXDocument = document.domain && new ActiveXObject("htmlfile");
-          } catch (error) {
-          }
-          NullProtoObject = activeXDocument ? NullProtoObjectViaActiveX(activeXDocument) : NullProtoObjectViaIFrame();
-          var length = enumBugKeys.length;
-          while (length--)
-            delete NullProtoObject[PROTOTYPE][enumBugKeys[length]];
-          return NullProtoObject();
-        };
-        hiddenKeys[IE_PROTO] = true;
-        module2.exports = Object.create || function create(O, Properties) {
-          var result;
-          if (O !== null) {
-            EmptyConstructor[PROTOTYPE] = anObject(O);
-            result = new EmptyConstructor();
-            EmptyConstructor[PROTOTYPE] = null;
-            result[IE_PROTO] = O;
-          } else
-            result = NullProtoObject();
-          return Properties === void 0 ? result : defineProperties(result, Properties);
-        };
-      },
-      "7dd0": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var createIteratorConstructor = __webpack_require__("9ed3");
-        var getPrototypeOf = __webpack_require__("e163");
-        var setPrototypeOf = __webpack_require__("d2bb");
-        var setToStringTag = __webpack_require__("d44e");
-        var createNonEnumerableProperty = __webpack_require__("9112");
-        var redefine = __webpack_require__("6eeb");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var IS_PURE = __webpack_require__("c430");
-        var Iterators = __webpack_require__("3f8c");
-        var IteratorsCore = __webpack_require__("ae93");
-        var IteratorPrototype = IteratorsCore.IteratorPrototype;
-        var BUGGY_SAFARI_ITERATORS = IteratorsCore.BUGGY_SAFARI_ITERATORS;
-        var ITERATOR = wellKnownSymbol("iterator");
-        var KEYS = "keys";
-        var VALUES = "values";
-        var ENTRIES = "entries";
-        var returnThis = function() {
-          return this;
-        };
-        module2.exports = function(Iterable, NAME, IteratorConstructor, next, DEFAULT, IS_SET, FORCED) {
-          createIteratorConstructor(IteratorConstructor, NAME, next);
-          var getIterationMethod = function(KIND) {
-            if (KIND === DEFAULT && defaultIterator)
-              return defaultIterator;
-            if (!BUGGY_SAFARI_ITERATORS && KIND in IterablePrototype)
-              return IterablePrototype[KIND];
-            switch (KIND) {
-              case KEYS:
-                return function keys() {
-                  return new IteratorConstructor(this, KIND);
-                };
-              case VALUES:
-                return function values() {
-                  return new IteratorConstructor(this, KIND);
-                };
-              case ENTRIES:
-                return function entries() {
-                  return new IteratorConstructor(this, KIND);
-                };
-            }
-            return function() {
-              return new IteratorConstructor(this);
-            };
-          };
-          var TO_STRING_TAG = NAME + " Iterator";
-          var INCORRECT_VALUES_NAME = false;
-          var IterablePrototype = Iterable.prototype;
-          var nativeIterator = IterablePrototype[ITERATOR] || IterablePrototype["@@iterator"] || DEFAULT && IterablePrototype[DEFAULT];
-          var defaultIterator = !BUGGY_SAFARI_ITERATORS && nativeIterator || getIterationMethod(DEFAULT);
-          var anyNativeIterator = NAME == "Array" ? IterablePrototype.entries || nativeIterator : nativeIterator;
-          var CurrentIteratorPrototype, methods, KEY;
-          if (anyNativeIterator) {
-            CurrentIteratorPrototype = getPrototypeOf(anyNativeIterator.call(new Iterable()));
-            if (IteratorPrototype !== Object.prototype && CurrentIteratorPrototype.next) {
-              if (!IS_PURE && getPrototypeOf(CurrentIteratorPrototype) !== IteratorPrototype) {
-                if (setPrototypeOf) {
-                  setPrototypeOf(CurrentIteratorPrototype, IteratorPrototype);
-                } else if (typeof CurrentIteratorPrototype[ITERATOR] != "function") {
-                  createNonEnumerableProperty(CurrentIteratorPrototype, ITERATOR, returnThis);
-                }
-              }
-              setToStringTag(CurrentIteratorPrototype, TO_STRING_TAG, true, true);
-              if (IS_PURE)
-                Iterators[TO_STRING_TAG] = returnThis;
-            }
-          }
-          if (DEFAULT == VALUES && nativeIterator && nativeIterator.name !== VALUES) {
-            INCORRECT_VALUES_NAME = true;
-            defaultIterator = function values() {
-              return nativeIterator.call(this);
-            };
-          }
-          if ((!IS_PURE || FORCED) && IterablePrototype[ITERATOR] !== defaultIterator) {
-            createNonEnumerableProperty(IterablePrototype, ITERATOR, defaultIterator);
-          }
-          Iterators[NAME] = defaultIterator;
-          if (DEFAULT) {
-            methods = {
-              values: getIterationMethod(VALUES),
-              keys: IS_SET ? defaultIterator : getIterationMethod(KEYS),
-              entries: getIterationMethod(ENTRIES)
-            };
-            if (FORCED)
-              for (KEY in methods) {
-                if (BUGGY_SAFARI_ITERATORS || INCORRECT_VALUES_NAME || !(KEY in IterablePrototype)) {
-                  redefine(IterablePrototype, KEY, methods[KEY]);
-                }
-              }
-            else
-              $({ target: NAME, proto: true, forced: BUGGY_SAFARI_ITERATORS || INCORRECT_VALUES_NAME }, methods);
-          }
-          return methods;
-        };
-      },
-      "7f9a": function(module2, exports2, __webpack_require__) {
-        var global2 = __webpack_require__("da84");
-        var inspectSource = __webpack_require__("8925");
-        var WeakMap2 = global2.WeakMap;
-        module2.exports = typeof WeakMap2 === "function" && /native code/.test(inspectSource(WeakMap2));
-      },
-      "825a": function(module2, exports2, __webpack_require__) {
-        var isObject2 = __webpack_require__("861d");
-        module2.exports = function(it) {
-          if (!isObject2(it)) {
-            throw TypeError(String(it) + " is not an object");
-          }
-          return it;
-        };
-      },
-      "83ab": function(module2, exports2, __webpack_require__) {
-        var fails = __webpack_require__("d039");
-        module2.exports = !fails(function() {
-          return Object.defineProperty({}, 1, { get: function() {
-            return 7;
-          } })[1] != 7;
-        });
-      },
-      "8418": function(module2, exports2, __webpack_require__) {
-        var toPrimitive = __webpack_require__("c04e");
-        var definePropertyModule = __webpack_require__("9bf2");
-        var createPropertyDescriptor = __webpack_require__("5c6c");
-        module2.exports = function(object, key, value) {
-          var propertyKey = toPrimitive(key);
-          if (propertyKey in object)
-            definePropertyModule.f(object, propertyKey, createPropertyDescriptor(0, value));
-          else
-            object[propertyKey] = value;
-        };
-      },
-      "861d": function(module2, exports2) {
-        module2.exports = function(it) {
-          return typeof it === "object" ? it !== null : typeof it === "function";
-        };
-      },
-      "8875": function(module2, exports2, __webpack_require__) {
-        var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;
-        (function(root2, factory) {
-          {
-            !(__WEBPACK_AMD_DEFINE_ARRAY__ = [], __WEBPACK_AMD_DEFINE_FACTORY__ = factory, __WEBPACK_AMD_DEFINE_RESULT__ = typeof __WEBPACK_AMD_DEFINE_FACTORY__ === "function" ? __WEBPACK_AMD_DEFINE_FACTORY__.apply(exports2, __WEBPACK_AMD_DEFINE_ARRAY__) : __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_RESULT__ !== void 0 && (module2.exports = __WEBPACK_AMD_DEFINE_RESULT__));
-          }
-        })(typeof self !== "undefined" ? self : this, function() {
-          function getCurrentScript() {
-            var descriptor = Object.getOwnPropertyDescriptor(document, "currentScript");
-            if (!descriptor && "currentScript" in document && document.currentScript) {
-              return document.currentScript;
-            }
-            if (descriptor && descriptor.get !== getCurrentScript && document.currentScript) {
-              return document.currentScript;
-            }
-            try {
-              throw new Error();
-            } catch (err) {
-              var ieStackRegExp = /.*at [^(]*\((.*):(.+):(.+)\)$/ig, ffStackRegExp = /@([^@]*):(\d+):(\d+)\s*$/ig, stackDetails = ieStackRegExp.exec(err.stack) || ffStackRegExp.exec(err.stack), scriptLocation = stackDetails && stackDetails[1] || false, line = stackDetails && stackDetails[2] || false, currentLocation = document.location.href.replace(document.location.hash, ""), pageSource, inlineScriptSourceRegExp, inlineScriptSource, scripts = document.getElementsByTagName("script");
-              if (scriptLocation === currentLocation) {
-                pageSource = document.documentElement.outerHTML;
-                inlineScriptSourceRegExp = new RegExp("(?:[^\\n]+?\\n){0," + (line - 2) + "}[^<]*<script>([\\d\\D]*?)<\\/script>[\\d\\D]*", "i");
-                inlineScriptSource = pageSource.replace(inlineScriptSourceRegExp, "$1").trim();
-              }
-              for (var i = 0; i < scripts.length; i++) {
-                if (scripts[i].readyState === "interactive") {
-                  return scripts[i];
-                }
-                if (scripts[i].src === scriptLocation) {
-                  return scripts[i];
-                }
-                if (scriptLocation === currentLocation && scripts[i].innerHTML && scripts[i].innerHTML.trim() === inlineScriptSource) {
-                  return scripts[i];
-                }
-              }
-              return null;
-            }
-          }
-          return getCurrentScript;
-        });
-      },
-      "8925": function(module2, exports2, __webpack_require__) {
-        var store = __webpack_require__("c6cd");
-        var functionToString2 = Function.toString;
-        if (typeof store.inspectSource != "function") {
-          store.inspectSource = function(it) {
-            return functionToString2.call(it);
-          };
-        }
-        module2.exports = store.inspectSource;
-      },
-      "8aa5": function(module2, exports2, __webpack_require__) {
-        var charAt = __webpack_require__("6547").charAt;
-        module2.exports = function(S, index2, unicode) {
-          return index2 + (unicode ? charAt(S, index2).length : 1);
-        };
-      },
-      "8bbf": function(module2, exports2) {
-        module2.exports = __WEBPACK_EXTERNAL_MODULE__8bbf__;
-      },
-      "90e3": function(module2, exports2) {
-        var id = 0;
-        var postfix = Math.random();
-        module2.exports = function(key) {
-          return "Symbol(" + String(key === void 0 ? "" : key) + ")_" + (++id + postfix).toString(36);
-        };
-      },
-      "9112": function(module2, exports2, __webpack_require__) {
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var definePropertyModule = __webpack_require__("9bf2");
-        var createPropertyDescriptor = __webpack_require__("5c6c");
-        module2.exports = DESCRIPTORS ? function(object, key, value) {
-          return definePropertyModule.f(object, key, createPropertyDescriptor(1, value));
-        } : function(object, key, value) {
-          object[key] = value;
-          return object;
-        };
-      },
-      "9263": function(module2, exports2, __webpack_require__) {
-        var regexpFlags = __webpack_require__("ad6d");
-        var stickyHelpers = __webpack_require__("9f7f");
-        var nativeExec = RegExp.prototype.exec;
-        var nativeReplace = String.prototype.replace;
-        var patchedExec = nativeExec;
-        var UPDATES_LAST_INDEX_WRONG = function() {
-          var re1 = /a/;
-          var re2 = /b*/g;
-          nativeExec.call(re1, "a");
-          nativeExec.call(re2, "a");
-          return re1.lastIndex !== 0 || re2.lastIndex !== 0;
-        }();
-        var UNSUPPORTED_Y = stickyHelpers.UNSUPPORTED_Y || stickyHelpers.BROKEN_CARET;
-        var NPCG_INCLUDED = /()??/.exec("")[1] !== void 0;
-        var PATCH = UPDATES_LAST_INDEX_WRONG || NPCG_INCLUDED || UNSUPPORTED_Y;
-        if (PATCH) {
-          patchedExec = function exec(str) {
-            var re = this;
-            var lastIndex, reCopy, match, i;
-            var sticky = UNSUPPORTED_Y && re.sticky;
-            var flags = regexpFlags.call(re);
-            var source = re.source;
-            var charsAdded = 0;
-            var strCopy = str;
-            if (sticky) {
-              flags = flags.replace("y", "");
-              if (flags.indexOf("g") === -1) {
-                flags += "g";
-              }
-              strCopy = String(str).slice(re.lastIndex);
-              if (re.lastIndex > 0 && (!re.multiline || re.multiline && str[re.lastIndex - 1] !== "\n")) {
-                source = "(?: " + source + ")";
-                strCopy = " " + strCopy;
-                charsAdded++;
-              }
-              reCopy = new RegExp("^(?:" + source + ")", flags);
-            }
-            if (NPCG_INCLUDED) {
-              reCopy = new RegExp("^" + source + "$(?!\\s)", flags);
-            }
-            if (UPDATES_LAST_INDEX_WRONG)
-              lastIndex = re.lastIndex;
-            match = nativeExec.call(sticky ? reCopy : re, strCopy);
-            if (sticky) {
-              if (match) {
-                match.input = match.input.slice(charsAdded);
-                match[0] = match[0].slice(charsAdded);
-                match.index = re.lastIndex;
-                re.lastIndex += match[0].length;
-              } else
-                re.lastIndex = 0;
-            } else if (UPDATES_LAST_INDEX_WRONG && match) {
-              re.lastIndex = re.global ? match.index + match[0].length : lastIndex;
-            }
-            if (NPCG_INCLUDED && match && match.length > 1) {
-              nativeReplace.call(match[0], reCopy, function() {
-                for (i = 1; i < arguments.length - 2; i++) {
-                  if (arguments[i] === void 0)
-                    match[i] = void 0;
-                }
-              });
-            }
-            return match;
-          };
-        }
-        module2.exports = patchedExec;
-      },
-      "94ca": function(module2, exports2, __webpack_require__) {
-        var fails = __webpack_require__("d039");
-        var replacement = /#|\.prototype\./;
-        var isForced = function(feature, detection) {
-          var value = data[normalize(feature)];
-          return value == POLYFILL ? true : value == NATIVE ? false : typeof detection == "function" ? fails(detection) : !!detection;
-        };
-        var normalize = isForced.normalize = function(string) {
-          return String(string).replace(replacement, ".").toLowerCase();
-        };
-        var data = isForced.data = {};
-        var NATIVE = isForced.NATIVE = "N";
-        var POLYFILL = isForced.POLYFILL = "P";
-        module2.exports = isForced;
-      },
-      "99af": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var fails = __webpack_require__("d039");
-        var isArray2 = __webpack_require__("e8b5");
-        var isObject2 = __webpack_require__("861d");
-        var toObject = __webpack_require__("7b0b");
-        var toLength = __webpack_require__("50c4");
-        var createProperty = __webpack_require__("8418");
-        var arraySpeciesCreate = __webpack_require__("65f0");
-        var arrayMethodHasSpeciesSupport = __webpack_require__("1dde");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var V8_VERSION = __webpack_require__("2d00");
-        var IS_CONCAT_SPREADABLE = wellKnownSymbol("isConcatSpreadable");
-        var MAX_SAFE_INTEGER = 9007199254740991;
-        var MAXIMUM_ALLOWED_INDEX_EXCEEDED = "Maximum allowed index exceeded";
-        var IS_CONCAT_SPREADABLE_SUPPORT = V8_VERSION >= 51 || !fails(function() {
-          var array = [];
-          array[IS_CONCAT_SPREADABLE] = false;
-          return array.concat()[0] !== array;
-        });
-        var SPECIES_SUPPORT = arrayMethodHasSpeciesSupport("concat");
-        var isConcatSpreadable = function(O) {
-          if (!isObject2(O))
-            return false;
-          var spreadable = O[IS_CONCAT_SPREADABLE];
-          return spreadable !== void 0 ? !!spreadable : isArray2(O);
-        };
-        var FORCED = !IS_CONCAT_SPREADABLE_SUPPORT || !SPECIES_SUPPORT;
-        $({ target: "Array", proto: true, forced: FORCED }, {
-          concat: function concat(arg) {
-            var O = toObject(this);
-            var A = arraySpeciesCreate(O, 0);
-            var n = 0;
-            var i, k, length, len, E;
-            for (i = -1, length = arguments.length; i < length; i++) {
-              E = i === -1 ? O : arguments[i];
-              if (isConcatSpreadable(E)) {
-                len = toLength(E.length);
-                if (n + len > MAX_SAFE_INTEGER)
-                  throw TypeError(MAXIMUM_ALLOWED_INDEX_EXCEEDED);
-                for (k = 0; k < len; k++, n++)
-                  if (k in E)
-                    createProperty(A, n, E[k]);
-              } else {
-                if (n >= MAX_SAFE_INTEGER)
-                  throw TypeError(MAXIMUM_ALLOWED_INDEX_EXCEEDED);
-                createProperty(A, n++, E);
-              }
-            }
-            A.length = n;
-            return A;
-          }
-        });
-      },
-      "9bdd": function(module2, exports2, __webpack_require__) {
-        var anObject = __webpack_require__("825a");
-        module2.exports = function(iterator, fn, value, ENTRIES) {
-          try {
-            return ENTRIES ? fn(anObject(value)[0], value[1]) : fn(value);
-          } catch (error) {
-            var returnMethod = iterator["return"];
-            if (returnMethod !== void 0)
-              anObject(returnMethod.call(iterator));
-            throw error;
-          }
-        };
-      },
-      "9bf2": function(module2, exports2, __webpack_require__) {
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var IE8_DOM_DEFINE = __webpack_require__("0cfb");
-        var anObject = __webpack_require__("825a");
-        var toPrimitive = __webpack_require__("c04e");
-        var nativeDefineProperty = Object.defineProperty;
-        exports2.f = DESCRIPTORS ? nativeDefineProperty : function defineProperty(O, P, Attributes) {
-          anObject(O);
-          P = toPrimitive(P, true);
-          anObject(Attributes);
-          if (IE8_DOM_DEFINE)
-            try {
-              return nativeDefineProperty(O, P, Attributes);
-            } catch (error) {
-            }
-          if ("get" in Attributes || "set" in Attributes)
-            throw TypeError("Accessors not supported");
-          if ("value" in Attributes)
-            O[P] = Attributes.value;
-          return O;
-        };
-      },
-      "9ed3": function(module2, exports2, __webpack_require__) {
-        var IteratorPrototype = __webpack_require__("ae93").IteratorPrototype;
-        var create = __webpack_require__("7c73");
-        var createPropertyDescriptor = __webpack_require__("5c6c");
-        var setToStringTag = __webpack_require__("d44e");
-        var Iterators = __webpack_require__("3f8c");
-        var returnThis = function() {
-          return this;
-        };
-        module2.exports = function(IteratorConstructor, NAME, next) {
-          var TO_STRING_TAG = NAME + " Iterator";
-          IteratorConstructor.prototype = create(IteratorPrototype, { next: createPropertyDescriptor(1, next) });
-          setToStringTag(IteratorConstructor, TO_STRING_TAG, false, true);
-          Iterators[TO_STRING_TAG] = returnThis;
-          return IteratorConstructor;
-        };
-      },
-      "9f7f": function(module2, exports2, __webpack_require__) {
-        var fails = __webpack_require__("d039");
-        function RE(s, f) {
-          return RegExp(s, f);
-        }
-        exports2.UNSUPPORTED_Y = fails(function() {
-          var re = RE("a", "y");
-          re.lastIndex = 2;
-          return re.exec("abcd") != null;
-        });
-        exports2.BROKEN_CARET = fails(function() {
-          var re = RE("^r", "gy");
-          re.lastIndex = 2;
-          return re.exec("str") != null;
-        });
-      },
-      "a2bf": function(module2, exports2, __webpack_require__) {
-        var isArray2 = __webpack_require__("e8b5");
-        var toLength = __webpack_require__("50c4");
-        var bind3 = __webpack_require__("0366");
-        var flattenIntoArray = function(target, original, source, sourceLen, start, depth, mapper, thisArg) {
-          var targetIndex = start;
-          var sourceIndex = 0;
-          var mapFn = mapper ? bind3(mapper, thisArg, 3) : false;
-          var element;
-          while (sourceIndex < sourceLen) {
-            if (sourceIndex in source) {
-              element = mapFn ? mapFn(source[sourceIndex], sourceIndex, original) : source[sourceIndex];
-              if (depth > 0 && isArray2(element)) {
-                targetIndex = flattenIntoArray(target, original, element, toLength(element.length), targetIndex, depth - 1) - 1;
-              } else {
-                if (targetIndex >= 9007199254740991)
-                  throw TypeError("Exceed the acceptable array length");
-                target[targetIndex] = element;
-              }
-              targetIndex++;
-            }
-            sourceIndex++;
-          }
-          return targetIndex;
-        };
-        module2.exports = flattenIntoArray;
-      },
-      "a352": function(module2, exports2) {
-        module2.exports = __WEBPACK_EXTERNAL_MODULE_a352__;
-      },
-      "a434": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var toAbsoluteIndex = __webpack_require__("23cb");
-        var toInteger = __webpack_require__("a691");
-        var toLength = __webpack_require__("50c4");
-        var toObject = __webpack_require__("7b0b");
-        var arraySpeciesCreate = __webpack_require__("65f0");
-        var createProperty = __webpack_require__("8418");
-        var arrayMethodHasSpeciesSupport = __webpack_require__("1dde");
-        var arrayMethodUsesToLength = __webpack_require__("ae40");
-        var HAS_SPECIES_SUPPORT = arrayMethodHasSpeciesSupport("splice");
-        var USES_TO_LENGTH = arrayMethodUsesToLength("splice", { ACCESSORS: true, 0: 0, 1: 2 });
-        var max = Math.max;
-        var min = Math.min;
-        var MAX_SAFE_INTEGER = 9007199254740991;
-        var MAXIMUM_ALLOWED_LENGTH_EXCEEDED = "Maximum allowed length exceeded";
-        $({ target: "Array", proto: true, forced: !HAS_SPECIES_SUPPORT || !USES_TO_LENGTH }, {
-          splice: function splice(start, deleteCount) {
-            var O = toObject(this);
-            var len = toLength(O.length);
-            var actualStart = toAbsoluteIndex(start, len);
-            var argumentsLength = arguments.length;
-            var insertCount, actualDeleteCount, A, k, from, to;
-            if (argumentsLength === 0) {
-              insertCount = actualDeleteCount = 0;
-            } else if (argumentsLength === 1) {
-              insertCount = 0;
-              actualDeleteCount = len - actualStart;
-            } else {
-              insertCount = argumentsLength - 2;
-              actualDeleteCount = min(max(toInteger(deleteCount), 0), len - actualStart);
-            }
-            if (len + insertCount - actualDeleteCount > MAX_SAFE_INTEGER) {
-              throw TypeError(MAXIMUM_ALLOWED_LENGTH_EXCEEDED);
-            }
-            A = arraySpeciesCreate(O, actualDeleteCount);
-            for (k = 0; k < actualDeleteCount; k++) {
-              from = actualStart + k;
-              if (from in O)
-                createProperty(A, k, O[from]);
-            }
-            A.length = actualDeleteCount;
-            if (insertCount < actualDeleteCount) {
-              for (k = actualStart; k < len - actualDeleteCount; k++) {
-                from = k + actualDeleteCount;
-                to = k + insertCount;
-                if (from in O)
-                  O[to] = O[from];
-                else
-                  delete O[to];
-              }
-              for (k = len; k > len - actualDeleteCount + insertCount; k--)
-                delete O[k - 1];
-            } else if (insertCount > actualDeleteCount) {
-              for (k = len - actualDeleteCount; k > actualStart; k--) {
-                from = k + actualDeleteCount - 1;
-                to = k + insertCount - 1;
-                if (from in O)
-                  O[to] = O[from];
-                else
-                  delete O[to];
-              }
-            }
-            for (k = 0; k < insertCount; k++) {
-              O[k + actualStart] = arguments[k + 2];
-            }
-            O.length = len - actualDeleteCount + insertCount;
-            return A;
-          }
-        });
-      },
-      "a4d3": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var global2 = __webpack_require__("da84");
-        var getBuiltIn = __webpack_require__("d066");
-        var IS_PURE = __webpack_require__("c430");
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var NATIVE_SYMBOL = __webpack_require__("4930");
-        var USE_SYMBOL_AS_UID = __webpack_require__("fdbf");
-        var fails = __webpack_require__("d039");
-        var has2 = __webpack_require__("5135");
-        var isArray2 = __webpack_require__("e8b5");
-        var isObject2 = __webpack_require__("861d");
-        var anObject = __webpack_require__("825a");
-        var toObject = __webpack_require__("7b0b");
-        var toIndexedObject = __webpack_require__("fc6a");
-        var toPrimitive = __webpack_require__("c04e");
-        var createPropertyDescriptor = __webpack_require__("5c6c");
-        var nativeObjectCreate = __webpack_require__("7c73");
-        var objectKeys = __webpack_require__("df75");
-        var getOwnPropertyNamesModule = __webpack_require__("241c");
-        var getOwnPropertyNamesExternal = __webpack_require__("057f");
-        var getOwnPropertySymbolsModule = __webpack_require__("7418");
-        var getOwnPropertyDescriptorModule = __webpack_require__("06cf");
-        var definePropertyModule = __webpack_require__("9bf2");
-        var propertyIsEnumerableModule = __webpack_require__("d1e7");
-        var createNonEnumerableProperty = __webpack_require__("9112");
-        var redefine = __webpack_require__("6eeb");
-        var shared = __webpack_require__("5692");
-        var sharedKey = __webpack_require__("f772");
-        var hiddenKeys = __webpack_require__("d012");
-        var uid = __webpack_require__("90e3");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var wrappedWellKnownSymbolModule = __webpack_require__("e538");
-        var defineWellKnownSymbol = __webpack_require__("746f");
-        var setToStringTag = __webpack_require__("d44e");
-        var InternalStateModule = __webpack_require__("69f3");
-        var $forEach = __webpack_require__("b727").forEach;
-        var HIDDEN = sharedKey("hidden");
-        var SYMBOL = "Symbol";
-        var PROTOTYPE = "prototype";
-        var TO_PRIMITIVE = wellKnownSymbol("toPrimitive");
-        var setInternalState = InternalStateModule.set;
-        var getInternalState = InternalStateModule.getterFor(SYMBOL);
-        var ObjectPrototype = Object[PROTOTYPE];
-        var $Symbol = global2.Symbol;
-        var $stringify = getBuiltIn("JSON", "stringify");
-        var nativeGetOwnPropertyDescriptor = getOwnPropertyDescriptorModule.f;
-        var nativeDefineProperty = definePropertyModule.f;
-        var nativeGetOwnPropertyNames = getOwnPropertyNamesExternal.f;
-        var nativePropertyIsEnumerable = propertyIsEnumerableModule.f;
-        var AllSymbols = shared("symbols");
-        var ObjectPrototypeSymbols = shared("op-symbols");
-        var StringToSymbolRegistry = shared("string-to-symbol-registry");
-        var SymbolToStringRegistry = shared("symbol-to-string-registry");
-        var WellKnownSymbolsStore = shared("wks");
-        var QObject = global2.QObject;
-        var USE_SETTER = !QObject || !QObject[PROTOTYPE] || !QObject[PROTOTYPE].findChild;
-        var setSymbolDescriptor = DESCRIPTORS && fails(function() {
-          return nativeObjectCreate(nativeDefineProperty({}, "a", {
-            get: function() {
-              return nativeDefineProperty(this, "a", { value: 7 }).a;
-            }
-          })).a != 7;
-        }) ? function(O, P, Attributes) {
-          var ObjectPrototypeDescriptor = nativeGetOwnPropertyDescriptor(ObjectPrototype, P);
-          if (ObjectPrototypeDescriptor)
-            delete ObjectPrototype[P];
-          nativeDefineProperty(O, P, Attributes);
-          if (ObjectPrototypeDescriptor && O !== ObjectPrototype) {
-            nativeDefineProperty(ObjectPrototype, P, ObjectPrototypeDescriptor);
-          }
-        } : nativeDefineProperty;
-        var wrap = function(tag, description) {
-          var symbol = AllSymbols[tag] = nativeObjectCreate($Symbol[PROTOTYPE]);
-          setInternalState(symbol, {
-            type: SYMBOL,
-            tag,
-            description
-          });
-          if (!DESCRIPTORS)
-            symbol.description = description;
-          return symbol;
-        };
-        var isSymbol2 = USE_SYMBOL_AS_UID ? function(it) {
-          return typeof it == "symbol";
-        } : function(it) {
-          return Object(it) instanceof $Symbol;
-        };
-        var $defineProperty = function defineProperty(O, P, Attributes) {
-          if (O === ObjectPrototype)
-            $defineProperty(ObjectPrototypeSymbols, P, Attributes);
-          anObject(O);
-          var key = toPrimitive(P, true);
-          anObject(Attributes);
-          if (has2(AllSymbols, key)) {
-            if (!Attributes.enumerable) {
-              if (!has2(O, HIDDEN))
-                nativeDefineProperty(O, HIDDEN, createPropertyDescriptor(1, {}));
-              O[HIDDEN][key] = true;
-            } else {
-              if (has2(O, HIDDEN) && O[HIDDEN][key])
-                O[HIDDEN][key] = false;
-              Attributes = nativeObjectCreate(Attributes, { enumerable: createPropertyDescriptor(0, false) });
-            }
-            return setSymbolDescriptor(O, key, Attributes);
-          }
-          return nativeDefineProperty(O, key, Attributes);
-        };
-        var $defineProperties = function defineProperties(O, Properties) {
-          anObject(O);
-          var properties = toIndexedObject(Properties);
-          var keys = objectKeys(properties).concat($getOwnPropertySymbols(properties));
-          $forEach(keys, function(key) {
-            if (!DESCRIPTORS || $propertyIsEnumerable.call(properties, key))
-              $defineProperty(O, key, properties[key]);
-          });
-          return O;
-        };
-        var $create = function create(O, Properties) {
-          return Properties === void 0 ? nativeObjectCreate(O) : $defineProperties(nativeObjectCreate(O), Properties);
-        };
-        var $propertyIsEnumerable = function propertyIsEnumerable(V) {
-          var P = toPrimitive(V, true);
-          var enumerable = nativePropertyIsEnumerable.call(this, P);
-          if (this === ObjectPrototype && has2(AllSymbols, P) && !has2(ObjectPrototypeSymbols, P))
-            return false;
-          return enumerable || !has2(this, P) || !has2(AllSymbols, P) || has2(this, HIDDEN) && this[HIDDEN][P] ? enumerable : true;
-        };
-        var $getOwnPropertyDescriptor = function getOwnPropertyDescriptor(O, P) {
-          var it = toIndexedObject(O);
-          var key = toPrimitive(P, true);
-          if (it === ObjectPrototype && has2(AllSymbols, key) && !has2(ObjectPrototypeSymbols, key))
-            return;
-          var descriptor = nativeGetOwnPropertyDescriptor(it, key);
-          if (descriptor && has2(AllSymbols, key) && !(has2(it, HIDDEN) && it[HIDDEN][key])) {
-            descriptor.enumerable = true;
-          }
-          return descriptor;
-        };
-        var $getOwnPropertyNames = function getOwnPropertyNames(O) {
-          var names = nativeGetOwnPropertyNames(toIndexedObject(O));
-          var result = [];
-          $forEach(names, function(key) {
-            if (!has2(AllSymbols, key) && !has2(hiddenKeys, key))
-              result.push(key);
-          });
-          return result;
-        };
-        var $getOwnPropertySymbols = function getOwnPropertySymbols(O) {
-          var IS_OBJECT_PROTOTYPE = O === ObjectPrototype;
-          var names = nativeGetOwnPropertyNames(IS_OBJECT_PROTOTYPE ? ObjectPrototypeSymbols : toIndexedObject(O));
-          var result = [];
-          $forEach(names, function(key) {
-            if (has2(AllSymbols, key) && (!IS_OBJECT_PROTOTYPE || has2(ObjectPrototype, key))) {
-              result.push(AllSymbols[key]);
-            }
-          });
-          return result;
-        };
-        if (!NATIVE_SYMBOL) {
-          $Symbol = function Symbol2() {
-            if (this instanceof $Symbol)
-              throw TypeError("Symbol is not a constructor");
-            var description = !arguments.length || arguments[0] === void 0 ? void 0 : String(arguments[0]);
-            var tag = uid(description);
-            var setter = function(value) {
-              if (this === ObjectPrototype)
-                setter.call(ObjectPrototypeSymbols, value);
-              if (has2(this, HIDDEN) && has2(this[HIDDEN], tag))
-                this[HIDDEN][tag] = false;
-              setSymbolDescriptor(this, tag, createPropertyDescriptor(1, value));
-            };
-            if (DESCRIPTORS && USE_SETTER)
-              setSymbolDescriptor(ObjectPrototype, tag, { configurable: true, set: setter });
-            return wrap(tag, description);
-          };
-          redefine($Symbol[PROTOTYPE], "toString", function toString() {
-            return getInternalState(this).tag;
-          });
-          redefine($Symbol, "withoutSetter", function(description) {
-            return wrap(uid(description), description);
-          });
-          propertyIsEnumerableModule.f = $propertyIsEnumerable;
-          definePropertyModule.f = $defineProperty;
-          getOwnPropertyDescriptorModule.f = $getOwnPropertyDescriptor;
-          getOwnPropertyNamesModule.f = getOwnPropertyNamesExternal.f = $getOwnPropertyNames;
-          getOwnPropertySymbolsModule.f = $getOwnPropertySymbols;
-          wrappedWellKnownSymbolModule.f = function(name) {
-            return wrap(wellKnownSymbol(name), name);
-          };
-          if (DESCRIPTORS) {
-            nativeDefineProperty($Symbol[PROTOTYPE], "description", {
-              configurable: true,
-              get: function description() {
-                return getInternalState(this).description;
-              }
-            });
-            if (!IS_PURE) {
-              redefine(ObjectPrototype, "propertyIsEnumerable", $propertyIsEnumerable, { unsafe: true });
-            }
-          }
-        }
-        $({ global: true, wrap: true, forced: !NATIVE_SYMBOL, sham: !NATIVE_SYMBOL }, {
-          Symbol: $Symbol
-        });
-        $forEach(objectKeys(WellKnownSymbolsStore), function(name) {
-          defineWellKnownSymbol(name);
-        });
-        $({ target: SYMBOL, stat: true, forced: !NATIVE_SYMBOL }, {
-          "for": function(key) {
-            var string = String(key);
-            if (has2(StringToSymbolRegistry, string))
-              return StringToSymbolRegistry[string];
-            var symbol = $Symbol(string);
-            StringToSymbolRegistry[string] = symbol;
-            SymbolToStringRegistry[symbol] = string;
-            return symbol;
-          },
-          keyFor: function keyFor(sym) {
-            if (!isSymbol2(sym))
-              throw TypeError(sym + " is not a symbol");
-            if (has2(SymbolToStringRegistry, sym))
-              return SymbolToStringRegistry[sym];
-          },
-          useSetter: function() {
-            USE_SETTER = true;
-          },
-          useSimple: function() {
-            USE_SETTER = false;
-          }
-        });
-        $({ target: "Object", stat: true, forced: !NATIVE_SYMBOL, sham: !DESCRIPTORS }, {
-          create: $create,
-          defineProperty: $defineProperty,
-          defineProperties: $defineProperties,
-          getOwnPropertyDescriptor: $getOwnPropertyDescriptor
-        });
-        $({ target: "Object", stat: true, forced: !NATIVE_SYMBOL }, {
-          getOwnPropertyNames: $getOwnPropertyNames,
-          getOwnPropertySymbols: $getOwnPropertySymbols
-        });
-        $({ target: "Object", stat: true, forced: fails(function() {
-          getOwnPropertySymbolsModule.f(1);
-        }) }, {
-          getOwnPropertySymbols: function getOwnPropertySymbols(it) {
-            return getOwnPropertySymbolsModule.f(toObject(it));
-          }
-        });
-        if ($stringify) {
-          var FORCED_JSON_STRINGIFY = !NATIVE_SYMBOL || fails(function() {
-            var symbol = $Symbol();
-            return $stringify([symbol]) != "[null]" || $stringify({ a: symbol }) != "{}" || $stringify(Object(symbol)) != "{}";
-          });
-          $({ target: "JSON", stat: true, forced: FORCED_JSON_STRINGIFY }, {
-            stringify: function stringify3(it, replacer, space) {
-              var args = [it];
-              var index2 = 1;
-              var $replacer;
-              while (arguments.length > index2)
-                args.push(arguments[index2++]);
-              $replacer = replacer;
-              if (!isObject2(replacer) && it === void 0 || isSymbol2(it))
-                return;
-              if (!isArray2(replacer))
-                replacer = function(key, value) {
-                  if (typeof $replacer == "function")
-                    value = $replacer.call(this, key, value);
-                  if (!isSymbol2(value))
-                    return value;
-                };
-              args[1] = replacer;
-              return $stringify.apply(null, args);
-            }
-          });
-        }
-        if (!$Symbol[PROTOTYPE][TO_PRIMITIVE]) {
-          createNonEnumerableProperty($Symbol[PROTOTYPE], TO_PRIMITIVE, $Symbol[PROTOTYPE].valueOf);
-        }
-        setToStringTag($Symbol, SYMBOL);
-        hiddenKeys[HIDDEN] = true;
-      },
-      "a630": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var from = __webpack_require__("4df4");
-        var checkCorrectnessOfIteration = __webpack_require__("1c7e");
-        var INCORRECT_ITERATION = !checkCorrectnessOfIteration(function(iterable) {
-          Array.from(iterable);
-        });
-        $({ target: "Array", stat: true, forced: INCORRECT_ITERATION }, {
-          from
-        });
-      },
-      "a640": function(module2, exports2, __webpack_require__) {
-        var fails = __webpack_require__("d039");
-        module2.exports = function(METHOD_NAME, argument) {
-          var method = [][METHOD_NAME];
-          return !!method && fails(function() {
-            method.call(null, argument || function() {
-              throw 1;
-            }, 1);
-          });
-        };
-      },
-      "a691": function(module2, exports2) {
-        var ceil = Math.ceil;
-        var floor = Math.floor;
-        module2.exports = function(argument) {
-          return isNaN(argument = +argument) ? 0 : (argument > 0 ? floor : ceil)(argument);
-        };
-      },
-      "ab13": function(module2, exports2, __webpack_require__) {
-        var wellKnownSymbol = __webpack_require__("b622");
-        var MATCH = wellKnownSymbol("match");
-        module2.exports = function(METHOD_NAME) {
-          var regexp = /./;
-          try {
-            "/./"[METHOD_NAME](regexp);
-          } catch (e) {
-            try {
-              regexp[MATCH] = false;
-              return "/./"[METHOD_NAME](regexp);
-            } catch (f) {
-            }
-          }
-          return false;
-        };
-      },
-      "ac1f": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var exec = __webpack_require__("9263");
-        $({ target: "RegExp", proto: true, forced: /./.exec !== exec }, {
-          exec
-        });
-      },
-      "ad6d": function(module2, exports2, __webpack_require__) {
-        var anObject = __webpack_require__("825a");
-        module2.exports = function() {
-          var that = anObject(this);
-          var result = "";
-          if (that.global)
-            result += "g";
-          if (that.ignoreCase)
-            result += "i";
-          if (that.multiline)
-            result += "m";
-          if (that.dotAll)
-            result += "s";
-          if (that.unicode)
-            result += "u";
-          if (that.sticky)
-            result += "y";
-          return result;
-        };
-      },
-      "ae40": function(module2, exports2, __webpack_require__) {
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var fails = __webpack_require__("d039");
-        var has2 = __webpack_require__("5135");
-        var defineProperty = Object.defineProperty;
-        var cache = {};
-        var thrower = function(it) {
-          throw it;
-        };
-        module2.exports = function(METHOD_NAME, options) {
-          if (has2(cache, METHOD_NAME))
-            return cache[METHOD_NAME];
-          if (!options)
-            options = {};
-          var method = [][METHOD_NAME];
-          var ACCESSORS = has2(options, "ACCESSORS") ? options.ACCESSORS : false;
-          var argument0 = has2(options, 0) ? options[0] : thrower;
-          var argument1 = has2(options, 1) ? options[1] : void 0;
-          return cache[METHOD_NAME] = !!method && !fails(function() {
-            if (ACCESSORS && !DESCRIPTORS)
-              return true;
-            var O = { length: -1 };
-            if (ACCESSORS)
-              defineProperty(O, 1, { enumerable: true, get: thrower });
-            else
-              O[1] = 1;
-            method.call(O, argument0, argument1);
-          });
-        };
-      },
-      "ae93": function(module2, exports2, __webpack_require__) {
-        var getPrototypeOf = __webpack_require__("e163");
-        var createNonEnumerableProperty = __webpack_require__("9112");
-        var has2 = __webpack_require__("5135");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var IS_PURE = __webpack_require__("c430");
-        var ITERATOR = wellKnownSymbol("iterator");
-        var BUGGY_SAFARI_ITERATORS = false;
-        var returnThis = function() {
-          return this;
-        };
-        var IteratorPrototype, PrototypeOfArrayIteratorPrototype, arrayIterator;
-        if ([].keys) {
-          arrayIterator = [].keys();
-          if (!("next" in arrayIterator))
-            BUGGY_SAFARI_ITERATORS = true;
-          else {
-            PrototypeOfArrayIteratorPrototype = getPrototypeOf(getPrototypeOf(arrayIterator));
-            if (PrototypeOfArrayIteratorPrototype !== Object.prototype)
-              IteratorPrototype = PrototypeOfArrayIteratorPrototype;
-          }
-        }
-        if (IteratorPrototype == void 0)
-          IteratorPrototype = {};
-        if (!IS_PURE && !has2(IteratorPrototype, ITERATOR)) {
-          createNonEnumerableProperty(IteratorPrototype, ITERATOR, returnThis);
-        }
-        module2.exports = {
-          IteratorPrototype,
-          BUGGY_SAFARI_ITERATORS
-        };
-      },
-      "b041": function(module2, exports2, __webpack_require__) {
-        var TO_STRING_TAG_SUPPORT = __webpack_require__("00ee");
-        var classof = __webpack_require__("f5df");
-        module2.exports = TO_STRING_TAG_SUPPORT ? {}.toString : function toString() {
-          return "[object " + classof(this) + "]";
-        };
-      },
-      "b0c0": function(module2, exports2, __webpack_require__) {
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var defineProperty = __webpack_require__("9bf2").f;
-        var FunctionPrototype = Function.prototype;
-        var FunctionPrototypeToString = FunctionPrototype.toString;
-        var nameRE = /^\s*function ([^ (]*)/;
-        var NAME = "name";
-        if (DESCRIPTORS && !(NAME in FunctionPrototype)) {
-          defineProperty(FunctionPrototype, NAME, {
-            configurable: true,
-            get: function() {
-              try {
-                return FunctionPrototypeToString.call(this).match(nameRE)[1];
-              } catch (error) {
-                return "";
-              }
-            }
-          });
-        }
-      },
-      "b622": function(module2, exports2, __webpack_require__) {
-        var global2 = __webpack_require__("da84");
-        var shared = __webpack_require__("5692");
-        var has2 = __webpack_require__("5135");
-        var uid = __webpack_require__("90e3");
-        var NATIVE_SYMBOL = __webpack_require__("4930");
-        var USE_SYMBOL_AS_UID = __webpack_require__("fdbf");
-        var WellKnownSymbolsStore = shared("wks");
-        var Symbol2 = global2.Symbol;
-        var createWellKnownSymbol = USE_SYMBOL_AS_UID ? Symbol2 : Symbol2 && Symbol2.withoutSetter || uid;
-        module2.exports = function(name) {
-          if (!has2(WellKnownSymbolsStore, name)) {
-            if (NATIVE_SYMBOL && has2(Symbol2, name))
-              WellKnownSymbolsStore[name] = Symbol2[name];
-            else
-              WellKnownSymbolsStore[name] = createWellKnownSymbol("Symbol." + name);
-          }
-          return WellKnownSymbolsStore[name];
-        };
-      },
-      "b64b": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var toObject = __webpack_require__("7b0b");
-        var nativeKeys = __webpack_require__("df75");
-        var fails = __webpack_require__("d039");
-        var FAILS_ON_PRIMITIVES = fails(function() {
-          nativeKeys(1);
-        });
-        $({ target: "Object", stat: true, forced: FAILS_ON_PRIMITIVES }, {
-          keys: function keys(it) {
-            return nativeKeys(toObject(it));
-          }
-        });
-      },
-      "b727": function(module2, exports2, __webpack_require__) {
-        var bind3 = __webpack_require__("0366");
-        var IndexedObject = __webpack_require__("44ad");
-        var toObject = __webpack_require__("7b0b");
-        var toLength = __webpack_require__("50c4");
-        var arraySpeciesCreate = __webpack_require__("65f0");
-        var push2 = [].push;
-        var createMethod = function(TYPE) {
-          var IS_MAP = TYPE == 1;
-          var IS_FILTER = TYPE == 2;
-          var IS_SOME = TYPE == 3;
-          var IS_EVERY = TYPE == 4;
-          var IS_FIND_INDEX = TYPE == 6;
-          var NO_HOLES = TYPE == 5 || IS_FIND_INDEX;
-          return function($this, callbackfn, that, specificCreate) {
-            var O = toObject($this);
-            var self2 = IndexedObject(O);
-            var boundFunction = bind3(callbackfn, that, 3);
-            var length = toLength(self2.length);
-            var index2 = 0;
-            var create = specificCreate || arraySpeciesCreate;
-            var target = IS_MAP ? create($this, length) : IS_FILTER ? create($this, 0) : void 0;
-            var value, result;
-            for (; length > index2; index2++)
-              if (NO_HOLES || index2 in self2) {
-                value = self2[index2];
-                result = boundFunction(value, index2, O);
-                if (TYPE) {
-                  if (IS_MAP)
-                    target[index2] = result;
-                  else if (result)
-                    switch (TYPE) {
-                      case 3:
-                        return true;
-                      case 5:
-                        return value;
-                      case 6:
-                        return index2;
-                      case 2:
-                        push2.call(target, value);
-                    }
-                  else if (IS_EVERY)
-                    return false;
-                }
-              }
-            return IS_FIND_INDEX ? -1 : IS_SOME || IS_EVERY ? IS_EVERY : target;
-          };
-        };
-        module2.exports = {
-          forEach: createMethod(0),
-          map: createMethod(1),
-          filter: createMethod(2),
-          some: createMethod(3),
-          every: createMethod(4),
-          find: createMethod(5),
-          findIndex: createMethod(6)
-        };
-      },
-      "c04e": function(module2, exports2, __webpack_require__) {
-        var isObject2 = __webpack_require__("861d");
-        module2.exports = function(input, PREFERRED_STRING) {
-          if (!isObject2(input))
-            return input;
-          var fn, val;
-          if (PREFERRED_STRING && typeof (fn = input.toString) == "function" && !isObject2(val = fn.call(input)))
-            return val;
-          if (typeof (fn = input.valueOf) == "function" && !isObject2(val = fn.call(input)))
-            return val;
-          if (!PREFERRED_STRING && typeof (fn = input.toString) == "function" && !isObject2(val = fn.call(input)))
-            return val;
-          throw TypeError("Can't convert object to primitive value");
-        };
-      },
-      "c430": function(module2, exports2) {
-        module2.exports = false;
-      },
-      "c6b6": function(module2, exports2) {
-        var toString = {}.toString;
-        module2.exports = function(it) {
-          return toString.call(it).slice(8, -1);
-        };
-      },
-      "c6cd": function(module2, exports2, __webpack_require__) {
-        var global2 = __webpack_require__("da84");
-        var setGlobal = __webpack_require__("ce4e");
-        var SHARED = "__core-js_shared__";
-        var store = global2[SHARED] || setGlobal(SHARED, {});
-        module2.exports = store;
-      },
-      "c740": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var $findIndex = __webpack_require__("b727").findIndex;
-        var addToUnscopables = __webpack_require__("44d2");
-        var arrayMethodUsesToLength = __webpack_require__("ae40");
-        var FIND_INDEX = "findIndex";
-        var SKIPS_HOLES = true;
-        var USES_TO_LENGTH = arrayMethodUsesToLength(FIND_INDEX);
-        if (FIND_INDEX in [])
-          Array(1)[FIND_INDEX](function() {
-            SKIPS_HOLES = false;
-          });
-        $({ target: "Array", proto: true, forced: SKIPS_HOLES || !USES_TO_LENGTH }, {
-          findIndex: function findIndex(callbackfn) {
-            return $findIndex(this, callbackfn, arguments.length > 1 ? arguments[1] : void 0);
-          }
-        });
-        addToUnscopables(FIND_INDEX);
-      },
-      "c8ba": function(module2, exports2) {
-        var g;
-        g = function() {
-          return this;
-        }();
-        try {
-          g = g || new Function("return this")();
-        } catch (e) {
-          if (typeof window === "object")
-            g = window;
-        }
-        module2.exports = g;
-      },
-      "c975": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var $indexOf2 = __webpack_require__("4d64").indexOf;
-        var arrayMethodIsStrict = __webpack_require__("a640");
-        var arrayMethodUsesToLength = __webpack_require__("ae40");
-        var nativeIndexOf = [].indexOf;
-        var NEGATIVE_ZERO = !!nativeIndexOf && 1 / [1].indexOf(1, -0) < 0;
-        var STRICT_METHOD = arrayMethodIsStrict("indexOf");
-        var USES_TO_LENGTH = arrayMethodUsesToLength("indexOf", { ACCESSORS: true, 1: 0 });
-        $({ target: "Array", proto: true, forced: NEGATIVE_ZERO || !STRICT_METHOD || !USES_TO_LENGTH }, {
-          indexOf: function indexOf2(searchElement) {
-            return NEGATIVE_ZERO ? nativeIndexOf.apply(this, arguments) || 0 : $indexOf2(this, searchElement, arguments.length > 1 ? arguments[1] : void 0);
-          }
-        });
-      },
-      "ca84": function(module2, exports2, __webpack_require__) {
-        var has2 = __webpack_require__("5135");
-        var toIndexedObject = __webpack_require__("fc6a");
-        var indexOf2 = __webpack_require__("4d64").indexOf;
-        var hiddenKeys = __webpack_require__("d012");
-        module2.exports = function(object, names) {
-          var O = toIndexedObject(object);
-          var i = 0;
-          var result = [];
-          var key;
-          for (key in O)
-            !has2(hiddenKeys, key) && has2(O, key) && result.push(key);
-          while (names.length > i)
-            if (has2(O, key = names[i++])) {
-              ~indexOf2(result, key) || result.push(key);
-            }
-          return result;
-        };
-      },
-      "caad": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var $includes = __webpack_require__("4d64").includes;
-        var addToUnscopables = __webpack_require__("44d2");
-        var arrayMethodUsesToLength = __webpack_require__("ae40");
-        var USES_TO_LENGTH = arrayMethodUsesToLength("indexOf", { ACCESSORS: true, 1: 0 });
-        $({ target: "Array", proto: true, forced: !USES_TO_LENGTH }, {
-          includes: function includes(el) {
-            return $includes(this, el, arguments.length > 1 ? arguments[1] : void 0);
-          }
-        });
-        addToUnscopables("includes");
-      },
-      "cc12": function(module2, exports2, __webpack_require__) {
-        var global2 = __webpack_require__("da84");
-        var isObject2 = __webpack_require__("861d");
-        var document2 = global2.document;
-        var EXISTS = isObject2(document2) && isObject2(document2.createElement);
-        module2.exports = function(it) {
-          return EXISTS ? document2.createElement(it) : {};
-        };
-      },
-      "ce4e": function(module2, exports2, __webpack_require__) {
-        var global2 = __webpack_require__("da84");
-        var createNonEnumerableProperty = __webpack_require__("9112");
-        module2.exports = function(key, value) {
-          try {
-            createNonEnumerableProperty(global2, key, value);
-          } catch (error) {
-            global2[key] = value;
-          }
-          return value;
-        };
-      },
-      "d012": function(module2, exports2) {
-        module2.exports = {};
-      },
-      "d039": function(module2, exports2) {
-        module2.exports = function(exec) {
-          try {
-            return !!exec();
-          } catch (error) {
-            return true;
-          }
-        };
-      },
-      "d066": function(module2, exports2, __webpack_require__) {
-        var path = __webpack_require__("428f");
-        var global2 = __webpack_require__("da84");
-        var aFunction = function(variable) {
-          return typeof variable == "function" ? variable : void 0;
-        };
-        module2.exports = function(namespace, method) {
-          return arguments.length < 2 ? aFunction(path[namespace]) || aFunction(global2[namespace]) : path[namespace] && path[namespace][method] || global2[namespace] && global2[namespace][method];
-        };
-      },
-      "d1e7": function(module2, exports2, __webpack_require__) {
-        var nativePropertyIsEnumerable = {}.propertyIsEnumerable;
-        var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-        var NASHORN_BUG = getOwnPropertyDescriptor && !nativePropertyIsEnumerable.call({ 1: 2 }, 1);
-        exports2.f = NASHORN_BUG ? function propertyIsEnumerable(V) {
-          var descriptor = getOwnPropertyDescriptor(this, V);
-          return !!descriptor && descriptor.enumerable;
-        } : nativePropertyIsEnumerable;
-      },
-      "d28b": function(module2, exports2, __webpack_require__) {
-        var defineWellKnownSymbol = __webpack_require__("746f");
-        defineWellKnownSymbol("iterator");
-      },
-      "d2bb": function(module2, exports2, __webpack_require__) {
-        var anObject = __webpack_require__("825a");
-        var aPossiblePrototype = __webpack_require__("3bbe");
-        module2.exports = Object.setPrototypeOf || ("__proto__" in {} ? function() {
-          var CORRECT_SETTER = false;
-          var test = {};
-          var setter;
-          try {
-            setter = Object.getOwnPropertyDescriptor(Object.prototype, "__proto__").set;
-            setter.call(test, []);
-            CORRECT_SETTER = test instanceof Array;
-          } catch (error) {
-          }
-          return function setPrototypeOf(O, proto) {
-            anObject(O);
-            aPossiblePrototype(proto);
-            if (CORRECT_SETTER)
-              setter.call(O, proto);
-            else
-              O.__proto__ = proto;
-            return O;
-          };
-        }() : void 0);
-      },
-      "d3b7": function(module2, exports2, __webpack_require__) {
-        var TO_STRING_TAG_SUPPORT = __webpack_require__("00ee");
-        var redefine = __webpack_require__("6eeb");
-        var toString = __webpack_require__("b041");
-        if (!TO_STRING_TAG_SUPPORT) {
-          redefine(Object.prototype, "toString", toString, { unsafe: true });
-        }
-      },
-      "d44e": function(module2, exports2, __webpack_require__) {
-        var defineProperty = __webpack_require__("9bf2").f;
-        var has2 = __webpack_require__("5135");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var TO_STRING_TAG = wellKnownSymbol("toStringTag");
-        module2.exports = function(it, TAG, STATIC) {
-          if (it && !has2(it = STATIC ? it : it.prototype, TO_STRING_TAG)) {
-            defineProperty(it, TO_STRING_TAG, { configurable: true, value: TAG });
-          }
-        };
-      },
-      "d58f": function(module2, exports2, __webpack_require__) {
-        var aFunction = __webpack_require__("1c0b");
-        var toObject = __webpack_require__("7b0b");
-        var IndexedObject = __webpack_require__("44ad");
-        var toLength = __webpack_require__("50c4");
-        var createMethod = function(IS_RIGHT) {
-          return function(that, callbackfn, argumentsLength, memo) {
-            aFunction(callbackfn);
-            var O = toObject(that);
-            var self2 = IndexedObject(O);
-            var length = toLength(O.length);
-            var index2 = IS_RIGHT ? length - 1 : 0;
-            var i = IS_RIGHT ? -1 : 1;
-            if (argumentsLength < 2)
-              while (true) {
-                if (index2 in self2) {
-                  memo = self2[index2];
-                  index2 += i;
-                  break;
-                }
-                index2 += i;
-                if (IS_RIGHT ? index2 < 0 : length <= index2) {
-                  throw TypeError("Reduce of empty array with no initial value");
-                }
-              }
-            for (; IS_RIGHT ? index2 >= 0 : length > index2; index2 += i)
-              if (index2 in self2) {
-                memo = callbackfn(memo, self2[index2], index2, O);
-              }
-            return memo;
-          };
-        };
-        module2.exports = {
-          left: createMethod(false),
-          right: createMethod(true)
-        };
-      },
-      "d784": function(module2, exports2, __webpack_require__) {
-        __webpack_require__("ac1f");
-        var redefine = __webpack_require__("6eeb");
-        var fails = __webpack_require__("d039");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var regexpExec = __webpack_require__("9263");
-        var createNonEnumerableProperty = __webpack_require__("9112");
-        var SPECIES = wellKnownSymbol("species");
-        var REPLACE_SUPPORTS_NAMED_GROUPS = !fails(function() {
-          var re = /./;
-          re.exec = function() {
-            var result = [];
-            result.groups = { a: "7" };
-            return result;
-          };
-          return "".replace(re, "$<a>") !== "7";
-        });
-        var REPLACE_KEEPS_$0 = function() {
-          return "a".replace(/./, "$0") === "$0";
-        }();
-        var REPLACE = wellKnownSymbol("replace");
-        var REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE = function() {
-          if (/./[REPLACE]) {
-            return /./[REPLACE]("a", "$0") === "";
-          }
-          return false;
-        }();
-        var SPLIT_WORKS_WITH_OVERWRITTEN_EXEC = !fails(function() {
-          var re = /(?:)/;
-          var originalExec = re.exec;
-          re.exec = function() {
-            return originalExec.apply(this, arguments);
-          };
-          var result = "ab".split(re);
-          return result.length !== 2 || result[0] !== "a" || result[1] !== "b";
-        });
-        module2.exports = function(KEY, length, exec, sham) {
-          var SYMBOL = wellKnownSymbol(KEY);
-          var DELEGATES_TO_SYMBOL = !fails(function() {
-            var O = {};
-            O[SYMBOL] = function() {
-              return 7;
-            };
-            return ""[KEY](O) != 7;
-          });
-          var DELEGATES_TO_EXEC = DELEGATES_TO_SYMBOL && !fails(function() {
-            var execCalled = false;
-            var re = /a/;
-            if (KEY === "split") {
-              re = {};
-              re.constructor = {};
-              re.constructor[SPECIES] = function() {
-                return re;
-              };
-              re.flags = "";
-              re[SYMBOL] = /./[SYMBOL];
-            }
-            re.exec = function() {
-              execCalled = true;
-              return null;
-            };
-            re[SYMBOL]("");
-            return !execCalled;
-          });
-          if (!DELEGATES_TO_SYMBOL || !DELEGATES_TO_EXEC || KEY === "replace" && !(REPLACE_SUPPORTS_NAMED_GROUPS && REPLACE_KEEPS_$0 && !REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE) || KEY === "split" && !SPLIT_WORKS_WITH_OVERWRITTEN_EXEC) {
-            var nativeRegExpMethod = /./[SYMBOL];
-            var methods = exec(SYMBOL, ""[KEY], function(nativeMethod, regexp, str, arg2, forceStringMethod) {
-              if (regexp.exec === regexpExec) {
-                if (DELEGATES_TO_SYMBOL && !forceStringMethod) {
-                  return { done: true, value: nativeRegExpMethod.call(regexp, str, arg2) };
-                }
-                return { done: true, value: nativeMethod.call(str, regexp, arg2) };
-              }
-              return { done: false };
-            }, {
-              REPLACE_KEEPS_$0,
-              REGEXP_REPLACE_SUBSTITUTES_UNDEFINED_CAPTURE
-            });
-            var stringMethod = methods[0];
-            var regexMethod = methods[1];
-            redefine(String.prototype, KEY, stringMethod);
-            redefine(
-              RegExp.prototype,
-              SYMBOL,
-              length == 2 ? function(string, arg) {
-                return regexMethod.call(string, this, arg);
-              } : function(string) {
-                return regexMethod.call(string, this);
-              }
-            );
-          }
-          if (sham)
-            createNonEnumerableProperty(RegExp.prototype[SYMBOL], "sham", true);
-        };
-      },
-      "d81d": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var $map = __webpack_require__("b727").map;
-        var arrayMethodHasSpeciesSupport = __webpack_require__("1dde");
-        var arrayMethodUsesToLength = __webpack_require__("ae40");
-        var HAS_SPECIES_SUPPORT = arrayMethodHasSpeciesSupport("map");
-        var USES_TO_LENGTH = arrayMethodUsesToLength("map");
-        $({ target: "Array", proto: true, forced: !HAS_SPECIES_SUPPORT || !USES_TO_LENGTH }, {
-          map: function map(callbackfn) {
-            return $map(this, callbackfn, arguments.length > 1 ? arguments[1] : void 0);
-          }
-        });
-      },
-      "da84": function(module2, exports2, __webpack_require__) {
-        (function(global2) {
-          var check = function(it) {
-            return it && it.Math == Math && it;
-          };
-          module2.exports = check(typeof globalThis == "object" && globalThis) || check(typeof window == "object" && window) || check(typeof self == "object" && self) || check(typeof global2 == "object" && global2) || Function("return this")();
-        }).call(this, __webpack_require__("c8ba"));
-      },
-      "dbb4": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var ownKeys2 = __webpack_require__("56ef");
-        var toIndexedObject = __webpack_require__("fc6a");
-        var getOwnPropertyDescriptorModule = __webpack_require__("06cf");
-        var createProperty = __webpack_require__("8418");
-        $({ target: "Object", stat: true, sham: !DESCRIPTORS }, {
-          getOwnPropertyDescriptors: function getOwnPropertyDescriptors(object) {
-            var O = toIndexedObject(object);
-            var getOwnPropertyDescriptor = getOwnPropertyDescriptorModule.f;
-            var keys = ownKeys2(O);
-            var result = {};
-            var index2 = 0;
-            var key, descriptor;
-            while (keys.length > index2) {
-              descriptor = getOwnPropertyDescriptor(O, key = keys[index2++]);
-              if (descriptor !== void 0)
-                createProperty(result, key, descriptor);
-            }
-            return result;
-          }
-        });
-      },
-      "dbf1": function(module2, __webpack_exports__, __webpack_require__) {
-        (function(global2) {
-          __webpack_require__.d(__webpack_exports__, "a", function() {
-            return console2;
-          });
-          function getConsole() {
-            if (typeof window !== "undefined") {
-              return window.console;
-            }
-            return global2.console;
-          }
-          var console2 = getConsole();
-        }).call(this, __webpack_require__("c8ba"));
-      },
-      "ddb0": function(module2, exports2, __webpack_require__) {
-        var global2 = __webpack_require__("da84");
-        var DOMIterables = __webpack_require__("fdbc");
-        var ArrayIteratorMethods = __webpack_require__("e260");
-        var createNonEnumerableProperty = __webpack_require__("9112");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var ITERATOR = wellKnownSymbol("iterator");
-        var TO_STRING_TAG = wellKnownSymbol("toStringTag");
-        var ArrayValues = ArrayIteratorMethods.values;
-        for (var COLLECTION_NAME in DOMIterables) {
-          var Collection = global2[COLLECTION_NAME];
-          var CollectionPrototype = Collection && Collection.prototype;
-          if (CollectionPrototype) {
-            if (CollectionPrototype[ITERATOR] !== ArrayValues)
-              try {
-                createNonEnumerableProperty(CollectionPrototype, ITERATOR, ArrayValues);
-              } catch (error) {
-                CollectionPrototype[ITERATOR] = ArrayValues;
-              }
-            if (!CollectionPrototype[TO_STRING_TAG]) {
-              createNonEnumerableProperty(CollectionPrototype, TO_STRING_TAG, COLLECTION_NAME);
-            }
-            if (DOMIterables[COLLECTION_NAME])
-              for (var METHOD_NAME in ArrayIteratorMethods) {
-                if (CollectionPrototype[METHOD_NAME] !== ArrayIteratorMethods[METHOD_NAME])
-                  try {
-                    createNonEnumerableProperty(CollectionPrototype, METHOD_NAME, ArrayIteratorMethods[METHOD_NAME]);
-                  } catch (error) {
-                    CollectionPrototype[METHOD_NAME] = ArrayIteratorMethods[METHOD_NAME];
-                  }
-              }
-          }
-        }
-      },
-      "df75": function(module2, exports2, __webpack_require__) {
-        var internalObjectKeys = __webpack_require__("ca84");
-        var enumBugKeys = __webpack_require__("7839");
-        module2.exports = Object.keys || function keys(O) {
-          return internalObjectKeys(O, enumBugKeys);
-        };
-      },
-      "e01a": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var global2 = __webpack_require__("da84");
-        var has2 = __webpack_require__("5135");
-        var isObject2 = __webpack_require__("861d");
-        var defineProperty = __webpack_require__("9bf2").f;
-        var copyConstructorProperties = __webpack_require__("e893");
-        var NativeSymbol = global2.Symbol;
-        if (DESCRIPTORS && typeof NativeSymbol == "function" && (!("description" in NativeSymbol.prototype) || NativeSymbol().description !== void 0)) {
-          var EmptyStringDescriptionStore = {};
-          var SymbolWrapper = function Symbol2() {
-            var description = arguments.length < 1 || arguments[0] === void 0 ? void 0 : String(arguments[0]);
-            var result = this instanceof SymbolWrapper ? new NativeSymbol(description) : description === void 0 ? NativeSymbol() : NativeSymbol(description);
-            if (description === "")
-              EmptyStringDescriptionStore[result] = true;
-            return result;
-          };
-          copyConstructorProperties(SymbolWrapper, NativeSymbol);
-          var symbolPrototype = SymbolWrapper.prototype = NativeSymbol.prototype;
-          symbolPrototype.constructor = SymbolWrapper;
-          var symbolToString = symbolPrototype.toString;
-          var native = String(NativeSymbol("test")) == "Symbol(test)";
-          var regexp = /^Symbol\((.*)\)[^)]+$/;
-          defineProperty(symbolPrototype, "description", {
-            configurable: true,
-            get: function description() {
-              var symbol = isObject2(this) ? this.valueOf() : this;
-              var string = symbolToString.call(symbol);
-              if (has2(EmptyStringDescriptionStore, symbol))
-                return "";
-              var desc = native ? string.slice(7, -1) : string.replace(regexp, "$1");
-              return desc === "" ? void 0 : desc;
-            }
-          });
-          $({ global: true, forced: true }, {
-            Symbol: SymbolWrapper
-          });
-        }
-      },
-      "e163": function(module2, exports2, __webpack_require__) {
-        var has2 = __webpack_require__("5135");
-        var toObject = __webpack_require__("7b0b");
-        var sharedKey = __webpack_require__("f772");
-        var CORRECT_PROTOTYPE_GETTER = __webpack_require__("e177");
-        var IE_PROTO = sharedKey("IE_PROTO");
-        var ObjectPrototype = Object.prototype;
-        module2.exports = CORRECT_PROTOTYPE_GETTER ? Object.getPrototypeOf : function(O) {
-          O = toObject(O);
-          if (has2(O, IE_PROTO))
-            return O[IE_PROTO];
-          if (typeof O.constructor == "function" && O instanceof O.constructor) {
-            return O.constructor.prototype;
-          }
-          return O instanceof Object ? ObjectPrototype : null;
-        };
-      },
-      "e177": function(module2, exports2, __webpack_require__) {
-        var fails = __webpack_require__("d039");
-        module2.exports = !fails(function() {
-          function F() {
-          }
-          F.prototype.constructor = null;
-          return Object.getPrototypeOf(new F()) !== F.prototype;
-        });
-      },
-      "e260": function(module2, exports2, __webpack_require__) {
-        var toIndexedObject = __webpack_require__("fc6a");
-        var addToUnscopables = __webpack_require__("44d2");
-        var Iterators = __webpack_require__("3f8c");
-        var InternalStateModule = __webpack_require__("69f3");
-        var defineIterator = __webpack_require__("7dd0");
-        var ARRAY_ITERATOR = "Array Iterator";
-        var setInternalState = InternalStateModule.set;
-        var getInternalState = InternalStateModule.getterFor(ARRAY_ITERATOR);
-        module2.exports = defineIterator(Array, "Array", function(iterated, kind) {
-          setInternalState(this, {
-            type: ARRAY_ITERATOR,
-            target: toIndexedObject(iterated),
-            index: 0,
-            kind
-          });
-        }, function() {
-          var state = getInternalState(this);
-          var target = state.target;
-          var kind = state.kind;
-          var index2 = state.index++;
-          if (!target || index2 >= target.length) {
-            state.target = void 0;
-            return { value: void 0, done: true };
-          }
-          if (kind == "keys")
-            return { value: index2, done: false };
-          if (kind == "values")
-            return { value: target[index2], done: false };
-          return { value: [index2, target[index2]], done: false };
-        }, "values");
-        Iterators.Arguments = Iterators.Array;
-        addToUnscopables("keys");
-        addToUnscopables("values");
-        addToUnscopables("entries");
-      },
-      "e439": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var fails = __webpack_require__("d039");
-        var toIndexedObject = __webpack_require__("fc6a");
-        var nativeGetOwnPropertyDescriptor = __webpack_require__("06cf").f;
-        var DESCRIPTORS = __webpack_require__("83ab");
-        var FAILS_ON_PRIMITIVES = fails(function() {
-          nativeGetOwnPropertyDescriptor(1);
-        });
-        var FORCED = !DESCRIPTORS || FAILS_ON_PRIMITIVES;
-        $({ target: "Object", stat: true, forced: FORCED, sham: !DESCRIPTORS }, {
-          getOwnPropertyDescriptor: function getOwnPropertyDescriptor(it, key) {
-            return nativeGetOwnPropertyDescriptor(toIndexedObject(it), key);
-          }
-        });
-      },
-      "e538": function(module2, exports2, __webpack_require__) {
-        var wellKnownSymbol = __webpack_require__("b622");
-        exports2.f = wellKnownSymbol;
-      },
-      "e893": function(module2, exports2, __webpack_require__) {
-        var has2 = __webpack_require__("5135");
-        var ownKeys2 = __webpack_require__("56ef");
-        var getOwnPropertyDescriptorModule = __webpack_require__("06cf");
-        var definePropertyModule = __webpack_require__("9bf2");
-        module2.exports = function(target, source) {
-          var keys = ownKeys2(source);
-          var defineProperty = definePropertyModule.f;
-          var getOwnPropertyDescriptor = getOwnPropertyDescriptorModule.f;
-          for (var i = 0; i < keys.length; i++) {
-            var key = keys[i];
-            if (!has2(target, key))
-              defineProperty(target, key, getOwnPropertyDescriptor(source, key));
-          }
-        };
-      },
-      "e8b5": function(module2, exports2, __webpack_require__) {
-        var classof = __webpack_require__("c6b6");
-        module2.exports = Array.isArray || function isArray2(arg) {
-          return classof(arg) == "Array";
-        };
-      },
-      "e95a": function(module2, exports2, __webpack_require__) {
-        var wellKnownSymbol = __webpack_require__("b622");
-        var Iterators = __webpack_require__("3f8c");
-        var ITERATOR = wellKnownSymbol("iterator");
-        var ArrayPrototype = Array.prototype;
-        module2.exports = function(it) {
-          return it !== void 0 && (Iterators.Array === it || ArrayPrototype[ITERATOR] === it);
-        };
-      },
-      "f5df": function(module2, exports2, __webpack_require__) {
-        var TO_STRING_TAG_SUPPORT = __webpack_require__("00ee");
-        var classofRaw = __webpack_require__("c6b6");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var TO_STRING_TAG = wellKnownSymbol("toStringTag");
-        var CORRECT_ARGUMENTS = classofRaw(function() {
-          return arguments;
-        }()) == "Arguments";
-        var tryGet = function(it, key) {
-          try {
-            return it[key];
-          } catch (error) {
-          }
-        };
-        module2.exports = TO_STRING_TAG_SUPPORT ? classofRaw : function(it) {
-          var O, tag, result;
-          return it === void 0 ? "Undefined" : it === null ? "Null" : typeof (tag = tryGet(O = Object(it), TO_STRING_TAG)) == "string" ? tag : CORRECT_ARGUMENTS ? classofRaw(O) : (result = classofRaw(O)) == "Object" && typeof O.callee == "function" ? "Arguments" : result;
-        };
-      },
-      "f772": function(module2, exports2, __webpack_require__) {
-        var shared = __webpack_require__("5692");
-        var uid = __webpack_require__("90e3");
-        var keys = shared("keys");
-        module2.exports = function(key) {
-          return keys[key] || (keys[key] = uid(key));
-        };
-      },
-      "fb15": function(module2, __webpack_exports__, __webpack_require__) {
-        __webpack_require__.r(__webpack_exports__);
-        if (typeof window !== "undefined") {
-          var currentScript = window.document.currentScript;
-          {
-            var getCurrentScript = __webpack_require__("8875");
-            currentScript = getCurrentScript();
-            if (!("currentScript" in document)) {
-              Object.defineProperty(document, "currentScript", { get: getCurrentScript });
-            }
-          }
-          var src2 = currentScript && currentScript.src.match(/(.+\/)[^/]+\.js(\?.*)?$/);
-          if (src2) {
-            __webpack_require__.p = src2[1];
-          }
-        }
-        __webpack_require__("99af");
-        __webpack_require__("4de4");
-        __webpack_require__("4160");
-        __webpack_require__("c975");
-        __webpack_require__("d81d");
-        __webpack_require__("a434");
-        __webpack_require__("159b");
-        __webpack_require__("a4d3");
-        __webpack_require__("e439");
-        __webpack_require__("dbb4");
-        __webpack_require__("b64b");
-        function _defineProperty2(obj, key, value) {
-          if (key in obj) {
-            Object.defineProperty(obj, key, {
-              value,
-              enumerable: true,
-              configurable: true,
-              writable: true
-            });
-          } else {
-            obj[key] = value;
-          }
-          return obj;
-        }
-        function ownKeys2(object, enumerableOnly) {
-          var keys = Object.keys(object);
-          if (Object.getOwnPropertySymbols) {
-            var symbols = Object.getOwnPropertySymbols(object);
-            if (enumerableOnly)
-              symbols = symbols.filter(function(sym) {
-                return Object.getOwnPropertyDescriptor(object, sym).enumerable;
-              });
-            keys.push.apply(keys, symbols);
-          }
-          return keys;
-        }
-        function _objectSpread22(target) {
-          for (var i = 1; i < arguments.length; i++) {
-            var source = arguments[i] != null ? arguments[i] : {};
-            if (i % 2) {
-              ownKeys2(Object(source), true).forEach(function(key) {
-                _defineProperty2(target, key, source[key]);
-              });
-            } else if (Object.getOwnPropertyDescriptors) {
-              Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));
-            } else {
-              ownKeys2(Object(source)).forEach(function(key) {
-                Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
-              });
-            }
-          }
-          return target;
-        }
-        function _arrayWithHoles(arr) {
-          if (Array.isArray(arr))
-            return arr;
-        }
-        __webpack_require__("e01a");
-        __webpack_require__("d28b");
-        __webpack_require__("e260");
-        __webpack_require__("d3b7");
-        __webpack_require__("3ca3");
-        __webpack_require__("ddb0");
-        function _iterableToArrayLimit(arr, i) {
-          if (typeof Symbol === "undefined" || !(Symbol.iterator in Object(arr)))
-            return;
-          var _arr = [];
-          var _n = true;
-          var _d = false;
-          var _e = void 0;
-          try {
-            for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {
-              _arr.push(_s.value);
-              if (i && _arr.length === i)
-                break;
-            }
-          } catch (err) {
-            _d = true;
-            _e = err;
-          } finally {
-            try {
-              if (!_n && _i["return"] != null)
-                _i["return"]();
-            } finally {
-              if (_d)
-                throw _e;
-            }
-          }
-          return _arr;
-        }
-        __webpack_require__("a630");
-        __webpack_require__("fb6a");
-        __webpack_require__("b0c0");
-        __webpack_require__("25f0");
-        function _arrayLikeToArray(arr, len) {
-          if (len == null || len > arr.length)
-            len = arr.length;
-          for (var i = 0, arr2 = new Array(len); i < len; i++) {
-            arr2[i] = arr[i];
-          }
-          return arr2;
-        }
-        function _unsupportedIterableToArray(o, minLen) {
-          if (!o)
-            return;
-          if (typeof o === "string")
-            return _arrayLikeToArray(o, minLen);
-          var n = Object.prototype.toString.call(o).slice(8, -1);
-          if (n === "Object" && o.constructor)
-            n = o.constructor.name;
-          if (n === "Map" || n === "Set")
-            return Array.from(o);
-          if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n))
-            return _arrayLikeToArray(o, minLen);
-        }
-        function _nonIterableRest() {
-          throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-        }
-        function _slicedToArray(arr, i) {
-          return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
-        }
-        function _arrayWithoutHoles(arr) {
-          if (Array.isArray(arr))
-            return _arrayLikeToArray(arr);
-        }
-        function _iterableToArray(iter) {
-          if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter))
-            return Array.from(iter);
-        }
-        function _nonIterableSpread() {
-          throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-        }
-        function _toConsumableArray(arr) {
-          return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread();
-        }
-        var external_commonjs_sortablejs_commonjs2_sortablejs_amd_sortablejs_root_Sortable_ = __webpack_require__("a352");
-        var external_commonjs_sortablejs_commonjs2_sortablejs_amd_sortablejs_root_Sortable_default = /* @__PURE__ */ __webpack_require__.n(external_commonjs_sortablejs_commonjs2_sortablejs_amd_sortablejs_root_Sortable_);
-        function removeNode(node) {
-          if (node.parentElement !== null) {
-            node.parentElement.removeChild(node);
-          }
-        }
-        function insertNodeAt(fatherNode, node, position) {
-          var refNode = position === 0 ? fatherNode.children[0] : fatherNode.children[position - 1].nextSibling;
-          fatherNode.insertBefore(node, refNode);
-        }
-        var console2 = __webpack_require__("dbf1");
-        __webpack_require__("13d5");
-        __webpack_require__("4fad");
-        __webpack_require__("ac1f");
-        __webpack_require__("5319");
-        function cached(fn) {
-          var cache = /* @__PURE__ */ Object.create(null);
-          return function cachedFn(str) {
-            var hit = cache[str];
-            return hit || (cache[str] = fn(str));
-          };
-        }
-        var regex = /-(\w)/g;
-        var camelize = cached(function(str) {
-          return str.replace(regex, function(_2, c) {
-            return c.toUpperCase();
-          });
-        });
-        __webpack_require__("5db7");
-        __webpack_require__("73d9");
-        var manageAndEmit = ["Start", "Add", "Remove", "Update", "End"];
-        var emit = ["Choose", "Unchoose", "Sort", "Filter", "Clone"];
-        var manage = ["Move"];
-        var eventHandlerNames = [manage, manageAndEmit, emit].flatMap(function(events2) {
-          return events2;
-        }).map(function(evt) {
-          return "on".concat(evt);
-        });
-        var events = {
-          manage,
-          manageAndEmit,
-          emit
-        };
-        function isReadOnly(eventName) {
-          return eventHandlerNames.indexOf(eventName) !== -1;
-        }
-        __webpack_require__("caad");
-        __webpack_require__("2ca0");
-        var tags = ["a", "abbr", "address", "area", "article", "aside", "audio", "b", "base", "bdi", "bdo", "blockquote", "body", "br", "button", "canvas", "caption", "cite", "code", "col", "colgroup", "data", "datalist", "dd", "del", "details", "dfn", "dialog", "div", "dl", "dt", "em", "embed", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header", "hgroup", "hr", "html", "i", "iframe", "img", "input", "ins", "kbd", "label", "legend", "li", "link", "main", "map", "mark", "math", "menu", "menuitem", "meta", "meter", "nav", "noscript", "object", "ol", "optgroup", "option", "output", "p", "param", "picture", "pre", "progress", "q", "rb", "rp", "rt", "rtc", "ruby", "s", "samp", "script", "section", "select", "slot", "small", "source", "span", "strong", "style", "sub", "summary", "sup", "svg", "table", "tbody", "td", "template", "textarea", "tfoot", "th", "thead", "time", "title", "tr", "track", "u", "ul", "var", "video", "wbr"];
-        function isHtmlTag(name) {
-          return tags.includes(name);
-        }
-        function isTransition(name) {
-          return ["transition-group", "TransitionGroup"].includes(name);
-        }
-        function isHtmlAttribute(value) {
-          return ["id", "class", "role", "style"].includes(value) || value.startsWith("data-") || value.startsWith("aria-") || value.startsWith("on");
-        }
-        function project(entries) {
-          return entries.reduce(function(res, _ref) {
-            var _ref2 = _slicedToArray(_ref, 2), key = _ref2[0], value = _ref2[1];
-            res[key] = value;
-            return res;
-          }, {});
-        }
-        function getComponentAttributes(_ref3) {
-          var $attrs = _ref3.$attrs, _ref3$componentData = _ref3.componentData, componentData = _ref3$componentData === void 0 ? {} : _ref3$componentData;
-          var attributes = project(Object.entries($attrs).filter(function(_ref4) {
-            var _ref5 = _slicedToArray(_ref4, 2), key = _ref5[0];
-            _ref5[1];
-            return isHtmlAttribute(key);
-          }));
-          return _objectSpread22(_objectSpread22({}, attributes), componentData);
-        }
-        function createSortableOption(_ref6) {
-          var $attrs = _ref6.$attrs, callBackBuilder = _ref6.callBackBuilder;
-          var options = project(getValidSortableEntries($attrs));
-          Object.entries(callBackBuilder).forEach(function(_ref7) {
-            var _ref8 = _slicedToArray(_ref7, 2), eventType = _ref8[0], eventBuilder = _ref8[1];
-            events[eventType].forEach(function(event) {
-              options["on".concat(event)] = eventBuilder(event);
-            });
-          });
-          var draggable2 = "[data-draggable]".concat(options.draggable || "");
-          return _objectSpread22(_objectSpread22({}, options), {}, {
-            draggable: draggable2
-          });
-        }
-        function getValidSortableEntries(value) {
-          return Object.entries(value).filter(function(_ref9) {
-            var _ref10 = _slicedToArray(_ref9, 2), key = _ref10[0];
-            _ref10[1];
-            return !isHtmlAttribute(key);
-          }).map(function(_ref11) {
-            var _ref12 = _slicedToArray(_ref11, 2), key = _ref12[0], value2 = _ref12[1];
-            return [camelize(key), value2];
-          }).filter(function(_ref13) {
-            var _ref14 = _slicedToArray(_ref13, 2), key = _ref14[0];
-            _ref14[1];
-            return !isReadOnly(key);
-          });
-        }
-        __webpack_require__("c740");
-        function _classCallCheck(instance, Constructor) {
-          if (!(instance instanceof Constructor)) {
-            throw new TypeError("Cannot call a class as a function");
-          }
-        }
-        function _defineProperties(target, props3) {
-          for (var i = 0; i < props3.length; i++) {
-            var descriptor = props3[i];
-            descriptor.enumerable = descriptor.enumerable || false;
-            descriptor.configurable = true;
-            if ("value" in descriptor)
-              descriptor.writable = true;
-            Object.defineProperty(target, descriptor.key, descriptor);
-          }
-        }
-        function _createClass(Constructor, protoProps, staticProps) {
-          if (protoProps)
-            _defineProperties(Constructor.prototype, protoProps);
-          if (staticProps)
-            _defineProperties(Constructor, staticProps);
-          return Constructor;
-        }
-        var getHtmlElementFromNode = function getHtmlElementFromNode2(node) {
-          var el = node.el || Array.isArray(node.children) && node.children[0].el.parentNode;
-          return el || {};
-        };
-        var addContext = function addContext2(domElement, context) {
-          return domElement.__draggable_context = context;
-        };
-        var getContext = function getContext2(domElement) {
-          return domElement.__draggable_context;
-        };
-        var componentStructure_ComponentStructure = /* @__PURE__ */ function() {
-          function ComponentStructure(_ref) {
-            var _ref$nodes = _ref.nodes, header = _ref$nodes.header, defaultNodes = _ref$nodes.default, footer = _ref$nodes.footer, root2 = _ref.root, realList = _ref.realList;
-            _classCallCheck(this, ComponentStructure);
-            this.defaultNodes = defaultNodes;
-            this.children = [].concat(_toConsumableArray(header), _toConsumableArray(defaultNodes), _toConsumableArray(footer));
-            this.externalComponent = root2.externalComponent;
-            this.rootTransition = root2.transition;
-            this.tag = root2.tag;
-            this.realList = realList;
-          }
-          _createClass(ComponentStructure, [{
-            key: "render",
-            value: function render(h, attributes) {
-              var tag = this.tag, children = this.children, _isRootComponent = this._isRootComponent;
-              var option2 = !_isRootComponent ? children : {
-                default: function _default() {
-                  return children;
-                }
-              };
-              return h(tag, attributes, option2);
-            }
-          }, {
-            key: "updated",
-            value: function updated() {
-              var defaultNodes = this.defaultNodes, realList = this.realList;
-              defaultNodes.forEach(function(node, index2) {
-                addContext(getHtmlElementFromNode(node), {
-                  element: realList[index2],
-                  index: index2
-                });
-              });
-            }
-          }, {
-            key: "getUnderlyingVm",
-            value: function getUnderlyingVm(domElement) {
-              return getContext(domElement);
-            }
-          }, {
-            key: "getVmIndexFromDomIndex",
-            value: function getVmIndexFromDomIndex(domIndex, element) {
-              var defaultNodes = this.defaultNodes;
-              var length = defaultNodes.length;
-              var domChildren = element.children;
-              var domElement = domChildren.item(domIndex);
-              if (domElement === null) {
-                return length;
-              }
-              var context = getContext(domElement);
-              if (context) {
-                return context.index;
-              }
-              if (length === 0) {
-                return 0;
-              }
-              var firstDomListElement = getHtmlElementFromNode(defaultNodes[0]);
-              var indexFirstDomListElement = _toConsumableArray(domChildren).findIndex(function(element2) {
-                return element2 === firstDomListElement;
-              });
-              return domIndex < indexFirstDomListElement ? 0 : length;
-            }
-          }, {
-            key: "_isRootComponent",
-            get: function get() {
-              return this.externalComponent || this.rootTransition;
-            }
-          }]);
-          return ComponentStructure;
-        }();
-        var external_commonjs_vue_commonjs2_vue_root_Vue_ = __webpack_require__("8bbf");
-        function getSlot(slots, key) {
-          var slotValue = slots[key];
-          return slotValue ? slotValue() : [];
-        }
-        function computeNodes(_ref) {
-          var $slots = _ref.$slots, realList = _ref.realList, getKey = _ref.getKey;
-          var normalizedList = realList || [];
-          var _map = ["header", "footer"].map(function(name) {
-            return getSlot($slots, name);
-          }), _map2 = _slicedToArray(_map, 2), header = _map2[0], footer = _map2[1];
-          var item = $slots.item;
-          if (!item) {
-            throw new Error("draggable element must have an item slot");
-          }
-          var defaultNodes = normalizedList.flatMap(function(element, index2) {
-            return item({
-              element,
-              index: index2
-            }).map(function(node) {
-              node.key = getKey(element);
-              node.props = _objectSpread22(_objectSpread22({}, node.props || {}), {}, {
-                "data-draggable": true
-              });
-              return node;
-            });
-          });
-          if (defaultNodes.length !== normalizedList.length) {
-            throw new Error("Item slot must have only one child");
-          }
-          return {
-            header,
-            footer,
-            default: defaultNodes
-          };
-        }
-        function getRootInformation(tag) {
-          var transition = isTransition(tag);
-          var externalComponent = !isHtmlTag(tag) && !transition;
-          return {
-            transition,
-            externalComponent,
-            tag: externalComponent ? Object(external_commonjs_vue_commonjs2_vue_root_Vue_["resolveComponent"])(tag) : transition ? external_commonjs_vue_commonjs2_vue_root_Vue_["TransitionGroup"] : tag
-          };
-        }
-        function computeComponentStructure(_ref2) {
-          var $slots = _ref2.$slots, tag = _ref2.tag, realList = _ref2.realList, getKey = _ref2.getKey;
-          var nodes = computeNodes({
-            $slots,
-            realList,
-            getKey
-          });
-          var root2 = getRootInformation(tag);
-          return new componentStructure_ComponentStructure({
-            nodes,
-            root: root2,
-            realList
-          });
-        }
-        function _emit(evtName, evtData) {
-          var _this = this;
-          Object(external_commonjs_vue_commonjs2_vue_root_Vue_["nextTick"])(function() {
-            return _this.$emit(evtName.toLowerCase(), evtData);
-          });
-        }
-        function _manage(evtName) {
-          var _this2 = this;
-          return function(evtData, originalElement) {
-            if (_this2.realList !== null) {
-              return _this2["onDrag".concat(evtName)](evtData, originalElement);
-            }
-          };
-        }
-        function _manageAndEmit(evtName) {
-          var _this3 = this;
-          var delegateCallBack = _manage.call(this, evtName);
-          return function(evtData, originalElement) {
-            delegateCallBack.call(_this3, evtData, originalElement);
-            _emit.call(_this3, evtName, evtData);
-          };
-        }
-        var draggingElement = null;
-        var props2 = {
-          list: {
-            type: Array,
-            required: false,
-            default: null
-          },
-          modelValue: {
-            type: Array,
-            required: false,
-            default: null
-          },
-          itemKey: {
-            type: [String, Function],
-            required: true
-          },
-          clone: {
-            type: Function,
-            default: function _default(original) {
-              return original;
-            }
-          },
-          tag: {
-            type: String,
-            default: "div"
-          },
-          move: {
-            type: Function,
-            default: null
-          },
-          componentData: {
-            type: Object,
-            required: false,
-            default: null
-          }
-        };
-        var emits = ["update:modelValue", "change"].concat(_toConsumableArray([].concat(_toConsumableArray(events.manageAndEmit), _toConsumableArray(events.emit)).map(function(evt) {
-          return evt.toLowerCase();
-        })));
-        var draggableComponent = Object(external_commonjs_vue_commonjs2_vue_root_Vue_["defineComponent"])({
-          name: "draggable",
-          inheritAttrs: false,
-          props: props2,
-          emits,
-          data: function data() {
-            return {
-              error: false
-            };
-          },
-          render: function render() {
-            try {
-              this.error = false;
-              var $slots = this.$slots, $attrs = this.$attrs, tag = this.tag, componentData = this.componentData, realList = this.realList, getKey = this.getKey;
-              var componentStructure = computeComponentStructure({
-                $slots,
-                tag,
-                realList,
-                getKey
-              });
-              this.componentStructure = componentStructure;
-              var attributes = getComponentAttributes({
-                $attrs,
-                componentData
-              });
-              return componentStructure.render(external_commonjs_vue_commonjs2_vue_root_Vue_["h"], attributes);
-            } catch (err) {
-              this.error = true;
-              return Object(external_commonjs_vue_commonjs2_vue_root_Vue_["h"])("pre", {
-                style: {
-                  color: "red"
-                }
-              }, err.stack);
-            }
-          },
-          created: function created() {
-            if (this.list !== null && this.modelValue !== null) {
-              console2["a"].error("modelValue and list props are mutually exclusive! Please set one or another.");
-            }
-          },
-          mounted: function mounted() {
-            var _this4 = this;
-            if (this.error) {
-              return;
-            }
-            var $attrs = this.$attrs, $el = this.$el, componentStructure = this.componentStructure;
-            componentStructure.updated();
-            var sortableOptions = createSortableOption({
-              $attrs,
-              callBackBuilder: {
-                manageAndEmit: function manageAndEmit2(event) {
-                  return _manageAndEmit.call(_this4, event);
-                },
-                emit: function emit2(event) {
-                  return _emit.bind(_this4, event);
-                },
-                manage: function manage2(event) {
-                  return _manage.call(_this4, event);
-                }
-              }
-            });
-            var targetDomElement = $el.nodeType === 1 ? $el : $el.parentElement;
-            this._sortable = new external_commonjs_sortablejs_commonjs2_sortablejs_amd_sortablejs_root_Sortable_default.a(targetDomElement, sortableOptions);
-            this.targetDomElement = targetDomElement;
-            targetDomElement.__draggable_component__ = this;
-          },
-          updated: function updated() {
-            this.componentStructure.updated();
-          },
-          beforeUnmount: function beforeUnmount() {
-            if (this._sortable !== void 0)
-              this._sortable.destroy();
-          },
-          computed: {
-            realList: function realList() {
-              var list = this.list;
-              return list ? list : this.modelValue;
-            },
-            getKey: function getKey() {
-              var itemKey = this.itemKey;
-              if (typeof itemKey === "function") {
-                return itemKey;
-              }
-              return function(element) {
-                return element[itemKey];
-              };
-            }
-          },
-          watch: {
-            $attrs: {
-              handler: function handler(newOptionValue) {
-                var _sortable = this._sortable;
-                if (!_sortable)
-                  return;
-                getValidSortableEntries(newOptionValue).forEach(function(_ref) {
-                  var _ref2 = _slicedToArray(_ref, 2), key = _ref2[0], value = _ref2[1];
-                  _sortable.option(key, value);
-                });
-              },
-              deep: true
-            }
-          },
-          methods: {
-            getUnderlyingVm: function getUnderlyingVm(domElement) {
-              return this.componentStructure.getUnderlyingVm(domElement) || null;
-            },
-            getUnderlyingPotencialDraggableComponent: function getUnderlyingPotencialDraggableComponent(htmElement) {
-              return htmElement.__draggable_component__;
-            },
-            emitChanges: function emitChanges(evt) {
-              var _this5 = this;
-              Object(external_commonjs_vue_commonjs2_vue_root_Vue_["nextTick"])(function() {
-                return _this5.$emit("change", evt);
-              });
-            },
-            alterList: function alterList(onList) {
-              if (this.list) {
-                onList(this.list);
-                return;
-              }
-              var newList = _toConsumableArray(this.modelValue);
-              onList(newList);
-              this.$emit("update:modelValue", newList);
-            },
-            spliceList: function spliceList() {
-              var _arguments = arguments;
-              var spliceList2 = function spliceList3(list) {
-                return list.splice.apply(list, _toConsumableArray(_arguments));
-              };
-              this.alterList(spliceList2);
-            },
-            updatePosition: function updatePosition(oldIndex2, newIndex2) {
-              var updatePosition2 = function updatePosition3(list) {
-                return list.splice(newIndex2, 0, list.splice(oldIndex2, 1)[0]);
-              };
-              this.alterList(updatePosition2);
-            },
-            getRelatedContextFromMoveEvent: function getRelatedContextFromMoveEvent(_ref3) {
-              var to = _ref3.to, related = _ref3.related;
-              var component = this.getUnderlyingPotencialDraggableComponent(to);
-              if (!component) {
-                return {
-                  component
-                };
-              }
-              var list = component.realList;
-              var context = {
-                list,
-                component
-              };
-              if (to !== related && list) {
-                var destination = component.getUnderlyingVm(related) || {};
-                return _objectSpread22(_objectSpread22({}, destination), context);
-              }
-              return context;
-            },
-            getVmIndexFromDomIndex: function getVmIndexFromDomIndex(domIndex) {
-              return this.componentStructure.getVmIndexFromDomIndex(domIndex, this.targetDomElement);
-            },
-            onDragStart: function onDragStart(evt) {
-              this.context = this.getUnderlyingVm(evt.item);
-              evt.item._underlying_vm_ = this.clone(this.context.element);
-              draggingElement = evt.item;
-            },
-            onDragAdd: function onDragAdd(evt) {
-              var element = evt.item._underlying_vm_;
-              if (element === void 0) {
-                return;
-              }
-              removeNode(evt.item);
-              var newIndex2 = this.getVmIndexFromDomIndex(evt.newIndex);
-              this.spliceList(newIndex2, 0, element);
-              var added = {
-                element,
-                newIndex: newIndex2
-              };
-              this.emitChanges({
-                added
-              });
-            },
-            onDragRemove: function onDragRemove(evt) {
-              insertNodeAt(this.$el, evt.item, evt.oldIndex);
-              if (evt.pullMode === "clone") {
-                removeNode(evt.clone);
-                return;
-              }
-              var _this$context = this.context, oldIndex2 = _this$context.index, element = _this$context.element;
-              this.spliceList(oldIndex2, 1);
-              var removed = {
-                element,
-                oldIndex: oldIndex2
-              };
-              this.emitChanges({
-                removed
-              });
-            },
-            onDragUpdate: function onDragUpdate(evt) {
-              removeNode(evt.item);
-              insertNodeAt(evt.from, evt.item, evt.oldIndex);
-              var oldIndex2 = this.context.index;
-              var newIndex2 = this.getVmIndexFromDomIndex(evt.newIndex);
-              this.updatePosition(oldIndex2, newIndex2);
-              var moved2 = {
-                element: this.context.element,
-                oldIndex: oldIndex2,
-                newIndex: newIndex2
-              };
-              this.emitChanges({
-                moved: moved2
-              });
-            },
-            computeFutureIndex: function computeFutureIndex(relatedContext, evt) {
-              if (!relatedContext.element) {
-                return 0;
-              }
-              var domChildren = _toConsumableArray(evt.to.children).filter(function(el) {
-                return el.style["display"] !== "none";
-              });
-              var currentDomIndex = domChildren.indexOf(evt.related);
-              var currentIndex = relatedContext.component.getVmIndexFromDomIndex(currentDomIndex);
-              var draggedInList = domChildren.indexOf(draggingElement) !== -1;
-              return draggedInList || !evt.willInsertAfter ? currentIndex : currentIndex + 1;
-            },
-            onDragMove: function onDragMove(evt, originalEvent) {
-              var move = this.move, realList = this.realList;
-              if (!move || !realList) {
-                return true;
-              }
-              var relatedContext = this.getRelatedContextFromMoveEvent(evt);
-              var futureIndex = this.computeFutureIndex(relatedContext, evt);
-              var draggedContext = _objectSpread22(_objectSpread22({}, this.context), {}, {
-                futureIndex
-              });
-              var sendEvent = _objectSpread22(_objectSpread22({}, evt), {}, {
-                relatedContext,
-                draggedContext
-              });
-              return move(sendEvent, originalEvent);
-            },
-            onDragEnd: function onDragEnd() {
-              draggingElement = null;
-            }
-          }
-        });
-        var vuedraggable = draggableComponent;
-        __webpack_exports__["default"] = vuedraggable;
-      },
-      "fb6a": function(module2, exports2, __webpack_require__) {
-        var $ = __webpack_require__("23e7");
-        var isObject2 = __webpack_require__("861d");
-        var isArray2 = __webpack_require__("e8b5");
-        var toAbsoluteIndex = __webpack_require__("23cb");
-        var toLength = __webpack_require__("50c4");
-        var toIndexedObject = __webpack_require__("fc6a");
-        var createProperty = __webpack_require__("8418");
-        var wellKnownSymbol = __webpack_require__("b622");
-        var arrayMethodHasSpeciesSupport = __webpack_require__("1dde");
-        var arrayMethodUsesToLength = __webpack_require__("ae40");
-        var HAS_SPECIES_SUPPORT = arrayMethodHasSpeciesSupport("slice");
-        var USES_TO_LENGTH = arrayMethodUsesToLength("slice", { ACCESSORS: true, 0: 0, 1: 2 });
-        var SPECIES = wellKnownSymbol("species");
-        var nativeSlice = [].slice;
-        var max = Math.max;
-        $({ target: "Array", proto: true, forced: !HAS_SPECIES_SUPPORT || !USES_TO_LENGTH }, {
-          slice: function slice2(start, end) {
-            var O = toIndexedObject(this);
-            var length = toLength(O.length);
-            var k = toAbsoluteIndex(start, length);
-            var fin = toAbsoluteIndex(end === void 0 ? length : end, length);
-            var Constructor, result, n;
-            if (isArray2(O)) {
-              Constructor = O.constructor;
-              if (typeof Constructor == "function" && (Constructor === Array || isArray2(Constructor.prototype))) {
-                Constructor = void 0;
-              } else if (isObject2(Constructor)) {
-                Constructor = Constructor[SPECIES];
-                if (Constructor === null)
-                  Constructor = void 0;
-              }
-              if (Constructor === Array || Constructor === void 0) {
-                return nativeSlice.call(O, k, fin);
-              }
-            }
-            result = new (Constructor === void 0 ? Array : Constructor)(max(fin - k, 0));
-            for (n = 0; k < fin; k++, n++)
-              if (k in O)
-                createProperty(result, n, O[k]);
-            result.length = n;
-            return result;
-          }
-        });
-      },
-      "fc6a": function(module2, exports2, __webpack_require__) {
-        var IndexedObject = __webpack_require__("44ad");
-        var requireObjectCoercible = __webpack_require__("1d80");
-        module2.exports = function(it) {
-          return IndexedObject(requireObjectCoercible(it));
-        };
-      },
-      "fdbc": function(module2, exports2) {
-        module2.exports = {
-          CSSRuleList: 0,
-          CSSStyleDeclaration: 0,
-          CSSValueList: 0,
-          ClientRectList: 0,
-          DOMRectList: 0,
-          DOMStringList: 0,
-          DOMTokenList: 1,
-          DataTransferItemList: 0,
-          FileList: 0,
-          HTMLAllCollection: 0,
-          HTMLCollection: 0,
-          HTMLFormElement: 0,
-          HTMLSelectElement: 0,
-          MediaList: 0,
-          MimeTypeArray: 0,
-          NamedNodeMap: 0,
-          NodeList: 1,
-          PaintRequestList: 0,
-          Plugin: 0,
-          PluginArray: 0,
-          SVGLengthList: 0,
-          SVGNumberList: 0,
-          SVGPathSegList: 0,
-          SVGPointList: 0,
-          SVGStringList: 0,
-          SVGTransformList: 0,
-          SourceBufferList: 0,
-          StyleSheetList: 0,
-          TextTrackCueList: 0,
-          TextTrackList: 0,
-          TouchList: 0
-        };
-      },
-      "fdbf": function(module2, exports2, __webpack_require__) {
-        var NATIVE_SYMBOL = __webpack_require__("4930");
-        module2.exports = NATIVE_SYMBOL && !Symbol.sham && typeof Symbol.iterator == "symbol";
-      }
-    })["default"];
-  });
-})(vuedraggable_umd);
-var draggable = /* @__PURE__ */ getDefaultExportFromCjs(vuedraggable_umd.exports);
-var optionItems_vue_vue_type_style_index_0_lang = "";
+const __unplugin_components_1$1 = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$6]]);
+const optionItems_vue_vue_type_style_index_0_lang = "";
 const _sfc_main$5 = {
   components: { draggable },
   props: {
@@ -31332,11 +25667,11 @@ const _sfc_main$5 = {
     };
   }
 };
-const _hoisted_1$5 = /* @__PURE__ */ createTextVNode("\u9009\u9879");
-const _hoisted_2$5 = /* @__PURE__ */ createElementVNode("span", null, "\u9009\u9879\u8BBE\u7F6E", -1);
-const _hoisted_3$3 = /* @__PURE__ */ createElementVNode("span", null, "\u6DFB\u52A0\u9009\u9879", -1);
+const _hoisted_1$5 = /* @__PURE__ */ createTextVNode("选项");
+const _hoisted_2$5 = /* @__PURE__ */ createElementVNode("span", null, "选项设置", -1);
+const _hoisted_3$3 = /* @__PURE__ */ createElementVNode("span", null, "添加选项", -1);
 const _hoisted_4$3 = { class: "dialog-footer" };
-const _hoisted_5$3 = /* @__PURE__ */ createTextVNode("\u4FDD\u5B58");
+const _hoisted_5$3 = /* @__PURE__ */ createTextVNode("保存");
 function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_divider = resolveComponent("el-divider");
   const _component_CirclePlus = resolveComponent("CirclePlus");
@@ -31380,7 +25715,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
         list: $setup.options,
         "item-key": "id"
       }, { group: "optionsGroup", ghostClass: "ghost", handle: ".drag-option" }), {
-        item: withCtx(({ element: option2, index: idx }) => [
+        item: withCtx(({ element: option, index: idx }) => [
           createVNode(_component_el_row, {
             justify: "space-around",
             align: "middle"
@@ -31403,8 +25738,8 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
               createVNode(_component_el_col, { span: 8 }, {
                 default: withCtx(() => [
                   createVNode(_component_el_input, {
-                    modelValue: option2.label,
-                    "onUpdate:modelValue": ($event) => option2.label = $event
+                    modelValue: option.label,
+                    "onUpdate:modelValue": ($event) => option.label = $event
                   }, null, 8, ["modelValue", "onUpdate:modelValue"])
                 ]),
                 _: 2
@@ -31413,8 +25748,8 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
               createVNode(_component_el_col, { span: 8 }, {
                 default: withCtx(() => [
                   createVNode(_component_el_input, {
-                    modelValue: option2.value,
-                    "onUpdate:modelValue": ($event) => option2.value = $event
+                    modelValue: option.value,
+                    "onUpdate:modelValue": ($event) => option.value = $event
                   }, null, 8, ["modelValue", "onUpdate:modelValue"])
                 ]),
                 _: 2
@@ -31427,7 +25762,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
                     circle: "",
                     plain: "",
                     size: "small",
-                    onClick: ($event) => $setup.deleteOption(option2, idx)
+                    onClick: ($event) => $setup.deleteOption(option, idx)
                   }, {
                     default: withCtx(() => [
                       createVNode(_component_el_icon, { class: "m-icon" }, {
@@ -31468,7 +25803,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
     createVNode(_component_el_dialog, {
       modelValue: $setup.dialogOption,
       "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $setup.dialogOption = $event),
-      title: "\u5BFC\u5165\u9009\u9879",
+      title: "导入选项",
       "before-close": $setup.handleClose,
       "close-on-click-modal": false,
       "close-on-press-escape": false,
@@ -31499,34 +25834,41 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
     createVNode(_component_el_divider)
   ], 64);
 }
-var __unplugin_components_0$1 = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$5]]);
-var index_vue_vue_type_style_index_0_lang$3 = "";
+const __unplugin_components_0$1 = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$5]]);
+const index_vue_vue_type_style_index_0_lang$3 = "";
 const _sfc_main$4 = {
   props: {
+    /** 平台类型 PC/Pad/H5 */
     layoutType: {
       type: String,
       required: true
     },
+    /** 容器滚动条高度 */
     height: {
       type: Number,
       default: 0
     },
+    /** 表单配置 */
     formConfig: {
       type: Object,
       default: null
     },
+    /** 设计表单当前选中项 */
     selected: {
       type: Object,
       default: null
     },
+    /** 是否禁止修改组件名称 */
     nameReadonly: {
       type: Boolean,
       default: false
     },
+    /** 已使用流程条件项ids，不能更改必填字段状态 */
     usedConditionIds: {
       type: Array,
       default: null
     },
+    /** 关联审批应用列表 { label, options: [{label, value}]} */
     correlationOptions: {
       type: Array,
       default: null
@@ -31542,7 +25884,7 @@ const _sfc_main$4 = {
     const fieldEvents = computed(() => props2.selected.events);
     const settingConfig = ref(props2.formConfig);
     const rules = {
-      name: [{ required: true, message: "\u7EC4\u4EF6\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A\uFF01" }]
+      name: [{ required: true, message: "组件名称不能为空！" }]
     };
     const defaultValueEdit = computed(() => {
       if (props2.selected.type === "fileupload") {
@@ -31593,17 +25935,17 @@ const _sfc_main$4 = {
     const isUseTemplate = computed(() => !!props2.formConfig.useTemplate);
     const nameTipMsg = computed(() => {
       if (props2.nameReadonly) {
-        return "\u5DF2\u7981\u6B62\u4FEE\u6539\u7EC4\u4EF6\u540D\u79F0";
+        return "已禁止修改组件名称";
       }
       if (isNameReadonly.value || fieldConfig.value.isReadonly) {
-        return "\u4F7F\u7528\u6A21\u677F\u6216\u81EA\u5B9A\u4E49\u7EC4\u4EF6\u65F6\u7981\u6B62\u4FEE\u6539";
+        return "使用模板或自定义组件时禁止修改";
       }
-      return "\u7EC4\u4EF6\u540D\u79F0\u5FC5\u987B\u552F\u4E00\u540D\u79F0";
+      return "组件名称必须唯一名称";
     });
     const handleChange = () => {
       if (!fieldConfig.value.name) {
         fieldConfig.value.name = props2.selected.id;
-        proxy.$message.error("\u7EC4\u4EF6\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A");
+        proxy.$message.error("组件名称不能为空");
       }
     };
     watch(fieldConfig, (e) => {
@@ -31658,10 +26000,10 @@ const _sfc_main$4 = {
   }
 };
 const _hoisted_1$4 = { class: "setting-panel-container" };
-const _hoisted_2$4 = /* @__PURE__ */ createElementVNode("span", null, "\u7EC4\u4EF6\u5C5E\u6027", -1);
-const _hoisted_3$2 = /* @__PURE__ */ createTextVNode("\u4E2A\u5B57\u7B26");
-const _hoisted_4$2 = /* @__PURE__ */ createTextVNode("\u52A8\u6001\u6570\u636E");
-const _hoisted_5$2 = /* @__PURE__ */ createTextVNode("\u9759\u6001\u6570\u636E");
+const _hoisted_2$4 = /* @__PURE__ */ createElementVNode("span", null, "组件属性", -1);
+const _hoisted_3$2 = /* @__PURE__ */ createTextVNode("个字符");
+const _hoisted_4$2 = /* @__PURE__ */ createTextVNode("动态数据");
+const _hoisted_5$2 = /* @__PURE__ */ createTextVNode("静态数据");
 const _hoisted_6$2 = { style: { "display": "block" } };
 const _hoisted_7$2 = { class: "label-switch color-g9" };
 const _hoisted_8$2 = /* @__PURE__ */ createTextVNode("default");
@@ -31672,8 +26014,8 @@ const _hoisted_12$1 = {
   key: 0,
   class: "label-switch color-g9"
 };
-const _hoisted_13$1 = /* @__PURE__ */ createTextVNode("\u4E8B\u4EF6\u5C5E\u6027");
-const _hoisted_14$1 = /* @__PURE__ */ createElementVNode("span", null, "\u8868\u5355\u5C5E\u6027", -1);
+const _hoisted_13$1 = /* @__PURE__ */ createTextVNode("事件属性");
+const _hoisted_14$1 = /* @__PURE__ */ createElementVNode("span", null, "表单属性", -1);
 const _hoisted_15 = /* @__PURE__ */ createTextVNode("large");
 const _hoisted_16 = /* @__PURE__ */ createTextVNode("default");
 const _hoisted_17 = /* @__PURE__ */ createTextVNode("small");
@@ -31747,7 +26089,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                     }, {
                       default: withCtx(() => [
                         createVNode(_component_el_form_item, {
-                          label: "\u7EC4\u4EF6\u540D\u79F0",
+                          label: "组件名称",
                           prop: "name"
                         }, {
                           default: withCtx(() => [
@@ -31770,7 +26112,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         }),
                         $setup.settingConfig.flex ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 0,
-                          label: "\u7EC4\u4EF6\u5BBD\u5EA6"
+                          label: "组件宽度"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_slider, {
@@ -31785,7 +26127,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.label !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 1,
-                          label: "\u6807\u7B7E\u540D\u79F0"
+                          label: "标签名称"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -31797,7 +26139,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "date" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 2,
-                          label: "\u65F6\u95F4\u7C7B\u578B"
+                          label: "时间类型"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_select, {
@@ -31806,11 +26148,11 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                             }, {
                               default: withCtx(() => [
                                 createVNode(_component_el_option, {
-                                  label: "\u65E5\u671F(date)",
+                                  label: "日期(date)",
                                   value: "date"
                                 }),
                                 createVNode(_component_el_option, {
-                                  label: "\u65E5\u671F\u65F6\u95F4(datetime)",
+                                  label: "日期时间(datetime)",
                                   value: "datetime"
                                 })
                               ]),
@@ -31821,7 +26163,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.format !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 3,
-                          label: "\u65F6\u95F4\u683C\u5F0F"
+                          label: "时间格式"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -31834,7 +26176,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "input" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 4,
-                          label: "\u8F93\u5165\u7C7B\u578B"
+                          label: "输入类型"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_select, {
@@ -31845,11 +26187,11 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                             }, {
                               default: withCtx(() => [
                                 createVNode(_component_el_option, {
-                                  label: "\u6587\u672C(text)",
+                                  label: "文本(text)",
                                   value: "text"
                                 }),
                                 createVNode(_component_el_option, {
-                                  label: "\u6570\u5B57(number)",
+                                  label: "数字(number)",
                                   value: "number"
                                 })
                               ]),
@@ -31860,7 +26202,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.defaultValueEdit ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 5,
-                          label: "\u9ED8\u8BA4\u503C"
+                          label: "默认值"
                         }, {
                           default: withCtx(() => [
                             $props.selected.type === "number" ? (openBlock(), createBlock(_component_el_input_number, {
@@ -31876,7 +26218,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                               modelValue: $setup.fieldConfig.defaultValue,
                               "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => $setup.fieldConfig.defaultValue = $event),
                               "value-key": "value",
-                              placeholder: "\u8BF7\u9009\u62E9\u9ED8\u8BA4\u503C"
+                              placeholder: "请选择默认值"
                             }, {
                               default: withCtx(() => [
                                 (openBlock(true), createElementBlock(Fragment, null, renderList($setup.fieldConfig.optionItems, (r, i) => {
@@ -31965,7 +26307,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.placeholder !== void 0 && $setup.fieldConfig.type !== "number" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 6,
-                          label: "\u5360\u4F4D\u63D0\u793A"
+                          label: "占位提示"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -31977,26 +26319,26 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.append !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 7,
-                          label: "\u540E\u7F6E\u5185\u5BB9"
+                          label: "后置内容"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.append,
                               "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => $setup.fieldConfig.append = $event),
-                              placeholder: "\u8BF7\u8F93\u5165\u540E\u7F6E\u663E\u793A\u6587\u5B57"
+                              placeholder: "请输入后置显示文字"
                             }, null, 8, ["modelValue"])
                           ]),
                           _: 1
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.maxlength !== void 0 && $setup.fieldConfig.type !== "number" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 8,
-                          label: "\u957F\u5EA6\u9650\u5236"
+                          label: "长度限制"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.maxlength,
                               "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => $setup.fieldConfig.maxlength = $event),
-                              placeholder: "\u6700\u5927\u5B57\u7B26\u957F\u5EA6"
+                              placeholder: "最大字符长度"
                             }, {
                               append: withCtx(() => [
                                 _hoisted_3$2
@@ -32008,7 +26350,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "textarea" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 9,
-                          label: "\u884C\u6570\u9AD8\u5EA6"
+                          label: "行数高度"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
@@ -32023,7 +26365,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "number" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 10,
-                          label: "\u7CBE\u5EA6"
+                          label: "精度"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
@@ -32038,7 +26380,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "number" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 11,
-                          label: "\u6B65\u957F"
+                          label: "步长"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
@@ -32054,7 +26396,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "number" || $setup.fieldConfig.type === "number" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 12,
-                          label: "\u6700\u5C0F\u503C"
+                          label: "最小值"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
@@ -32069,7 +26411,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "number" || $setup.fieldConfig.type === "number" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 13,
-                          label: "\u6700\u5927\u503C"
+                          label: "最大值"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
@@ -32084,7 +26426,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.source !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 14,
-                          label: "\u6570\u636E\u6765\u6E90"
+                          label: "数据来源"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
@@ -32117,13 +26459,13 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         }, null, 8, ["type", "option-items"])) : createCommentVNode("", true),
                         $setup.fieldConfig.source === "dynamic" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 16,
-                          label: "\u63A5\u53E3\u5730\u5740"
+                          label: "接口地址"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.action,
                               "onUpdate:modelValue": _cache[24] || (_cache[24] = ($event) => $setup.fieldConfig.action = $event),
-                              placeholder: "\u83B7\u53D6\u6570\u636Eapi\u63A5\u53E3",
+                              placeholder: "获取数据api接口",
                               disabled: $setup.isUseTemplate
                             }, null, 8, ["modelValue", "disabled"])
                           ]),
@@ -32131,26 +26473,26 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "fileupload" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 17,
-                          label: "\u6309\u94AE\u540D\u79F0"
+                          label: "按钮名称"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.btn,
                               "onUpdate:modelValue": _cache[25] || (_cache[25] = ($event) => $setup.fieldConfig.btn = $event),
-                              placeholder: "\u4E0A\u4F20\u6309\u94AE\u663E\u793A\u540D\u79F0"
+                              placeholder: "上传按钮显示名称"
                             }, null, 8, ["modelValue"])
                           ]),
                           _: 1
                         })) : createCommentVNode("", true),
                         $props.selected.type === "fileupload" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 18,
-                          label: "\u4E0A\u4F20\u5730\u5740"
+                          label: "上传地址"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.action,
                               "onUpdate:modelValue": _cache[26] || (_cache[26] = ($event) => $setup.fieldConfig.action = $event),
-                              placeholder: "\u4E0A\u4F20\u6587\u4EF6api\u63A5\u53E3",
+                              placeholder: "上传文件api接口",
                               disabled: $setup.isUseTemplate
                             }, null, 8, ["modelValue", "disabled"])
                           ]),
@@ -32158,13 +26500,13 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "fileupload" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 19,
-                          label: "\u8BBF\u95EE\u56FE\u7247"
+                          label: "访问图片"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
                               modelValue: $setup.fieldConfig.actionBlob,
                               "onUpdate:modelValue": _cache[27] || (_cache[27] = ($event) => $setup.fieldConfig.actionBlob = $event),
-                              placeholder: "\u56FE\u7247\u670D\u52A1\u5668\u5730\u5740",
+                              placeholder: "图片服务器地址",
                               disabled: $setup.isUseTemplate
                             }, null, 8, ["modelValue", "disabled"])
                           ]),
@@ -32172,7 +26514,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "fileupload" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 20,
-                          label: "\u6700\u5927\u4E0A\u4F20\u6570\u91CF"
+                          label: "最大上传数量"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
@@ -32187,7 +26529,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "fileupload" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 21,
-                          label: "\u5927\u5C0F\u9650\u5236(MB)"
+                          label: "大小限制(MB)"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
@@ -32202,7 +26544,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "fileupload" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 22,
-                          label: "\u4E0A\u4F20\u63D0\u793A\u5185\u5BB9"
+                          label: "上传提示内容"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -32216,7 +26558,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "fileupload" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 23,
-                          label: "\u6587\u4EF6\u5217\u8868\u7C7B\u578B"
+                          label: "文件列表类型"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_select, {
@@ -32245,7 +26587,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "fileupload" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 24,
-                          label: "\u4E0A\u4F20\u6587\u4EF6\u7C7B\u578B"
+                          label: "上传文件类型"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_select, {
@@ -32298,12 +26640,12 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "fileupload" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 25,
-                          label: "\u56FE\u7247\u538B\u7F29"
+                          label: "图片压缩"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_tooltip, {
                               effect: "light",
-                              content: "\u63D0\u9AD8\u6027\u80FD\uFF0C\u63A8\u8350\u4F7F\u7528",
+                              content: "提高性能，推荐使用",
                               placement: "right"
                             }, {
                               default: withCtx(() => [
@@ -32319,7 +26661,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "fileupload" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 26,
-                          label: "\u63A7\u5236\u9650\u5236"
+                          label: "控制限制"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
@@ -32328,13 +26670,13 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                             }, null, 8, ["modelValue"]),
                             createElementVNode("span", {
                               class: normalizeClass(["label-switch", { "color-g9": !$setup.fieldConfig.camera }])
-                            }, "(\u6210\u5458\u4EC5\u53EF\u5728\u624B\u673A\u7AEF\u62CD\u7167\u4E0A\u4F20)", 2)
+                            }, "(成员仅可在手机端拍照上传)", 2)
                           ]),
                           _: 1
                         })) : createCommentVNode("", true),
                         $props.selected.type === "correlation" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 27,
-                          label: "\u914D\u7F6E\u53EF\u9009\u8303\u56F4"
+                          label: "配置可选范围"
                         }, {
                           default: withCtx(() => [
                             createElementVNode("div", _hoisted_6$2, [
@@ -32343,7 +26685,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                                 "onUpdate:modelValue": _cache[35] || (_cache[35] = ($event) => $setup.fieldConfig.selectType = $event),
                                 onChange: _cache[36] || (_cache[36] = ($event) => $setup.fieldConfig.selectRange = [])
                               }, null, 8, ["modelValue"]),
-                              withDirectives(createElementVNode("span", _hoisted_7$2, "(\u53EF\u5173\u8054\u5168\u90E8\u5BA1\u6279\u5355\uFF0C\u5E76\u968F\u7740\u5E94\u7528\u7684\u65B0\u589E/\u505C\u7528\u53D8\u5316)", 512), [
+                              withDirectives(createElementVNode("span", _hoisted_7$2, "(可关联全部审批单，并随着应用的新增/停用变化)", 512), [
                                 [vShow, !$setup.fieldConfig.selectType]
                               ])
                             ])
@@ -32352,7 +26694,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "correlation" ? withDirectives((openBlock(), createBlock(_component_el_form_item, {
                           key: 28,
-                          label: "\u9009\u62E9\u5BA1\u6279",
+                          label: "选择审批",
                           required: ""
                         }, {
                           default: withCtx(() => [
@@ -32391,7 +26733,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         ]) : createCommentVNode("", true),
                         $props.selected.type === "correlation" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 29,
-                          label: "\u6700\u591A\u5173\u8054\u6570\u91CF"
+                          label: "最多关联数量"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
@@ -32406,7 +26748,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "correlation" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 30,
-                          label: "\u63D0\u793A\u5185\u5BB9"
+                          label: "提示内容"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -32420,7 +26762,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "number" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 31,
-                          label: "\u6309\u94AE\u4F4D\u7F6E"
+                          label: "按钮位置"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
@@ -32436,7 +26778,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                                 }),
                                 createVNode(_component_el_tooltip, {
                                   effect: "light",
-                                  content: "H5\u8868\u5355\u4E2D\u4E0D\u751F\u6548",
+                                  content: "H5表单中不生效",
                                   placement: "bottom-start"
                                 }, {
                                   default: withCtx(() => [
@@ -32457,12 +26799,12 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "number" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 32,
-                          label: "\u5706\u89D2\u98CE\u683C"
+                          label: "圆角风格"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_tooltip, {
                               effect: "light",
-                              content: "\u4EC5H5\u8868\u5355\u4E2D\u751F\u6548",
+                              content: "仅H5表单中生效",
                               placement: "right"
                             }, {
                               default: withCtx(() => [
@@ -32478,7 +26820,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.showWordLimit !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 33,
-                          label: "\u663E\u793A\u5B57\u6570"
+                          label: "显示字数"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
@@ -32490,7 +26832,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.horizontal !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 34,
-                          label: "\u6C34\u5E73\u6392\u5217"
+                          label: "水平排列"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
@@ -32502,7 +26844,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "cascader" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 35,
-                          label: "\u5C55\u5F00\u65B9\u5F0F"
+                          label: "展开方式"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
@@ -32530,7 +26872,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "text" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 36,
-                          label: "\u6587\u5B57\u5927\u5C0F"
+                          label: "文字大小"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -32543,7 +26885,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "text" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 37,
-                          label: "\u6587\u5B57\u989C\u8272"
+                          label: "文字颜色"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -32556,7 +26898,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "text" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 38,
-                          label: "\u5DE6\u8FB9\u8DDD"
+                          label: "左边距"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -32569,7 +26911,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "text" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 39,
-                          label: "\u53F3\u8FB9\u8DDD"
+                          label: "右边距"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -32582,7 +26924,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "text" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 40,
-                          label: "\u4E0A\u8FB9\u8DDD"
+                          label: "上边距"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -32595,7 +26937,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $props.selected.type === "text" ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 41,
-                          label: "\u4E0B\u8FB9\u8DDD"
+                          label: "下边距"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -32608,12 +26950,12 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.styleButton !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 42,
-                          label: "\u6309\u94AE\u6837\u5F0F"
+                          label: "按钮样式"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_tooltip, {
                               effect: "light",
-                              content: "H5\u8868\u5355\u4E2D\u4E0D\u751F\u6548",
+                              content: "H5表单中不生效",
                               placement: "right"
                             }, {
                               default: withCtx(() => [
@@ -32629,12 +26971,12 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.autowidth !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 43,
-                          label: "\u62C9\u4F38\u5BBD\u5EA6"
+                          label: "拉伸宽度"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_tooltip, {
                               effect: "light",
-                              content: "H5\u8868\u5355\u4E2D\u81EA\u52A8\u62C9\u4F38",
+                              content: "H5表单中自动拉伸",
                               placement: "right"
                             }, {
                               default: withCtx(() => [
@@ -32650,12 +26992,12 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.editable !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 44,
-                          label: "\u5141\u8BB8\u8F93\u5165"
+                          label: "允许输入"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_tooltip, {
                               effect: "light",
-                              content: "H5\u8868\u5355\u4E2D\u4E0D\u751F\u6548",
+                              content: "H5表单中不生效",
                               placement: "right"
                             }, {
                               default: withCtx(() => [
@@ -32671,12 +27013,12 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.clearable !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 45,
-                          label: "\u4E00\u952E\u6E05\u7A7A"
+                          label: "一键清空"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_tooltip, {
                               effect: "light",
-                              content: "H5\u8868\u5355\u4E2D\u4E0D\u751F\u6548",
+                              content: "H5表单中不生效",
                               placement: "right"
                             }, {
                               default: withCtx(() => [
@@ -32692,7 +27034,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.readonly !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 46,
-                          label: "\u53EA\u8BFB"
+                          label: "只读"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
@@ -32704,7 +27046,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.disabled !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 47,
-                          label: "\u7981\u7528"
+                          label: "禁用"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
@@ -32716,7 +27058,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.required !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 48,
-                          label: "\u5FC5\u586B\u5B57\u6BB5"
+                          label: "必填字段"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_switch, {
@@ -32724,13 +27066,13 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                               "onUpdate:modelValue": _cache[57] || (_cache[57] = ($event) => $setup.fieldConfig.required = $event),
                               disabled: $setup.requiredEdit || $setup.isDisabled
                             }, null, 8, ["modelValue", "disabled"]),
-                            $setup.isDisabled ? (openBlock(), createElementBlock("span", _hoisted_12$1, "(\u52FE\u9009\u540E\u53EF\u4F5C\u4E3A\u6D41\u7A0B\u6761\u4EF6)")) : createCommentVNode("", true)
+                            $setup.isDisabled ? (openBlock(), createElementBlock("span", _hoisted_12$1, "(勾选后可作为流程条件)")) : createCommentVNode("", true)
                           ]),
                           _: 1
                         })) : createCommentVNode("", true),
                         $setup.fieldConfig.required !== void 0 ? (openBlock(), createBlock(_component_el_form_item, {
                           key: 49,
-                          label: "\u6821\u9A8C\u63D0\u793A"
+                          label: "校验提示"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input, {
@@ -32805,12 +27147,12 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                       "label-position": "right"
                     }, {
                       default: withCtx(() => [
-                        createVNode(_component_el_form_item, { label: "\u7EC4\u4EF6\u5C3A\u5BF8" }, {
+                        createVNode(_component_el_form_item, { label: "组件尺寸" }, {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
                               modelValue: $setup.settingConfig.size,
                               "onUpdate:modelValue": _cache[63] || (_cache[63] = ($event) => $setup.settingConfig.size = $event),
-                              label: "\u7EC4\u4EF6\u5C3A\u5BF8"
+                              label: "组件尺寸"
                             }, {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "large" }, {
@@ -32837,7 +27179,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                           ]),
                           _: 1
                         }),
-                        createVNode(_component_el_form_item, { label: "\u6807\u7B7E\u5BBD\u5EA6" }, {
+                        createVNode(_component_el_form_item, { label: "标签宽度" }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.settingConfig.labelWidth,
@@ -32848,12 +27190,12 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                           ]),
                           _: 1
                         }),
-                        createVNode(_component_el_form_item, { label: "\u6807\u7B7E\u4F4D\u7F6E" }, {
+                        createVNode(_component_el_form_item, { label: "标签位置" }, {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
                               modelValue: $setup.settingConfig.labelPosition,
                               "onUpdate:modelValue": _cache[65] || (_cache[65] = ($event) => $setup.settingConfig.labelPosition = $event),
-                              label: "\u6807\u7B7E\u4F4D\u7F6E"
+                              label: "标签位置"
                             }, {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "left" }, {
@@ -32880,12 +27222,12 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                           ]),
                           _: 1
                         }),
-                        createVNode(_component_el_form_item, { label: "\u5185\u5BB9\u5BF9\u9F50" }, {
+                        createVNode(_component_el_form_item, { label: "内容对齐" }, {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_group, {
                               modelValue: $setup.settingConfig.inputPosition,
                               "onUpdate:modelValue": _cache[66] || (_cache[66] = ($event) => $setup.settingConfig.inputPosition = $event),
-                              label: "\u5185\u5BB9\u5BF9\u9F50"
+                              label: "内容对齐"
                             }, {
                               default: withCtx(() => [
                                 createVNode(_component_el_radio_button, { label: "left" }, {
@@ -32913,11 +27255,11 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                           _: 1
                         }),
                         createVNode(_component_el_divider),
-                        createVNode(_component_el_form_item, { label: "flex\u5E03\u5C40" }, {
+                        createVNode(_component_el_form_item, { label: "flex布局" }, {
                           default: withCtx(() => [
                             createVNode(_component_el_tooltip, {
                               effect: "light",
-                              content: "H5\u8868\u5355\u4E2D\u4E0D\u751F\u6548",
+                              content: "H5表单中不生效",
                               placement: "right"
                             }, {
                               default: withCtx(() => [
@@ -32931,7 +27273,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                           ]),
                           _: 1
                         }),
-                        createVNode(_component_el_form_item, { label: "\u5DE6\u95F4\u8DDD" }, {
+                        createVNode(_component_el_form_item, { label: "左间距" }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.settingConfig.paddingLeft,
@@ -32943,7 +27285,7 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
                           ]),
                           _: 1
                         }),
-                        createVNode(_component_el_form_item, { label: "\u53F3\u95F4\u8DDD" }, {
+                        createVNode(_component_el_form_item, { label: "右间距" }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: $setup.settingConfig.paddingRight,
@@ -32972,31 +27314,37 @@ function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
     })
   ]);
 }
-var __unplugin_components_2 = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$4]]);
-var index_vue_vue_type_style_index_0_lang$2 = "";
+const __unplugin_components_2 = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$4]]);
+const index_vue_vue_type_style_index_0_lang$2 = "";
 const _sfc_main$3 = {
   components: { draggable, ...comps },
   props: {
+    /** 平台类型 PC/Pad/H5 */
     layoutType: {
       type: String,
       required: true
     },
+    /** 容器滚动条高度 */
     height: {
       type: Number,
       default: 0
     },
+    /** Json表单 */
     list: {
       type: Array,
       default: null
     },
+    /** 表单配置 */
     formConfig: {
       type: Object,
       default: null
     },
+    /** 设计表单变更时触发钩子 */
     changeFunc: {
       type: Function,
       default: null
     },
+    /** 设计表单当前选中项 */
     selected: {
       type: Object,
       default: null
@@ -33203,7 +27551,7 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
               ]),
               _: 1
             }, 8, ["model", "style", "label-position", "label-width", "size"]),
-            $props.list.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_2$3, "\u4ECE\u5DE6\u4FA7\u62D6\u62FD\u6216\u70B9\u51FB\u6765\u6DFB\u52A0\u5B57\u6BB5")) : createCommentVNode("", true)
+            $props.list.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_2$3, "从左侧拖拽或点击来添加字段")) : createCommentVNode("", true)
           ]),
           _: 1
         }, 8, ["style"])
@@ -33212,11 +27560,11 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["style"])
   ]);
 }
-var __unplugin_components_1 = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$3]]);
+const __unplugin_components_1 = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$3]]);
 const basicFields = [
   {
     type: "input",
-    name: "\u8F93\u5165\u6846",
+    name: "输入框",
     icon: "input-field",
     options: {
       name: "",
@@ -33224,16 +27572,19 @@ const basicFields = [
       width: 100,
       defaultValue: "",
       type: "text",
+      // number 只允许输入数字
       min: 0,
+      // number类型限制
       max: 9,
       maxlength: "",
-      placeholder: "\u8BF7\u8F93\u5165\u5185\u5BB9",
+      // 仅text类型时限制
+      placeholder: "请输入内容",
       append: "",
       disabled: false,
       readonly: false,
       clearable: false,
       required: false,
-      requiredMessage: "\u4E0D\u80FD\u4E3A\u7A7A\uFF01"
+      requiredMessage: "不能为空！"
     },
     events: {
       onChange: "",
@@ -33244,7 +27595,7 @@ const basicFields = [
   },
   {
     type: "textarea",
-    name: "\u591A\u884C\u8F93\u5165",
+    name: "多行输入",
     icon: "textarea-field",
     options: {
       name: "",
@@ -33255,11 +27606,11 @@ const basicFields = [
       rows: 2,
       autosize: false,
       showWordLimit: true,
-      placeholder: "\u8BF7\u8F93\u5165\u591A\u884C\u5185\u5BB9",
+      placeholder: "请输入多行内容",
       disabled: false,
       readonly: false,
       required: false,
-      requiredMessage: "\u4E0D\u80FD\u4E3A\u7A7A\uFF01"
+      requiredMessage: "不能为空！"
     },
     events: {
       onChange: "",
@@ -33269,7 +27620,7 @@ const basicFields = [
   },
   {
     type: "number",
-    name: "\u6B65\u8FDB\u5668",
+    name: "步进器",
     icon: "number-field",
     options: {
       name: "",
@@ -33280,12 +27631,16 @@ const basicFields = [
       max: 9,
       step: 1,
       precision: 0,
+      // 精度
       controlsPosition: "",
+      // pc按钮位置
       themeRound: false,
+      // h5圆角风格
       disabled: false,
       readonly: false,
+      // h5不支持，disable-plus、disable-minus、disable-input代替
       required: false,
-      requiredMessage: "\u4E0D\u80FD\u4E3A\u7A7A\uFF01"
+      requiredMessage: "不能为空！"
     },
     events: {
       onChange: "",
@@ -33296,7 +27651,7 @@ const basicFields = [
   },
   {
     type: "radio",
-    name: "\u5355\u9009\u6846",
+    name: "单选框",
     icon: "radio-field",
     options: {
       name: "",
@@ -33309,10 +27664,12 @@ const basicFields = [
         { label: "radio 3", value: "3" }
       ],
       horizontal: false,
+      // 水平排列
       styleButton: false,
+      // pc按钮样式
       disabled: false,
       required: false,
-      requiredMessage: "\u4E0D\u80FD\u4E3A\u7A7A\uFF01"
+      requiredMessage: "不能为空！"
     },
     events: {
       onChange: ""
@@ -33320,7 +27677,7 @@ const basicFields = [
   },
   {
     type: "checkbox",
-    name: "\u590D\u9009\u6846",
+    name: "复选框",
     icon: "checkbox-field",
     options: {
       name: "",
@@ -33333,10 +27690,12 @@ const basicFields = [
         { label: "checkbox 3", value: "3" }
       ],
       horizontal: false,
+      // 水平排列
       styleButton: false,
+      // pc按钮样式
       disabled: false,
       required: false,
-      requiredMessage: "\u4E0D\u80FD\u4E3A\u7A7A\uFF01"
+      requiredMessage: "不能为空！"
     },
     events: {
       onChange: ""
@@ -33344,7 +27703,7 @@ const basicFields = [
   },
   {
     type: "select",
-    name: "\u9009\u62E9\u5668",
+    name: "选择器",
     icon: "select-field",
     options: {
       name: "",
@@ -33357,12 +27716,14 @@ const basicFields = [
         { label: "select 3", value: "3" }
       ],
       source: "static",
+      // 数据来源：static静态数据 dynamic动态数据
       action: "",
+      // 动态数据api接口地址
       placeholder: "",
       disabled: false,
       clearable: false,
       required: false,
-      requiredMessage: "\u4E0D\u80FD\u4E3A\u7A7A\uFF01"
+      requiredMessage: "不能为空！"
     },
     events: {
       onChange: "",
@@ -33372,7 +27733,7 @@ const basicFields = [
   },
   {
     type: "time",
-    name: "\u65F6\u95F4\u9009\u62E9",
+    name: "时间选择",
     icon: "time-field",
     options: {
       name: "",
@@ -33380,14 +27741,17 @@ const basicFields = [
       width: 100,
       defaultValue: "",
       format: "",
+      // 时间格式
       placeholder: "",
       autowidth: true,
+      // 拉伸宽度
       disabled: false,
       readonly: false,
       clearable: false,
       editable: true,
+      // 文本框可输入
       required: false,
-      requiredMessage: "\u4E0D\u80FD\u4E3A\u7A7A\uFF01"
+      requiredMessage: "不能为空！"
     },
     events: {
       onChange: "",
@@ -33398,7 +27762,7 @@ const basicFields = [
   },
   {
     type: "date",
-    name: "\u65E5\u671F\u9009\u62E9",
+    name: "日期选择",
     icon: "date-field",
     options: {
       name: "",
@@ -33406,15 +27770,19 @@ const basicFields = [
       width: 100,
       defaultValue: "",
       type: "datetime",
+      // 时间类型
       format: "",
+      // 时间格式
       placeholder: "",
       autowidth: true,
+      // 拉伸宽度
       disabled: false,
       readonly: false,
       clearable: false,
       editable: true,
+      // 文本框可输入
       required: false,
-      requiredMessage: "\u4E0D\u80FD\u4E3A\u7A7A\uFF01"
+      requiredMessage: "不能为空！"
     },
     events: {
       onChange: "",
@@ -33425,24 +27793,26 @@ const basicFields = [
   },
   {
     type: "cascader",
-    name: "\u7EA7\u8054\u9009\u62E9",
+    name: "级联选择",
     icon: "cascader-field",
     options: {
       name: "",
       label: "",
       width: 100,
+      // defaultValue: [],
       optionItems: [
         { label: "select 1", value: 1, children: [{ label: "child 1", value: 11 }] },
         { label: "select 2", value: 2 },
         { label: "select 3", value: 3 }
       ],
       expandTrigger: "hover",
+      // 展开方式 click / hover
       placeholder: "",
       disabled: false,
       readonly: false,
       clearable: false,
       required: false,
-      requiredMessage: "\u4E0D\u80FD\u4E3A\u7A7A\uFF01"
+      requiredMessage: "不能为空！"
     },
     events: {
       onChange: "",
@@ -33452,47 +27822,63 @@ const basicFields = [
   },
   {
     type: "text",
-    name: "\u63CF\u8FF0\u6587\u5B57",
+    name: "描述文字",
     icon: "text-field",
     notFormItem: true,
+    // 非表单项
     options: {
       width: 100,
       defaultValue: "This is a text",
       size: "",
+      // 文字大小
       color: "",
+      // 文字颜色
       left: "",
+      // 左边距
       right: "",
+      // 右边距
       top: "",
+      // 上边距
       bottom: "18px"
+      // 下边距
     }
   },
   {
     type: "fileupload",
-    name: "\u9644\u4EF6",
+    name: "附件",
     icon: "fileupload",
     options: {
       name: "",
       label: "",
       width: 100,
       defaultValue: [],
-      btn: "\u6DFB\u52A0",
+      btn: "添加",
       camera: false,
+      // 手机端仅拍照上传
       action: "/api/basic/image-manage/upload",
+      // 上传接口
       actionBlob: "/api/basic/image-manage",
+      // 服务器地址
       reduce: true,
+      // 使用压缩图片上传
       limit: 10,
+      // 最大数量
       fileMaxSize: 10,
+      // 文件大小MB
       listType: "picture",
+      // 文件列表类型
       fileTypes: ["jpg", "jpeg", "png"],
-      tip: "\u6700\u591A\u4E0A\u4F2010\u4E2A\u9644\u4EF6",
+      // ['doc', 'docx', 'xls', 'xlsx']
+      tip: "最多上传10个附件",
+      // 提示
       disabled: false,
       required: false,
-      requiredMessage: "\u4E0D\u80FD\u4E3A\u7A7A\uFF01"
+      requiredMessage: "不能为空！"
     }
   },
   {
     type: "correlation",
-    name: "\u5173\u8054\u5BA1\u6279",
+    name: "关联审批",
     icon: "correlation",
     options: {
       name: "",
@@ -33500,40 +27886,45 @@ const basicFields = [
       width: 100,
       defaultValue: [],
       selectType: false,
+      // 可选范围 默认全部
       selectRange: [],
+      // 选择审批
       limit: 10,
-      tip: "\u6700\u591A\u5173\u805410\u4E2A\u5BA1\u6279",
+      // 最大数量
+      tip: "最多关联10个审批",
+      // 提示
       required: false,
-      requiredMessage: "\u4E0D\u80FD\u4E3A\u7A7A\uFF01"
+      requiredMessage: "不能为空！"
     }
   }
 ];
 const complexFields = [
   {
     type: "card",
-    name: "\u8BF7\u5047\u7EC4\u4EF6",
+    name: "请假组件",
     icon: "leave",
     options: {
       name: "leave",
       width: 100,
       isReadonly: true
+      // 自定义组件禁止修改
     },
     components: [
       {
         type: "select",
-        name: "\u9009\u62E9\u5668",
+        name: "选择器",
         icon: "select-field",
         options: {
           name: "Type",
-          label: "\u8BF7\u5047\u7C7B\u578B",
+          label: "请假类型",
           width: 100,
           defaultValue: "",
-          optionItems: [{ label: "\u5E74\u5047", value: "1" }, { label: "\u4E8B\u5047", value: "2" }, { label: "\u75C5\u5047", value: "3" }, { label: "\u8C03\u4F11\u5047", value: "4" }, { label: "\u5A5A\u5047", value: "5" }, { label: "\u4E27\u5047", value: "6" }, { label: "\u4EA7\u5047", value: "7" }, { label: "\u966A\u4EA7\u5047", value: "8" }, { label: "\u4EA7\u68C0\u5047", value: "9" }, { label: "\u54FA\u4E73\u5047", value: "10" }, { label: "\u966A\u8003\u5047", value: "11" }, { label: "\u5176\u4ED6", value: "12" }],
+          optionItems: [{ label: "年假", value: "1" }, { label: "事假", value: "2" }, { label: "病假", value: "3" }, { label: "调休假", value: "4" }, { label: "婚假", value: "5" }, { label: "丧假", value: "6" }, { label: "产假", value: "7" }, { label: "陪产假", value: "8" }, { label: "产检假", value: "9" }, { label: "哺乳假", value: "10" }, { label: "陪考假", value: "11" }, { label: "其他", value: "12" }],
           source: "static",
           action: "/api/basic/approval/leave-types",
-          placeholder: "\u8BF7\u9009\u62E9",
+          placeholder: "请选择",
           required: true,
-          requiredMessage: "\u8BF7\u9009\u62E9\u8BF7\u5047\u7C7B\u578B"
+          requiredMessage: "请选择请假类型"
         },
         events: {
           onChange: "",
@@ -33543,40 +27934,40 @@ const complexFields = [
       },
       {
         type: "date",
-        name: "\u65E5\u671F\u9009\u62E9",
+        name: "日期选择",
         icon: "date-field",
         options: {
           name: "BTime",
-          label: "\u5F00\u59CB\u65F6\u95F4",
+          label: "开始时间",
           width: 100,
           defaultValue: "",
           type: "datetime",
           format: "",
-          placeholder: "\u8BF7\u9009\u62E9",
+          placeholder: "请选择",
           required: true,
-          requiredMessage: "\u8BF7\u9009\u62E9\u5F00\u59CB\u65F6\u95F4"
+          requiredMessage: "请选择开始时间"
         },
         events: {
           onChange: "",
           onFocus: "",
           onBlur: "",
-          onValidate: "const { BTime, ETime } = formData;\r\nif(BTime && ETime) {\r\n  const startTime = new Date(BTime); // \u5F00\u59CB\u65F6\u95F4\r\n  const endTime = new Date(ETime); // \u7ED3\u675F\u65F6\u95F4\r\n  if(startTime >= endTime) {\r\n    callback('\u5F00\u59CB\u65F6\u95F4\u4E0D\u80FD\u5927\u4E8E\u7ED3\u675F\u65F6\u95F4')\r\n  }\r\n}\r\ncallback()"
+          onValidate: "const { BTime, ETime } = formData;\r\nif(BTime && ETime) {\r\n  const startTime = new Date(BTime); // 开始时间\r\n  const endTime = new Date(ETime); // 结束时间\r\n  if(startTime >= endTime) {\r\n    callback('开始时间不能大于结束时间')\r\n  }\r\n}\r\ncallback()"
         }
       },
       {
         type: "date",
-        name: "\u65E5\u671F\u9009\u62E9",
+        name: "日期选择",
         icon: "date-field",
         options: {
           name: "ETime",
-          label: "\u7ED3\u675F\u65F6\u95F4",
+          label: "结束时间",
           width: 100,
           defaultValue: "",
           type: "datetime",
           format: "",
-          placeholder: "\u8BF7\u9009\u62E9",
+          placeholder: "请选择",
           required: true,
-          requiredMessage: "\u8BF7\u9009\u62E9\u7ED3\u675F\u65F6\u95F4"
+          requiredMessage: "请选择结束时间"
         },
         events: {
           onChange: "",
@@ -33588,7 +27979,7 @@ const complexFields = [
     ]
   }
 ];
-var index_vue_vue_type_style_index_0_lang$1 = "";
+const index_vue_vue_type_style_index_0_lang$1 = "";
 const _sfc_main$2 = {
   components: {
     draggable
@@ -33602,31 +27993,38 @@ const _sfc_main$2 = {
       type: Object,
       default: null
     },
+    /** 隐藏组件列表 */
     hideFields: {
       type: Array,
       default: null
     },
+    /** 显示表单模板 */
     customShow: {
       type: Boolean,
       default: true
     },
+    /** 表单配置 */
     formConfig: {
       type: Object,
       default: null
     },
+    /** 表单组件列表 */
     widgetList: {
       type: Array,
       default: () => []
     },
+    /** 当前选中组件 */
     selected: {
       type: Object,
       default: () => {
       }
     },
+    /** 表单模板数据 */
     formTemplates: {
       type: Array,
       default: () => []
     },
+    /** 载入表单模板后事件 */
     change: {
       type: Function,
       default: null
@@ -33664,11 +28062,11 @@ const _sfc_main$2 = {
     };
     const handleFieldWidgetClone = (origin) => {
       if (useTemplate.value) {
-        proxy.$message.error("\u4F7F\u7528\u6A21\u677F\u65F6\u65E0\u6CD5\u6DFB\u52A0\u7EC4\u4EF6.");
+        proxy.$message.error("使用模板时无法添加组件.");
         return;
       }
       if (onlyCardName(origin.options.name)) {
-        proxy.$message.error(`\u4E0D\u80FD\u91CD\u590D\u6DFB\u52A0${origin.name}.`);
+        proxy.$message.error(`不能重复添加${origin.name}.`);
         return;
       }
       const newWidget = _.cloneDeep(origin);
@@ -33704,11 +28102,11 @@ const _sfc_main$2 = {
     const loadFormTemplate = (json) => {
       console.log("json :>> ", json);
       proxy.$message.confirm(
-        "\u662F\u5426\u8F7D\u5165\u5F53\u524D\u6A21\u677F\uFF1F\u52A0\u8F7D\u540E\u4F1A\u8986\u76D6\u8BBE\u8BA1\u5668\u4E2D\u8868\u5355\u7EC4\u4EF6.",
-        "\u63D0\u793A",
+        "是否载入当前模板？加载后会覆盖设计器中表单组件.",
+        "提示",
         {
-          confirmButtonText: "\u786E\u8BA4",
-          cancelButtonText: "\u53D6\u6D88",
+          confirmButtonText: "确认",
+          cancelButtonText: "取消",
           type: "warning"
         }
       ).then(() => {
@@ -33717,11 +28115,11 @@ const _sfc_main$2 = {
         } else {
           emit("change", json);
         }
-        proxy.$message.success("\u8868\u5355\u6A21\u677F\u52A0\u8F7D\u6210\u529F.");
+        proxy.$message.success("表单模板加载成功.");
       }).catch((error) => {
         if (error !== "cancel") {
           console.log("error :>> ", error);
-          proxy.$message.error("\u8868\u5355\u6A21\u677F\u52A0\u8F7D\u5931\u8D25.");
+          proxy.$message.error("表单模板加载失败.");
         }
       });
     };
@@ -33738,15 +28136,15 @@ const _sfc_main$2 = {
   }
 };
 const _hoisted_1$2 = { class: "widget-panel-container" };
-const _hoisted_2$2 = /* @__PURE__ */ createElementVNode("span", null, "\u7EC4\u4EF6\u5E93", -1);
+const _hoisted_2$2 = /* @__PURE__ */ createElementVNode("span", null, "组件库", -1);
 const _hoisted_3$1 = ["title", "onDblclick"];
 const _hoisted_4$1 = ["title", "onDblclick"];
-const _hoisted_5$1 = /* @__PURE__ */ createElementVNode("span", null, "\u8868\u5355\u6A21\u677F", -1);
+const _hoisted_5$1 = /* @__PURE__ */ createElementVNode("span", null, "表单模板", -1);
 const _hoisted_6$1 = ["src"];
 const _hoisted_7$1 = ["src"];
 const _hoisted_8$1 = { class: "bottom clear-fix" };
 const _hoisted_9$1 = { class: "ft-title" };
-const _hoisted_10$1 = /* @__PURE__ */ createTextVNode(" \u70B9\u51FB\u4F7F\u7528\u6A21\u677F ");
+const _hoisted_10$1 = /* @__PURE__ */ createTextVNode(" 点击使用模板 ");
 function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_SetUp = resolveComponent("SetUp");
   const _component_el_icon = resolveComponent("el-icon");
@@ -33792,7 +28190,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
                       default: withCtx(() => [
                         createVNode(_component_el_collapse_item, {
                           name: "1",
-                          title: "\u57FA\u7840\u5B57\u6BB5"
+                          title: "基础字段"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_draggable, {
@@ -33823,7 +28221,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
                         $setup.complexFieldsFilter.length > 0 ? (openBlock(), createBlock(_component_el_collapse_item, {
                           key: 0,
                           name: "2",
-                          title: "\u5B9A\u5236\u7EC4\u4EF6"
+                          title: "定制组件"
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_draggable, {
@@ -33930,57 +28328,79 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
     })
   ]);
 }
-var __unplugin_components_0 = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$2]]);
+const __unplugin_components_0 = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$2]]);
 const defaultFormConfig = {
   size: "default",
+  // 组件大小
   labelWidth: 80,
+  // 标签宽度
   labelPosition: "right",
+  // 标签位置 left right top
   inputPosition: "right",
+  // 移动端内容对齐 left center right
   flex: true,
+  // flex布局
   paddingLeft: 8,
+  // 左间距
   paddingRight: 8,
+  // 又间距
   useTemplate: 0,
+  // 1使用导入模板，不允许更改表单组件
   editable: 0
+  // 1不允许编辑组件
 };
-var index_vue_vue_type_style_index_0_lang = "";
+const index_vue_vue_type_style_index_0_lang = "";
 const _sfc_main$1 = {
   props: {
+    /** 显示开关项 */
     options: {
       type: Object,
       default: null
     },
+    /** 隐藏组件列表 */
     hideFields: {
       type: Array,
       default: () => []
     },
+    /** 配置双向绑定 */
     modelValue: {
       type: Object,
       default: null
     },
+    /** 容器高度，可由外部指定维护 */
     height: {
       type: Number,
       default: null
     },
+    /** 是否显示容器 */
     show: {
       type: Boolean,
       default: true
     },
+    /** 已使用流程条件项ids
+     * 配合流程设计器使用，已作为流程判断条件不能删除 */
     usedConditionIds: {
       type: Array,
       default: null
     },
+    /** 必选项字段
+     * 可作为流程设计器条件使用
+     */
     conditions: {
       type: Array,
       default: () => []
     },
+    /** 多语言 */
     language: {
       type: String,
       default: "zh-cn"
     },
+    /** 表单模板数据 */
     formTemplates: {
       type: Array,
       default: null
     },
+    /** 关联审批应用列表 { label, options: [{label, value}]} */
     correlationOptions: {
       type: Array,
       default: null
@@ -33991,10 +28411,15 @@ const _sfc_main$1 = {
     const { proxy } = getCurrentInstance();
     const globalConfig = {
       customShow: true,
+      // 显示表单模板
       nameReadonly: false,
+      // 禁止修改组件名称
       clearButtonShow: true,
+      // 显示清空按钮
       previewButtonShow: true,
+      // 显示预览按钮
       exportJsonButtonShow: true
+      // 显示导出JSON按钮
     };
     _.merge(globalConfig, props2.options);
     console.log("globalConfig :>> ", globalConfig);
@@ -34071,17 +28496,17 @@ const _sfc_main$1 = {
         }
         if (type === "remove") {
           if (state.formConfig.useTemplate) {
-            proxy.$message.error("\u4F7F\u7528\u6A21\u677F\u65F6\u7981\u6B62\u4FEE\u6539\u8868\u5355\u7EC4\u4EF6.");
+            proxy.$message.error("使用模板时禁止修改表单组件.");
             return false;
           }
           const field = state.widgetList[index2];
           if (props2.usedConditionIds && props2.usedConditionIds.includes(field.id)) {
-            proxy.$message.error("\u8BE5\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
+            proxy.$message.error("该组件已作为流程判断条件，无法删除.");
             return false;
           }
           if (props2.usedConditionIds && field.type === "card") {
             if (field.components.some((m) => props2.usedConditionIds.includes(m.id))) {
-              proxy.$message.error("\u8BE5\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
+              proxy.$message.error("该组件已作为流程判断条件，无法删除.");
               return false;
             }
           }
@@ -34090,14 +28515,14 @@ const _sfc_main$1 = {
         }
         if (type === "moveup") {
           if (index2 === 0) {
-            proxy.$message.warning("\u5DF2\u7ECF\u79FB\u52A8\u5230\u6700\u4E0A\u9762.");
+            proxy.$message.warning("已经移动到最上面.");
             return false;
           }
           state.widgetList.splice(index2, 1, ...state.widgetList.splice(index2 - 1, 1, state.widgetList[index2]));
         }
         if (type === "movedown") {
           if (index2 === state.widgetList.length - 1) {
-            proxy.$message.warning("\u5DF2\u7ECF\u79FB\u52A8\u5230\u6700\u4E0B\u9762.");
+            proxy.$message.warning("已经移动到最下面.");
             return false;
           }
           state.widgetList.splice(index2, 1, ...state.widgetList.splice(index2 + 1, 1, state.widgetList[index2]));
@@ -34120,14 +28545,14 @@ const _sfc_main$1 = {
     const previewRef = ref(null);
     const dialogPreview = ref(false);
     const isH5 = ref(false);
-    const dialogTitle = computed(() => isH5.value ? "\u9884\u89C8 (H5 Vant3 UI\u7EC4\u4EF6)" : "\u9884\u89C8 (PC Element Plus UI\u7EC4\u4EF6)");
+    const dialogTitle = computed(() => isH5.value ? "预览 (H5 Vant3 UI组件)" : "预览 (PC Element Plus UI组件)");
     const submitPreview = () => {
       previewRef.value.getFormModel().then((formData) => {
         const formDataJson = JSON.stringify(formData, null, "  ");
         const formDataRawJson = JSON.stringify(formData);
         console.log("formDataJson :>> ", formDataJson);
         console.log("formDataRawJson :>> ", formDataRawJson);
-        proxy.$message.success("\u8BF7\u5728\u63A7\u5236\u53F0\u4E2D\u67E5\u770B\u63D0\u4EA4\u6570\u636E.");
+        proxy.$message.success("请在控制台中查看提交数据.");
       }).catch((error) => {
         console.log("error :>> ", error);
       });
@@ -34137,22 +28562,22 @@ const _sfc_main$1 = {
     };
     const clear = () => {
       proxy.$message.confirm(
-        "\u6E05\u7A7A\u540E\u65E0\u6CD5\u6062\u590D\uFF0C\u662F\u5426\u6E05\u7A7A\u5F53\u524D\u8868\u5355\uFF1F",
-        "\u63D0\u793A",
+        "清空后无法恢复，是否清空当前表单？",
+        "提示",
         {
-          confirmButtonText: "\u786E\u8BA4",
-          cancelButtonText: "\u53D6\u6D88",
+          confirmButtonText: "确认",
+          cancelButtonText: "取消",
           type: "warning"
         }
       ).then(() => {
         if (props2.usedConditionIds && state.widgetList.length > 0) {
           if (props2.usedConditionIds.some((id) => state.widgetList.find((m) => m.id === id))) {
-            proxy.$message.error("\u5C1A\u6709\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
+            proxy.$message.error("尚有组件已作为流程判断条件，无法删除.");
             return false;
           }
           const cards = state.widgetList.filter((m) => m.type === "card");
           if (cards.length > 0 && cards.some((s) => s.components.some((m) => props2.usedConditionIds.includes(m.id)))) {
-            proxy.$message.error("\u5C1A\u6709\u7EC4\u4EF6\u5DF2\u4F5C\u4E3A\u6D41\u7A0B\u5224\u65AD\u6761\u4EF6\uFF0C\u65E0\u6CD5\u5220\u9664.");
+            proxy.$message.error("尚有组件已作为流程判断条件，无法删除.");
             return false;
           }
         }
@@ -34161,7 +28586,7 @@ const _sfc_main$1 = {
           formConfig: { ...defaultFormConfig },
           selected: {}
         });
-        proxy.$message.success("\u5DF2\u6E05\u7A7A.");
+        proxy.$message.success("已清空.");
       }).catch((error) => {
         if (error !== "cancel") {
           console.log("error :>> ", error);
@@ -34193,7 +28618,7 @@ const _sfc_main$1 = {
       const response = await fetch(new URL("data:application/json;base64,eyJ3aWRnZXRMaXN0IjpbeyJ0eXBlIjoic2VsZWN0IiwibmFtZSI6IumAieaLqeWZqCIsImljb24iOiJzZWxlY3QtZmllbGQiLCJvcHRpb25zIjp7Im5hbWUiOiJUeXBlIiwibGFiZWwiOiLor7flgYfnsbvlnosiLCJ3aWR0aCI6MTAwLCJkZWZhdWx0VmFsdWUiOiIiLCJvcHRpb25JdGVtcyI6W3sibGFiZWwiOiLlubTlgYciLCJ2YWx1ZSI6IjEifSx7ImxhYmVsIjoi5LqL5YGHIiwidmFsdWUiOiIyIn0seyJsYWJlbCI6IueXheWBhyIsInZhbHVlIjoiMyJ9LHsibGFiZWwiOiLosIPkvJHlgYciLCJ2YWx1ZSI6IjQifSx7ImxhYmVsIjoi5ama5YGHIiwidmFsdWUiOiI1In0seyJsYWJlbCI6IuS4p+WBhyIsInZhbHVlIjoiNiJ9LHsibGFiZWwiOiLkuqflgYciLCJ2YWx1ZSI6IjcifSx7ImxhYmVsIjoi6Zmq5Lqn5YGHIiwidmFsdWUiOiI4In0seyJsYWJlbCI6IuS6p+ajgOWBhyIsInZhbHVlIjoiOSJ9LHsibGFiZWwiOiLlk7rkubPlgYciLCJ2YWx1ZSI6IjEwIn0seyJsYWJlbCI6IumZquiAg+WBhyIsInZhbHVlIjoiMTEifSx7ImxhYmVsIjoi5YW25LuWIiwidmFsdWUiOiIxMiJ9XSwic291cmNlIjoic3RhdGljIiwiYWN0aW9uIjoiL2FwaS9iYXNpYy9hcHByb3ZhbC9sZWF2ZS10eXBlcyIsInBsYWNlaG9sZGVyIjoi6K+36YCJ5oupIiwicmVxdWlyZWQiOnRydWUsInJlcXVpcmVkTWVzc2FnZSI6Iuivt+mAieaLqeivt+WBh+exu+WeiyJ9LCJldmVudHMiOnsib25DaGFuZ2UiOiIiLCJvbkZvY3VzIjoiIiwib25CbHVyIjoiIn0sImlkIjoic2VsZWN0NzM2NjUifSx7InR5cGUiOiJkYXRlIiwibmFtZSI6IuaXpeacn+mAieaLqSIsImljb24iOiJkYXRlLWZpZWxkIiwib3B0aW9ucyI6eyJuYW1lIjoiQlRpbWUiLCJsYWJlbCI6IuW8gOWni+aXtumXtCIsIndpZHRoIjoxMDAsImRlZmF1bHRWYWx1ZSI6IiIsInR5cGUiOiJkYXRldGltZSIsImZvcm1hdCI6IiIsInBsYWNlaG9sZGVyIjoi6K+36YCJ5oupIiwicmVxdWlyZWQiOnRydWUsInJlcXVpcmVkTWVzc2FnZSI6Iuivt+mAieaLqeW8gOWni+aXtumXtCJ9LCJldmVudHMiOnsib25DaGFuZ2UiOiIiLCJvbkZvY3VzIjoiIiwib25CbHVyIjoiIiwib25WYWxpZGF0ZSI6ImNvbnN0IHsgQlRpbWUsIEVUaW1lIH0gPSBmb3JtRGF0YTtcclxuaWYoQlRpbWUgJiYgRVRpbWUpIHtcclxuICBjb25zdCBzdGFydFRpbWUgPSBuZXcgRGF0ZShCVGltZSk7IC8vIOW8gOWni+aXtumXtFxyXG4gIGNvbnN0IGVuZFRpbWUgPSBuZXcgRGF0ZShFVGltZSk7IC8vIOe7k+adn+aXtumXtFxyXG4gIGlmKHN0YXJ0VGltZSA+PSBlbmRUaW1lKSB7XHJcbiAgICBjYWxsYmFjaygn5byA5aeL5pe26Ze05LiN6IO95aSn5LqO57uT5p2f5pe26Ze0JylcclxuICB9XHJcbn1cclxuY2FsbGJhY2soKSJ9LCJpZCI6ImRhdGU3NTgyNyJ9LHsidHlwZSI6ImRhdGUiLCJuYW1lIjoi5pel5pyf6YCJ5oupIiwiaWNvbiI6ImRhdGUtZmllbGQiLCJvcHRpb25zIjp7Im5hbWUiOiJFVGltZSIsImxhYmVsIjoi57uT5p2f5pe26Ze0Iiwid2lkdGgiOjEwMCwiZGVmYXVsdFZhbHVlIjoiIiwidHlwZSI6ImRhdGV0aW1lIiwiZm9ybWF0IjoiIiwicGxhY2Vob2xkZXIiOiLor7fpgInmi6kiLCJyZXF1aXJlZCI6dHJ1ZSwicmVxdWlyZWRNZXNzYWdlIjoi6K+36YCJ5oup57uT5p2f5pe26Ze0In0sImV2ZW50cyI6eyJvbkNoYW5nZSI6Ii8vIOiHquWKqOiuoeeul+ivt+WBh+aXtumVv1xyXG5jb25zdCB7IEJUaW1lLCBFVGltZSwgbGVhdmVEYXlzIH0gPSBmb3JtRGF0YTtcclxuaWYoQlRpbWUgJiYgRVRpbWUpIHtcclxuICBjb25zdCBzdGFydFRpbWUgPSBuZXcgRGF0ZShCVGltZSk7IC8vIOW8gOWni+aXtumXtFxyXG4gIGNvbnN0IGVuZFRpbWUgPSBuZXcgRGF0ZShFVGltZSk7IC8vIOe7k+adn+aXtumXtFxyXG4gIGNvbnN0IGRpZmZUaW1lID0gKGVuZFRpbWUuZ2V0VGltZSgpIC0gc3RhcnRUaW1lLmdldFRpbWUoKSkgLyAxMDAwOyAgLy8g56eSXHJcbiAgY29uc3QgZGlmZkhvdXJzID0gcGFyc2VJbnQoZGlmZlRpbWUgLyAoNjAqNjApKSAvLyDorqHnrpfmlbTmlbDlsI/ml7ZcclxuICBjb25zdCBkaWZmRGF5cyA9IHBhcnNlSW50KGRpZmZUaW1lIC8gKDI0KjYwKjYwKSkgLy8g6K6h566X5pW05pWw5aSp5pWwXHJcbiAgZm9ybURhdGFbJ2xlYXZlRGF5cyddID0gU3RyaW5nKGRpZmZEYXlzKTtcclxufSIsIm9uRm9jdXMiOiIiLCJvbkJsdXIiOiIiLCJvblZhbGlkYXRlIjoiIn0sImlkIjoiZGF0ZTEwMjI1NyJ9LHsidHlwZSI6ImlucHV0IiwibmFtZSI6Iui+k+WFpeahhiIsImljb24iOiJpbnB1dC1maWVsZCIsIm9wdGlvbnMiOnsibmFtZSI6ImxlYXZlRGF5cyIsImxhYmVsIjoi6K+35YGH5pe26ZW/Iiwid2lkdGgiOjEwMCwiZGVmYXVsdFZhbHVlIjoiMCIsInR5cGUiOiJudW1iZXIiLCJtaW4iOjAsIm1heCI6MzAsIm1heGxlbmd0aCI6IiIsInBsYWNlaG9sZGVyIjoiIiwiYXBwZW5kIjoi5aSpIiwicmVxdWlyZWQiOnRydWUsInJlcXVpcmVkTWVzc2FnZSI6Iuivt+i+k+WFpeivt+WBh+aXtumVvyJ9LCJldmVudHMiOnsib25DaGFuZ2UiOiIiLCJvbkZvY3VzIjoiIiwib25CbHVyIjoiIiwib25WYWxpZGF0ZSI6ImlmICh2YWx1ZSA9PT0gJycpIHtcclxuICBjYWxsYmFjayhuZXcgRXJyb3IoJ+ivt+i+k+WFpeivt+WBh+aXtumVvycpKVxyXG59IGVsc2Uge1xyXG4gIGNvbnN0IHsgQlRpbWUsIEVUaW1lLCBsZWF2ZURheXMgfSA9IGZvcm1EYXRhO1xyXG4gIGlmKEJUaW1lICYmIEVUaW1lKSB7XHJcbiAgICBjb25zdCBzdGFydFRpbWUgPSBuZXcgRGF0ZShCVGltZSk7IC8vIOW8gOWni+aXtumXtFxyXG4gICAgY29uc3QgZW5kVGltZSA9IG5ldyBEYXRlKEVUaW1lKTsgLy8g57uT5p2f5pe26Ze0XHJcbiAgICBjb25zdCBkaWZmVGltZSA9IChlbmRUaW1lLmdldFRpbWUoKSAtIHN0YXJ0VGltZS5nZXRUaW1lKCkpIC8gMTAwMDsgIC8vIOenklxyXG4gICAgY29uc3QgZGlmZkhvdXJzID0gcGFyc2VJbnQoZGlmZlRpbWUgLyAoNjAqNjApKSAvLyDorqHnrpfmlbTmlbDlsI/ml7ZcclxuICAgIGNvbnN0IGRpZmZEYXlzID0gcGFyc2VJbnQoZGlmZlRpbWUgLyAoMjQqNjAqNjApKSAvLyDorqHnrpfmlbTmlbDlpKnmlbBcclxuICAgIGlmKGxlYXZlRGF5cyAhPSBkaWZmRGF5cyl7XHJcbiAgICAgIGNhbGxiYWNrKCfor7flgYfml7bplb/kuI3kuIDoh7QnKVxyXG4gICAgfVxyXG4gIH1cclxuICBjYWxsYmFjaygpXHJcbn0ifSwiaWQiOiJpbnB1dDY5MzI0In0seyJ0eXBlIjoidGV4dGFyZWEiLCJuYW1lIjoi5aSa6KGM6L6T5YWlIiwiaWNvbiI6InRleHRhcmVhLWZpZWxkIiwib3B0aW9ucyI6eyJuYW1lIjoicmVtYXJrIiwibGFiZWwiOiLor7flgYfkuovnlLEiLCJ3aWR0aCI6MTAwLCJkZWZhdWx0VmFsdWUiOiIiLCJtYXhsZW5ndGgiOiIxMDAiLCJyb3dzIjozLCJhdXRvc2l6ZSI6ZmFsc2UsInBsYWNlaG9sZGVyIjoi6K+36L6T5YWlIiwicmVxdWlyZWQiOmZhbHNlLCJyZXF1aXJlZE1lc3NhZ2UiOiLkuI3og73kuLrnqbrvvIEifSwiZXZlbnRzIjp7Im9uQ2hhbmdlIjoiIiwib25Gb2N1cyI6IiIsIm9uQmx1ciI6IiJ9LCJpZCI6InRleHRhcmVhNzUyNDEifV0sImZvcm1Db25maWciOnsic2l6ZSI6ImRlZmF1bHQiLCJsYWJlbFdpZHRoIjo4MCwibGFiZWxQb3NpdGlvbiI6InJpZ2h0IiwiaW5wdXRQb3NpdGlvbiI6InJpZ2h0IiwiZmxleCI6dHJ1ZSwicGFkZGluZ0xlZnQiOjgsInBhZGRpbmdSaWdodCI6OCwidXNlVGVtcGxhdGUiOjEsImVkaXRhYmxlIjowfX0=", self.location).href);
       const json = await response.json();
       localFormTemplates.value = [{
-        title: "\u8BF7\u5047\u8868\u5355",
+        title: "请假表单",
         img: new URL("data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAA4QAAAHoCAYAAAAR5yEzAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAC7VSURBVHhe7d2Nkxz1fefx+1N9dsLFZ+p8NlzsKpcLqMMUTlXsnH1xMDljzkkl2HIRI8DmQCZEID8AxnaEwXcxT8JIyJYEUtjV00p9+gzzk1pN9zztQ4/0e72qvrU7PT09s8tS1W/9enb/QwMAAECVBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCEAAEClBCETF7e2pp8BAAC7YR3PuQVh5U6f2WjeOXaief2tY83v3jhqjDHGGGOM2aXJOXfOvXMOvi4EYaW2ti41J06daV5781hz4uTpZmPzXLN59rwxxhhjjDFmlybn3Dn3npyDXzkXzzn52ARhpfKvEvlXivxQAgAAeyfn4DkXX4eVQkFYqWPHT03+dQIAANh7ORfPOfnYBGGlcv2y1UEAABhHzsVzTj42QVipLFHnOmYAAGDv5Vw85+RjE4SVEoQAADAeQcioBCEAAIxHEDIqQQgAAOMRhIxKEAIAwHgEIaMShAAAMB5BuAt+8MijzZfu+XKzuXl2uqXfCy/+ornt9s83p069N92yM3K8HDfH3y2Lfo3zCEIAABiPIFxSQmheaC0aS9+47/7JZP+PffyW6yZB9+RTB3q3twMyr6X7XENBmO1f+OKdzWuvvT7d8uFr7T5Hd/Iau8dcpyDMa+p+X5ZV/lsAAEBNBOEVW6++2mzecUdz6fjx6ZZ+iZ9vP/h3k0hKhOR2oqgbUEPzyU99+mqMtQOrG1dDgdO3PdGYbTl+jhPdeIvETvb5yle/1htO3dfQvd095roEYflvsJ2YK1/bs88emhyr/d8sU2KxbzsAANzIqg7CrZdfbs7efXdzYf/+5uxddzXn9+1rNq983Dp8eLpHv4RAO+66Fomldtx1918mCIsco9xXAqfEWz7Oer3RfQ3d291jLvI1LmK7QZjX0w21RSavvyjf13eOHp18Te37Sgx2DW0HAIAbSd0rhBcuNBcPHZpE4cattzZn77lncjvbZ0kEZaUtgZVJbPVFR3faAZHPS8B146oESjf8hrZ3deNtEd3X0L29jkE46+tc5ntQ4i5fiyAEAGBsP3/hl80HH2xMb82W/bL/quoOwisuHTnSbN55Z3P23nsnHy8d3f43Y14slYgscZf9u/GY+z97++c+sn3WY5aZHOeXv/r1wjFbLk1dpyCcFWWLBmHZL8cRhAAArIPDv/lt8+gPD8yNwtz/9DOHBOF2XDhwoDn3wAPN5Y2N5tx99zUXDx6c3nO9EgslkGbFwLxYymPzy13acdfePxFT7msb2t6WY+d9jovEUFs3cLqvqRtYYwdhnn/W96L7eofkOOW/Z/e/cZmEeV84t79fAACwkxaJwu3GYFQfhKso8VRiYpn59oPfmcRgWXFLuOxEXOX15PgJoBJDeZ5sm3fssmLZjqd5r2knXnOsGoR57rzeTPv7u+iU71O+Rwm+dhDmayvKf+uuoe0AALBTEnuJvr4ozPbMdgnCFWwnBkrEZNpB2A2WhEnu725PuJVfDtN+/2I7YkoQZlteZ/cY7dde9u1+PfOCL/uPGYRF+/vYVr6u3D+kfH/K9AUhAACMqS8KdyoGQxCuoAREkc+70dWdbrR0g7AbV31xUh5z9OixyX057qzg6VMisoRlXvuiYZfX0v6aln3uPmMG4UPf/f5kv/Lfs3zP219jZui/76LfNwAA2I5cOppLSMt7BncqBkMQrqAERNG93dUXLe1tfUEY7e0lVtqBOGSRGFrEUGztpDGDsCj//Ya+xwnnXFZaVmZj3n9zAADYSYnCzE7GYAjCFXRjIJ/3rSC1pxst3SDs7p8wyd/FK1HTDZ++xywz7UtPF3n9fbNInM5zIwRhd3tfIAIAwG7LKuFOE4QrKAFRdG939UVLe1tCI8GR8Ohqh98icRN5Ldm/L5SWMRRbO2nVICzvndzOlO9n+e9Xwq+7X/4btL8X8/57AwDAjUIQrqAEQeIg70PL592I6M6qQZhVqPZ7/ubJcfN8+bjdcGm/xt2y3RXCIXnNee35GuYp36ehFcJox+Juf08AAGCvCMIVlABs/2KWWeHVF1btbX1B2A6Q7FtWCmc9T4nHsk85xqzHzCIIr1f+G3T/WwEAwI1KEC6pREM7lEpQDFk2CEt4dMOkPHffamF5TPd1zHpMCcg8btXZbjDeCEFYvk85Xt7XmX3ytS9ybAAAWGeCcEmJg/wx83YE9QVhbrfDqXv/TigBk+P3BV9b4qW8lnUKmXUOwkViOvdnPwAAuBEJwhtQOwSXDZISSnlsdyVsDOsQhAAAUCtByKh2KwgBAID5BCGjEoQAADAeQcioBCEAAIxHEDIqQQgAAOMRhIxKEAIAwHgEIaMShAAAMB5ByKhef+tYs7F5bnoLAADYSzkXzzn52ARhpY4dP9WcOHl6egsAANhLORfPOfnYBGGlTp/ZmCxRWyUEAIC9lXPwnIvnnHxsgrBSW1uXmhOnzjSvvXls8q8T+aHMdczGGGOMMcaY3Zmcc+fce3IOfuVcPOfkYxOElcu/Srxz7MTk+uX8K4UxxhhjjDFmdybn3Dn3XoeVwUIQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQAgAAVEoQMnH58uXpZwAAwG5Yx3NuQVix/ECePrPRHH33ZPPm28eb371x1BhjjDHGGLNLk3PunHvnHHxd4lAQVio/gCdOnZ78YJ44ebrZ2DzXbJ49b4wxxhhjjNmlyTl3zr0n5+BXzsXXIQoFYaXyrxL5QcwPJQAAsHdyDp5z8ZyTj00QVipL1fnXCQAAYO/lXDzn5GMThBXK0nSuX7Y6CAAA48i5eM7JxyYIK5Ul6lzHDAAA7L2ci+ecfGyCsFKCEAAAxiMIGZUgBACA8QhCRiUIAQBgPIKQUQlCAAAYjyBkVDdTEL7y6r81Dz/yRHPqvfenW663uXm2eeKpZ5q3jvx+uuWjss/jTzzd/Oz5l6Zb+s17LgAAWIQgHMmpU+81t93++eaFF38x3XK9cv+X7vnyJBJ2Qp4rx8yx21577fXmK1/92o49zzJulCBMgG030krsdfdJID78yI8mH1cNwgNPP9c8tG//3Jl3XAAA6iIIl5Bw+uSnPt187OO3rDTtuMuxPnv75yYf+yTe8lxD969iKAjfOXq0+cIX77z6fHmNea19X0N7duL17WQQfvDBRnP4N79tnn7mUPPoDw9MPv78hV82x/9wYrrH6p77yfPNvocfvxpUiwZYmQRclODL44scM9ty36pBGHnMUJBm//brAACAEIRXbL36arN5xx3NpePL/UHGWVE3FF/FrPtLkH3jvvuvu53HFHnOvjidtaI47zX94JFHrz7nPLO+9mXsVBAmBBOB+ZgATBy+/saR67ZvV4JrVlT1RVqfrATuf+zJyX6ZPKYdj0PTft6+5yox2Y7NyPO1YxYAAIqqg3Dr5Zebs3ff3VzYv785e9ddzfl9+5rNKx+3Dh+e7jHbdoIw8TUUb33HTai1j9e3z6xjRt9rmveYIX3Pv4qdCMKsBGaGlJXDhOF2PXPwp82vD7+yVMiV1b8+3VW9EnVD8VaitDslFsvrKs+Z7bm/G4kAABB1rxBeuNBcPHRoEoUbt97anL3nnsntbF/ErCgaCsKEXXdVL9O+/DL7JNTacl/2Kdv7nrvE3UPf3df7HN3J/jd6EOaS0G4MHn75t81v/+/vpreuyb6Z3bLoCmFR4q+98jcvCItZz1WOUWLRyiAAAEPqDsIrLh050mzeeWdz9t57Jx8vHV38mzErimatEOaEPRGWfaJ9nGwbCrSEYrmv77nnxd0iK4S53RePmXa09j3/KrYThLk0NMHT9dKvXu69RDQrhVklXPY9he33C5aVtz6zIq2s3JXjtCOwLcdeNQjLY8tztGfW6wYAoF7VB+GFAweacw880Fze2GjO3Xdfc/Hgwek9882KollBmG35JS7lcWXfd67EaOJsaBWxTPbve+6dCsK+Y3Sfr+/5V7GdIMxqX1/4DQVhZPvQffMk0hJWuWS0L7pmTblks4Rhgm7o8s+haQdgOwjbITgUftm/HMflowAAFNUH4XbMiqJZQdi9r0RY+1LPbOtTVglfeeW3M3+pTB6ffdtuxiDML47pmhWEWR2c9X7DWUoQ9gXXotpB2NZd8Zv3XGX/fMzfNuzul9t5/LyVRgAA6iYIF5SISkx1A2zZSXB1oyvh1o23ISXqfvmrX38kyNrHffbZQ5NgzP7FokHY97oz63bJaC7/zGWgXf/y7M+aH1+JvrIamCnvKSyXja6iG2mLrPDlt3u2/xD9TgRh+a2hOf7QPtkmCAEAmEcQbkNiKJd+LrIKWOREPQGW8Oq7vai+IOuLu/ZruNlWCLPS1/d+wJ/+/KXmmStRmJXCMvlFM5EVxVV/sUxfEA4FWSTcyh+cL4aCMJdxzjp2CcasBmZ7LlttB2Tu78Zo37QfAwAAgnAbhqIvZt2X6Cqrbe2wysl/Yqxvda5MibW+IOvGXDleXkvcbEFYVv+Wkf13Mgj7oqs9i6wQlpjL8Yq+5+oLxKG4y37Zv31MAADoEoTbMBRPMSsIIyFV3gNYLhfNcXK8HLdP+/n6gmzW64mbLQizOjh02eiQhNeyv2W0mBdpXfNWCPO4PD6vqfuLXrrHzv3tfQQhAAA7QRBuw6z3/s0Lwkh8rWMQtlck27Nu7yGMZVb8conpqquDUSItEfbcT56fTFkJHJruCmE+z7YEXVkZzMeuEo5Dx2kHYTnOojMrYgEAqIsgXFFCqPtLW9oWXSF88qkDk/0SZdl3mSAsK4zt2YkgnHWMYl2CsPySmITe0EphticGV/1lMkWCsERVImzZFcISgzsRZe0g7JNjWyEEAGAeQbiCEmOzfjPorCDMyXqiqzw++2Tf/NmJbF80CJddIcz984JwUesShJHgy0phCcP84phsy6Wh2Z4AW/a9hn1yyWZ7pW6ZICwxmGNk/zxuVtDNIwgBANgJgnBJCb2sxM2KwRgKwpyoJ8D6Iqzc1131a88y8VZea3uyre1mCMIiEZggLKuB+ZgQXPU9g20Jr/2PPXk1BqMvCLOtrCK2VwIzucS0ve+yl3omKH/ysxev3u6+77AtzyMIAQCYRxAuIfHUfh/dLENBOCvAsi33ZZ8+q8bbLIses6xituNy6HUuYyeDEAAAWI4gZFSCEAAAxiMIGZUgBACA8QhCRiUIAQBgPIKQUQlCAAAYjyBkVIIQAADGIwgZlSAEAIDxCEJGJQgBAGA8gpDRXL58uXnz7ePNxua56RYAAGAv5Vw85+RjE4SVOvruyebEydPTWwAAwF7KuXjOyccmCCt1+szGZInaKiEAAOytnIPnXDzn5GMThJXKZaMnTp2e/CDmXyfyQ5nrmI0xxhhjjDG7Mznnzrn35Bz8yrl4zsnHJggrlh/A/KtElqpz/XJ+MI0xxhhjjDG7Mznnzrl3zsHXIQZDEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEAIAAFRKEDJx+fLl6WcAAMBuWMdzbkFYsfxAnj6z0Rx992Tz5tvHm9+9cdQYY4wxxhizS5Nz7px75xx8XeJQEFYqP4AnTp2e/GCeOHm62dg812yePW+MMcYYY4zZpck5d869J+fgV87F1yEKBWGl8q8S+UHMDyUAALB3cg6ec/Gck49NEFYqS9X51wkAAGDv5Vw85+RjE4QVytJ0rl+2OggAAOPIuXjOyccmCCuVJepcxwwAAOy9nIvnnHxsgrBSghAAAMYjCBmVIAQAgPEIQkYlCAEAYDyCkFEJQgAAGI8gXMGpU+81t93++eYHjzw63XK9cv8LL/5iumVxeUwem2PUQBACAMB4BOEKEm2f/NSnm9dee3265XrrGoRDx87X8ZWvfq3Z3Dw73bJ3bqYgfOXVf2sefuSJ5tR770+3XC/f3yeeeqZ568jvp1s+Kvs8/sTTzc+ef2m6pd+85wIAgEUIwiXlhP1L93y5+cZ990+3fNSsIEx8JSY/9vFbVp48/yrxNhSE7xw92nzhi3dejdzyNfY9d3tmRfGidjIIP/hgozn8m982P3/hl82jPzww+fj6G0cm27crAbbdSCux190ngfjwIz+afFw1CA88/Vzz0L79c2fecQEAqIsgvGLr1VebzTvuaC4dn/8HGRNV7RBaNJ7K9EVi21C0dQ2F5axYnHfsXAI7K3Tb8vyfvf1zaxOECcEETyIwnx//w4lJDJY4zLbteO4nzzf7Hn78alAtGmBlEnBRgi+PL3LMbMt9qwZh5DFDQZr9268DAACi6iDcevnl5uzddzcX9u9vzt51V3N+375m88rHrcOHp3tcr8Rfia6EVT7vBlZuD60QzrNMEHaDLEG3bBDOe8yQdQrCp585NIm+RGCfrBDm/sx2JLhmRVVfpPXJSuD+x56c7JfJY9rxODTt5+17rhKT7diMPF87ZgEAoKh7hfDChebioUOTKNy49dbm7D33TG5ne58EVXuVb2hFbewgfOi7+z6yctg32f9GD8KsAiYI2xJAv3/n2PTWhxKF2W+7K4XPHPxp8+vDrywVcmX1r093Va9E3VC8lSjtTonF8rrKc2Z77u9GIgAARN1BeMWlI0eazTvvbM7ee+/k46Wj/d+MEnklAHO7b3UwFgnChFhfpM2a9qWqs4JwKD76YrP7mFmva97zr2K7QZjY6a4MvvSrl3vDr6wU7sR7CvssukJYlPhrr/zNC8Ji1nOVY5RYtDIIAMCQ6oPwwoEDzbkHHmgub2w05+67r7l48OD0nuvlJDvh1A6kxFMktNrbh6YbXn3xNrRC2A2wviDbqSDsO8Yiz7+K7QRhoi/vEewaCsIo7zFcRvv9gmXlrc+sSCsrd+U47Qhsy7FXDcLy2PIc7Zn1ugEAqFf1QbiKhNWs8FrETgThrF8qk+N3L2e92YKw/BbRrllB2HeJ6aISaQmrXDLaF12zplyyWcIwQTd0+efQtAOwHYT5b1VCcCj8sn85jstHAQAoBOGSElP5Ew3bDaGdCMJukLWP+eyzhybBmOMViwZhNzLLrNslo0OXf/YF4fnzH74vNJeXrvrLZUoQ9gXXotpB2NZd8Zv3XGX/fMzfNuzul9t5/LyVRgAA6iYIl5CT7MRToilRlbjKvPb6G5OPfRHVnnaczQqvoVn2PYS53Q7Am22FMCt9fb9Z9P889S9XV8PKlFXBnQzCRVb48ts980tuip0IwvJbQ3P8oX2yTRACADCPIFxCLsEscdYOqxKH7eBr67u/L7xyfzl+975Fgqx7zHzM7fK8N2MQ9l0yeubfP2hOn/n35oONjckKYibbovxtwlX0BeFQkEXCrfzB+WIoCHMZ56xjl2DMamC257LVdkDm/m6M9k37MQAAIAh3wCpB2JWwyqWoTz51YLJvPs76I/F9QTYUc8XNFoRDv1RmllV+qUzRF4R90dWeRVYIS8zleEXfc/UF4lDcZb/s3z4mAAB0CcJtSLCV9+ltJwjbcdWOtsTZUBT2BdlOBWFZpezOur2HsPwZiaE/SN+V/RJeq/7ZiXmR1jVvhbBEW15T9xe9dI+d+9v7CEIAAHaCIFxS+7LREnjzgm/W/dnWDq1utOX5+qIw++dx7WDL7NYKYdc6BGHkEtBF3xM4dInpokqkJcKe+8nzkykrgUPTXSHM59mWoCsrg/nYVcJx6DjtICzHWXRmRSwAAHURhAsqUZdg6ir3deOsO90gTOh1A20o2rrb+oJsXsz1HWfRAOxalyDMal8uAx36jaNRVhJX/XMTRYKwRFUibNkVwhKDOxFl7SDsk2NbIQQAYB5BuANKEHaDr+jen4jK6l5fiPUFYWR7orIvSIeUx8yK0hs9CIu8LzDRV/42YS4PLe8xTICt+r7Btlyy2V6pWyYISwzmGCXWZgXdPIIQAICdIAj3WInBbpgVQ0EYOclPvK0ScEMWDcISte24XCZOh+xUEEZWAstvEc1qYPkFMqu+Z7At4bX/sSevxmD0BWG2lVXE9kpgJpeYtvdd9lLPBOVPfvbi1dvd9x225XkEIQAA8wjCNTMrCG9GOxmEAADAcgQhoxKEAAAwHkHIqAQhAACMRxAyKkEIAADjEYSMShACAMB4BCGjEoQAADAeQcioBCEAAIxHEDKay5cvN2++fbzZ2Dw33QIAAOylnIvnnHxsgrBSR9892Zw4eXp6CwAA2Es5F885+dgEYaVOn9mYLFFbJQQAgL2Vc/Cci+ecfGyCsFK5bPTEqdOTH8T860R+KHMdszHGGGOMMWZ3JufcOfeenINfORfPOfnYBGHF8gOYf5XIUnWuX84PpjHGGGOMMWZ3JufcOffOOfg6xGAIQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQgAAgEoJQiYubm1NPwMAAGohCCt3+sxG886xE83rbx1rfvfGUWOMMcYYY8wuzltv/6E5dvxUc/7CxekZ+bgEYaW2ti41J06daV5781hz4uTpZmPzXLN59rwxxhhjjDG7Nu+f/mASRe+d3qhyTr2/0Rz/4/uTc/C33/nj9Mx8XIKwUlkZzP+MCUEAANgLicLJOejZC9VPovDouyen35nxCMJKZZk6K4MAALBXBOG1yUrhG0fenX5nxiMIK5X3DFodBABgLwnCa5PLR3NOPjZBWKn8j5j/IQEAYK8IwmuT9xTmezE2QVgpQQgAwF4ThNdGEDIqQQgAwF4ThNdGEDIqQQgAwF4ThNdGEDIqQQgAwF4ThNdGEDIqQQgAwF4ThNdGEO6CHzzyaPOle77cbG6enW7p98KLv2huu/3zzalT70237K5Zz/faa683n739c5OPe0kQAgCw1wThtRGES0rsJaxmWTQIv3Hf/ZPJ/h/7+C3XTcLtyacO9G5fNSB3Igh3Ohy3E4QXL15sHn3sh82t/+Uzk+/NZ2778+bAj59uLl26NN0DAAA+aq+D8KWHv9n81ddXm289faz3mDs1gvCKrVdfbTbvuKO5dPz4dEu/BN63H/y7SXwkrnI74dcOtlnzyU99+mpIJcoSZzlONyCHwq29PcfJ8brPMStEtxuEidc8x7PPHuo9xipWDcLLly83//s7f998/E/+rPnG39zf/PMzB5t7/+Ivm0/86Z9NIhEAAIaszwrhy8339iD6Zk3VQbj18svN2bvvbi7s39+cveuu5vy+fc3mlY9bhw9P9+iXMGrHXdciK4TtOFs1CLsBN+95Vw3CsoKZr3unrRqEb711ZLIy+NB3vz+Jw8iK4d9882+bz9z2ueb4nLgHAKBegvDa1L1CeOFCc/HQoUkUbtx6a3P2nnsmt7N9lgTXV776tUk8ZfpW6vqmHVT5fLeC8KHv7ut9/u5k/6LveGVFcDdCsFg1CJ986se9Uf6v/3q4+ZNb/nPzwguzL+sFAKBegvDaVH/J6KUjR5rNO+9szt577+TjpaPb/2bMW6lLxCRm2kHYjbXcn0Drbl8kCLe7QlheT/bfbasG4Tf/9lu9X8u77x5v/utn/lvz8D89Mt0CAADXE4TXpvogvHDgQHPugQeayxsbzbn77msuHjw4ved6iazEVgmzWatm88Isj/3CF++8Lgjb+293hXC7QbiXVg3CfA//+91XIn5zc7rlQ/na8jXu5qomAAA3NkF4bfxSmRUkNjJlJW2Z+faD35nEYH6D6FAQLiLh1nepajlOjtmNopspCP/H1/+693smCAEAmGcvg3A7v2G0zPd+2X/snRhBuIIShKtIlJVpB2Ff2OX+7vbyvrm+gGuHZX4TaPbN8xTdIMxj+6JymclzbseqQZjvvxVCAABWsTYrhL/c/2H0Pfxy//17MIJwBd0gzOd9sdSedohFNwi7q135PNvawdV+zLwgLLfbz9sNwrah4w3tv1NWDULvIQQAYFXrEoST1cMH9zffuzIv9dy/FyMIV9AXhO3bXX0hNi8Io729G4iLBGF5TJ4rlg3C7Jf9y3PuhlWDcNZvGf3En36y+dnPn59uAQCA661FEL59sPnW9HLQI0//w2jvIxSEK+gLwr5VwfbMC8Lu/gm5d44eneyTfbsxt0gQdi0bhJHH9IXXTlk1CP0dQgAAVrUOQfjh6uDB5sjkdn65zD80T7790f12ewThCvqCsH27qy/E2ttmhVw7FvOYYq+CMPK1DT1uu1YNwq2treZbDzzY/MdP/Kfm6//zb5p/fuZgc+9f/GXziT/9s+aR/Y9djUQAAOgaOwizIvhX3QDM+wmvBuLejSBcQQnABFJWqPJ5e3Wvb1YNwgRaVui6q3Rle/d5diMIc7wcdzeicNUgjPPnzzf7H318slKYr/0zt/15c+DHTzeXLl2a7gEAAB81ZhB+GIP9vzl0ct8eR6EgXEEJwBJpJRCH9IXYvCAsEZbnyb5lpbA8T1/AzVshzP3LBGGeK48pyted17NTthOEAACwirGC8MM/QTH70tAPg3HvfsmMIFxS32rZTgdhib92jEV57kXf05fnyHHaMxRzJQjz9xHLymP3+aMccygslyUIAQDYa3sehOXPSyy6+rfs/tsYQbikhFP+sHw7hvqCsKymlZkVjOsgX1cJwUVeawnD7X5dghAAgL22l0G4yKrg0JQ/ar+bv4FUEDKR1cCdWvVbhiAEAGCv7fkK4RqPIGRUghAAgL0mCK+NIGRUghAAgL0mCK+NIGRUghAAgL0mCK+NIGRUghAAgL0mCK+NIGRUghAAgL0mCK+NIGRUghAAgL0mCK+NIGRUr791rNnYPDe9BQAAu08QXptT729MzsnHJggrdez4qebEydPTWwAAsPsE4bU5/sf3mzeOvDv9zoxHEFbq9JkPl6itEgIAsFcE4bV57c1jzdF3T06/M+MRhJXa2rrUnDh1ZvKDmJXChGH+BzXGGGOMMWa35v3TH0yCMO+fq3FymWhWBnMO/vY7f5yemY9LEFYuK4XvHDsxuX45/3MaY4wxxhhjdm/eevsPk7dvnTt/YXpGPi5BCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClBCAAAUClByMTFra3pZwAAwG5Yx3NuQVi502c2mneOnWhef+tY87s3jhpjjDHGGGN2aXLOnXPvnIOvC0FYqa2tS82JU2ea19481pw4ebrZ2DzXbJ49b4wxxhhjjNmlyTl3zr0n5+BXzsVzTj42QVip/KtE/pUiP5QAAMDeyTl4zsXXYaVQEFbq2PFTk3+dAAAA9l7OxXNOPjZBWKlcv2x1EAAAxpFz8ZyTj00QVipL1LmOGQAA2Hs5F885+dgEYaUEIQAAjEcQMipBCAAA4xGEjEoQAgDAeAQhoxKEAAAwHkHIoBde/EXzyU99unnttdenW3bebgbh5ubZ5vEf/bj52fMvTbf0e+XVf2sefuSJ5tR770+3XK8cZ9/DjzdvHfn9dCsAANz4BOEu+MEjjzZfuufLk5CYJcF12+2fb06dem+6ZWfkefP8eR3bsc5BmK/xwNPPDUZcLBqEuT/7Df33yv2JwYcf+dHkOefJa0pgJjQBAGCdCcIlJbISSrMsGoTfuO/+yWT/j338lusmofjkUwd6tycg87jufcvOvGBc5yA89u4fmv2PPXl1ZS8rd4m2h/btX2jaAZjIGwq9ctzEXT5PFM5bJczree4nz1tRBABg7QnCJSQgvv3g301iKrGU2wm/bmgNTTuuEnWJuxynG5DZ1rdyOLS9q7yuecE3zzoHYZSVuKHVvWybtUKY7X2xWOKwxGD78fl81uWlbcvsCwAAYxCEK8jq3KxQWmSFsB132wnCPLYvPmdNjlOUeOzbb95sNzhjO0EYibYnnnpm8nUMBV7flMs5h1b9+mIwSmTOusS0KPt2jwEAAOtCEK4gJ/pf+erXJkGYSRz2BVN3EpJFPt+pIOzGZz7Ptm6w5XF5fF8Q9sVd9usL31mPWdZ2g3CWvM55QZb7unGXWEw0PvLYkx8JyUwuVc3Mi8Ly/C4dBQBgXQnCXdAXaW0lIttB2I3H3P/Z2z/3ke19QdjdZ97c6EFYVu9KoA398pYSZLOCMJeH5v7yMcdaNODymFlR2H6dQ+9RBACAMQnCBZUIKlHVXu3rmheEeewXvnjndUHY3r9vJTD6tvc9V3mt3WDL4/L4Gz0Ii/Iewl8ffmUSZiUQF5mE2iuv/r/J4xOBJQijG5yZblTmMfPeH5jHlOMv8stoAABgrwnCFSToMgmi9srbIvPtB78zicH8BtGhINyuZYLtZgjCoRXCedpR1w3CXBJaYq/cl9sJz3ycF4T5HmXfPLb9OQAArBNBuIIShKtIZJVpB2E3HBNcub+7vR1oeQ3d+xeZ9mu/mYKw3G6v7PVNCbNEXt/9+ZMR2w3C3N++9LR7GwAA1oEgXEE3CBcJs+6lnt0gTGAltIq+6Go/ZpZZwdZ97WXfvtc8b9Y1CMvtPom7vpW6En0xdMnookGY72l3RbBvGwAAjE0QrqAvCNu3u/pCbl4QRnt7CbcSYXm+vkhbZnKM7nHbbvYVwrZuEG5nhTD79q0G5rb3EgIAsE4E4Qq6AbhInM0Lwu7+Ca53jh6d7JN9+6JyyKxg6772mzEIV10hLMGYS0ZXXSEsq4slLruyPcfI9xAAAMYmCFfQF4Tt2119MdcNwgRWXyS0YzGPWUSNQZh58aV/ndxuh1zflCBsR2CmRNyqK4Tl9fQFZ5HvnUtHAQBYF4JwBSWqEnMPfff7k8/bq3t9s2oQJsYSZX1htsjz9s3NFoSJuUTWsXf/cDUQhyTE+mKsRF8MBWFbNwjLa1lk9a/s2z0mAADsNUG4ghJiJZZyux1ZXe34K+YFYYmuPE/2zT7dmBsyK9i6r3XWvusehOXyzBJ4JbT2IghzuwRheR3LXArafe0AADAGQbikEkPtwNvpICzx1w2u8tx9kda2TLCVffN8y87YQZgoawdVXxCWbe1LQ/uCsS8Inzn408n+Cbds6x4r+5dt3WBcRHnsMiEJAAA7SRAuKSGWPyzfjru+IMztdjzNCsadkNeVUCzP1w3QIcvEY7HKY4ZsJwgBAIDtEYSMShACAMB4BCGjEoQAADAeQcioBCEAAIxHEDIqQQgAAOMRhIxKEAIAwHgEIaMShAAAMB5ByKgEIQAAjEcQMipBCAAA4xGEjEoQAgDAeAQhoxKEAAAwHkHIqAQhAACMRxAyKkEIAADjEYSMShACAMB4BCGjEoQAADAeQcioBCEAAIxHEDIqQQgAAOMRhIxKEAIAwHgEIaMShAAAMB5ByKgEIQAAjEcQMipBCAAA4xGEjEoQAgDAeAQhoxKEAAAwHkHIqAQhAACMRxAyKkEIAADjEYSMShACAMB4BCGjEoQAADAeQcioBCEAAIxHEDIqQQgAAOMRhIxKEAIAwHgEIaMShAAAMB5ByKgEIQAAjEcQMipBCAAA4xGEjEoQAgDAeAQhoxKEAAAwHkHIqAQhAACMRxAyKkEIAADjEYSMShACAMB4BCGjEoQAADAeQcioBCEAAIxHEDIqQQgAAOMRhIxKEAIAwHgEIaMShAAAMB5ByKgEIQAAjEcQMipBCADAjeCfHnm8+auvf3My93/rO83775+e3jPsmYOHJjNPjt2337znfOutt5u/vu9bV/dZ5Lm6BCGjEoQAAKy7hFY7yBJqf/+P32/Onj03ud0n933v+49Mom2WEn3dmJv3nNme+8vjShwe/s2rk9uLEoSMShACALDOSni1Q6tvW1cCLUE4FI3lGIm4+//XtbCLRZ4z+3ejtG/bPIKQUQlCAADWWcIuwdZd6Ru6zLNIuGWfIXls7k+8JeLax1rkOfN59/jZ/9vf+cdJPC5KEDIqQQgAwDpL2GVlrhtZfUHWlvtmrSAWfUE47zn7HhNDITmLIGRUghAAgHW2ShBm3wTbIit1gvBDgrBSghAAgHW2ShAmyGa9f7BNEH5IEFZKEAIAsM6GIith1g2yItuH7uvqi7tFnrPEYVv29x5CbiiCEACAdZa4ympdVu2Kvm1FAm+RPzdR9AXhIs+Z/fO4PL7o2zaPIGRUghAAgHWX0GpfwpmVuaHwyj65f9Eo6wvCmPecJRDL4xKgy/wdwltuuWUygpBRCUIAAG4ECbL8AflMO9S6EmTdSzlnGQrCmPecJQLLPn3H6FNiUBAyOkEIAAB7p4TgwYMHJ7cFIaMShAAAsDe6MRiCkFEJQgAA2H19MRiCkFEJQgAA2F19MVi2CUJGc/ny5ebNt483G5uL/1pcAABgcbNiMJNz8ZyTj00QVurouyebEycX/8OZAADAYmbFYNmWc/Gck49NEFbq9JmNyRK1VUIAANg5i8TgxYtbk3PxnJOPTRBWKpeNnjh1evKDmH+dSBjmOmZjjDHGGGPM9ubjn/iTyceLW5eu25Zz7rPnPnzvYM7Fc04+NkFYsfwA5l8lslSd65fzg2mMMcYYY4zZnck5d869cw6+DjEYghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBSghAAAKBKTfP/Aas8RHe2qAL8AAAAAElFTkSuQmCC", self.location).href,
         json
       }];
@@ -34238,15 +28663,15 @@ const _hoisted_2$1 = /* @__PURE__ */ createElementVNode("span", null, "PC", -1);
 const _hoisted_3 = /* @__PURE__ */ createElementVNode("span", null, "Pad", -1);
 const _hoisted_4 = /* @__PURE__ */ createElementVNode("span", null, "H5", -1);
 const _hoisted_5 = { class: "right-toolbar" };
-const _hoisted_6 = /* @__PURE__ */ createElementVNode("span", null, "\u5BFC\u51FAJSON", -1);
-const _hoisted_7 = /* @__PURE__ */ createElementVNode("span", null, "\u9884\u89C8", -1);
-const _hoisted_8 = /* @__PURE__ */ createElementVNode("span", null, "\u6E05\u7A7A", -1);
+const _hoisted_6 = /* @__PURE__ */ createElementVNode("span", null, "导出JSON", -1);
+const _hoisted_7 = /* @__PURE__ */ createElementVNode("span", null, "预览", -1);
+const _hoisted_8 = /* @__PURE__ */ createElementVNode("span", null, "清空", -1);
 const _hoisted_9 = { class: "dialog-footer" };
-const _hoisted_10 = /* @__PURE__ */ createTextVNode("\u590D\u5236JSON");
-const _hoisted_11 = /* @__PURE__ */ createTextVNode("\u5173\u95ED");
+const _hoisted_10 = /* @__PURE__ */ createTextVNode("复制JSON");
+const _hoisted_11 = /* @__PURE__ */ createTextVNode("关闭");
 const _hoisted_12 = { class: "dialog-footer" };
-const _hoisted_13 = /* @__PURE__ */ createTextVNode("\u91CD\u7F6E");
-const _hoisted_14 = /* @__PURE__ */ createTextVNode("\u63D0\u4EA4");
+const _hoisted_13 = /* @__PURE__ */ createTextVNode("重置");
+const _hoisted_14 = /* @__PURE__ */ createTextVNode("提交");
 function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_widget_panel = __unplugin_components_0;
   const _component_el_aside = resolveComponent("el-aside");
@@ -34340,7 +28765,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
                                 createVNode(_component_el_tooltip, {
                                   class: "box-item",
                                   effect: "light",
-                                  content: "H5\u79FB\u52A8\u7AEFUI\u7EC4\u4EF6\u9884\u89C8\u4E2D\u67E5\u770B",
+                                  content: "H5移动端UI组件预览中查看",
                                   placement: "bottom-start"
                                 }, {
                                   default: withCtx(() => [
@@ -34465,7 +28890,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
       createVNode(_component_el_dialog, {
         modelValue: $setup.dialogJSON,
         "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => $setup.dialogJSON = $event),
-        title: "\u5BFC\u51FAJSON",
+        title: "导出JSON",
         "close-on-click-modal": false,
         "close-on-press-escape": false,
         "destroy-on-close": ""
@@ -34556,47 +28981,57 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   }, 8, ["locale"]);
 }
-var Designer = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render$1]]);
-var index_vue_vue_type_style_index_0_scoped_true_lang = "";
+const Designer = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["render", _sfc_render$1]]);
+const index_vue_vue_type_style_index_0_scoped_74309156_lang = "";
 const _sfc_main = {
   name: "DetailForm",
   props: {
+    /** 是否渲染H5 UI组件 */
     h5: {
       type: Boolean,
       default: false
     },
+    /** 表单组件列表 */
     widgetList: {
       type: Object,
       required: true
     },
+    /** 表单展示数据 */
     formData: {
       type: Object,
       required: true
     },
+    /** 字体颜色 */
     color: {
       type: String,
       default: null
     },
+    /** 字体大小 */
     fontSize: {
       type: [String, Number],
       default: null
     },
+    /** 标题颜色 */
     labelColor: {
       type: String,
       default: null
     },
+    /** 标题大小 */
     labelFontSize: {
       type: [String, Number],
       default: null
     },
+    /** 标题宽度 */
     labelWidth: {
       type: [String, Number],
       default: null
     },
+    /** 附加样式 */
     cellClass: {
       type: String,
       default: ""
     },
+    /** 隐藏el-form字段 */
     hideElform: {
       type: Boolean,
       default: false
@@ -34787,7 +29222,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     }), 128))
   ]);
 }
-var DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-d81483d4"]]);
+const DetailForm = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], ["__scopeId", "data-v-74309156"]]);
 const duration = 2500;
 function useMessage() {
   const message = (message2, type, onClose) => {
@@ -34811,11 +29246,11 @@ function useMessage() {
   const confirm = (msg, title, options) => {
     return ElMessageBox.confirm(
       msg,
-      title || "\u8B66\u544A",
+      title || "警告",
       Object.assign(
         {
-          confirmButtonText: "\u786E\u8BA4",
-          cancelButtonText: "\u53D6\u6D88",
+          confirmButtonText: "确认",
+          cancelButtonText: "取消",
           type: "warning"
         },
         options
@@ -34827,6 +29262,7 @@ function useMessage() {
 var combineURLs = function combineURLs2(baseURL, relativeURL) {
   return relativeURL ? baseURL.replace(/\/+$/, "") + "/" + relativeURL.replace(/^\/+/, "") : baseURL;
 };
+const combineURLs$1 = /* @__PURE__ */ getDefaultExportFromCjs(combineURLs);
 var shams = function hasSymbols() {
   if (typeof Symbol !== "function" || typeof Object.getOwnPropertySymbols !== "function") {
     return false;
@@ -34872,8 +29308,9 @@ var shams = function hasSymbols() {
   }
   return true;
 };
+const require$$0$8 = /* @__PURE__ */ getDefaultExportFromCjs(shams);
 var origSymbol = typeof Symbol !== "undefined" && Symbol;
-var hasSymbolSham = shams;
+var hasSymbolSham = require$$0$8;
 var hasSymbols$1 = function hasNativeSymbols() {
   if (typeof origSymbol !== "function") {
     return false;
@@ -34889,6 +29326,7 @@ var hasSymbols$1 = function hasNativeSymbols() {
   }
   return hasSymbolSham();
 };
+const require$$0$7 = /* @__PURE__ */ getDefaultExportFromCjs(hasSymbols$1);
 var ERROR_MESSAGE = "Function.prototype.bind called on incompatible ";
 var slice = Array.prototype.slice;
 var toStr$1 = Object.prototype.toString;
@@ -34932,10 +29370,13 @@ var implementation$1 = function bind(that) {
   }
   return bound;
 };
-var implementation = implementation$1;
+const require$$0$6 = /* @__PURE__ */ getDefaultExportFromCjs(implementation$1);
+var implementation = require$$0$6;
 var functionBind = Function.prototype.bind || implementation;
-var bind$1 = functionBind;
+const require$$0$5 = /* @__PURE__ */ getDefaultExportFromCjs(functionBind);
+var bind$1 = require$$0$5;
 var src = bind$1.call(Function.call, Object.prototype.hasOwnProperty);
+const require$$2$2 = /* @__PURE__ */ getDefaultExportFromCjs(src);
 var undefined$1;
 var $SyntaxError = SyntaxError;
 var $Function = Function;
@@ -34969,7 +29410,7 @@ var ThrowTypeError = $gOPD ? function() {
     }
   }
 }() : throwTypeError;
-var hasSymbols2 = hasSymbols$1();
+var hasSymbols2 = require$$0$7();
 var getProto = Object.getPrototypeOf || function(x) {
   return x.__proto__;
 };
@@ -34996,6 +29437,7 @@ var INTRINSICS = {
   "%encodeURIComponent%": encodeURIComponent,
   "%Error%": Error,
   "%eval%": eval,
+  // eslint-disable-line no-eval
   "%EvalError%": EvalError,
   "%Float32Array%": typeof Float32Array === "undefined" ? undefined$1 : Float32Array,
   "%Float64Array%": typeof Float64Array === "undefined" ? undefined$1 : Float64Array,
@@ -35116,8 +29558,8 @@ var LEGACY_ALIASES = {
   "%WeakMapPrototype%": ["WeakMap", "prototype"],
   "%WeakSetPrototype%": ["WeakSet", "prototype"]
 };
-var bind2 = functionBind;
-var hasOwn$1 = src;
+var bind2 = require$$0$5;
+var hasOwn$1 = require$$2$2;
 var $concat$1 = bind2.call(Function.call, Array.prototype.concat);
 var $spliceApply = bind2.call(Function.apply, Array.prototype.splice);
 var $replace$1 = bind2.call(Function.call, String.prototype.replace);
@@ -35223,10 +29665,11 @@ var getIntrinsic = function GetIntrinsic(name, allowMissing) {
   }
   return value;
 };
+const require$$0$4 = /* @__PURE__ */ getDefaultExportFromCjs(getIntrinsic);
 var callBind$1 = { exports: {} };
 (function(module) {
-  var bind3 = functionBind;
-  var GetIntrinsic3 = getIntrinsic;
+  var bind3 = require$$0$5;
+  var GetIntrinsic3 = require$$0$4;
   var $apply = GetIntrinsic3("%Function.prototype.apply%");
   var $call = GetIntrinsic3("%Function.prototype.call%");
   var $reflectApply = GetIntrinsic3("%Reflect.apply%", true) || bind3.call($call, $apply);
@@ -35263,9 +29706,10 @@ var callBind$1 = { exports: {} };
     module.exports.apply = applyBind;
   }
 })(callBind$1);
-var require$$1 = callBind$1.exports;
-var GetIntrinsic$1 = getIntrinsic;
-var callBind = require$$1;
+var callBindExports = callBind$1.exports;
+const require$$1$2 = /* @__PURE__ */ getDefaultExportFromCjs(callBindExports);
+var GetIntrinsic$1 = require$$0$4;
+var callBind = require$$1$2;
 var $indexOf = callBind(GetIntrinsic$1("String.prototype.indexOf"));
 var callBound$1 = function callBoundIntrinsic(name, allowMissing) {
   var intrinsic = GetIntrinsic$1(name, !!allowMissing);
@@ -35274,7 +29718,8 @@ var callBound$1 = function callBoundIntrinsic(name, allowMissing) {
   }
   return intrinsic;
 };
-var require$$0 = {};
+const require$$1$1 = /* @__PURE__ */ getDefaultExportFromCjs(callBound$1);
+const require$$0$3 = {};
 var hasMap = typeof Map === "function" && Map.prototype;
 var mapSizeDescriptor = Object.getOwnPropertyDescriptor && hasMap ? Object.getOwnPropertyDescriptor(Map.prototype, "size") : null;
 var mapSize = hasMap && mapSizeDescriptor && typeof mapSizeDescriptor.get === "function" ? mapSizeDescriptor.get : null;
@@ -35326,7 +29771,7 @@ function addNumericSeparator(num, str) {
   }
   return $replace.call(str, sepRegex, "$&_");
 }
-var utilInspect = require$$0;
+var utilInspect = require$$0$3;
 var inspectCustom = utilInspect.custom;
 var inspectSymbol = isSymbol(inspectCustom) ? inspectCustom : null;
 var objectInspect = function inspect_(obj, options, depth, seen) {
@@ -35774,10 +30219,10 @@ function arrObjKeys(obj, inspect2) {
   }
   return xs;
 }
-var require$$2 = objectInspect;
-var GetIntrinsic2 = getIntrinsic;
-var callBound = callBound$1;
-var inspect = require$$2;
+const require$$2$1 = /* @__PURE__ */ getDefaultExportFromCjs(objectInspect);
+var GetIntrinsic2 = require$$0$4;
+var callBound = require$$1$1;
+var inspect = require$$2$1;
 var $TypeError = GetIntrinsic2("%TypeError%");
 var $WeakMap = GetIntrinsic2("%WeakMap%", true);
 var $Map = GetIntrinsic2("%Map%", true);
@@ -35807,6 +30252,7 @@ var listSet = function(objects, key, value) {
     node.value = value;
   } else {
     objects.next = {
+      // eslint-disable-line no-param-reassign
       key,
       next: objects.next,
       value
@@ -35878,6 +30324,7 @@ var sideChannel = function getSideChannel() {
   };
   return channel;
 };
+const require$$0$2 = /* @__PURE__ */ getDefaultExportFromCjs(sideChannel);
 var replace = String.prototype.replace;
 var percentTwenties = /%20/g;
 var Format = {
@@ -35897,7 +30344,8 @@ var formats$3 = {
   RFC1738: Format.RFC1738,
   RFC3986: Format.RFC3986
 };
-var formats$2 = formats$3;
+const require$$2 = /* @__PURE__ */ getDefaultExportFromCjs(formats$3);
+var formats$2 = require$$2;
 var has$2 = Object.prototype.hasOwnProperty;
 var isArray$2 = Array.isArray;
 var hexTable = function() {
@@ -36089,9 +30537,10 @@ var utils$2 = {
   maybeMap,
   merge
 };
-var getSideChannel2 = sideChannel;
-var utils$1 = utils$2;
-var formats$1 = formats$3;
+const require$$0$1 = /* @__PURE__ */ getDefaultExportFromCjs(utils$2);
+var getSideChannel2 = require$$0$2;
+var utils$1 = require$$0$1;
+var formats$1 = require$$2;
 var has$1 = Object.prototype.hasOwnProperty;
 var arrayPrefixGenerators = {
   brackets: function brackets(prefix) {
@@ -36123,6 +30572,7 @@ var defaults$1 = {
   encodeValuesOnly: false,
   format: defaultFormat,
   formatter: formats$1.formatters[defaultFormat],
+  // deprecated
   indices: false,
   serializeDate: function serializeDate(date) {
     return toISO.call(date);
@@ -36134,7 +30584,7 @@ var isNonNullishPrimitive = function isNonNullishPrimitive2(v) {
   return typeof v === "string" || typeof v === "number" || typeof v === "boolean" || typeof v === "symbol" || typeof v === "bigint";
 };
 var sentinel = {};
-var stringify$1 = function stringify(object, prefix, generateArrayPrefix, commaRoundTrip, strictNullHandling, skipNulls, encoder, filter, sort2, allowDots, serializeDate2, format, formatter, encodeValuesOnly, charset, sideChannel2) {
+var stringify$1 = function stringify(object, prefix, generateArrayPrefix, commaRoundTrip, strictNullHandling, skipNulls, encoder, filter, sort, allowDots, serializeDate2, format, formatter, encodeValuesOnly, charset, sideChannel2) {
   var obj = object;
   var tmpSc = sideChannel2;
   var step = 0;
@@ -36192,7 +30642,7 @@ var stringify$1 = function stringify(object, prefix, generateArrayPrefix, commaR
     objKeys = filter;
   } else {
     var keys = Object.keys(obj);
-    objKeys = sort2 ? keys.sort(sort2) : keys;
+    objKeys = sort ? keys.sort(sort) : keys;
   }
   var adjustedPrefix = commaRoundTrip && isArray$1(obj) && obj.length === 1 ? prefix + "[]" : prefix;
   for (var j = 0; j < objKeys.length; ++j) {
@@ -36214,7 +30664,7 @@ var stringify$1 = function stringify(object, prefix, generateArrayPrefix, commaR
       skipNulls,
       generateArrayPrefix === "comma" && encodeValuesOnly && isArray$1(obj) ? null : encoder,
       filter,
-      sort2,
+      sort,
       allowDots,
       serializeDate2,
       format,
@@ -36338,7 +30788,8 @@ var stringify_1 = function(object, opts) {
   }
   return joined.length > 0 ? prefix + joined : "";
 };
-var utils = utils$2;
+const require$$0 = /* @__PURE__ */ getDefaultExportFromCjs(stringify_1);
+var utils = require$$0$1;
 var has = Object.prototype.hasOwnProperty;
 var isArray = Array.isArray;
 var defaults = {
@@ -36505,6 +30956,7 @@ var normalizeParseOptions = function normalizeParseOptions2(opts) {
     comma: typeof opts.comma === "boolean" ? opts.comma : defaults.comma,
     decoder: typeof opts.decoder === "function" ? opts.decoder : defaults.decoder,
     delimiter: typeof opts.delimiter === "string" || utils.isRegExp(opts.delimiter) ? opts.delimiter : defaults.delimiter,
+    // eslint-disable-next-line no-implicit-coercion, no-extra-parens
     depth: typeof opts.depth === "number" || opts.depth === false ? +opts.depth : defaults.depth,
     ignoreQueryPrefix: opts.ignoreQueryPrefix === true,
     interpretNumericEntities: typeof opts.interpretNumericEntities === "boolean" ? opts.interpretNumericEntities : defaults.interpretNumericEntities,
@@ -36532,14 +30984,16 @@ var parse$1 = function(str, opts) {
   }
   return utils.compact(obj);
 };
-var stringify2 = stringify_1;
-var parse = parse$1;
-var formats = formats$3;
+const require$$1 = /* @__PURE__ */ getDefaultExportFromCjs(parse$1);
+var stringify2 = require$$0;
+var parse = require$$1;
+var formats = require$$2;
 var lib = {
   formats,
   parse,
   stringify: stringify2
 };
+const qs = /* @__PURE__ */ getDefaultExportFromCjs(lib);
 function Http(options) {
   const _axios = axios.create(options);
   _axios.defaults.headers.post["Content-Type"] = "application/json";
@@ -36587,9 +31041,11 @@ Http.prototype.post = function(url, params, config) {
 };
 Http.prototype.get = function(url, params, config) {
   const config_ = Object.assign({}, config, {
+    // 参数
     params,
+    // 修改参数序列化方法
     paramsSerializer: (p) => {
-      return lib.stringify(p, {
+      return qs.stringify(p, {
         allowDots: true
       });
     }
@@ -36598,9 +31054,11 @@ Http.prototype.get = function(url, params, config) {
 };
 Http.prototype.download = function(url, params, config) {
   const config_ = Object.assign({ responseType: "blob" }, config, {
+    // 参数
     params,
+    // 修改参数序列化方法
     paramsSerializer: (p) => {
-      return lib.stringify(p, {
+      return qs.stringify(p, {
         allowDots: true
       });
     }
@@ -36609,9 +31067,11 @@ Http.prototype.download = function(url, params, config) {
 };
 Http.prototype.preview = function(url, params, config) {
   const config_ = Object.assign({ responseType: "blob", headers: { xzx_preview: true } }, config, {
+    // 参数
     params,
+    // 修改参数序列化方法
     paramsSerializer: (p) => {
-      return lib.stringify(p, {
+      return qs.stringify(p, {
         allowDots: true
       });
     }
@@ -36619,14 +31079,15 @@ Http.prototype.preview = function(url, params, config) {
   return this._axios.get(url, config_);
 };
 Http.prototype.getUrl = function(url) {
-  return combineURLs(this._axios.defaults.baseURL, url);
+  return combineURLs$1(this._axios.defaults.baseURL, url);
 };
 const request = new Http({
   baseURL: "http://localhost:44397",
+  // 本地测试用
   timeout: 3e4
 });
-var index$1 = "";
-var index = "";
+const index$1 = "";
+const index = "";
 if (typeof window !== "undefined") {
   let loadSvg = function() {
     var body = document.body;
@@ -36673,7 +31134,13 @@ const install = function(app, request$1 = request, message = useMessage) {
   app.config.globalProperties.$message = message();
   app.config.globalProperties.$axios = request$1;
 };
-var install$1 = {
+const install$1 = {
   install
 };
-export { Designer, DetailForm, RenderForm, install$1 as default };
+export {
+  Designer,
+  DetailForm,
+  RenderForm,
+  install$1 as default
+};
+import './style.css';

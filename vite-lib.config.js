@@ -4,6 +4,7 @@ import vue from '@vitejs/plugin-vue'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import Components from 'unplugin-vue-components/vite'
 import commonjs from '@rollup/plugin-commonjs'
+import pluginLib from './plugins/plugin-lib'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -17,28 +18,22 @@ export default defineConfig({
   },
   build: {
     outDir: 'publish/lib',
-    lib: { // 不知道为什么es构建模式导出不成功？
+    lib: {
       entry: path.resolve(__dirname, 'install.js'),
-      name: 'EpFormMaking',
+      formats: ['es'],
       fileName: 'index'
     },
+    /** 排除无需打包进去的依赖库 */
     rollupOptions: {
-      external: ['vue', 'element-plus', 'vant', 'axios', 'lodash', 'moment'],
+      external: ['vue', 'element-plus', 'vant', 'axios', 'lodash', 'moment', 'sortablejs', '@element-plus/icons-vue', '@marshallswain/vuedraggable'],
       output: {
-        globals: {
-          vue: 'Vue',
-          moment: 'moment',
-          axios: 'axios',
-          vant: 'vant',
-          lodash: '_',
-          'element-plus': 'ElementPlus'
-        },
-        assetFileNames: `style.css`,
-        exports: 'named'
+        entryFileNames: 'index.js'
       }
-    }
+    },
+    minify: false
   },
   plugins: [
+    pluginLib(),
     vue(),
     // 将CommonJS模块转换为ES6
     commonjs({ requireReturnsDefault: true }),
