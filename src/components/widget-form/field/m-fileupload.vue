@@ -209,7 +209,7 @@
               class="el-upload-list__item-preview"
               @click="handlePictureCardPreview(file)"
             >
-              <el-icon><Zoomin /></el-icon>
+              <el-icon><ZoomIn /></el-icon>
             </span>
             <span
               v-if="detail"
