@@ -1,5 +1,5 @@
 <template>
-  <div class="setting-panel-container">
+  <div class="ep-setting-panel-container">
     <el-card shadow="never">
       <el-scrollbar :style="{height: panelHeight}">
         <el-tabs v-model="rightTabs" stretch>
@@ -689,7 +689,7 @@ export default {
 </script>
 
 <style lang="scss">
-.setting-panel-container {
+.ep-setting-panel-container {
   height: 100%;
 
   .drag-option {

@@ -70,7 +70,7 @@
     <el-config-provider v-else :locale="locale">
       <el-form
         ref="widgetFormRef"
-        class="form-widget-list"
+        class="ep-form-widget-list"
         :class="[{flex}]"
         :model="formModel"
         :validate-on-rule-change="false"
@@ -272,7 +272,7 @@ export default {
 .render-form-container {
   height: 100%;
 
-  .form-widget-list {
+  .ep-form-widget-list {
     height: 100%;
     padding: 3px;
 

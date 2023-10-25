@@ -1,5 +1,5 @@
 <template>
-  <div class="detail-form-container">
+  <div class="detail-form" :class="h5? 'h5-container':'ep-container'">
     <div
       v-for="(item, index) in detailCells"
       :key="index"
@@ -37,10 +37,10 @@
         </m-correlation>
       </el-form>
       <template v-else>
-        <div :class="h5 ? 'detail-cell__title_h5':'detail-cell__title'">
+        <div class="detail-cell__title">
           {{ item.title }}
         </div>
-        <div :class="h5 ? 'detail-cell__value_h5':'detail-cell__value'">
+        <div class="detail-cell__value">
           {{ item.value }}
           <span v-if="item.append" class="detail-cell__append">
             {{ item.append }}
@@ -218,62 +218,80 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.detail-form-container {
-  position: relative;
-  .detail-cell {
-    display: flex;
-    font-size: 14px;
-  }
-  .detail-cell__title {
-    width: 80px;
-    display: inline-flex;
-    justify-content: flex-end;
-    align-items: flex-start;
-    flex: 0 0 auto;
-    font-size: 14px;
-    color: #606266;
-    height: 32px;
-    line-height: 32px;
-    padding: 0 12px 0 0;
-    box-sizing: border-box;
-  }
-  .detail-cell__value {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    flex: 1;
-    line-height: 32px;
+.detail-form {
+  &.ep-container {
     position: relative;
-    font-size: 14px;
-    min-width: 0;
-  }
-  .detail-cell__append {
-    padding-left: 8px;
-  }
-  .detail-cell__filelist {
-    width: 100%;
+    .detail-cell {
+      display: flex;
+      font-size: 14px;
+    }
+    .detail-cell__title {
+      width: 80px;
+      display: inline-flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      flex: 0 0 auto;
+      font-size: 14px;
+      color: #606266;
+      height: 32px;
+      line-height: 32px;
+      padding: 0 12px 0 0;
+      box-sizing: border-box;
+    }
+    .detail-cell__value {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      flex: 1;
+      line-height: 32px;
+      position: relative;
+      font-size: 14px;
+      min-width: 0;
+    }
+    .detail-cell__append {
+      padding-left: 8px;
+    }
+    .detail-cell__filelist {
+      width: 100%;
+    }
+    
   }
 
-  .detail-cell__title_h5 {
-    font-size: 14px;
-    color: #727484;
-    height: 26px;
-    line-height: 26px;
-    flex: 1;
+  &.h5-container {
+    position: relative;
+    .detail-cell {
+      display: flex;
+      font-size: 14px;
+    }
+    .detail-cell__append {
+      padding-left: 8px;
+    }
+    .detail-cell__filelist {
+      width: 100%;
+    }
+
+    .detail-cell__title {
+      font-size: 14px;
+      color: #727484;
+      height: 26px;
+      line-height: 26px;
+      flex: 1;
+    }
+
+    .detail-cell__value {
+      font-size: 14px;
+      color: #727484;
+      height: 26px;
+      line-height: 26px;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      text-align: right;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
   }
 
-  .detail-cell__value_h5 {
-    font-size: 14px;
-    color: #727484;
-    height: 26px;
-    line-height: 26px;
-    flex: 1;
-    position: relative;
-    overflow: hidden;
-    text-align: right;
-    vertical-align: middle;
-    word-wrap: break-word;
-  }
   /** 隐藏上传按钮 */
   :deep .el-upload--picture-card {
     display: none;

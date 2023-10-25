@@ -31,7 +31,7 @@
           </slot>
         </li>
       </transition-group>
-      <div v-if="!detail" class="footer-h5">
+      <div v-if="!detail" class="footer">
         <slot name="btn">
           <van-button
             plain
@@ -73,7 +73,7 @@
         </slot>
       </li>
     </transition-group>
-    <div v-if="!detail" class="footer">
+    <div v-if="!detail" class="ep-footer">
       <slot name="btn">
         <el-button plain @click="dialogVisible=true">
           <template #icon>
@@ -83,7 +83,7 @@
         </el-button>
       </slot>
       <slot name="tip">
-        <div v-if="item.options.tip" class="el-correlation__tip">
+        <div v-if="item.options.tip" class="ep-correlation__tip">
           {{ item.options.tip }}
         </div>
       </slot>
@@ -210,19 +210,19 @@ export default {
     flex-direction: column;
     width: 100%;
   }
-  .footer {
+  .ep-footer {
     display: flex;
     flex-direction: column;
     padding-top: 5px;
   }
-  .footer-h5 {
+  .footer {
     display: flex;
     flex-direction: column;
     padding-top: 10px;
     width: 100%;
     align-items: center;
   }
-  .el-correlation__tip {
+  .ep-correlation__tip {
     font-size: 12px;
     color: var(--el-color-info);
     margin-top: 7px;

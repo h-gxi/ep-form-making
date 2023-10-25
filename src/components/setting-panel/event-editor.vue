@@ -1,5 +1,5 @@
 <template>
-  <el-form-item class="eventItem" :label="eventName">
+  <el-form-item class="ep-eventItem" :label="eventName">
     <el-button type="info" link @click="handlerShow">
       <el-icon class="m-icon"><Edit /></el-icon>
       <span>编写代码</span>
@@ -85,7 +85,7 @@ export default {
 </script>
 
 <style lang="scss">
-.eventItem {
+.ep-eventItem {
   margin-bottom: 0;
 
   .el-form-item__label {

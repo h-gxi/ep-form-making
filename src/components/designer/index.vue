@@ -1,6 +1,6 @@
 <template>
   <el-config-provider :locale="locale">
-    <el-container v-show="show" ref="designerMain" class="designer-container" :class="[layoutType+'-layout']">
+    <el-container v-show="show" ref="designerMain" class="ep-designer-container" :class="[layoutType+'-layout']">
       <el-aside width="250px">
         <widget-panel
           v-model:widget-list="state.widgetList"
@@ -120,7 +120,7 @@
       :width="isH5 ? '375px':'50%'"
       :close-on-click-modal="false"
       :close-on-press-escape="false"
-      :class="isH5 ? 'dialog-H5':'dialog-PC'"
+      :class="isH5 ? 'ep-dialog-H5':'ep-dialog-PC'"
       destroy-on-close
     >
       <el-scrollbar>
@@ -550,7 +550,7 @@ export default {
 </script>
 
 <style lang="scss">
-.designer-container {
+.ep-designer-container {
   height: 100%;
   padding: 10px;
   color: #303133;
@@ -586,7 +586,7 @@ export default {
 
 }
 
-.dialog-H5 {
+.ep-dialog-H5 {
   height: 650px;
   display: flex;
   flex-direction: column;
@@ -602,11 +602,72 @@ export default {
     }
     .van-cell {
       padding: 10px 11px !important;
+      font-size: 14px !important;
+      line-height: 24px !important;
+
+      .van-upload__tip {
+        font-size: 12px !important;
+        margin-top: 7px !important;
+      }
+
+      .el-upload.el-upload--picture-card {
+        width: 74px !important;
+        height: 74px !important;
+      }
+      .van-correlation__tip {
+        margin-top: 7px !important
+      }
+      .footer {
+        padding-top: 10px !important
+      }
+    }
+    .van-field__label {
+      width: 6.2em !important;
+      margin-right: 12px !important;
+    }
+    .van-field__label--required:before {
+      margin-right: 2px !important
+    }
+    .van-cell__right-icon {
+      margin-left: 4px !important;
+    }
+    .van-cell__left-icon, .van-cell__right-icon {
+      height: 24px !important;
+      font-size: 16px !important;
+      line-height: 24px !important;
+    }
+    .van-field__right-icon {
+      top: -25px !important;
+    }
+    .van-icon {
+      font: 16px/1 vant-icon;
+    }
+    .van-cell:after {
+      right: 16px !important;
+      left: 16px !important;
+      border-bottom: 1px solid var(--van-cell-border-color);
+      transform: scaleY(.5);
+    }
+    .van-button--small {
+      height: 32px !important;
+      padding: 0 8px !important;
+      font-size: 12px !important;
+    }
+    .van-field__word-limit {
+      margin-top: 4px !important;
+      font-size: 12px !important;
+      line-height: 16px !important;
+    }
+    .van-picker-column {
+      font-size: 16px !important;
+    }
+    .van-picker-column__item {
+      padding: 0 4px;
     }
   }
 }
 
-.dialog-PC {
+.ep-dialog-PC {
   height: 650px;
   display: flex;
   flex-direction: column;

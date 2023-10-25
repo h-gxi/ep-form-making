@@ -1,5 +1,5 @@
 <template>
-  <div class="widget-form-item-container">
+  <div class="ep-widget-form-item-container">
     <div
       v-if="type==='card' || type==='text'"
       :class="[{'selected': designer && selected, 'card':designer}, 'form-item']"
@@ -92,7 +92,7 @@ export default {
 </script>
 
 <style lang="scss">
-.widget-form-item-container {
+.ep-widget-form-item-container {
   position: relative;
 
   .drag-handler {

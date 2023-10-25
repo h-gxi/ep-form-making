@@ -1,5 +1,5 @@
 <template>
-  <div class="widget-form-container">
+  <div class="ep-widget-form-container">
     <el-card shadow="never" :style="cardStyle">
       <el-scrollbar :style="{height: panelHeight}">
         <el-form
@@ -234,7 +234,7 @@ export default {
 </script>
 
 <style lang="scss">
-.widget-form-container {
+.ep-widget-form-container {
   height: 100%;
 
   .form-widget-list {

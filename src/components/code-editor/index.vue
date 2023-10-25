@@ -1,6 +1,6 @@
 <template>
   <div class="ace-container">
-    <div ref="editorform" class="ace-editor" />
+    <div ref="editorform" class="ep-ace-editor" />
   </div>
 </template>
 
@@ -90,7 +90,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  .ace-editor {
+  .ep-ace-editor {
     min-height: 300px;
   }
 </style>

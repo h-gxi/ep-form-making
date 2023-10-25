@@ -113,7 +113,7 @@
             </div>
           </template>
           <template #tip>
-            <div v-if="item.options.tip && !detail" class="el-upload__tip">
+            <div v-if="item.options.tip && !detail" class="van-upload__tip">
               {{ item.options.tip }}
             </div>
           </template>
@@ -125,6 +125,7 @@
   <widget-form-item
     v-else
     v-show="!item.options.camera||designer"
+    class="ep-fileupload"
     :designer="designer"
     :rules="(item.options.camera||detail)?[]:rules"
     :prop="item.options.name"
@@ -535,88 +536,117 @@ export default {
     align-items: center;
   }
 
-  .el-upload-list--picture {
-    .el-upload-list__item-actions {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      left: 0;
-      top: 0;
-      cursor: default;
-      display: inline-flex;
-      justify-content: flex-start;
-      align-items: center;
-      color: #fff;
-      opacity: 0;
-      font-size: 20px;
-      background-color: rgba(0, 0, 0, 0.04);
-      transition: opacity var(--el-transition-duration);
-
-      &:hover {
-        opacity: 1;
-      }
-    }
-    .el-upload-list__item-actions:hover span {
-      display: inline-flex;
-    }
-
-    .el-upload-list__item-name {
-      line-height: 16px;
-    }
-
-    .el-upload-list__item-thumbnail {
-      margin: 0;
-      width: 30px;
-      height: 30px;
-      z-index: auto;
-    }
-
-    .el-upload-list__item-actions span {
-      display: none;
-      cursor: pointer;
-      &.el-upload-list__item-preview{
-        width: 50%;
-        padding-left: 8px;
-      }
-
-      &.el-upload-list__item-action{
-        color: var(--el-text-color-regular);
-        border-radius: 2px;
+  .ep-fileupload {
+    .el-upload-list--picture {
+      .el-upload-list__item-actions {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        cursor: default;
+        display: inline-flex;
+        justify-content: flex-start;
+        align-items: center;
+        color: #fff;
+        opacity: 0;
+        font-size: 20px;
+        background-color: rgba(0, 0, 0, 0.04);
+        transition: opacity var(--el-transition-duration);
 
         &:hover {
-          background-color: rgba(0, 0, 0, 0.05);
+          opacity: 1;
+        }
+      }
+      .el-upload-list__item-actions:hover span {
+        display: inline-flex;
+      }
+
+      .el-upload-list__item-name {
+        line-height: 16px;
+      }
+
+      .el-upload-list__item-thumbnail {
+        margin: 0;
+        width: 30px;
+        height: 30px;
+        z-index: auto;
+      }
+
+      .el-upload-list__item-actions span {
+        display: none;
+        cursor: pointer;
+        &.el-upload-list__item-preview{
+          width: 50%;
+          padding-left: 8px;
+        }
+
+        &.el-upload-list__item-action{
+          color: var(--el-text-color-regular);
+          border-radius: 2px;
+
+          &:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+          }
+        }
+
+        .action-icon {
+          margin: 5px;
         }
       }
 
-      .action-icon {
-        margin: 5px;
+      .el-icon--close {
+        z-index: 1;
       }
     }
 
-    .el-icon--close {
-      z-index: 1;
+    .el-upload__tip {
+      font-size: 12px;
+      color: var(--el-color-info);
+      margin-top: 7px;
+    }
+
+    :deep .el-upload-list--picture-card {
+      .el-upload-list__item {
+        width: 100px !important;
+        height: 100px !important;
+      }
+      .el-upload--picture-card {
+        width: 100px !important;
+        height: 100px !important;
+      }
+
+      .el-upload-list__item-thumbnail {
+        height: auto !important;
+      }
+    }
+
+    :deep .el-progress__text {
+      color: #fff;
+    }
+
+    :deep .el-upload-list--picture-card {
+      .el-upload-list__item {
+        width: 100px !important;
+        height: 100px !important;
+      }
+      .el-upload--picture-card {
+        width: 100px !important;
+        height: 100px !important;
+      }
+
+      .el-upload-list__item-thumbnail {
+        height: auto !important;
+      }
     }
   }
 
-  .el-upload__tip {
+  
+
+  .van-upload__tip {
     font-size: 12px;
     color: var(--el-color-info);
     margin-top: 7px;
-  }
-
-  :deep .el-upload-list--picture-card {
-    .el-upload-list__item {
-      width: 100px !important;
-      height: 100px !important;
-    }
-    .el-upload--picture-card {
-      width: 100px !important;
-      height: 100px !important;
-    }
-
-    .el-upload-list__item-thumbnail {
-      height: auto !important;
-    }
   }
 
   :deep .el-progress__text {

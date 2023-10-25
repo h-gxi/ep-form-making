@@ -1,7 +1,7 @@
 <template>
   <el-divider>选项</el-divider>
   <template v-if="type==='cascader'">
-    <el-link class="link-option" :underline="false" @click="dialogOption=true">
+    <el-link class="ep-link-option" :underline="false" @click="dialogOption=true">
       <el-icon class="m-icon"><CirclePlus /></el-icon>
       <span>选项设置</span>
     </el-link>
@@ -11,11 +11,11 @@
       tag="ul"
       :list="options"
       item-key="id"
-      v-bind="{group:'optionsGroup', ghostClass: 'ghost', handle: '.drag-option'}"
+      v-bind="{group:'optionsGroup', ghostClass: 'ghost', handle: '.ep-drag-option'}"
     >
       <template #item="{ element: option, index: idx }">
         <el-row justify="space-around" align="middle">
-          <el-col :span="3" class="drag-option">
+          <el-col :span="3" class="ep-drag-option">
             <el-icon class="m-icon"><Operation /></el-icon>
           </el-col>
           <el-col :span="8">
@@ -34,7 +34,7 @@
         </el-row>
       </template>
     </draggable>
-    <el-link class="link-option" :underline="false" @click="addOption">
+    <el-link class="ep-link-option" :underline="false" @click="addOption">
       <el-icon class="m-icon"><CirclePlus /></el-icon>
       <span>添加选项</span>
     </el-link>
@@ -113,12 +113,12 @@ export default {
 </script>
 
 <style lang="scss">
-  .drag-option {
+  .ep-drag-option {
     color: #777;
     font-size:22px;
     cursor: move;
   }
-  .link-option {
+  .ep-link-option {
     padding: 5px 0 0 10px;
   }
 </style>

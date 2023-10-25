@@ -1,5 +1,5 @@
 <template>
-  <div class="widget-panel-container">
+  <div class="ep-widget-panel-container">
     <el-card shadow="never">
       <el-scrollbar :style="{height: panelHeight}">
         <el-tabs v-model="leftTabs" stretch>
@@ -253,7 +253,7 @@ export default {
 </script>
 
 <style lang="scss">
-.widget-panel-container {
+.ep-widget-panel-container {
   height: 100%;
 
   .field-widget-item {
