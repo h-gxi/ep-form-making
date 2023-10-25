@@ -37,7 +37,7 @@
         </m-correlation>
       </el-form>
       <template v-else>
-        <div :class="h5 ? 'detail-cell__title_h5':'detail-cell__title'" :style="labelStyle">
+        <div :class="h5 ? 'detail-cell__title_h5':'detail-cell__title'">
           {{ item.title }}
         </div>
         <div :class="h5 ? 'detail-cell__value_h5':'detail-cell__value'">
@@ -127,30 +127,6 @@ export default {
       return style
     })
 
-    const labelStyle = computed(() => {
-      const style = {}
-      if (props.labelColor) {
-        style.color = props.labelColor
-      }
-      if (props.labelFontSize) {
-        if (typeof props.labelFontSize === 'number') {
-          style.fontSize = props.labelFontSize + 'px'
-        }
-        if (typeof props.labelFontSize === 'string') {
-          style.fontSize = props.labelFontSize
-        }
-      }
-      if (props.labelWidth) {
-        if (typeof props.labelWidth === 'number') {
-          style.width = props.labelWidth + 'px'
-        }
-        if (typeof props.labelWidth === 'string') {
-          style.width = props.labelWidth
-        }
-      }
-      return style
-    })
-
     const formLabelWidth = computed(() => {
       if (props.labelWidth) {
         if (typeof props.labelWidth === 'number') {
@@ -234,7 +210,6 @@ export default {
 
     return {
       cellStype,
-      labelStyle,
       formLabelWidth,
       detailCells
     }
