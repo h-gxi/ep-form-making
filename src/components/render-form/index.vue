@@ -183,9 +183,9 @@ export default {
 
     const labelPosition = computed(() => {
       const positon = props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition || 'left'
-      if (props.h5) {
-        return 'left' // h5表单中左对齐
-      }
+      // if (props.h5) {
+      //   return 'left' // h5表单中左对齐
+      // }
       return positon
     })
 
@@ -281,6 +281,12 @@ export default {
       flex-direction: row;
       flex-wrap: wrap;
       align-content: flex-start;
+    }
+  }
+  // 移动端支持上下布局方式
+  .van-form {
+    .van-field--label-top {
+      flex-direction: column;
     }
   }
 }
