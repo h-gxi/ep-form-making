@@ -68,7 +68,6 @@ const getFileType = (file) => {
  * @param picurl 需要下载的图片URL 支持图片文件（jpg/jpeg、png、bmp等格式）和视频文件（3gp、mov等格式）
  */
 import { Toast } from 'vant'
-import 'vant/es/toast/style'
 const savePicture = (picurl) => {
   Toast.loading({
     message: '正在保存...',

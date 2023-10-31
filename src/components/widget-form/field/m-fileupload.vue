@@ -254,7 +254,6 @@ import field from './field'
 import { pressImg } from './m-fileupload'
 import { getFileType, getIconByFileType, downloadByBlob, savePicture } from '../../../utils'
 import { ImagePreview, Toast } from 'vant'
-import 'vant/es/toast/style'
 
 export default {
   name: 'MFileupload',

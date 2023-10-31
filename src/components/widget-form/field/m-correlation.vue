@@ -129,7 +129,6 @@ import { ref, reactive, computed, watch, getCurrentInstance } from 'vue'
 import props from './props'
 import field from './field'
 import { Toast } from 'vant'
-import 'vant/es/toast/style'
 
 export default {
   name: 'MCorrelation',
