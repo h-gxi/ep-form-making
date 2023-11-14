@@ -640,8 +640,6 @@ export default {
     }
   }
 
-  
-
   .van-upload__tip {
     font-size: 12px;
     color: var(--el-color-info);
