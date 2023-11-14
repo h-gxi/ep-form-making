@@ -254,7 +254,6 @@ export default {
     .detail-cell__filelist {
       width: 100%;
     }
-    
   }
 
   &.h5-container {
