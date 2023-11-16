@@ -75,7 +75,7 @@
                 <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><ZoomIn /></el-icon>
               </span>
               <span v-if="detail" class="el-upload-list__item-action">
-                <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><Download /></el-icon>
+                <el-icon class="action-icon" @click="downloadFile(file, true)"><Download /></el-icon>
               </span>
             </div>
             <div v-if="item.options.listType==='picture-card'" class="flex-center">
@@ -105,7 +105,7 @@
                 <span
                   v-if="detail"
                   class="el-upload-list__item-download"
-                  @click="downloadByBlob(file.url,file.name)"
+                  @click="downloadFile(file, true)"
                 >
                   <el-icon><Download /></el-icon>
                 </span>
@@ -193,7 +193,7 @@
             <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><ZoomIn /></el-icon>
           </span>
           <span v-if="detail" class="el-upload-list__item-action">
-            <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><Download /></el-icon>
+            <el-icon class="action-icon" @click="downloadFile(file)"><Download /></el-icon>
           </span>
         </div>
         <div v-if="item.options.listType==='picture-card'" class="flex-center">
@@ -223,7 +223,7 @@
             <span
               v-if="detail"
               class="el-upload-list__item-download"
-              @click="downloadByBlob(file.url,file.name)"
+              @click="downloadFile(file)"
             >
               <el-icon><Download /></el-icon>
             </span>
@@ -326,6 +326,21 @@ export default {
       }
       fileList.value = files || []
       console.log('fileList.value :>> ', fileList.value)
+    }
+
+    /** 下载文件，移动端全部远程下载，PC端照片采用downloadByBlob原下载方式 */
+    const downloadFile = (file, axios) => {
+      if (axios) {
+        const { actionBlob } = props.item.options
+        proxy.$axios.download(actionBlob + '/' + file.id)
+      } else {
+        if (getFileType(file).includes('image/')) {
+          downloadByBlob(file.url, file.name)
+        } else {
+          const { actionBlob } = props.item.options
+          proxy.$axios.download(actionBlob + '/' + file.id)
+        }
+      }
     }
 
     onMounted(() => {
@@ -525,6 +540,7 @@ export default {
       hiddenUploadBtn,
       getFileType,
       getIconByFileType,
+      downloadFile,
       downloadByBlob,
       savePicture,
       closeViewer,
