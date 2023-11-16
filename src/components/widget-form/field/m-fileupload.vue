@@ -74,9 +74,9 @@
               <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
                 <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><ZoomIn /></el-icon>
               </span>
-              <!-- <span v-if="detail" class="el-upload-list__item-action">
+              <span v-if="detail" class="el-upload-list__item-action">
                 <el-icon class="action-icon" @click="downloadByBlob(file.url,file.name)"><Download /></el-icon>
-              </span> -->
+              </span>
             </div>
             <div v-if="item.options.listType==='picture-card'" class="flex-center">
               <svg-icon
@@ -102,13 +102,13 @@
                 >
                   <el-icon><ZoomIn /></el-icon>
                 </span>
-                <!-- <span
+                <span
                   v-if="detail"
                   class="el-upload-list__item-download"
                   @click="downloadByBlob(file.url,file.name)"
                 >
                   <el-icon><Download /></el-icon>
-                </span> -->
+                </span>
                 <span
                   v-if="!detail"
                   class="el-upload-list__item-delete"
@@ -695,6 +695,67 @@ export default {
   .m-van-cell.picture {
     display: flex;
     flex-direction: column;
+
+    .el-upload-list__item-actions {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      cursor: default;
+      display: inline-flex;
+      justify-content: flex-start;
+      align-items: center;
+      color: #fff;
+      opacity: 0;
+      font-size: 20px;
+      background-color: rgba(0, 0, 0, 0.04);
+      transition: opacity var(--el-transition-duration);
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+    .el-upload-list__item-actions:hover span {
+      display: inline-flex;
+    }
+
+    .el-upload-list__item-name {
+      line-height: 16px;
+    }
+
+    .el-upload-list__item-thumbnail {
+      margin: 0;
+      width: 30px;
+      height: 30px;
+      z-index: auto;
+    }
+
+    .el-upload-list__item-actions span {
+      display: none;
+      cursor: pointer;
+      &.el-upload-list__item-preview{
+        width: 50%;
+        padding-left: 8px;
+      }
+
+      &.el-upload-list__item-action{
+        color: var(--el-text-color-regular);
+        border-radius: 2px;
+
+        &:hover {
+          background-color: rgba(0, 0, 0, 0.05);
+        }
+      }
+
+      .action-icon {
+        margin: 5px;
+      }
+    }
+
+    .el-icon--close {
+      z-index: 1;
+    }
 
     :deep .el-upload-list {
       margin: 0;
