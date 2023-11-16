@@ -7,7 +7,7 @@
       :required="item.options && !detail && item.options.required"
       :rules="rules"
       readonly
-      :right-icon="item.options.listType!=='picture-card'&&!detail?'add-o':''"
+      :right-icon="item.options.listType!=='picture-card'&&!detail&&!hiddenUploadBtn?'add-o':''"
       autocomplete="off"
       @click-right-icon="clickRightIcon"
     >
@@ -20,6 +20,7 @@
           ref="fieldRef"
           v-model:file-list="fileList"
           :style="{width: '100%'}"
+          :class="[{hiddenUploadBtn}]"
           :accept="accept"
           :action="item.options && item.options.action"
           :disabled="item.options && item.options.disabled"
@@ -31,10 +32,16 @@
           :on-exceed="handleOnExceed"
           :http-request="handleHttpRequest"
         >
-          <el-icon v-if="item.options.listType==='picture-card' && !detail">
+          <el-icon v-if="item.options.listType==='picture-card' && !detail && !hiddenUploadBtn">
             <CameraFilled v-if="item.options.camera" /><Plus v-else />
           </el-icon>
-          <el-button v-if="item.options.listType!=='picture-card' && !detail" ref="uploadBtn" type="default">{{ item.options.btn }}</el-button>
+          <el-button
+            v-if="item.options.listType!=='picture-card' && !detail && !hiddenUploadBtn"
+            ref="uploadBtn"
+            type="default"
+          >
+            {{ item.options.btn }}
+          </el-button>
           <template v-if="item.options.listType!=='text'" #file="{ file }">
             <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
               <svg-icon
@@ -138,6 +145,7 @@
       ref="fieldRef"
       v-model:file-list="fileList"
       :style="{width: '100%'}"
+      :class="[{hiddenUploadBtn}]"
       :accept="accept"
       :action="item.options && item.options.action"
       :disabled="item.options && item.options.disabled || item.options.camera"
@@ -149,8 +157,8 @@
       :on-exceed="handleOnExceed"
       :http-request="handleHttpRequest"
     >
-      <el-icon v-if="item.options.listType==='picture-card' && !detail"><Plus /></el-icon>
-      <el-button v-if="item.options.listType!=='picture-card' && !detail" type="default">{{ item.options.btn }}</el-button>
+      <el-icon v-if="item.options.listType==='picture-card' && !detail && !hiddenUploadBtn"><Plus /></el-icon>
+      <el-button v-if="item.options.listType!=='picture-card' && !detail && !hiddenUploadBtn" type="default">{{ item.options.btn }}</el-button>
       <template v-if="item.options.listType!=='text'" #file="{ file }">
         <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
           <svg-icon
@@ -495,6 +503,11 @@ export default {
         })
     }
 
+    /** 超出上传文件数量时，隐藏上传按钮 */
+    const hiddenUploadBtn = computed(() => {
+      return fileList.value.length >= props.item.options.limit
+    })
+
     const uploadBtn = ref(null)
     const clickRightIcon = () => {
       uploadBtn.value.$.vnode.el?.click()
@@ -509,6 +522,7 @@ export default {
       fileList,
       uploadBtn,
       accept,
+      hiddenUploadBtn,
       getFileType,
       getIconByFileType,
       downloadByBlob,
@@ -605,6 +619,10 @@ export default {
       margin-top: 7px;
     }
 
+    :deep .hiddenUploadBtn .el-upload-list .el-upload--picture-card {
+      display: none !important;
+    }
+
     :deep .el-upload-list--picture-card {
       .el-upload-list__item {
         width: 100px !important;
@@ -654,6 +672,10 @@ export default {
     position: relative;
     display: flex;
     flex-direction: column;
+
+    :deep .hiddenUploadBtn .el-upload-list .el-upload--picture-card {
+      display: none !important;
+    }
 
     :deep .van-cell__value.van-field__value {
       margin-top: 8px;
