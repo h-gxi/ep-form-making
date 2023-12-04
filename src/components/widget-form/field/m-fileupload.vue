@@ -329,10 +329,22 @@ export default {
     }
 
     /** 下载文件，移动端全部远程下载，PC端照片采用downloadByBlob原下载方式 */
-    const downloadFile = (file, axios) => {
-      if (axios) {
+    const downloadFile = (file, mobile) => {
+      if (mobile) {
         const { actionBlob } = props.item.options
-        proxy.$axios.download(actionBlob + '/' + file.id)
+        const remoteUrl = proxy.$axios.getUrl(actionBlob + '/' + file.id)
+        const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
+        const params = {
+          fileName: file.name, // 文件名
+          fileType: extFileName, // 文件类型  doc, docx, xls, xlsx, ppt, pptx, pdf
+          url: remoteUrl // 下载资源的 url，完整的url地址 https://xxxxxx.xx
+        }
+        if (window.ECampus) {
+          console.log('ECampus.downloadFile params :>> ', params)
+          window.ECampus.downloadFile(params)
+        } else {
+          proxy.$axios.download(actionBlob + '/' + file.id)
+        }
       } else {
         if (getFileType(file).includes('image/')) {
           downloadByBlob(file.url, file.name)
