@@ -332,15 +332,18 @@ export default {
     const downloadFile = (file, mobile) => {
       if (mobile) {
         const { actionBlob } = props.item.options
-        const remoteUrl = proxy.$axios.getUrl(actionBlob + '/' + file.id)
+        // const remoteUrl = proxy.$axios.getUrl(actionBlob + '/' + file.id)
         const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
         const params = {
           fileName: file.uid || file.id, // 文件名
           fileType: extFileName, // 文件类型  doc, docx, xls, xlsx, ppt, pptx, pdf
-          url: remoteUrl // 下载资源的 url，完整的url地址 https://xxxxxx.xx
+          url: '' // 下载资源的 url，完整的url地址 https://xxxxxx.xx
         }
         if (window.ECampus) {
-          window.ECampus.downloadFile(params)
+          proxy.$axios.preview(actionBlob + '/' + file.id).then(res => {
+            params.url = res
+            window.ECampus.downloadFile(params)
+          })
         } else {
           proxy.$axios.download(actionBlob + '/' + file.id)
         }
