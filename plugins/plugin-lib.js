@@ -30,7 +30,7 @@ export default function() {
       const styleFilePath = path.resolve(bundle.dir, 'style.css')
       fse.pathExists(styleFilePath, (_err, exists) => {
         if (exists) {
-          const entryFilePath = path.resolve(bundle.dir, bundle.entryFileNames)
+          const entryFilePath = path.resolve(bundle.dir, 'index.js')
           fs.appendFile(entryFilePath, "import './style.css';", () => {})
         }
       })

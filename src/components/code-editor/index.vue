@@ -5,8 +5,10 @@
 </template>
 
 <script>
-import '../../../plugins/ace/src-min-noconflict/ace.js'
-import '../../../plugins/ace/src-min-noconflict/ext-language_tools'
+// import '../../../plugins/ace/src-min-noconflict/ace.js'
+// import '../../../plugins/ace/src-min-noconflict/ext-language_tools'
+import ace from 'ace-builds'
+import 'ace-builds/src-min-noconflict/ext-language_tools'
 
 import { onMounted, onBeforeUnmount, ref, computed } from 'vue'
 

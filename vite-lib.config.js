@@ -25,10 +25,22 @@ export default defineConfig({
     },
     /** 排除无需打包进去的依赖库 */
     rollupOptions: {
-      external: ['vue', 'element-plus', 'vant', 'axios', 'lodash', 'moment', 'sortablejs', '@element-plus/icons-vue', '@marshallswain/vuedraggable'],
-      output: {
-        entryFileNames: 'index.js'
-      }
+      external: [
+        'vue',
+        'element-plus',
+        'vant',
+        'axios',
+        'lodash',
+        'moment',
+        'sortablejs',
+        '@element-plus/icons-vue',
+        '@marshallswain/vuedraggable',
+        'ace-builds',
+        'ace-builds/src-min-noconflict/ext-language_tools'
+      ]
+      // output: {
+      //   entryFileNames: 'index.js'
+      // }
     },
     minify: false
   },
