@@ -1,7 +1,7 @@
 {
   "name": "ep-form-making",
   "description": "基于element-plus、vant3封装的可拖拽表单设计器",
-  "version": "0.8.8",
+  "version": "0.8.9",
   "author": "一如既往 <h_gxi@foxmail.com>",
   "type": "module",
   "files": ["lib"],
@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lib": "vite build --config vite-lib.config.js",
+    "lib": "vite build --config vite-lib.config.js && vite build --config vite-lib-render.config.js",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -36,7 +36,10 @@ export default defineConfig({
     pluginLib(),
     vue(),
     // 可视化Bundle
-    visualizer(),
+    visualizer({
+      emitFile: true,
+      filename: 'stats.html'
+    }),
     Components({
       // allow auto load markdown components under `./src/components/`
       extensions: ['vue', 'md'],
