@@ -5,14 +5,8 @@
 </template>
 
 <script>
-import ace from 'ace-builds'
-// import 'ace-builds/webpack-resolver' // 非webpack环境不需要引入
-// import 'ace-builds/src-min-noconflict/theme-monokai' // 默认主题
-import 'ace-builds/src-min-noconflict/theme-sqlserver' // 新设主题
-import 'ace-builds/src-min-noconflict/mode-javascript' // 默认设置的语言模式
-import 'ace-builds/src-min-noconflict/mode-json' //
-import 'ace-builds/src-min-noconflict/mode-css' //
-import 'ace-builds/src-min-noconflict/ext-language_tools'
+import '../../../plugins/ace/src-min-noconflict/ace.js'
+import '../../../plugins/ace/src-min-noconflict/ext-language_tools'
 
 import { onMounted, onBeforeUnmount, ref, computed } from 'vue'
 
@@ -57,21 +51,14 @@ export default {
     }
 
     onMounted(() => {
-      ace.config.set('basePath', 'lib/ace/src-min-noconflict')
-      editor = ace.edit(editorform.value, options)
+      window.ace.config.set('basePath', 'lib/ace/src-min-noconflict')
+      editor = window.ace.edit(editorform.value, options)
       // 代码提示和自动补全
       editor.setOptions({
         enableSnippets: true,
         enableLiveAutocompletion: true,
         enableBasicAutocompletion: true
       })
-      // 设置语言
-      if (props.mode === 'json') {
-        editor.getSession().setMode('ace/mode/json')
-      }
-      if (props.mode === 'css') {
-        editor.getSession().setMode('ace/mode/css')
-      }
       // 语法检查
       editor.getSession().setUseWrapMode(props.userWorker)
       // 数据更新

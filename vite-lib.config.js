@@ -4,6 +4,7 @@ import vue from '@vitejs/plugin-vue'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import Components from 'unplugin-vue-components/vite'
 import pluginLib from './plugins/plugin-lib'
+import { visualizer } from 'rollup-plugin-visualizer'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -34,6 +35,8 @@ export default defineConfig({
   plugins: [
     pluginLib(),
     vue(),
+    // 可视化Bundle
+    visualizer(),
     Components({
       // allow auto load markdown components under `./src/components/`
       extensions: ['vue', 'md'],
