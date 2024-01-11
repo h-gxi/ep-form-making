@@ -19,10 +19,10 @@ export default function() {
       })
 
       // ace依赖文件复制到lib目录
-      const acePath = path.resolve('plugins/ace')
+      const acePath = path.resolve('plugins/ace/src-min-noconflict')
       fse.pathExists(acePath, (_err, exists) => {
         if (exists) {
-          fse.copy(acePath, path.resolve('lib/ace'))
+          fse.copy(acePath, path.resolve('lib/ace/src-min-noconflict'))
         }
       })
 
