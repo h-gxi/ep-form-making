@@ -367,10 +367,58 @@ export const complexFields = [
           requiredMessage: '请选择结束时间'
         },
         events: {
-          onChange: '',
+          onChange: "// 计算工作日天数，由百度AI自动生成\r\nfunction getWorkingDays(startDate, endDate) {\r\n  var workingDays = 0; // 初始化工作日为零\r\n\r\n  while (endDate >= startDate) {\r\n    if (!isWeekend(endDate)) { // 判断当前日期是否为周六或周日\r\n      workingDays++; // 如果不是周六或周日则加1\r\n    }\r\n\r\n    endDate.setDate(endDate.getDate() - 1); // 将结束日期向前移动一天\r\n  }\r\n\r\n  return workingDays;\r\n}\r\n// 定义 isWeekend 函数，判断传入的日期是否为周六或周日\r\nfunction isWeekend(date) {\r\n  var dayOfWeek = date.getDay(); // 获取星期几，其中 0 表示周日，6 表示周六\r\n  return dayOfWeek === 0 || dayOfWeek === 6;\r\n}\r\n// 自动计算请假时长\r\nconst { BTime, ETime, leaveDays } = formData;\r\nif (BTime && ETime) {\r\n  const startTime = new Date(BTime); // 开始时间\r\n  const endTime = new Date(ETime); // 结束时间\r\n  const diffDays = getWorkingDays(startTime, endTime);\r\n  formData['leaveDays'] = String(diffDays); // 这里给请假时长组件自动写入值\r\n}",
           onFocus: '',
           onBlur: '',
           onValidate: ''
+        }
+      },
+      {
+        type: 'input',
+        name: '输入框',
+        icon: 'input-field',
+        options: {
+          name: 'leaveDays',
+          label: '请假时长',
+          width: 100,
+          defaultValue: '0',
+          type: 'number',
+          min: 0,
+          max: 30,
+          maxlength: '',
+          placeholder: '',
+          append: '天',
+          readonly: true,
+          required: true,
+          requiredMessage: '请输入请假时长'
+        },
+        events: {
+          onChange: '',
+          onFocus: '',
+          onBlur: '',
+          onValidate: "// 计算工作日天数，由百度AI自动生成\r\nfunction getWorkingDays(startDate, endDate) {\r\n  var workingDays = 0; // 初始化工作日为零\r\n\r\n  while (endDate >= startDate) {\r\n    if (!isWeekend(endDate)) { // 判断当前日期是否为周六或周日\r\n      workingDays++; // 如果不是周六或周日则加1\r\n    }\r\n\r\n    endDate.setDate(endDate.getDate() - 1); // 将结束日期向前移动一天\r\n  }\r\n\r\n  return workingDays;\r\n}\r\n\r\n// 定义 isWeekend 函数，判断传入的日期是否为周六或周日\r\nfunction isWeekend(date) {\r\n  var dayOfWeek = date.getDay(); // 获取星期几，其中 0 表示周日，6 表示周六\r\n  return dayOfWeek === 0 || dayOfWeek === 6;\r\n}\r\n\r\n// 请假时长组件自定义校验，不需要验证可以删除以下代码\r\nif (value === '') {\r\n  callback(new Error('请输入请假时长'))\r\n} else {\r\n  const { BTime, ETime, leaveDays } = formData;\r\n  if (BTime && ETime) {\r\n    const startTime = new Date(BTime); // 开始时间\r\n    const endTime = new Date(ETime); // 结束时间\r\n    const diffDays = getWorkingDays(startTime, endTime)\r\n    if (leaveDays != diffDays) {\r\n      callback('请假时长不一致')\r\n    }\r\n  }\r\n  callback()\r\n}"
+        }
+      },
+      {
+        type: 'textarea',
+        name: '多行输入',
+        icon: 'textarea-field',
+        options: {
+          name: 'remark',
+          label: '请假事由',
+          width: 100,
+          defaultValue: '',
+          maxlength: '100',
+          rows: 3,
+          autosize: false,
+          placeholder: '请输入',
+          required: false,
+          requiredMessage: '不能为空！'
+        },
+        events: {
+          onChange: '',
+          onFocus: '',
+          onBlur: ''
         }
       }
     ]
