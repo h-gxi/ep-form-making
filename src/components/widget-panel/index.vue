@@ -9,7 +9,7 @@
               <span>组件库</span>
             </template>
             <el-collapse v-model="activeNames">
-              <el-collapse-item name="1" title="基础字段">
+              <el-collapse-item name="1" title="基础组件">
                 <draggable
                   tag="ul"
                   :list="basicFieldsFilter"
@@ -26,7 +26,7 @@
                   </template>
                 </draggable>
               </el-collapse-item>
-              <el-collapse-item v-if="complexFieldsFilter.length>0" name="2" title="定制组件">
+              <el-collapse-item v-if="complexFieldsFilter.length>0" name="2" title="个性化组件">
                 <draggable
                   tag="ul"
                   :list="complexFieldsFilter"
