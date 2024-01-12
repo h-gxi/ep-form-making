@@ -388,6 +388,7 @@ export const complexFields = [
           maxlength: '',
           placeholder: '',
           append: '天',
+          hidden: false,
           readonly: true,
           required: true,
           requiredMessage: '请输入请假时长'

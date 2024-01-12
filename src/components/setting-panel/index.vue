@@ -380,6 +380,9 @@
                 </el-tooltip>
               </el-form-item>
 
+              <el-form-item v-if="fieldConfig.hidden!==undefined" label="可隐藏">
+                <el-switch v-model="fieldConfig.hidden" />
+              </el-form-item>
               <el-form-item v-if="fieldConfig.readonly!==undefined" label="只读">
                 <el-switch v-model="fieldConfig.readonly" />
               </el-form-item>

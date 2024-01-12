@@ -27,9 +27,9 @@ const init = (props, emit) => {
     }
   }, { immediate: true })
 
-  /** 校验规则 */
+  /** 校验规则, 隐藏组件、只读组件不校验 */
   let rules = reactive([{
-    required: props.item.options.required,
+    required: !props.item.options.hidden && !props.item.options.readonly && props.item.options.required,
     message: props.h5 ? '' : props.item.options.requiredMessage,
     trigger: 'change'
   }])
@@ -40,7 +40,7 @@ const init = (props, emit) => {
   const events = computed(() => props.item.events || {})
   const { onChange, onFocus, onBlur, onValidate } = events.value
 
-  if (onValidate) {
+  if (onValidate && !props.item.options.hidden && !props.item.options.readonly) {
     if (props.h5) {
       const customFn = (value) => {
         return new Promise((resolve) => {

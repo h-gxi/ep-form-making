@@ -1,6 +1,7 @@
 <template>
   <van-field
     v-if="h5"
+    v-show="designer || item.options && !item.options.hidden"
     ref="fieldRef"
     v-model="fieldModel"
     :type="item.options && item.options.type"
@@ -23,6 +24,7 @@
   </van-field>
   <widget-form-item
     v-else
+    v-show="designer || item.options && !item.options.hidden"
     :designer="designer"
     :rules="rules"
     :prop="item.options.name"
