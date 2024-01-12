@@ -18,14 +18,14 @@
           <el-col :span="3" class="ep-drag-option">
             <el-icon class="m-icon"><Operation /></el-icon>
           </el-col>
-          <el-col :span="8">
+          <el-col :span="16">
             <el-input v-model="option.label" />
           </el-col>
           <el-col :span="1" />
-          <el-col :span="8">
+          <!-- <el-col :span="8">
             <el-input v-model="option.value" />
           </el-col>
-          <el-col :span="1" />
+          <el-col :span="1" /> -->
           <el-col :span="3">
             <el-button type="danger" circle plain size="small" @click="deleteOption(option, idx)">
               <el-icon class="m-icon"><Minus /></el-icon>
@@ -81,8 +81,16 @@ export default {
     const optionsJSON = ref(JSON.stringify(props.optionItems || [], null, '  '))
 
     const addOption = () => {
-      const label = `${props.type} ${options.value.length + 1}`
-      options.value.push({ label, value: options.value.length + 1 })
+      const last = options.value[options.value.length - 1]
+      if (last) {
+        if (last.value) {
+          const label = `${props.type} ${Number(last.value) + 1}`
+          options.value.push({ label, value: Number(last.value) + 1 })
+        }
+      } else {
+        const label = `${props.type} ${options.value.length + 1}`
+        options.value.push({ label, value: options.value.length + 1 })
+      }
     }
     const deleteOption = (e, i) => {
       options.value.splice(i, 1)
