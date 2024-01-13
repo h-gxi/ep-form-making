@@ -1,13 +1,13 @@
 import CodeEditor from './code-editor/index.vue'
-import Designer from './designer/index.vue'
-import DetailForm from './detail-form/index.vue'
-import ImageViewer from './image-viewer/index.vue'
-import RenderForm from './render-form/index.vue'
 import SettingPanel from './setting-panel/index.vue'
 import SvgIcon from './svg-icon/index.vue'
 import WidgetForm from './widget-form/index.vue'
 import WidgetFormItem from './widget-form-item/index.vue'
 import WidgetPanel from './widget-panel/index.vue'
+import Designer from './designer/index.vue'
+import DetailForm from './detail-form/index.vue'
+import RenderForm from './render-form/index.vue'
+import ImageViewer from './image-viewer/index.vue'
 
 const components = [
   { name: 'CodeEditor', component: CodeEditor },
