@@ -1,9 +1,27 @@
-const comps = {}
+import MCard from './m-card.vue'
+import MCascader from './m-cascader.vue'
+import MCheckbox from './m-checkbox.vue'
+import MDate from './m-date.vue'
+import MFileupload from './m-fileupload.vue'
+import MInput from './m-input.vue'
+import MNumber from './m-number.vue'
+import MRadio from './m-radio.vue'
+import MSelect from './m-select.vue'
+import MText from './m-text.vue'
+import MTextarea from './m-textarea.vue'
+import MTime from './m-time.vue'
 
-const modules = import.meta.globEager('./*.vue')
-for (const path in modules) {
-  const cname = modules[path].default.name
-  comps[cname] = modules[path].default
+export default {
+  MCard,
+  MCascader,
+  MCheckbox,
+  MDate,
+  MFileupload,
+  MInput,
+  MNumber,
+  MRadio,
+  MSelect,
+  MText,
+  MTextarea,
+  MTime
 }
-
-export default comps

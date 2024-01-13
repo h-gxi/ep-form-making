@@ -2,6 +2,8 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import axios from './http'
 import useMessage from './composables/message'
+import components from './components'
+
 // element plus
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
@@ -43,4 +45,5 @@ app.config.globalProperties.$axios = axios
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(key, component)
 }
+app.use(components)
 app.mount('#app')

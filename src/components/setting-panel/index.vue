@@ -498,8 +498,11 @@
 
 <script>
 import { ref, computed, watch, getCurrentInstance } from 'vue'
+import EventEditor from './event-editor.vue'
+import OptionItems from './option-items.vue'
 
 export default {
+  components: { EventEditor, OptionItems },
   props: {
   /** 平台类型 PC/Pad/H5 */
     layoutType: {

@@ -1,7 +1,4 @@
-import Designer from '@/components/designer/index.vue'
-import RenderForm from '@/components/render-form/index.vue'
-import DetailForm from '@/components/detail-form/index.vue'
-import ImageViewer from '@/components/image-viewer/index.vue'
+import components, { RenderForm, DetailForm, ImageViewer } from '@/components'
 import useMessage from '@/composables/message'
 import axios from '@/http'
 
@@ -15,10 +12,7 @@ import 'virtual:svg-icons-register'
  * @param {Axios} request axios实例
  */
 const install = function(app, request = axios, message = useMessage) {
-  app.component('EpFormMaking', Designer)
-  app.component(RenderForm.name, RenderForm)
-  app.component(DetailForm.name, DetailForm)
-  app.component('ImageViewer', ImageViewer)
+  app.use(components)
   app.config.globalProperties.$message = message()
   app.config.globalProperties.$axios = request
 }
@@ -27,4 +21,4 @@ export default {
   install
 }
 
-export { Designer, RenderForm, DetailForm, ImageViewer }
+export { RenderForm, DetailForm, ImageViewer }

@@ -1,19 +1,15 @@
 <template>
-  <designer v-model="formMaking" />
+  <ep-form-making v-model="formMaking" />
 </template>
 
-<script>
+<script setup>
 import { reactive, toRefs } from 'vue'
-export default {
-  setup() {
-    const state = reactive({
-      formMaking: { // 表单设计器
-        widgetList: [], // 表单数据
-        formConfig: {}
-      }
-    })
 
-    return { ...toRefs(state) }
+const state = reactive({
+  formMaking: { // 表单设计器
+    widgetList: [], // 表单数据
+    formConfig: {}
   }
-}
+})
+const { formMaking } = toRefs(state)
 </script>
