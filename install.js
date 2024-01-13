@@ -3,7 +3,6 @@ import useMessage from '@/composables/message'
 import axios from '@/http'
 
 import '@/styles/index.scss'
-import 'virtual:svg-icons-register'
 
 /**
  * 注册表单生成器

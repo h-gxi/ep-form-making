@@ -11,7 +11,7 @@ export default {
   props: {
     prefix: {
       type: String,
-      default: 'icon'
+      default: 'm'
     },
     name: {
       type: String,

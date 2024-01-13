@@ -20,7 +20,7 @@ import { ConfigProvider, Button, Form, Field, CellGroup,
 import 'vant/lib/index.css'
 
 import '@/styles/index.scss'
-import 'virtual:svg-icons-register'
+import './assets/iconfont'
 
 const app = createApp(App)
 app.use(ElementPlus)

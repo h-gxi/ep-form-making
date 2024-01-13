@@ -1,7 +1,6 @@
 import path from 'path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import pluginLib from './plugins/plugin-lib'
 import { visualizer } from 'rollup-plugin-visualizer'
 
@@ -50,14 +49,6 @@ export default defineConfig({
     visualizer({
       emitFile: true,
       filename: 'stats.html'
-    }),
-    createSvgIconsPlugin({
-      // 指定需要缓存的图标文件夹
-      iconDirs: [path.resolve(process.cwd(), 'src/icons/svg')],
-      symbolId: 'icon-[dir]-[name]',
-      svgoOptions: true,
-      inject: 'body-last',
-      customDomId: '__svg__icons__dom__'
     })
   ]
 })

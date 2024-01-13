@@ -32,27 +32,27 @@ const getIconByFileType = (file) => {
     return ''
   }
   if (type === 'application/msword') {
-    return 'file-doc'
+    return 'doc'
   }
   if (type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
-    return 'file-docx'
+    return 'docx'
   }
   if (type === 'application/vnd.ms-excel') {
-    return 'file-xls'
+    return 'xls'
   }
   if (type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
-    return 'file-xlsx'
+    return 'xlsx'
   }
   if (type === 'application/vnd.ms-powerpoint') {
-    return 'file-ppt'
+    return 'ppt'
   }
   if (type === 'application/vnd.openxmlformats-officedocument.presentationml.presentation') {
-    return 'file-ppt'
+    return 'ppt'
   }
   if (type === 'application/x-zip-compressed') {
-    return 'file-zip'
+    return 'zip'
   }
-  return 'file-unknown'
+  return 'unknown'
 }
 /** 去文件列表中文件类型 */
 const getFileType = (file) => {
