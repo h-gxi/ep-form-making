@@ -6,7 +6,7 @@
         <el-option label="数字(number)" value="number" />
       </el-select>
     </el-form-item>
-    <el-form-item v-if="defaultValueEdit" label="默认值">
+    <el-form-item v-if="fieldConfig.defaultValue!==undefined" label="默认值">
       <el-input-number
         v-if="fieldConfig.type==='number'"
         v-model="inputNumberValue"
@@ -74,12 +74,5 @@ const inputNumberValue = computed({
   set(val) {
     fieldConfig.value.defaultValue = String(val)
   }
-})
-/** 是否显示默认值修改 */
-const defaultValueEdit = computed(() => {
-  if (fieldConfig.value.defaultValue === undefined) {
-    return false
-  }
-  return true
 })
 </script>

@@ -1,6 +1,6 @@
 <template>
   <base-option :id="id" :field-config="fieldConfig" :form-config="formConfig">
-    <el-form-item v-if="defaultValueEdit" label="默认值">
+    <el-form-item v-if="fieldConfig.defaultValue!==undefined" label="默认值">
       <el-date-picker
         v-model="fieldConfig.defaultValue"
         :type="fieldConfig.type || 'datetime'"
@@ -36,14 +36,6 @@ import baseOption from './base-option.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
 const { fieldConfig, formConfig } = toRefs(props)
-
-/** 是否显示默认值修改 */
-const defaultValueEdit = computed(() => {
-  if (fieldConfig.value.defaultValue === undefined) {
-    return false
-  }
-  return true
-})
 
 const format = computed(() => {
   if (fieldConfig.value.format) {
