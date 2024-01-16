@@ -5,7 +5,7 @@
     </el-tooltip>
   </el-form-item>
 
-  <el-form-item v-if="formConfig.flex && selected.type!=='card'" label="组件宽度">
+  <el-form-item v-if="formConfig.flex" label="组件宽度">
     <el-slider
       v-model="fieldConfig.width"
       :style="{padding: '0 5px'}"

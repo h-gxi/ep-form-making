@@ -1,7 +1,5 @@
 <template>
-  <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
-    <span>请假组件</span>
-  </base-option>
+  <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig" />
 </template>
 
 <script setup>
