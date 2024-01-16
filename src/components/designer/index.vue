@@ -175,7 +175,7 @@
 
 <script>
 import _ from 'lodash'
-import { ref, reactive, computed, onMounted, onUnmounted, watch, nextTick, getCurrentInstance } from 'vue'
+import { ref, reactive, computed, onMounted, onUnmounted, watch, nextTick, getCurrentInstance, provide } from 'vue'
 import { defaultFormConfig } from '@/config/formConfig'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 import en from 'element-plus/dist/locale/en.mjs'
@@ -261,6 +261,10 @@ export default {
 
     const initFormData = ref({})
     const detailFormData = ref({})
+
+    provide('nameReadonly', globalConfig.nameReadonly)
+    provide('usedConditionIds', props.usedConditionIds)
+    provide('correlationOptions', props.correlationOptions)
 
     // setTimeout(() => {
     //   initFormData.value = {

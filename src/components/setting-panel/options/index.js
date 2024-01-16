@@ -1,0 +1,29 @@
+import InputOption from './input-option.vue'
+import TextareaOption from './textarea-option.vue'
+import NumberOption from './number-option.vue'
+import RadioOption from './radio-option.vue'
+import CheckboxOption from './checkbox-option.vue'
+import SelectOption from './select-option.vue'
+import TimeOption from './time-option.vue'
+import DateOption from './date-option.vue'
+import CascaderOption from './cascader-option.vue'
+import TextOption from './text-option.vue'
+import FileuploadOption from './fileupload-option.vue'
+import CorrelationOption from './correlation-option.vue'
+import CardOption from './card-option.vue'
+
+export default {
+  InputOption,
+  TextareaOption,
+  NumberOption,
+  RadioOption,
+  CheckboxOption,
+  SelectOption,
+  TimeOption,
+  DateOption,
+  CascaderOption,
+  TextOption,
+  FileuploadOption,
+  CorrelationOption,
+  CardOption
+}
