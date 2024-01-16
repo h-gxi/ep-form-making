@@ -293,7 +293,7 @@ export default {
     watch(state, () => {
       const { widgetList, formConfig } = state
       if (props.modelValue) {
-        console.log('1111 :>> ', state)
+        // console.log('1111 :>> ', state)
         if (JSON.stringify(props.modelValue) !== JSON.stringify(state)) {
           emit('update:modelValue', { widgetList, formConfig })
         }
@@ -386,7 +386,7 @@ export default {
         }
       }
 
-      console.log('state :>> ', state)
+      // console.log('state :>> ', state)
     }
 
     /** 导出JSON */

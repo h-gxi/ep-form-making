@@ -127,6 +127,6 @@ export default {
     cursor: move;
   }
   .ep-link-option {
-    padding: 5px 0 0 10px;
+    padding: 10px 0 0 10px !important
   }
 </style>

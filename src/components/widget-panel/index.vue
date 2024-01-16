@@ -203,7 +203,7 @@ export default {
     const addContainer = (origin) => {
       const newWidget = handleFieldWidgetClone(origin)
       if (newWidget) {
-        console.log('newWidget :>> ', newWidget)
+        // console.log('newWidget :>> ', newWidget)
         const list = props.widgetList.filter(x => x.id)
         list.push(newWidget)
         emit('update:widgetList', list)
