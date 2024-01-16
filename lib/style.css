@@ -17,7 +17,7 @@
   cursor: move;
 }
 .ep-link-option {
-  padding: 5px 0 0 10px;
+  padding: 10px 0 0 10px !important;
 }.ep-setting-panel-container {
   height: 100%;
 }
