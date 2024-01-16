@@ -1,5 +1,5 @@
 <template>
-  <base-option :id="id" :field-config="fieldConfig" :form-config="formConfig">
+  <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <el-form-item label="按钮名称">
       <el-input v-model="fieldConfig.btn" placeholder="上传按钮显示名称" />
     </el-form-item>
@@ -74,6 +74,6 @@ import { defineProps, toRefs, computed } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
-const { fieldConfig, formConfig } = toRefs(props)
+const { selected, fieldConfig, formConfig } = toRefs(props)
 </script>
 

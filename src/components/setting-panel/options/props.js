@@ -1,7 +1,7 @@
 export default {
-  id: {
-    type: String,
-    default: ''
+  selected: {
+    type: Object,
+    default: null
   },
   fieldConfig: {
     type: Object,

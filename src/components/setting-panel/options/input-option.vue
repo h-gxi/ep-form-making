@@ -1,5 +1,5 @@
 <template>
-  <base-option :id="id" :field-config="fieldConfig" :form-config="formConfig">
+  <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <el-form-item v-if="!formConfig.useTemplate" label="输入类型">
       <el-select v-model="fieldConfig.type" @change="inputTypeChange">
         <el-option label="文本(text)" value="text" />
@@ -56,7 +56,7 @@ import { defineProps, toRefs, computed } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
-const { fieldConfig, formConfig } = toRefs(props)
+const { selected, fieldConfig, formConfig } = toRefs(props)
 /** input文本框类型切换 */
 const inputTypeChange = (val) => {
   if (val === 'number') {

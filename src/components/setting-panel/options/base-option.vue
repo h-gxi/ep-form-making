@@ -49,13 +49,13 @@
 import { defineProps, toRefs, inject, computed } from 'vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
-const { fieldConfig, formConfig } = toRefs(props)
+const { selected, fieldConfig, formConfig } = toRefs(props)
 const nameReadonly = inject('nameReadonly', false)
 const usedConditionIds = inject('usedConditionIds', null)
 
 /** 禁用已使用流程条件项开关 */
 const isDisabled = computed(() => {
-  if (usedConditionIds && usedConditionIds.includes(props.id)) {
+  if (usedConditionIds && usedConditionIds.includes(selected.value.id)) {
     return true
   }
   return false

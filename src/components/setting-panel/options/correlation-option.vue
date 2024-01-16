@@ -1,5 +1,5 @@
 <template>
-  <base-option :id="id" :field-config="fieldConfig" :form-config="formConfig">
+  <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <el-form-item label="配置可选范围">
       <div style="display: block;">
         <el-switch v-model="fieldConfig.selectType" @change="fieldConfig.selectRange=[]" />
@@ -53,5 +53,5 @@ import baseOption from './base-option.vue'
 const correlationOptions = inject('correlationOptions', null)
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
-const { fieldConfig, formConfig } = toRefs(props)
+const { selected, fieldConfig, formConfig } = toRefs(props)
 </script>

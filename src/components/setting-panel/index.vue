@@ -20,7 +20,7 @@
             >
               <component
                 :is="`${selected.type}-option`"
-                :id="selected.id"
+                :selected="selected"
                 :field-config="fieldConfig"
                 :form-config="formConfig"
               >
