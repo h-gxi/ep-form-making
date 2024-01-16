@@ -1,6 +1,7 @@
 import MCard from './m-card.vue'
 import MCascader from './m-cascader.vue'
 import MCheckbox from './m-checkbox.vue'
+import MCorrelation from './m-correlation.vue'
 import MDate from './m-date.vue'
 import MFileupload from './m-fileupload.vue'
 import MInput from './m-input.vue'
@@ -15,6 +16,7 @@ export default {
   MCard,
   MCascader,
   MCheckbox,
+  MCorrelation,
   MDate,
   MFileupload,
   MInput,

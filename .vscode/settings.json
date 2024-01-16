@@ -51,6 +51,6 @@
     },
     "vetur.validation.template": false,
     "security.workspace.trust.untrustedFiles": "open",
-    "window.zoomLevel": 2,
+    "window.zoomLevel": 0,
     "editor.accessibilitySupport": "off",
 }
