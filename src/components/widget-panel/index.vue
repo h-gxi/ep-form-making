@@ -184,7 +184,6 @@ export default {
       if (newWidget.type === 'card') { // 自定义组件
         newWidget.components.forEach(item => {
           item.id = item.type.replace(/-/g, '') + generateId()
-          item.options.isReadonly = true // 自定义组件禁止修改
           item.options.label = item.options.label || item.name || item.type.toLowerCase()
         })
       } else {

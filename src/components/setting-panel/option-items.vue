@@ -40,6 +40,8 @@
     </el-link>
   </template>
 
+  <div style="margin-bottom: 10px;" />
+
   <el-dialog
     v-model="dialogOption"
     title="导入选项"
@@ -55,8 +57,6 @@
       </span>
     </template>
   </el-dialog>
-
-  <el-divider />
 </template>
 
 <script>

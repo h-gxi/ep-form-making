@@ -1,26 +1,28 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
-    <el-form-item v-if="fieldConfig.defaultValue!==undefined" label="默认值">
-      <el-input v-model="fieldConfig.defaultValue" />
-    </el-form-item>
+    <template #default="{ hideOptions }">
+      <el-form-item v-if="fieldConfig.defaultValue!==undefined && hideOptions('defaultValue')" label="默认值">
+        <el-input v-model="fieldConfig.defaultValue" />
+      </el-form-item>
 
-    <el-form-item v-if="fieldConfig.maxlength!==undefined && fieldConfig.type!=='number'" label="长度限制">
-      <el-input v-model="fieldConfig.maxlength" placeholder="最大字符长度">
-        <template #append>个字符</template>
-      </el-input>
-    </el-form-item>
+      <el-form-item v-if="fieldConfig.maxlength!==undefined && fieldConfig.type!=='number' && hideOptions('maxlength')" label="长度限制">
+        <el-input v-model="fieldConfig.maxlength" placeholder="最大字符长度">
+          <template #append>个字符</template>
+        </el-input>
+      </el-form-item>
 
-    <el-form-item label="行数高度">
-      <el-input-number
-        v-model="fieldConfig.rows"
-        :min="2"
-        :max="9"
-        controls-position="right"
-      />
-    </el-form-item>
-    <el-form-item v-if="fieldConfig.showWordLimit!==undefined" label="显示字数">
-      <el-switch v-model="fieldConfig.showWordLimit" />
-    </el-form-item>
+      <el-form-item v-if="fieldConfig.rows!==undefined && hideOptions('rows')" label="行数高度">
+        <el-input-number
+          v-model="fieldConfig.rows"
+          :min="2"
+          :max="9"
+          controls-position="right"
+        />
+      </el-form-item>
+      <el-form-item v-if="fieldConfig.showWordLimit!==undefined && hideOptions('showWordLimit')" label="显示字数">
+        <el-switch v-model="fieldConfig.showWordLimit" />
+      </el-form-item>
+    </template>
   </base-option>
 </template>
 
