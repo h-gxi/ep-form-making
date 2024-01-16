@@ -51,19 +51,7 @@
 import { defineProps, toRefs, inject } from 'vue'
 import baseOption from './base-option.vue'
 const correlationOptions = inject('correlationOptions', null)
-const props = defineProps({
-  id: {
-    type: String,
-    default: ''
-  },
-  fieldConfig: {
-    type: Object,
-    default: null
-  },
-  formConfig: {
-    type: Object,
-    default: null
-  }
-})
+import propsDefinition from './props'
+const props = defineProps(propsDefinition)
 const { fieldConfig, formConfig } = toRefs(props)
 </script>

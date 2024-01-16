@@ -47,20 +47,8 @@
 
 <script setup>
 import { defineProps, toRefs, inject, computed } from 'vue'
-const props = defineProps({
-  id: {
-    type: String,
-    default: ''
-  },
-  fieldConfig: {
-    type: Object,
-    default: null
-  },
-  formConfig: {
-    type: Object,
-    default: null
-  }
-})
+import propsDefinition from './props'
+const props = defineProps(propsDefinition)
 const { fieldConfig, formConfig } = toRefs(props)
 const nameReadonly = inject('nameReadonly', false)
 const usedConditionIds = inject('usedConditionIds', null)
