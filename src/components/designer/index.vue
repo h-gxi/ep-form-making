@@ -7,7 +7,6 @@
           v-model:selected="state.selected"
           :height="panelHeight"
           :hide-fields="hideFields"
-          :custom-show="globalConfig.customShow"
           :form-config="state.formConfig"
           :form-templates="getFormTemplates"
           @change="changeFormTemplates"
@@ -93,9 +92,6 @@
           :selected="state.selected"
           :layout-type="layoutType"
           :height="panelHeight"
-          :name-readonly="globalConfig.nameReadonly"
-          :used-condition-ids="usedConditionIds"
-          :correlation-options="correlationOptions"
         />
       </el-aside>
     </el-container>
@@ -245,7 +241,8 @@ export default {
       nameReadonly: false, // 禁止修改组件名称
       clearButtonShow: true, // 显示清空按钮
       previewButtonShow: true, // 显示预览按钮
-      exportJsonButtonShow: true // 显示导出JSON按钮
+      exportJsonButtonShow: true, // 显示导出JSON按钮
+      formConfigShow: true // 显示表单设置项
     }
     _.merge(globalConfig, props.options)
     console.log('globalConfig :>> ', globalConfig)
@@ -262,7 +259,7 @@ export default {
     const initFormData = ref({})
     const detailFormData = ref({})
 
-    provide('nameReadonly', globalConfig.nameReadonly)
+    provide('globalConfig', globalConfig)
     provide('usedConditionIds', props.usedConditionIds)
     provide('correlationOptions', props.correlationOptions)
 

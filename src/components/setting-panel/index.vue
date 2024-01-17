@@ -63,7 +63,7 @@
               </template>
             </el-form>
           </el-tab-pane>
-          <el-tab-pane name="form">
+          <el-tab-pane v-if="globalConfig.formConfigShow" name="form">
             <template #label>
               <el-icon class="m-icon"><Setting /></el-icon>
               <span>表单属性</span>
@@ -129,7 +129,7 @@
 </template>
 
 <script>
-import { ref, computed, watch, getCurrentInstance } from 'vue'
+import { ref, computed, watch, getCurrentInstance, inject } from 'vue'
 import EventEditor from './event-editor.vue'
 import OptionItems from './option-items.vue'
 import options from './options/index'
@@ -160,6 +160,8 @@ export default {
   },
   setup(props) {
     const { proxy } = getCurrentInstance()
+
+    const globalConfig = inject('globalConfig', {})
 
     const panelHeight = computed(() => {
       return props.height + 'px'
@@ -194,6 +196,7 @@ export default {
     })
 
     return {
+      globalConfig,
       panelHeight,
       rightTabs,
       fieldConfig,

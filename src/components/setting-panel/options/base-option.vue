@@ -1,7 +1,7 @@
 <template>
   <el-form-item v-if="!formConfig.useTemplate && selected.type!=='card' && hideOptions('name')" label="组件名称" prop="name">
     <el-tooltip effect="light" content="组件名称必须唯一名称" placement="bottom">
-      <el-input v-model="fieldConfig.name" :disabled="nameReadonly" />
+      <el-input v-model="fieldConfig.name" :disabled="globalConfig.nameReadonly" />
     </el-tooltip>
   </el-form-item>
 
@@ -50,7 +50,7 @@ import { defineProps, toRefs, inject, computed } from 'vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig, formConfig } = toRefs(props)
-const nameReadonly = inject('nameReadonly', false)
+const globalConfig = inject('globalConfig', {})
 const usedConditionIds = inject('usedConditionIds', null)
 
 /** 禁用已使用流程条件项开关 */
