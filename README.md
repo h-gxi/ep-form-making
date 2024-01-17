@@ -32,11 +32,11 @@ app.mount('#app')
 -- 选项参数
 ```
 options: {
-  customShow: true, // 显示表单模板
   nameReadonly: false, // 禁止修改组件名称
   clearButtonShow: true, // 显示清空按钮
   previewButtonShow: true, // 显示预览按钮
-  exportJsonButtonShow: true // 显示导出JSON按钮
+  exportJsonButtonShow: true, // 显示导出JSON按钮
+  formConfigShow: true // 显示表单设置项
 }
 ```
 -- 隐藏常用组件

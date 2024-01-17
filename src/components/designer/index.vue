@@ -8,7 +8,7 @@
           :height="panelHeight"
           :hide-fields="hideFields"
           :form-config="state.formConfig"
-          :form-templates="getFormTemplates"
+          :form-templates="formTemplates"
           @change="changeFormTemplates"
         />
       </el-aside>
@@ -237,7 +237,6 @@ export default {
     const { proxy } = getCurrentInstance()
 
     const globalConfig = {
-      customShow: true, // 显示表单模板
       nameReadonly: false, // 禁止修改组件名称
       clearButtonShow: true, // 显示清空按钮
       previewButtonShow: true, // 显示预览按钮
@@ -459,15 +458,6 @@ export default {
       })
     }
 
-    /** 模板数据 */
-    const localFormTemplates = ref([])
-    const getFormTemplates = computed(() => {
-      if (props.formTemplates) {
-        return props.formTemplates
-      }
-      return localFormTemplates.value
-    })
-
     /** 载入模板后触发事件 */
     const changeFormTemplates = (data) => {
       console.log('data :>> ', data)
@@ -486,15 +476,6 @@ export default {
       window.onresize = () => {
         setDesignerHeight()
       }
-
-      // 初始化模板数据
-      const response = await fetch(new URL('../../assets/leave.json', import.meta.url).href)
-      const json = await response.json()
-      localFormTemplates.value = [{
-        title: '请假表单',
-        img: new URL('../../assets/leave.jpg', import.meta.url).href,
-        json
-      }]
     })
 
     /** 测试详情组件，附件照片列表显示 */
@@ -542,7 +523,6 @@ export default {
       submitPreview,
       resetPreview,
       clear,
-      getFormTemplates,
       changeFormTemplates,
       renderChange
     }

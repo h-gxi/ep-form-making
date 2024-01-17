@@ -45,7 +45,7 @@
               </el-collapse-item>
             </el-collapse>
           </el-tab-pane>
-          <el-tab-pane v-if="globalConfig.customShow" name="custom">
+          <el-tab-pane v-if="formTemplates" name="custom">
             <template #label>
               <el-icon class="m-icon"><Guide /></el-icon>
               <span>表单模板</span>
@@ -75,7 +75,7 @@
 </template>
 
 <script>
-import { ref, computed, getCurrentInstance, inject } from 'vue'
+import { ref, computed, getCurrentInstance } from 'vue'
 import _ from 'lodash'
 import draggable from '@marshallswain/vuedraggable'
 import { basicFields, complexFields } from '@/config/widgetsConfig'
@@ -127,8 +127,6 @@ export default {
   emits: ['change', 'update:widgetList', 'update:selected'],
   setup(props, { emit }) {
     const { proxy } = getCurrentInstance()
-
-    const globalConfig = inject('globalConfig', {})
 
     const leftTabs = ref('basic')
     const activeNames = ref(['1', '2', '3'])
@@ -235,7 +233,6 @@ export default {
     }
 
     return {
-      globalConfig,
       leftTabs,
       activeNames,
       panelHeight,
