@@ -268,7 +268,7 @@ export const basicFields = [
       reduce: true, // 使用压缩图片上传
       limit: 10, // 最大数量
       fileMaxSize: 10, // 文件大小MB
-      listType: 'picture', // 文件列表类型
+      listType: 'picture-card', // 文件列表类型
       fileTypes: ['jpg', 'jpeg', 'png'], // ['doc', 'docx', 'xls', 'xlsx']
       tip: '最多上传10个附件', // 提示
       disabled: false,
