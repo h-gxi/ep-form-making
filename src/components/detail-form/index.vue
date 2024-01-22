@@ -54,9 +54,11 @@
 <script>
 import axios from 'axios'
 import { computed, onMounted, getCurrentInstance } from 'vue'
+import fields from '../widget-form/field/index'
 
 export default {
   name: 'DetailForm',
+  components: { ...fields },
   props: {
     /** 是否渲染H5 UI组件 */
     h5: {
