@@ -15,8 +15,10 @@
           v-model="fileList"
           :max-count="item.options && item.options.limit"
           :max-size="fileMaxSize"
+          :accept="accept"
           :before-read="handleBeforeUpload"
           :after-read="afterRead"
+          :before-delete="handleRemove"
           :disabled="item.options && item.options.disabled"
           :preview-options="{closeable: true, showIndex: false}"
           result-type="dataUrl"
@@ -89,9 +91,6 @@
           <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
             <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><ZoomIn /></el-icon>
           </span>
-          <span v-if="detail" class="el-upload-list__item-action">
-            <el-icon class="action-icon" @click="downloadFile(file)"><Download /></el-icon>
-          </span>
         </div>
         <div v-if="item.options.listType==='picture-card'" class="flex-center">
           <svg-icon
@@ -116,13 +115,6 @@
               @click="handlePictureCardPreview(file)"
             >
               <el-icon><ZoomIn /></el-icon>
-            </span>
-            <span
-              v-if="detail"
-              class="el-upload-list__item-download"
-              @click="downloadFile(file)"
-            >
-              <el-icon><Download /></el-icon>
             </span>
             <span
               v-if="!detail"
@@ -153,11 +145,12 @@
 </template>
 
 <script>
+import _ from 'lodash'
 import { ref, computed, watch, getCurrentInstance, onMounted } from 'vue'
 import props from './props'
 import field from './field'
 import { pressImg } from './m-fileupload'
-import { getFileType, getIconByFileType, downloadByBlob, savePicture } from '../../../utils'
+import { getFileType, getIconByFileType, savePicture } from '../../../utils'
 import { Toast } from 'vant'
 
 export default {
@@ -206,49 +199,30 @@ export default {
     /** 上传文件列表 */
     const fileList = ref([])
 
+    /** 格式化文件列表存储对象 */
+    const getFileList = computed(() => {
+      const list = fileList.value.map(m => {
+        const { id, name, type, size } = m
+        return { id, name, type, size }
+      })
+      console.log('getFileList :>> ', list)
+      return list
+    })
+
     /** 设置上传文件列表 */
     const setFileList = (files) => {
-      // 图片服务器，获取图片
+      const addfiles = _.cloneDeep(files.filter(m => !fileList.value.find(x => x.id === m.id)))
       const { actionBlob } = props.item.options
-      if (files && actionBlob) {
-        const list = files.filter(m => m.id && (!m.url || m.url.indexOf('blob:') !== -1))
-        list.forEach(file => {
-          if (getFileType(file).includes('image/')) {
-            file.url = ''
-            proxy.$axios.preview(actionBlob + '/' + file.id).then(res => {
-              file.url = res
-            })
+      if (actionBlob) {
+        addfiles.forEach(file => {
+          if (file.id && file.type.includes('image/')) {
+            file.url = proxy.$axios.getUrl(actionBlob + '/' + file.id)
+            file.isImage = true
           }
         })
       }
-      fileList.value = files || []
+      fileList.value.push(...addfiles)
       console.log('fileList.value :>> ', fileList.value)
-    }
-
-    /** 下载文件，移动端全部远程下载，PC端照片采用downloadByBlob原下载方式 */
-    const downloadFile = (file, mobile) => {
-      if (mobile) {
-        const { actionBlob } = props.item.options
-        const remoteUrl = proxy.$axios.getUrl(actionBlob + '/' + file.id)
-        const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
-        const params = {
-          fileName: file.uid || file.id, // 文件名
-          fileType: extFileName, // 文件类型  doc, docx, xls, xlsx, ppt, pptx, pdf
-          url: location.origin + remoteUrl // 下载资源的 url，完整的url地址 https://xxxxxx.xx
-        }
-        if (window.ECampus) {
-          window.ECampus.downloadFile(params)
-        } else {
-          proxy.$axios.download(actionBlob + '/' + file.id)
-        }
-      } else {
-        if (getFileType(file).includes('image/')) {
-          downloadByBlob(file.url, file.name)
-        } else {
-          const { actionBlob } = props.item.options
-          proxy.$axios.download(actionBlob + '/' + file.id)
-        }
-      }
     }
 
     onMounted(() => {
@@ -265,19 +239,20 @@ export default {
     setTimeout(() => {
       emit('update:modelValue', [
         {
-          uid: 1663834651944,
+          id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
           name: 'food1.doc',
           type: 'application/msword',
-          size: 400960,
-          id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-          url: ''
+          size: 400960
         }, {
-          uid: 1663834651945,
+          id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
           name: 'food2.jpeg',
           type: 'image/jpeg',
-          size: 400960,
-          id: '',
-          url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+          size: 400960
+        }, {
+          id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
+          name: 'food3.jpeg',
+          type: 'image/jpeg',
+          size: 400960
         }
       ])
     }, 3000)
@@ -285,9 +260,9 @@ export default {
     /** 移除图片 */
     const handleRemove = (file) => {
       fileList.value.splice(fileList.value.indexOf(file), 1)
-      // emit('update:modelValue', fileList.value)
+      emit('update:modelValue', getFileList.value)
     }
-    /** 预览图片 */
+    /** PC预览图片 */
     const handlePictureCardPreview = (file) => {
       if (!preview.value) return
       const index = fileList.value.findIndex(x => x === file)
@@ -345,6 +320,7 @@ export default {
           }
           return false
         })
+        console.log('newfile :>> ', newfile)
         return newfile
       }
     }
@@ -354,15 +330,13 @@ export default {
       console.log('uploadFile :>> ', uploadFile)
       console.log('uploadFiles :>> ', uploadFiles)
       // 回写id
-      const { size, id, url } = response
-      if (size) uploadFile.size = size
+      const { id } = response
       if (id) uploadFile.id = id
-      if (url) uploadFile.url = url
       uploadFile.type = uploadFile.raw.type
 
       const list = uploadFiles.map(m => {
-        const { uid, name, type, size, id, url } = m
-        return { uid, name, type, size, id, url }
+        const { id, name, type, size } = m
+        return { id, name, type, size }
       })
       emit('update:modelValue', list)
     }
@@ -398,6 +372,7 @@ export default {
       console.log('options :>> ', options, fileList)
       const file = fileList.value.find(m => m.uid === options.file.uid)
       file.status = 'uploading'
+      file.size = options.file.size
 
       const config = {
         'Content-Type': 'multipart/form-data',
@@ -440,33 +415,18 @@ export default {
       const formdata = new FormData()
       formdata.append('file', content.file)
 
-      setTimeout(() => {
-        content.id = '00098cf4-60f5-4630-b1f6-d3d567bd1a88'
-        content.status = 'done'
-        content.message = ''
-        const { actionBlob } = props.item.options
-        const remoteUrl = proxy.$axios.getUrl(actionBlob + '/' + content.id)
-        content.url = location.origin + remoteUrl
-
-        const list = fileList.value.map(m => {
-          const { uid, name, type, size, id, url } = m
-          return { uid, name, type, size, id, url, isImage: type.includes('image') }
+      proxy.$axios.post(props.item.options.action, formdata, config)
+        .then(res => {
+          content.id = res.id
+          content.status = 'done'
+          content.message = ''
+          emit('update:modelValue', getFileList.value)
         })
-        emit('update:modelValue', list)
-        console.log('object2222 :>> ', fileList)
-      }, 1000)
-
-      // proxy.$axios.post(props.item.options.action, formdata, config)
-      //   .then(res => {
-      //     content.id = res.id
-      //     content.status = 'done'
-      //     content.message = ''
-      //   })
-      //   .catch(error => {
-      //     console.log('error :>> ', error)
-      //     content.status = 'failed'
-      //     content.message = '上传失败'
-      //   })
+        .catch(error => {
+          console.log('error :>> ', error)
+          content.status = 'failed'
+          content.message = '上传失败'
+        })
     }
 
     /** 超出上传文件数量时，隐藏上传按钮 */
@@ -487,8 +447,6 @@ export default {
       afterRead,
       getFileType,
       getIconByFileType,
-      downloadFile,
-      downloadByBlob,
       savePicture,
       closeViewer,
       handleRemove,

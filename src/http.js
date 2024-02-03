@@ -138,7 +138,7 @@ Http.prototype.getUrl = function(url) {
 }
 
 const request = new Http({
-  baseURL: 'http://localhost:44397', // 本地测试用
+  baseURL: 'https://k12wx.xzxyun.com', // 本地测试用
   timeout: 30000
 })
 
