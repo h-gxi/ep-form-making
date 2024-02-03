@@ -9,7 +9,6 @@ import DateOption from './date-option.vue'
 import CascaderOption from './cascader-option.vue'
 import TextOption from './text-option.vue'
 import FileuploadOption from './fileupload-option.vue'
-import Fileupload2Option from './fileupload2-option.vue'
 import CorrelationOption from './correlation-option.vue'
 import CardOption from './card-option.vue'
 
@@ -25,7 +24,6 @@ export default {
   CascaderOption,
   TextOption,
   FileuploadOption,
-  Fileupload2Option,
   CorrelationOption,
   CardOption
 }

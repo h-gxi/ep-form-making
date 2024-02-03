@@ -277,30 +277,6 @@ export const basicFields = [
     }
   },
   {
-    type: 'fileupload2',
-    name: '附件',
-    icon: 'fileupload',
-    options: {
-      name: '',
-      label: '',
-      width: 100,
-      defaultValue: [],
-      btn: '添加',
-      camera: false, // 手机端仅拍照上传
-      action: '/api/basic/image-manage/upload', // 上传接口
-      actionBlob: '/api/basic/image-manage', // 服务器地址
-      reduce: true, // 使用压缩图片上传
-      limit: 10, // 最大数量
-      fileMaxSize: 10, // 文件大小MB
-      listType: 'picture-card', // 文件列表类型
-      fileTypes: ['jpg', 'jpeg', 'png'], // ['doc', 'docx', 'xls', 'xlsx']
-      tip: '最多上传10个附件', // 提示
-      disabled: false,
-      required: false,
-      requiredMessage: '不能为空！'
-    }
-  },
-  {
     type: 'correlation',
     name: '关联审批',
     icon: 'correlation',
