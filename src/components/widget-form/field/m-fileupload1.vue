@@ -1,26 +1,130 @@
 <template>
   <div v-if="h5">
     <van-field
-      class="m-van-cell"
+      :class="['m-van-cell',item.options.listType]"
       :name="item.options && item.options.name"
       :label="item.options && item.options.label"
       :required="item.options && !detail && item.options.required"
       :rules="rules"
       readonly
+      :right-icon="item.options.listType!=='picture-card'&&!detail&&!hiddenUploadBtn?'add-o':''"
       autocomplete="off"
+      @click-right-icon="clickRightIcon"
     >
       <template #input>
         <van-uploader
-          ref="fieldRef"
           v-model="fileList"
-          :max-count="item.options && item.options.limit"
-          :max-size="fileMaxSize"
-          :before-read="handleBeforeUpload"
-          :after-read="afterRead"
-          :disabled="item.options && item.options.disabled"
-          result-type="dataUrl"
-          preview-size="5.5em"
+          style="display: none;"
         />
+        <el-upload
+          ref="fieldRef"
+          v-model:file-list="fileList"
+          :style="{width: '100%'}"
+          :class="[{hiddenUploadBtn}]"
+          :accept="accept"
+          :action="item.options && item.options.action"
+          :disabled="item.options && item.options.disabled"
+          :limit="item.options && item.options.limit"
+          :list-type="item.options && item.options.listType"
+          :before-upload="handleBeforeUpload"
+          :on-success="handleOnSuccess"
+          :on-error="handleOnError"
+          :on-exceed="handleOnExceed"
+          :http-request="handleHttpRequest"
+        >
+          <el-icon v-if="item.options.listType==='picture-card' && !detail && !hiddenUploadBtn">
+            <CameraFilled v-if="item.options.camera" /><Plus v-else />
+          </el-icon>
+          <el-button
+            v-if="item.options.listType!=='picture-card' && !detail && !hiddenUploadBtn"
+            ref="uploadBtn"
+            type="default"
+          >
+            {{ item.options.btn }}
+          </el-button>
+          <template v-if="item.options.listType!=='text'" #file="{ file }">
+            <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
+              <svg-icon
+                v-if="getIconByFileType(file)"
+                class="el-upload-list__item-thumbnail"
+                :name="getIconByFileType(file)"
+              />
+              <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+              <div class="el-upload-list__item-info">
+                <a class="el-upload-list__item-name">
+                  <span class="el-upload-list__item-file-name">{{ file.name }}</span>
+                </a>
+                <a class="el-upload-list__item-name">
+                  <span class="el-upload-list__item-file-size">{{ Number(file.size / 1024 / 1024).toFixed(2) + ' MB' }}</span>
+                </a>
+                <el-progress
+                  v-if="file.status === 'uploading'"
+                  type="line"
+                  :stroke-width="2"
+                  :percentage="Number(file.percentage || 0)"
+                  style="margin-top: 0.5rem"
+                />
+              </div>
+              <label v-if="!detail" class="el-upload-list__item-status-label">
+                <el-icon class="el-icon--upload-success el-icon--check"><Check /></el-icon>
+              </label>
+              <el-icon v-if="!detail" class="el-icon--upload-success el-icon--close"><Close @click="handleRemove(file)" /></el-icon>
+            </div>
+            <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
+              <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
+                <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><ZoomIn /></el-icon>
+              </span>
+              <span v-if="detail" class="el-upload-list__item-action">
+                <el-icon class="action-icon" @click="downloadFile(file, true)"><Download /></el-icon>
+              </span>
+            </div>
+            <div v-if="item.options.listType==='picture-card'" class="flex-center">
+              <svg-icon
+                v-if="getIconByFileType(file)"
+                class="el-upload-list__item-thumbnail"
+                style="width: 50%;height: 50%;"
+                :name="getIconByFileType(file)"
+              />
+              <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+              <el-progress
+                v-if="file.status === 'uploading'"
+                type="circle"
+                :width="90"
+                :stroke-width="5"
+                :percentage="Number(file.percentage || 0)"
+                style="display: flex;justify-content: center;align-items: center;"
+              />
+              <span class="el-upload-list__item-actions">
+                <span
+                  v-if="getFileType(file).includes('image/')"
+                  class="el-upload-list__item-preview"
+                  @click="handlePictureCardPreview(file)"
+                >
+                  <el-icon><ZoomIn /></el-icon>
+                </span>
+                <span
+                  v-if="detail"
+                  class="el-upload-list__item-download"
+                  @click="downloadFile(file, true)"
+                >
+                  <el-icon><Download /></el-icon>
+                </span>
+                <span
+                  v-if="!detail"
+                  class="el-upload-list__item-delete"
+                  @click="handleRemove(file)"
+                >
+                  <el-icon><Delete /></el-icon>
+                </span>
+              </span>
+            </div>
+          </template>
+          <template #tip>
+            <div v-if="item.options.tip && !detail" class="van-upload__tip">
+              {{ item.options.tip }}
+            </div>
+          </template>
+        </el-upload>
       </template>
     </van-field>
   </div>
@@ -261,25 +365,25 @@ export default {
       }
     }, { immediate: true })
 
-    setTimeout(() => {
-      emit('update:modelValue', [
-        {
-          uid: 1663834651944,
-          name: 'food1.doc',
-          type: 'application/msword',
-          size: 400960,
-          id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-          url: ''
-        }, {
-          uid: 1663834651945,
-          name: 'food2.jpeg',
-          type: 'image/jpeg',
-          size: 400960,
-          id: '',
-          url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
-        }
-      ])
-    }, 3000)
+    // setTimeout(() => {
+    //   emit('update:modelValue', [
+    //     {
+    //       uid: 1663834651944,
+    //       name: 'food1.doc',
+    //       type: 'application/msword',
+    //       size: 400960,
+    //       id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+    //       url: ''
+    //     }, {
+    //       uid: 1663834651945,
+    //       name: 'food2.jpeg',
+    //       type: 'image/jpeg',
+    //       size: 400960,
+    //       id: '',
+    //       url: 'https://fuss10.elemecdn.com/3/63/4e7f3a15429bfda99bce42a18cdd1jpeg.jpeg?imageMogr2/thumbnail/360x360/format/webp/quality/100'
+    //     }
+    //   ])
+    // }, 3000)
 
     /** 移除图片 */
     const handleRemove = (file) => {
@@ -302,10 +406,6 @@ export default {
         showViewer.value = true
       }
     }
-
-    const fileMaxSize = computed(() => {
-      return Number(props.item.options.fileMaxSize || 5) * 1024 * 1024
-    })
 
     /** 上传文件之前的钩子 */
     const handleBeforeUpload = async(file) => {
@@ -429,57 +529,15 @@ export default {
         })
     }
 
-    /** 移动端文件读取完成后的回调函数 */
-    const afterRead = async(content) => {
-      console.log('content :>> ', content)
-      content.uid = new Date().getTime()
-      content.name = content.file.name
-      content.type = content.file.type
-      content.size = content.file.size
-      content.status = 'uploading'
-      content.message = '上传中...'
-
-      const config = {
-        'Content-Type': 'multipart/form-data',
-        timeout: 999999
-      }
-
-      const formdata = new FormData()
-      formdata.append('file', content.file)
-
-      setTimeout(() => {
-        content.id = '00098cf4-60f5-4630-b1f6-d3d567bd1a88'
-        content.status = 'done'
-        content.message = ''
-        const { actionBlob } = props.item.options
-        const remoteUrl = proxy.$axios.getUrl(actionBlob + '/' + content.id)
-        content.url = location.origin + remoteUrl
-
-        const list = fileList.value.map(m => {
-          const { uid, name, type, size, id, url } = m
-          return { uid, name, type, size, id, url, isImage: type.includes('image') }
-        })
-        emit('update:modelValue', list)
-        console.log('object2222 :>> ', fileList)
-      }, 1000)
-
-      // proxy.$axios.post(props.item.options.action, formdata, config)
-      //   .then(res => {
-      //     content.id = res.id
-      //     content.status = 'done'
-      //     content.message = ''
-      //   })
-      //   .catch(error => {
-      //     console.log('error :>> ', error)
-      //     content.status = 'failed'
-      //     content.message = '上传失败'
-      //   })
-    }
-
     /** 超出上传文件数量时，隐藏上传按钮 */
     const hiddenUploadBtn = computed(() => {
       return fileList.value.length >= props.item.options.limit
     })
+
+    const uploadBtn = ref(null)
+    const clickRightIcon = () => {
+      uploadBtn.value.$.vnode.el?.click()
+    }
 
     return {
       fieldRef,
@@ -488,10 +546,9 @@ export default {
       showViewer,
       previewSrcList,
       fileList,
+      uploadBtn,
       accept,
       hiddenUploadBtn,
-      fileMaxSize,
-      afterRead,
       getFileType,
       getIconByFileType,
       downloadFile,
@@ -505,6 +562,7 @@ export default {
       handleOnError,
       handleOnExceed,
       handleHttpRequest,
+      clickRightIcon,
       ...field(props, emit)
     }
   }
@@ -637,14 +695,128 @@ export default {
     color: #fff;
   }
 
-  .m-van-cell {
+  .m-van-cell.picture-card {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+
+    :deep .hiddenUploadBtn .el-upload-list .el-upload--picture-card {
+      display: none !important;
+    }
 
     :deep .van-cell__value.van-field__value {
       margin-top: 8px;
+    }
+    :deep .el-upload-list__item {
+      width: 74px !important;
+      height: 74px !important;
+    }
+    :deep .el-upload-list--picture-card {
+      width: 100%;
+    }
+    :deep .el-upload.el-upload--picture-card {
+      width: 74px !important;
+      height: 74px !important;
+    }
+  }
+  .m-van-cell.picture {
+    display: flex;
+    flex-direction: column;
+
+    .el-upload-list__item-actions {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      cursor: default;
+      display: inline-flex;
+      justify-content: flex-start;
+      align-items: center;
+      color: #fff;
+      opacity: 0;
+      font-size: 20px;
+      background-color: rgba(0, 0, 0, 0.04);
+      transition: opacity var(--el-transition-duration);
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+    .el-upload-list__item-actions:hover span {
+      display: inline-flex;
+    }
+
+    .el-upload-list__item-name {
+      line-height: 16px;
+    }
+
+    .el-upload-list__item-thumbnail {
+      margin: 0;
+      width: 30px;
+      height: 30px;
+      z-index: auto;
+    }
+
+    .el-upload-list__item-actions span {
+      display: none;
+      cursor: pointer;
+      &.el-upload-list__item-preview{
+        width: 50%;
+        padding-left: 8px;
+      }
+
+      &.el-upload-list__item-action{
+        color: var(--el-text-color-regular);
+        border-radius: 2px;
+
+        &:hover {
+          background-color: rgba(0, 0, 0, 0.05);
+        }
+      }
+
+      .action-icon {
+        margin: 5px;
+      }
+    }
+
+    .el-icon--close {
+      z-index: 1;
+    }
+
+    :deep .el-upload-list {
+      margin: 0;
+    }
+
+    :deep .el-upload--picture {
+      display: none;
+    }
+
+    :deep .van-field__right-icon {
+      position: absolute;
+      top: -25px;
+      right: 0;
+    }
+  }
+  .m-van-cell.text {
+    display: flex;
+    flex-direction: column;
+
+    :deep .el-upload-list {
+      margin: 0;
+    }
+
+    :deep .el-upload--text {
+      display: none;
+    }
+
+    :deep .van-field__right-icon {
+      position: absolute;
+      top: -25px;
+      right: 0;
+    }
+    :deep .el-upload-list__item .el-upload-list__item-info {
+      width: 100%;
     }
   }
 </style>
