@@ -1,9 +1,9 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item v-if="fieldConfig.btn!==undefined && hideOptions('btn')" label="按钮名称">
+      <!-- <el-form-item v-if="fieldConfig.btn!==undefined && hideOptions('btn')" label="按钮名称">
         <el-input v-model="fieldConfig.btn" placeholder="上传按钮显示名称" />
-      </el-form-item>
+      </el-form-item> -->
       <!-- <el-form-item v-if="fieldConfig.action!==undefined && hideOptions('action')" label="上传地址">
         <el-input v-model="fieldConfig.action" placeholder="上传文件api接口" :disabled="!!formConfig.useTemplate" />
       </el-form-item>
@@ -58,11 +58,11 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.reduce!==undefined && hideOptions('reduce')" label="图片压缩">
+      <!-- <el-form-item v-if="fieldConfig.reduce!==undefined && hideOptions('reduce')" label="图片压缩">
         <el-tooltip effect="light" content="提高性能，推荐使用" placement="right">
           <el-switch v-model="fieldConfig.reduce" />
         </el-tooltip>
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item v-if="fieldConfig.camera!==undefined && hideOptions('camera')" label="控制限制">
         <el-switch v-model="fieldConfig.camera" />
         <span class="label-switch" :class="{'color-g9': !fieldConfig.camera}">(成员仅可在手机端拍照上传)</span>

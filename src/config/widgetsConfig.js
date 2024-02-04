@@ -406,6 +406,31 @@ export const complexFields = [
           requiredMessage: '不能为空！'
         },
         hideOptions: ['name', 'width', 'defaultValue', 'required', 'requiredMessage']
+      },
+      { type: 'fileupload',
+        name: '附件',
+        icon: 'fileupload',
+        options: {
+          name: 'fileupload103853',
+          label: '附件',
+          width: 100,
+          defaultValue: [],
+          btn: '添加',
+          camera: false,
+          action: '/api/basic/image-manage/upload',
+          actionBlob: '/api/basic/image-manage',
+          reduce: true,
+          limit: 10,
+          fileMaxSize: 10,
+          listType: 'picture-card',
+          fileTypes: ['jpg', 'jpeg', 'png'],
+          tip: '最多上传10个附件',
+          isHide: false,
+          disabled: false,
+          required: false,
+          requiredMessage: '不能为空！'
+        },
+        hideOptions: ['name', 'width', 'defaultValue', 'action', 'actionBlob', 'disabled', 'required', 'requiredMessage']
       }
     ]
   }
