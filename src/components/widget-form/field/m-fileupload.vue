@@ -146,10 +146,10 @@
 
 <script>
 import _ from 'lodash'
+import Compressor from 'compressorjs'
 import { ref, computed, watch, getCurrentInstance, onMounted } from 'vue'
 import props from './props'
 import field from './field'
-import { pressImg } from './m-fileupload'
 import { getFileType, getIconByFileType, savePicture } from '../../../utils'
 import { Toast } from 'vant'
 
@@ -236,26 +236,26 @@ export default {
       }
     }, { immediate: true })
 
-    setTimeout(() => {
-      emit('update:modelValue', [
-        {
-          id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-          name: 'food1.doc',
-          type: 'application/msword',
-          size: 400960
-        }, {
-          id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
-          name: 'food2.jpeg',
-          type: 'image/jpeg',
-          size: 400960
-        }, {
-          id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
-          name: 'food3.jpeg',
-          type: 'image/jpeg',
-          size: 400960
-        }
-      ])
-    }, 3000)
+    // setTimeout(() => {
+    //   emit('update:modelValue', [
+    //     {
+    //       id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+    //       name: 'food1.doc',
+    //       type: 'application/msword',
+    //       size: 400960
+    //     }, {
+    //       id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
+    //       name: 'food2.jpeg',
+    //       type: 'image/jpeg',
+    //       size: 400960
+    //     }, {
+    //       id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
+    //       name: 'food3.jpeg',
+    //       type: 'image/jpeg',
+    //       size: 400960
+    //     }
+    //   ])
+    // }, 3000)
 
     /** 移除图片 */
     const handleRemove = (file) => {
@@ -308,20 +308,27 @@ export default {
       }
       /** 图片压缩处理 */
       if (props.item.options.reduce && file.type.includes('image')) {
-        const newfile = await pressImg(file, 0.8).catch(() => {
-          if (props.h5) {
-            Toast({
-              message: '图片压缩错误！',
-              icon: 'info-o',
-              iconSize: '20px'
-            })
-          } else {
-            proxy.$message.error('图片压缩错误！')
-          }
-          return false
+        return new Promise((resolve) => {
+        // 会将图片修正为正确方向
+          new Compressor(file, {
+            convertSize: 1000000, // 超出大小压缩
+            maxWidth: 800, // 输出图像最大宽度
+            quality: 0.8, // 压缩质量
+            success: resolve,
+            error(err) {
+              console.log(err.message)
+              if (props.h5) {
+                Toast({
+                  message: '图片压缩错误！',
+                  icon: 'info-o',
+                  iconSize: '20px'
+                })
+              } else {
+                proxy.$message.error('图片压缩错误！')
+              }
+            }
+          })
         })
-        console.log('newfile :>> ', newfile)
-        return newfile
       }
     }
     /** 文件上传成功时的钩子 */

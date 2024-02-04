@@ -4,7 +4,9 @@
   "version": "0.9.2",
   "author": "一如既往 <h_gxi@foxmail.com>",
   "type": "module",
-  "files": ["lib"],
+  "files": [
+    "lib"
+  ],
   "main": "./lib/index.js",
   "module": "./lib/index.js",
   "scripts": {
@@ -17,6 +19,7 @@
     "@element-plus/icons-vue": "^2.1.0",
     "@marshallswain/vuedraggable": "^4.2.0",
     "axios": "^0.27.2",
+    "compressorjs": "^1.2.1",
     "element-plus": "^2.3.4",
     "lodash": "^4.17.21",
     "moment": "^2.29.3",
