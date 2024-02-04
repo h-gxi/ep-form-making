@@ -16,6 +16,7 @@
           :max-count="item.options && item.options.limit"
           :max-size="fileMaxSize"
           :accept="accept"
+          :capture="item.options.camera ? 'camera':null"
           :before-read="handleBeforeUpload"
           :after-read="afterRead"
           :before-delete="handleRemove"
@@ -224,11 +225,6 @@ export default {
       fileList.value.push(...addfiles)
       console.log('fileList.value :>> ', fileList.value)
     }
-
-    onMounted(() => {
-      const { camera } = props.item.options
-      if (camera && fieldRef) { fieldRef.value.$refs.uploadRef.$refs.inputRef.setAttribute('capture', 'camera') }
-    })
 
     watch(() => props.modelValue, (files) => {
       if (files) {
