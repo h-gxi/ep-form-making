@@ -326,9 +326,6 @@ export default {
     }
     /** 文件上传成功时的钩子 */
     const handleOnSuccess = (response, uploadFile, uploadFiles) => {
-      console.log('handleOnSuccess :>> ', response)
-      console.log('uploadFile :>> ', uploadFile)
-      console.log('uploadFiles :>> ', uploadFiles)
       // 回写id
       const { id } = response
       if (id) uploadFile.id = id
@@ -341,31 +338,12 @@ export default {
       emit('update:modelValue', list)
     }
     /** 文件上传失败时的钩子 */
-    const handleOnError = (error, uploadFile, uploadFiles) => {
-      console.log('handleOnError :>> ', error)
-      console.log('uploadFile :>> ', uploadFile)
-      console.log('uploadFiles :>> ', uploadFiles)
-      if (props.h5) {
-        Toast({
-          message: '上传失败！',
-          icon: 'info-o',
-          iconSize: '20px'
-        })
-      } else {
-        proxy.$message.error('上传失败！')
-      }
+    const handleOnError = () => {
+      proxy.$message.error('上传失败！')
     }
     /** 当超出限制时，执行的钩子函数 */
     const handleOnExceed = () => {
-      if (props.h5) {
-        Toast({
-          message: `最大上传数量(${props.item.options.limit})已超出.`,
-          icon: 'info-o',
-          iconSize: '20px'
-        })
-      } else {
-        proxy.$message.error(`最大上传数量(${props.item.options.limit})已超出.`)
-      }
+      proxy.$message.error(`最大上传数量(${props.item.options.limit})已超出.`)
     }
     /** 覆盖默认的 Xhr 行为 */
     const handleHttpRequest = (options) => {
@@ -400,7 +378,7 @@ export default {
     /** 移动端文件读取完成后的回调函数 */
     const afterRead = async(content) => {
       console.log('content :>> ', content)
-      content.uid = new Date().getTime()
+      // content.uid = new Date().getTime()
       content.name = content.file.name
       content.type = content.file.type
       content.size = content.file.size
@@ -424,8 +402,12 @@ export default {
         })
         .catch(error => {
           console.log('error :>> ', error)
-          content.status = 'failed'
-          content.message = '上传失败'
+          handleRemove(content)
+          Toast({
+            message: '上传失败！',
+            icon: 'info-o',
+            iconSize: '20px'
+          })
         })
     }
 
