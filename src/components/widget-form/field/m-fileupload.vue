@@ -40,6 +40,7 @@
     :selected="selected"
     :index="index"
     :card-index="cardIndex"
+    :class="[{isHide:item.options.isHide}]"
   >
     <el-upload
       ref="fieldRef"
@@ -455,6 +456,12 @@ export default {
   }
 
   .ep-fileupload {
+    &.isHide {
+      opacity: 0.5; //隐藏组件
+      :deep .el-form-item__content {
+        pointer-events: none !important;
+      }
+    }
     .el-upload-list--picture {
       .el-upload-list__item-actions {
         position: absolute;
