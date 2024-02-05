@@ -13,13 +13,14 @@
         <van-uploader
           ref="fieldRef"
           v-model="fileList"
-          :max-count="item.options && item.options.limit"
+          :max-count="detail? 0 : item.options && item.options.limit"
           :max-size="fileMaxSize"
           :accept="accept"
           :capture="item.options.camera ? 'camera':null"
           :before-read="handleBeforeUpload"
           :after-read="afterRead"
           :before-delete="handleRemove"
+          :deletable="!detail"
           :disabled="item.options && item.options.disabled"
           :preview-options="{closeable: true, showIndex: false}"
           result-type="dataUrl"
@@ -233,29 +234,32 @@ export default {
       }
     }, { immediate: true })
 
-    // setTimeout(() => {
-    //   emit('update:modelValue', [
-    //     {
-    //       id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-    //       name: 'food1.doc',
-    //       type: 'application/msword',
-    //       size: 400960
-    //     }, {
-    //       id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
-    //       name: 'food2.jpeg',
-    //       type: 'image/jpeg',
-    //       size: 400960
-    //     }, {
-    //       id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
-    //       name: 'food3.jpeg',
-    //       type: 'image/jpeg',
-    //       size: 400960
-    //     }
-    //   ])
-    // }, 3000)
+    setTimeout(() => {
+      emit('update:modelValue', [
+        {
+          id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+          name: 'food1.doc',
+          type: 'application/msword',
+          size: 400960
+        }, {
+          id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
+          name: 'food2.jpeg',
+          type: 'image/jpeg',
+          size: 400960
+        }, {
+          id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
+          name: 'food3.jpeg',
+          type: 'image/jpeg',
+          size: 400960
+        }
+      ])
+    }, 3000)
 
     /** 移除图片 */
     const handleRemove = (file) => {
+      if (props.detail) {
+        return false
+      }
       fileList.value.splice(fileList.value.indexOf(file), 1)
       emit('update:modelValue', getFileList.value)
     }
