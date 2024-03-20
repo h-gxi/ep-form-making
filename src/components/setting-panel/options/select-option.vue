@@ -20,8 +20,8 @@
 
       <el-form-item v-if="fieldConfig.source!==undefined && hideOptions('source')" label="数据来源">
         <el-radio-group v-model="fieldConfig.source">
-          <el-radio-button label="dynamic">动态数据</el-radio-button>
-          <el-radio-button label="static">静态数据</el-radio-button>
+          <el-radio-button label="dynamic" value="dynamic">动态数据</el-radio-button>
+          <el-radio-button label="static" value="static">静态数据</el-radio-button>
         </el-radio-group>
       </el-form-item>
       <slot />

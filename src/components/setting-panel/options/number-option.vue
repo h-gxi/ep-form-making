@@ -45,9 +45,9 @@
       </el-form-item>
       <el-form-item v-if="fieldConfig.controlsPosition!==undefined && hideOptions('controlsPosition')" label="按钮位置">
         <el-radio-group v-model="fieldConfig.controlsPosition">
-          <el-radio-button label="">default</el-radio-button>
+          <el-radio-button label="" value="">default</el-radio-button>
           <el-tooltip effect="light" content="H5表单中不生效" placement="bottom-start">
-            <el-radio-button label="right">right</el-radio-button>
+            <el-radio-button label="right" value="right">right</el-radio-button>
           </el-tooltip>
         </el-radio-group>
       </el-form-item>

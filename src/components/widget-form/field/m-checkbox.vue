@@ -46,6 +46,7 @@
           v-for="(r, i) in item.options.optionItems"
           :key="i"
           :label="r.value"
+          :value="r.value"
           :disabled="r.disabled"
           :style="{width: item.options.horizontal ? 'auto':'100%'}"
         >
@@ -57,6 +58,7 @@
           v-for="(r, i) in item.options.optionItems"
           :key="i"
           :label="r.value"
+          :value="r.value"
           :disabled="r.disabled"
           :style="{width: item.options.horizontal ? 'auto':'100%'}"
         >

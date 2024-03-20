@@ -9,6 +9,7 @@
             v-for="(r, i) in fieldConfig.optionItems"
             :key="i"
             :label="r.value"
+            :value="r.value"
             :disabled="r.disabled"
             :style="{width: '100%'}"
           >
