@@ -7,14 +7,7 @@
       :class="cellClass"
       :style="cellStype"
     >
-      <el-form
-        v-if="item.widget"
-        class="detail-cell__filelist"
-        :validate-on-rule-change="false"
-        :hide-required-asterisk="false"
-        label-position="right"
-        :label-width="formLabelWidth"
-      >
+      <div v-if="item.widget" class="detail-cell__filelist">
         <m-fileupload
           v-if="item.widget.type === 'fileupload'"
           :model-value="item.value"
@@ -35,7 +28,7 @@
             <slot name="correlation" :item="correlationItem" />
           </template>
         </m-correlation>
-      </el-form>
+      </div>
       <template v-else>
         <div class="detail-cell__title">
           {{ item.title }}

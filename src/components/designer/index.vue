@@ -485,7 +485,22 @@ export default {
     //     console.log('widget :>> ', widget)
     //     const obj = {
     //       [widget.options.name]: [
-    //         { 'uid': 1688456067861, 'name': '微信图片_20230530154347.jpg', 'type': 'image/jpeg', 'size': 10014928, 'id': '3a0c31ff-d696-dd47-d22a-f0efcb6d52fa', 'url': 'blob:http://localhost:3000/6209216b-6b09-4e58-8825-e74acb163f5b', 'status': 'success' }
+    //         {
+    //           id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+    //           name: 'food1.doc',
+    //           type: 'application/msword',
+    //           size: 400960
+    //         }, {
+    //           id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
+    //           name: 'food2.jpeg',
+    //           type: 'image/jpeg',
+    //           size: 400960
+    //         }, {
+    //           id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
+    //           name: 'food3.jpeg',
+    //           type: 'image/jpeg',
+    //           size: 400960
+    //         }
     //       ]
     //     }
     //     console.log('obj :>> ', obj)
