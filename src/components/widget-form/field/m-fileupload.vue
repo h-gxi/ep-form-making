@@ -63,7 +63,7 @@
       <el-button v-if="item.options.listType!=='picture-card' && !detail && !hiddenUploadBtn" type="default">{{ item.options.btn || '添加' }}</el-button>
       <template v-if="item.options.listType!=='text'" #file="{ file }">
         <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
-          <svg-icon
+          <ep-icon
             v-if="getIconByFileType(file)"
             class="el-upload-list__item-thumbnail"
             :name="getIconByFileType(file)"
@@ -96,7 +96,7 @@
           </span>
         </div>
         <div v-if="item.options.listType==='picture-card'" class="flex-center">
-          <svg-icon
+          <ep-icon
             v-if="getIconByFileType(file)"
             class="el-upload-list__item-thumbnail"
             style="width: 50%;height: 50%;"

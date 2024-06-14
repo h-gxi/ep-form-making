@@ -1,5 +1,5 @@
 <template>
-  <svg class="svg-icon" aria-hidden="true">
+  <svg class="ep-icon" aria-hidden="true">
     <use :xlink:href="symbolId" :fill="color" />
   </svg>
 </template>
@@ -33,7 +33,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  .svg-icon {
+  .ep-icon {
     width: 1.1em;
     height: 1.1em;
     margin-left: 0.35em;

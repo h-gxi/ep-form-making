@@ -20,7 +20,7 @@
                 >
                   <template #item="{ element: el }">
                     <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
-                      <svg-icon :name="el.icon" />
+                      <ep-icon :name="el.icon" />
                       <span>{{ el.name }}</span>
                     </li>
                   </template>
@@ -37,7 +37,7 @@
                 >
                   <template #item="{ element: el }">
                     <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
-                      <svg-icon :name="el.icon" />
+                      <ep-icon :name="el.icon" />
                       <span>{{ el.name }}</span>
                     </li>
                   </template>
