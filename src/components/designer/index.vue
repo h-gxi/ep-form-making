@@ -19,11 +19,11 @@
               <div class="left-toolbar">
                 <el-button-group>
                   <el-button :type="layoutType === 'PC' ? 'info': ''" @click="changeLayoutType('PC')">
-                    <el-icon class="m-icon"><Monitor /></el-icon>
+                    <el-icon><Monitor /></el-icon>
                     <span>PC</span>
                   </el-button>
                   <el-button :type="layoutType === 'Pad' ? 'info': ''" @click="changeLayoutType('Pad')">
-                    <el-icon class="m-icon"><Cellphone /></el-icon>
+                    <el-icon><Cellphone /></el-icon>
                     <span>Pad</span>
                   </el-button>
                   <el-tooltip
@@ -33,7 +33,7 @@
                     placement="bottom-start"
                   >
                     <el-button :type="layoutType === 'H5' ? 'info': ''" @click="changeLayoutType('H5')">
-                      <el-icon class="m-icon"><Iphone /></el-icon>
+                      <el-icon><Iphone /></el-icon>
                       <span>H5</span>
                     </el-button>
                   </el-tooltip>
@@ -57,7 +57,7 @@
                   :disabled="isEmptyData"
                   @click="dialogPreview = true"
                 >
-                  <el-icon class="m-icon"><View /></el-icon>
+                  <el-icon><View /></el-icon>
                   <span>预览</span>
                 </el-button>
                 <el-button
@@ -68,7 +68,7 @@
                   :disabled="isEmptyData"
                   @click="clear"
                 >
-                  <el-icon class="m-icon"><Delete /></el-icon>
+                  <el-icon><Delete /></el-icon>
                   <span>清空</span>
                 </el-button>
               </div>
@@ -570,10 +570,6 @@ export default {
 
   .el-button.is-link {
     padding: 8px 0;
-  }
-
-  .el-button [class*=ep-icon] + span {
-    margin-left: 0;
   }
 
   .el-main {

@@ -2,7 +2,7 @@
   <el-divider>选项</el-divider>
   <template v-if="type==='cascader'">
     <el-link class="ep-link-option" :underline="false" @click="dialogOption=true">
-      <el-icon class="m-icon"><CirclePlus /></el-icon>
+      <el-icon><CirclePlus /></el-icon>
       <span>选项设置</span>
     </el-link>
   </template>
@@ -16,7 +16,7 @@
       <template #item="{ element: option, index: idx }">
         <el-row justify="space-around" align="middle">
           <el-col :span="3" class="ep-drag-option">
-            <el-icon class="m-icon"><Operation /></el-icon>
+            <el-icon><Operation /></el-icon>
           </el-col>
           <el-col :span="16">
             <el-input v-model="option.label" />
@@ -28,14 +28,14 @@
           <el-col :span="1" /> -->
           <el-col :span="3">
             <el-button type="danger" circle plain size="small" @click="deleteOption(option, idx)">
-              <el-icon class="m-icon"><Minus /></el-icon>
+              <el-icon><Minus /></el-icon>
             </el-button>
           </el-col>
         </el-row>
       </template>
     </draggable>
     <el-link class="ep-link-option" :underline="false" @click="addOption">
-      <el-icon class="m-icon"><CirclePlus /></el-icon>
+      <el-icon><CirclePlus /></el-icon>
       <span>添加选项</span>
     </el-link>
   </template>

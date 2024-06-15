@@ -5,7 +5,7 @@
         <el-tabs v-model="leftTabs" stretch>
           <el-tab-pane name="basic">
             <template #label>
-              <el-icon class="m-icon"><SetUp /></el-icon>
+              <el-icon><SetUp /></el-icon>
               <span>组件库</span>
             </template>
             <el-collapse v-model="activeNames">
@@ -20,8 +20,8 @@
                 >
                   <template #item="{ element: el }">
                     <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
-                      <ep-icon :name="el.icon" />
                       <span>{{ el.name }}</span>
+                      <el-icon color="#909399"><Rank /></el-icon>
                     </li>
                   </template>
                 </draggable>
@@ -37,8 +37,8 @@
                 >
                   <template #item="{ element: el }">
                     <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
-                      <ep-icon :name="el.icon" />
                       <span>{{ el.name }}</span>
+                      <el-icon color="#909399"><Rank /></el-icon>
                     </li>
                   </template>
                 </draggable>
@@ -47,7 +47,7 @@
           </el-tab-pane>
           <el-tab-pane v-if="formTemplates" name="custom">
             <template #label>
-              <el-icon class="m-icon"><Guide /></el-icon>
+              <el-icon><Guide /></el-icon>
               <span>表单模板</span>
             </template>
 
@@ -263,6 +263,10 @@ export default {
     overflow: hidden;
     background: #F1F2F3;
     border: 1px solid #F4F6FC;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
 
     &:hover {
       background: #F4F6FC;

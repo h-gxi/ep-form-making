@@ -5,7 +5,7 @@
         <el-tabs v-model="rightTabs" stretch>
           <el-tab-pane name="field">
             <template #label>
-              <el-icon class="m-icon"><Link /></el-icon>
+              <el-icon><Link /></el-icon>
               <span>组件属性</span>
             </template>
             <el-form
@@ -65,7 +65,7 @@
           </el-tab-pane>
           <el-tab-pane v-if="globalConfig.formConfigShow" name="form">
             <template #label>
-              <el-icon class="m-icon"><Setting /></el-icon>
+              <el-icon><Setting /></el-icon>
               <span>表单属性</span>
             </template>
             <el-form

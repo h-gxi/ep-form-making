@@ -2,8 +2,6 @@ import components, { RenderForm, DetailForm, ImageViewer } from '@/components'
 import useMessage from '@/composables/message'
 import axios from '@/http'
 
-import '@/styles/index.scss'
-
 /**
  * 注册表单生成器
  * @author 一如既往 <h_gxi@foxmail.com>

@@ -63,11 +63,7 @@
       <el-button v-if="item.options.listType!=='picture-card' && !detail && !hiddenUploadBtn" type="default">{{ item.options.btn || '添加' }}</el-button>
       <template v-if="item.options.listType!=='text'" #file="{ file }">
         <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
-          <ep-icon
-            v-if="getIconByFileType(file)"
-            class="el-upload-list__item-thumbnail"
-            :name="getIconByFileType(file)"
-          />
+          <el-icon v-if="getIconByFileType(file)" size="30" class="el-upload-list__item-thumbnail"><Document /></el-icon>
           <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
           <div class="el-upload-list__item-info">
             <a class="el-upload-list__item-name">
@@ -92,16 +88,11 @@
         </div>
         <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
           <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
-            <el-icon v-show="getFileType(file).includes('image/')" class="m-icon"><ZoomIn /></el-icon>
+            <el-icon v-show="getFileType(file).includes('image/')"><ZoomIn /></el-icon>
           </span>
         </div>
         <div v-if="item.options.listType==='picture-card'" class="flex-center">
-          <ep-icon
-            v-if="getIconByFileType(file)"
-            class="el-upload-list__item-thumbnail"
-            style="width: 50%;height: 50%;"
-            :name="getIconByFileType(file)"
-          />
+          <el-icon v-if="getIconByFileType(file)" size="30" class="el-upload-list__item-thumbnail"><Document /></el-icon>
           <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
           <el-progress
             v-if="file.status === 'uploading'"
@@ -457,6 +448,7 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-grow: 1;
   }
 
   .ep-fileupload {

@@ -1,6 +1,5 @@
 import CodeEditor from './code-editor/index.vue'
 import SettingPanel from './setting-panel/index.vue'
-import EpIcon from './ep-icon/index.vue'
 import WidgetForm from './widget-form/index.vue'
 import WidgetFormItem from './widget-form-item/index.vue'
 import WidgetPanel from './widget-panel/index.vue'
@@ -16,7 +15,6 @@ const components = [
   { name: 'ImageViewer', component: ImageViewer },
   { name: 'RenderForm', component: RenderForm },
   { name: 'SettingPanel', component: SettingPanel },
-  { name: 'EpIcon', component: EpIcon },
   { name: 'WidgetForm', component: WidgetForm },
   { name: 'WidgetFormItem', component: WidgetFormItem },
   { name: 'WidgetPanel', component: WidgetPanel }
