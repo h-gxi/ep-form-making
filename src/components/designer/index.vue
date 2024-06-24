@@ -590,10 +590,10 @@ export default {
     overflow: hidden;
 
     .van-cell-group--inset {
-      margin: 0 11px !important;
+      margin: 0 !important;
     }
     .van-cell {
-      padding: 10px 11px !important;
+      // padding: 10px 11px !important;
       font-size: 14px !important;
       line-height: 24px !important;
 
@@ -631,9 +631,9 @@ export default {
     .van-field__right-icon {
       top: -25px !important;
     }
-    .van-icon {
-      font: 16px/1 vant-icon;
-    }
+    // .van-icon {
+    //   font: 16px/1 vant-icon;
+    // }
     .van-cell:after {
       right: 16px !important;
       left: 16px !important;

@@ -24,8 +24,12 @@
           :disabled="item.options && item.options.disabled"
           :preview-options="{closeable: true, showIndex: false}"
           result-type="dataUrl"
-          preview-size="5.5em"
-        />
+        >
+          <div class="van-uploader__upload">
+            <van-icon name="photograph" class="van-uploader__upload-icon" />
+            <div class="van-uploader__tip">{{ item.options.tip }}</div>
+          </div>
+        </van-uploader>
       </template>
     </van-field>
   </div>
@@ -572,7 +576,27 @@ export default {
     margin-top: 7px;
   }
 
-  :deep .el-progress__text {
+  .van-uploader__upload {
+    margin-right: 0 !important;
+    // border-radius: 10px;
+  }
+  :deep(.van-uploader__preview:nth-child(3n)) {
+    margin-right: 0 !important;
+  }
+  // .van-uploader__preview-image {
+  //   border-radius: 10px !important;
+  // }
+
+  // :deep(.van-uploader__preview-delete--shadow) {
+  //   border-radius: 0 0 0 10px !important;
+  // }
+
+  .van-uploader__tip {
+    font-size: 10px;
+    color: var(--van-gray-6);
+  }
+
+  :deep(.el-progress__text) {
     color: #fff;
   }
 
