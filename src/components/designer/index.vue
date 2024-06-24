@@ -589,9 +589,6 @@ export default {
     padding-right: 0;
     overflow: hidden;
 
-    .van-cell-group--inset {
-      margin: 0 !important;
-    }
     .van-cell {
       // padding: 10px 11px !important;
       font-size: 14px !important;

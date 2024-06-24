@@ -10,7 +10,7 @@
         scroll-to-error
         show-error
       >
-        <van-cell-group inset>
+        <div>
           <template
             v-for="(widget,index) in jsonObject.widgetList"
             :key="index"
@@ -66,7 +66,7 @@
               :h5="true"
             />
           </template>
-        </van-cell-group>
+        </div>
       </van-form>
     </van-config-provider>
     <el-config-provider v-else :locale="locale">

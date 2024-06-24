@@ -351,9 +351,6 @@
   padding-right: 0;
   overflow: hidden;
 }
-.ep-dialog-H5 .el-dialog__body .van-cell-group--inset {
-  margin: 0 !important;
-}
 .ep-dialog-H5 .el-dialog__body .van-cell {
   font-size: 14px !important;
   line-height: 24px !important;
