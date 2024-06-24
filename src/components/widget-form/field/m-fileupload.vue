@@ -389,6 +389,10 @@ export default {
       content.message = '上传中...'
 
       const config = {
+        // axios 1.3.4 更新
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        },
         'Content-Type': 'multipart/form-data',
         timeout: 999999
       }
