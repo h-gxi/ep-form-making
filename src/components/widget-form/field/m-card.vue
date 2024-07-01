@@ -1,5 +1,9 @@
 <template>
+  <div v-if="h5">
+    <slot :components="item.components" />
+  </div>
   <widget-form-item
+    v-else
     :designer="designer"
     :type="item.type"
     :selected="selected"
