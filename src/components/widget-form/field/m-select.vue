@@ -3,7 +3,7 @@
     v-if="h5"
     ref="fieldRef"
     v-model="valueTxt"
-    is-link
+    :is-link="!detail"
     readonly
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
