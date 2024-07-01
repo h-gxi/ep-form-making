@@ -23,6 +23,7 @@
                 :item="widget"
                 :index="index"
                 :h5="true"
+                :detail="detail"
               >
                 <div v-for="(row,i) in components" :key="i" style="width: 100%;">
                   <component
@@ -34,6 +35,7 @@
                     :index="i"
                     :card-index="index"
                     :h5="true"
+                    :detail="detail"
                   />
                 </div>
               </component>
@@ -47,6 +49,7 @@
                 :item="widget"
                 :index="index"
                 :h5="true"
+                :detail="detail"
               >
                 <template v-if="$slots.correlation" #default="{ item, remove }">
                   <slot name="correlation" :item="item" :remove="remove" />
@@ -64,6 +67,7 @@
               :item="widget"
               :index="index"
               :h5="true"
+              :detail="detail"
             />
           </template>
         </div>
@@ -93,6 +97,7 @@
               :form-data="formModel"
               :item="widget"
               :index="index"
+              :detail="detail"
             >
               <div v-for="(row,i) in components" :key="i" style="width: 100%;">
                 <component
@@ -103,6 +108,7 @@
                   :item="row"
                   :index="i"
                   :card-index="index"
+                  :detail="detail"
                 />
               </div>
             </component>
@@ -115,6 +121,7 @@
               :form-data="formModel"
               :item="widget"
               :index="index"
+              :detail="detail"
             >
               <template v-if="$slots.correlation" #default="{ item, remove }">
                 <slot name="correlation" :item="item" :remove="remove" />
@@ -131,6 +138,7 @@
             :form-data="formModel"
             :item="widget"
             :index="index"
+            :detail="detail"
           />
         </div>
       </el-form>
@@ -168,6 +176,11 @@ export default {
     language: {
       type: String,
       default: 'zh-cn'
+    },
+    /** 详情页中展示 */
+    detail: {
+      type: Boolean,
+      default: false
     }
   },
   emits: ['change'],
@@ -211,7 +224,9 @@ export default {
     /** 表单数据对象 */
     const formModel = ref({})
     watch(() => props.formData, val => {
-      formModel.value = _.cloneDeep(val)
+      if (val) {
+        formModel.value = _.cloneDeep(val)
+      }
     }, { immediate: true })
 
     /**

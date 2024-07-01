@@ -120,7 +120,7 @@
       destroy-on-close
     >
       <el-scrollbar>
-        <render-form ref="previewRef" :json-object="state" :h5="isH5" :form-data="initFormData" @change="renderChange">
+        <render-form ref="previewRef" :json-object="state" :h5="isH5" :detail="isDetail" @change="renderChange">
         <!-- 已选关联审批列表 -->
         <!-- <template #correlation="{ item, remove }">
             {{ item }}
@@ -152,14 +152,10 @@
             </van-button>
           </template> -->
         </render-form>
-        <!-- <detail-form :widget-list="state.widgetList" :form-data="detailFormData" :h5="isH5" label-width="80px">
-          <template #correlation="{ item }">
-            {{ item }}
-          </template>
-        </detail-form> -->
       </el-scrollbar>
       <template #footer>
         <span class="dialog-footer">
+          <el-switch v-model="isDetail" inactive-text="Detail" style="margin-right: 20px;" />
           <el-switch v-model="isH5" inactive-text="H5" style="margin-right: 20px;" />
           <el-button @click="resetPreview">重置</el-button>
           <el-button type="primary" @click="submitPreview">提交</el-button>
@@ -255,22 +251,9 @@ export default {
       selected: {}
     })
 
-    const initFormData = ref({})
-    const detailFormData = ref({})
-
     provide('globalConfig', globalConfig)
     provide('usedConditionIds', props.usedConditionIds)
     provide('correlationOptions', props.correlationOptions)
-
-    // setTimeout(() => {
-    //   initFormData.value = {
-    //     BTime: '2023-02-08 00:00:00',
-    //     ETime: '2023-02-08 16:03:15',
-    //     Type: '2',
-    //     leaveDays: '1',
-    //     remark: '123'
-    //   }
-    // }, 7000)
 
     const renderChange = (val) => {
       console.log('renderChange :>> ', val)
@@ -405,6 +388,7 @@ export default {
     const dialogPreview = ref(false)
     const isH5 = ref(false)
     const dialogTitle = computed(() => isH5.value ? '预览 (H5 Vant3 UI组件)' : '预览 (PC Element Plus UI组件)')
+    const isDetail = ref(false)
 
     /** 预览提交 */
     const submitPreview = () => {
@@ -414,7 +398,6 @@ export default {
         console.log('formDataJson :>> ', formDataJson)
         console.log('formDataRawJson :>> ', formDataRawJson)
         proxy.$message.success('请在控制台中查看提交数据.')
-        // detailFormData.value = formData
       }).catch(error => {
         console.log('error :>> ', error)
       })
@@ -478,36 +461,6 @@ export default {
       }
     })
 
-    /** 测试详情组件，附件照片列表显示 */
-    // watch(() => dialogPreview.value, (val) => {
-    //   if (val) {
-    //     const widget = state.widgetList[0]
-    //     console.log('widget :>> ', widget)
-    //     const obj = {
-    //       [widget.options.name]: [
-    //         {
-    //           id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-    //           name: 'food1.doc',
-    //           type: 'application/msword',
-    //           size: 400960
-    //         }, {
-    //           id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
-    //           name: 'food2.jpeg',
-    //           type: 'image/jpeg',
-    //           size: 400960
-    //         }, {
-    //           id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
-    //           name: 'food3.jpeg',
-    //           type: 'image/jpeg',
-    //           size: 400960
-    //         }
-    //       ]
-    //     }
-    //     console.log('obj :>> ', obj)
-    //     detailFormData.value = obj
-    //   }
-    // })
-
     onUnmounted(() => {
       window.onresize = null
     })
@@ -517,8 +470,6 @@ export default {
       designerMain,
       designerHeight,
       state,
-      initFormData,
-      detailFormData,
       locale,
       panelHeight,
       formHeight,
@@ -534,6 +485,7 @@ export default {
       previewRef,
       dialogPreview,
       isH5,
+      isDetail,
       dialogTitle,
       submitPreview,
       resetPreview,
@@ -579,18 +531,17 @@ export default {
 }
 
 .ep-dialog-H5 {
-  height: 650px;
+  height: 690px;
   display: flex;
   flex-direction: column;
 
   .el-dialog__body {
     flex: 1;
-    padding-left: 0;
-    padding-right: 0;
     overflow: hidden;
+    margin-left: -16px;
+    margin-right: -16px;
 
     .van-cell {
-      // padding: 10px 11px !important;
       font-size: 14px !important;
       line-height: 24px !important;
 
