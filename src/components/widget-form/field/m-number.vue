@@ -3,7 +3,7 @@
     v-if="h5"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
-    :required="item.options && item.options.required"
+    :required="item.options && !detail && item.options.required"
     :rules="rules"
     autocomplete="off"
   >
@@ -11,11 +11,11 @@
       <van-stepper
         ref="fieldRef"
         v-model="fieldModel"
-        :disabled="item.options && item.options.disabled"
+        :disabled="detail || item.options && item.options.disabled"
         :disable-plus="designer || item.options && item.options.readonly"
         :disable-minus="designer || item.options && item.options.readonly"
         :disable-input="designer || item.options && item.options.readonly || item.options.themeRound"
-        :placeholder="item.options && item.options.placeholder"
+        :placeholder="detail ? '' : item.options && item.options.placeholder"
         :min="item.options && item.options.min"
         :max="item.options && item.options.max"
         :step="item.options && item.options.step"
@@ -28,7 +28,7 @@
   <widget-form-item
     v-else
     :designer="designer"
-    :rules="rules"
+    :rules="detail? []:rules"
     :prop="item.options.name"
     :label="item.options.label"
     :selected="selected"

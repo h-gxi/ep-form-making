@@ -3,7 +3,7 @@
     v-if="h5"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
-    :required="item.options && item.options.required"
+    :required="item.options && !detail && item.options.required"
     :rules="rules"
     autocomplete="off"
   >
@@ -11,7 +11,7 @@
       <van-radio-group
         ref="fieldRef"
         v-model="fieldModel"
-        :disabled="item.options && item.options.disabled"
+        :disabled="detail || item.options && item.options.disabled"
         :direction="item.options && item.options.horizontal? 'horizontal':'vertical'"
       >
         <van-radio
@@ -29,7 +29,7 @@
   <widget-form-item
     v-else
     :designer="designer"
-    :rules="rules"
+    :rules="detail? []:rules"
     :prop="item.options.name"
     :label="item.options.label"
     :selected="selected"

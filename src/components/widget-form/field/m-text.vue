@@ -1,5 +1,20 @@
 <template>
+  <div v-if="h5">
+    <div
+      :style="{
+        size: item.options.size,
+        color: item.options.color,
+        marginLeft: item.options.left,
+        marginRight: item.options.right,
+        marginTop: item.options.top,
+        marginBottom: item.options.bottom,
+      }"
+    >
+      {{ item.options.defaultValue }}
+    </div>
+  </div>
   <widget-form-item
+    v-else
     :designer="designer"
     :type="item.type"
     :selected="selected"

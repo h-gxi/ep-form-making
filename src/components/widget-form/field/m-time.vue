@@ -7,16 +7,16 @@
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
-    :placeholder="item.options && item.options.placeholder"
+    :placeholder="detail ? '' : item.options && item.options.placeholder"
     :clearable="item.options && item.options.clearable"
-    :required="item.options && item.options.required"
+    :required="item.options && !detail && item.options.required"
     :rules="rules"
     @click="onShowPicker"
   />
   <widget-form-item
     v-else
     :designer="designer"
-    :rules="rules"
+    :rules="detail? []:rules"
     :prop="item.options.name"
     :label="item.options.label"
     :selected="selected"
@@ -82,7 +82,7 @@ export default {
 
     const onShowPicker = () => {
       if (!props.item.options.readonly &&
-      !props.item.options.disabled) {
+      !props.item.options.disabled && !props.detail) {
         showPicker.value = true
       }
     }

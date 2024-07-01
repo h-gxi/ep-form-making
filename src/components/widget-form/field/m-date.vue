@@ -7,8 +7,8 @@
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
-    :placeholder="item.options && item.options.placeholder"
-    :required="item.options && item.options.required"
+    :placeholder="detail ? '' : item.options && item.options.placeholder"
+    :required="item.options && !detail && item.options.required"
     :rules="rules"
     @click="onShowPicker"
     @focus="handleFocusEvent"
@@ -17,7 +17,7 @@
   <widget-form-item
     v-else
     :designer="designer"
-    :rules="rules"
+    :rules="detail? []:rules"
     :prop="item.options.name"
     :label="item.options.label"
     :selected="selected"
@@ -120,7 +120,7 @@ export default {
 
     const onShowPicker = () => {
       if (!props.item.options.readonly &&
-      !props.item.options.disabled) {
+      !props.item.options.disabled && !props.detail) {
         // H5 datetime 仿企业微信
         if (type.value === 'datetime') {
           initDate()
