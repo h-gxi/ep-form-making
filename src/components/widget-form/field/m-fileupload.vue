@@ -3,7 +3,7 @@
     <van-field
       class="m-van-cell"
       :name="item.options && item.options.name"
-      :label="item.options && item.options.label"
+      :label="detail ? '' : item.options && item.options.label"
       :required="item.options && !detail && item.options.required"
       :rules="rules"
       :border="!detail"

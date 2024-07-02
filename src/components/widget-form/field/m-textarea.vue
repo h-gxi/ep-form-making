@@ -10,7 +10,7 @@
     :readonly="detail || designer || item.options && item.options.readonly"
     :placeholder="detail ? '' : item.options && item.options.placeholder"
     :maxlength="item.options && item.options.maxlength || null"
-    :rows="item.options && item.options.rows"
+    :rows="detail ? 1 : item.options && item.options.rows"
     :show-word-limit="item.options && !detail && item.options.showWordLimit"
     :autosize="true"
     :required="item.options && !detail && item.options.required"
