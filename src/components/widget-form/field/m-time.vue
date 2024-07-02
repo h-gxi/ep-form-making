@@ -3,6 +3,7 @@
     v-if="h5"
     v-model="fieldModel"
     :is-link="!detail"
+    :border="!detail"
     readonly
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"

@@ -4,6 +4,7 @@
     ref="fieldRef"
     v-model="valueTxt"
     :is-link="!detail"
+    :border="!detail"
     readonly
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"

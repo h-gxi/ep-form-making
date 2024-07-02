@@ -7,6 +7,7 @@
     :label="item.options && item.options.label"
     :required="item.options && !detail && item.options.required"
     :rules="vantRules"
+    :border="!detail"
     :error="false"
   >
     <template #input>

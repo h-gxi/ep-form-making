@@ -14,6 +14,7 @@
     :maxlength="item.options && item.options.maxlength || null"
     :required="item.options && !detail && item.options.required"
     :rules="rules"
+    :border="!detail"
     autocomplete="off"
     @focus="handleFocusEvent"
     @blur="limitInput(fieldModel) && handleBlurEvent"

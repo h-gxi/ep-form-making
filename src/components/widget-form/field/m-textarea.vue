@@ -15,6 +15,7 @@
     :autosize="true"
     :required="item.options && !detail && item.options.required"
     :rules="rules"
+    :border="!detail"
     autocomplete="off"
     @focus="handleFocusEvent"
     @blur="handleBlurEvent"

@@ -5,6 +5,7 @@
     :label="item.options && item.options.label"
     :required="item.options && !detail && item.options.required"
     :rules="rules"
+    :border="!detail"
     autocomplete="off"
   >
     <template #input>
