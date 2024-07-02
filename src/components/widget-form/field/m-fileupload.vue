@@ -230,26 +230,26 @@ export default {
       }
     }, { immediate: true })
 
-    setTimeout(() => {
-      emit('update:modelValue', [
-        {
-          id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-          name: 'food1.doc',
-          type: 'application/msword',
-          size: 400960
-        }, {
-          id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
-          name: 'food2.jpeg',
-          type: 'image/jpeg',
-          size: 400960
-        }, {
-          id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
-          name: 'food3.jpeg',
-          type: 'image/jpeg',
-          size: 400960
-        }
-      ])
-    }, 3000)
+    // setTimeout(() => {
+    //   emit('update:modelValue', [
+    //     {
+    //       id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+    //       name: 'food1.doc',
+    //       type: 'application/msword',
+    //       size: 400960
+    //     }, {
+    //       id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
+    //       name: 'food2.jpeg',
+    //       type: 'image/jpeg',
+    //       size: 400960
+    //     }, {
+    //       id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
+    //       name: 'food3.jpeg',
+    //       type: 'image/jpeg',
+    //       size: 400960
+    //     }
+    //   ])
+    // }, 3000)
 
     /** 移除图片 */
     const handleRemove = (file) => {

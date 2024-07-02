@@ -3,6 +3,7 @@
     <van-config-provider v-if="h5" :z-index="3000">
       <van-form
         ref="widgetFormRef"
+        :class="[{detail}]"
         :label-align="labelPosition"
         :input-align="inputPosition"
         error-message-align="right"
