@@ -1,6 +1,7 @@
 <template>
   <div v-if="h5">
     <van-field
+      v-if="fileList.length > 0 || !detail"
       class="m-van-cell"
       :name="item.options && item.options.name"
       :label="detail ? '' : item.options && item.options.label"
