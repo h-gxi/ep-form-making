@@ -598,7 +598,7 @@ export default {
   // }
 
   .van-uploader__tip {
-    font-size: 10px;
+    font-size: var(--van-font-size-xs);
     color: var(--van-gray-6);
   }
 
