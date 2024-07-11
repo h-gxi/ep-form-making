@@ -21,12 +21,19 @@
     @blur="handleBlurEvent"
   >
     <template v-if="detail" #input>
-      <div>
-        <div ref="wrapperRef" class="textarea-detail__wrapper" :class="[{'van-multi-ellipsis--l3': !expanded}]" @click.stop="toggle">
-          <div ref="contentRef">
-            {{ fieldModel }}
-          </div>
-        </div>
+      <div ref="wrapperRef" class="textarea-detail__wrapper" @click.stop="toggle">
+        <textarea
+          id="van-field"
+          ref="inputRef"
+          v-model="fieldModel"
+          :name="item.options && item.options.name"
+          rows="1"
+          class="van-field__control van-field__control--left"
+          :class="[{'van-multi-ellipsis--l3': ellipsis && !expanded}]"
+          placeholder=""
+          autocomplete="off"
+          readonly=""
+        />
       </div>
     </template>
   </van-field>
@@ -58,7 +65,7 @@
 </template>
 
 <script>
-import { ref, watch, nextTick } from 'vue'
+import { ref, watch, nextTick, onMounted } from 'vue'
 import { raf, doubleRaf } from '@vant/use'
 import props from './props'
 import field from './field'
@@ -71,9 +78,26 @@ export default {
     const fieldRef = ref(null)
 
     const wrapperRef = ref(null)
-    const contentRef = ref(null)
+    const inputRef = ref(null)
     const expanded = ref(props.item.options.expanded || false)
     const show = ref(expanded.value)
+    const ellipsis = ref(false) // 内容超出显示
+
+    const adjustTextareaSize = () => {
+      const input = inputRef.value
+      if (input) {
+        input.style.height = 'auto'
+        const height = input.scrollHeight
+        if (height) {
+          input.style.height = `${height}px`
+          const maxHeight = height > 75 ? 75 : height
+          ellipsis.value = maxHeight === 75
+          if (wrapperRef.value) {
+            wrapperRef.value.style.height = `${maxHeight}px`
+          }
+        }
+      }
+    }
 
     const onTransitionEnd = () => {
       if (!expanded.value) {
@@ -82,6 +106,13 @@ export default {
         wrapperRef.value.style.height = ''
       }
     }
+
+    watch(
+      () => props.modelValue,
+      () => {
+        nextTick(adjustTextareaSize)
+      }
+    )
 
     watch(expanded, (value, oldValue) => {
       if (oldValue === null) {
@@ -97,14 +128,14 @@ export default {
       const tick = value ? nextTick : raf
 
       tick(() => {
-        if (!contentRef.value || !wrapperRef.value) {
+        if (!inputRef.value || !wrapperRef.value) {
           return
         }
 
-        const { offsetHeight } = contentRef.value
-        if (offsetHeight) {
-          const contentHeight = `${offsetHeight}px`
-          const minHeight = offsetHeight > 75 ? '75px' : contentHeight
+        const { scrollHeight } = inputRef.value
+        if (scrollHeight) {
+          const contentHeight = `${scrollHeight}px`
+          const minHeight = scrollHeight > 75 ? '75px' : contentHeight
           wrapperRef.value.style.height = value ? minHeight : contentHeight
 
           // use double raf to ensure animation can start
@@ -127,12 +158,17 @@ export default {
       }
     }
 
+    onMounted(() => {
+      nextTick(adjustTextareaSize)
+    })
+
     return {
       fieldRef,
       wrapperRef,
-      contentRef,
+      inputRef,
       expanded,
       show,
+      ellipsis,
       toggle,
       ...field(props, emit)
     }

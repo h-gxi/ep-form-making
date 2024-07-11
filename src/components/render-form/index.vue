@@ -314,6 +314,15 @@ export default {
     overflow: hidden;
     transition: height 0.3s ease-in-out;
     will-change: height;
+    width: 100%;
+
+    .van-multi-ellipsis--l3 {
+      display: -webkit-box !important;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
   }
 }
 
