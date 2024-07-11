@@ -523,6 +523,22 @@
   overflow: hidden;
   transition: height 0.3s ease-in-out;
   will-change: height;
+  width: 100%;
+}
+.render-form-container .textarea-detail__wrapper .van-multi-ellipsis--l3 {
+  display: -webkit-box !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.render-form-container .expanded {
+  cursor: pointer;
+  color: var(--el-color-primary);
+}
+.render-form-container .noexpanded {
+  cursor: pointer;
+  color: var(--el-color-primary);
 }.el-image-viewer__disabled[data-v-dbe26efb] {
   display: none;
 }
