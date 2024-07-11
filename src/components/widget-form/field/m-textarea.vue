@@ -19,7 +19,17 @@
     autocomplete="off"
     @focus="handleFocusEvent"
     @blur="handleBlurEvent"
-  />
+  >
+    <template v-if="detail" #input>
+      <div>
+        <div ref="wrapperRef" class="textarea-detail__wrapper" :class="[{'van-multi-ellipsis--l3': !expanded}]" @click.stop="toggle">
+          <div ref="contentRef">
+            {{ fieldModel }}
+          </div>
+        </div>
+      </div>
+    </template>
+  </van-field>
   <widget-form-item
     v-else
     :designer="designer"
@@ -48,7 +58,8 @@
 </template>
 
 <script>
-import { ref, computed } from 'vue'
+import { ref, watch, nextTick } from 'vue'
+import { raf, doubleRaf } from '@vant/use'
 import props from './props'
 import field from './field'
 
@@ -59,8 +70,70 @@ export default {
   setup(props, { emit }) {
     const fieldRef = ref(null)
 
+    const wrapperRef = ref(null)
+    const contentRef = ref(null)
+    const expanded = ref(props.item.options.expanded || false)
+    const show = ref(expanded.value)
+
+    const onTransitionEnd = () => {
+      if (!expanded.value) {
+        show.value = false
+      } else if (wrapperRef.value) {
+        wrapperRef.value.style.height = ''
+      }
+    }
+
+    watch(expanded, (value, oldValue) => {
+      if (oldValue === null) {
+        return
+      }
+
+      if (value) {
+        show.value = true
+      }
+
+      // Use raf: flick when opened in safari
+      // Use nextTick: closing animation failed when set `user-select: none`
+      const tick = value ? nextTick : raf
+
+      tick(() => {
+        if (!contentRef.value || !wrapperRef.value) {
+          return
+        }
+
+        const { offsetHeight } = contentRef.value
+        if (offsetHeight) {
+          const contentHeight = `${offsetHeight}px`
+          const minHeight = offsetHeight > 75 ? '75px' : contentHeight
+          wrapperRef.value.style.height = value ? minHeight : contentHeight
+
+          // use double raf to ensure animation can start
+          doubleRaf(() => {
+            if (wrapperRef.value) {
+              wrapperRef.value.style.height = value ? contentHeight : minHeight
+            }
+          })
+        } else {
+          onTransitionEnd()
+        }
+      })
+    })
+
+    const toggle = () => {
+      if (expanded.value) {
+        expanded.value = false
+      } else {
+        expanded.value = true
+      }
+    }
+
     return {
       fieldRef,
+      wrapperRef,
+      contentRef,
+      expanded,
+      show,
+      toggle,
       ...field(props, emit)
     }
   }

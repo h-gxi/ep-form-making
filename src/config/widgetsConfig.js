@@ -37,9 +37,10 @@ export const basicFields = [
       width: 100,
       defaultValue: '',
       maxlength: '100',
-      rows: 2,
+      rows: 3,
       autosize: false,
       showWordLimit: true,
+      expanded: false, // 详情内容时展开收起状态
       placeholder: '请输入多行内容',
       disabled: false,
       readonly: false,

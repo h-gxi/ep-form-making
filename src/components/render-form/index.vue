@@ -309,6 +309,12 @@ export default {
       flex-direction: column;
     }
   }
+  // 多行输入框动画效果
+  .textarea-detail__wrapper {
+    overflow: hidden;
+    transition: height 0.3s ease-in-out;
+    will-change: height;
+  }
 }
 
 </style>

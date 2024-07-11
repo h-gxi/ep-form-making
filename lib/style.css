@@ -518,6 +518,11 @@
 }
 .render-form-container .van-form .van-field--label-top {
   flex-direction: column;
+}
+.render-form-container .textarea-detail__wrapper {
+  overflow: hidden;
+  transition: height 0.3s ease-in-out;
+  will-change: height;
 }.el-image-viewer__disabled[data-v-dbe26efb] {
   display: none;
 }
