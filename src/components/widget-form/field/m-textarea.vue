@@ -21,19 +21,25 @@
     @blur="handleBlurEvent"
   >
     <template v-if="detail" #input>
-      <div ref="wrapperRef" class="textarea-detail__wrapper" @click.stop="toggle">
-        <textarea
-          id="van-field"
-          ref="inputRef"
-          v-model="fieldModel"
-          :name="item.options && item.options.name"
-          rows="1"
-          class="van-field__control van-field__control--left"
-          :class="[{'van-multi-ellipsis--l3': ellipsis && !expanded}]"
-          placeholder=""
-          autocomplete="off"
-          readonly=""
-        />
+      <div style="width: 100%;">
+        <div ref="wrapperRef" class="textarea-detail__wrapper">
+          <textarea
+            id="van-field"
+            ref="inputRef"
+            v-model="fieldModel"
+            :name="item.options && item.options.name"
+            rows="1"
+            class="van-field__control van-field__control--left"
+            :class="[{'van-multi-ellipsis--l3': !expanded}]"
+            placeholder=""
+            autocomplete="off"
+            readonly=""
+          />
+        </div>
+        <div v-if="ellipsis">
+          <div v-if="!expanded" class="expanded" @click.stop="expanded=true">显示全文 ></div>
+          <div v-if="expanded" class="noexpanded" @click.stop="expanded=false">收起 ></div>
+        </div>
       </div>
     </template>
   </van-field>
@@ -80,7 +86,6 @@ export default {
     const wrapperRef = ref(null)
     const inputRef = ref(null)
     const expanded = ref(props.item.options.expanded || false)
-    const show = ref(expanded.value)
     const ellipsis = ref(false) // 内容超出显示
 
     const adjustTextareaSize = () => {
@@ -91,19 +96,11 @@ export default {
         if (height) {
           input.style.height = `${height}px`
           const maxHeight = height > 75 ? 75 : height
-          ellipsis.value = maxHeight === 75
           if (wrapperRef.value) {
             wrapperRef.value.style.height = `${maxHeight}px`
           }
+          ellipsis.value = maxHeight === 75
         }
-      }
-    }
-
-    const onTransitionEnd = () => {
-      if (!expanded.value) {
-        show.value = false
-      } else if (wrapperRef.value) {
-        wrapperRef.value.style.height = ''
       }
     }
 
@@ -118,9 +115,8 @@ export default {
       if (oldValue === null) {
         return
       }
-
-      if (value) {
-        show.value = true
+      if (!ellipsis.value) {
+        return
       }
 
       // Use raf: flick when opened in safari
@@ -144,8 +140,6 @@ export default {
               wrapperRef.value.style.height = value ? contentHeight : minHeight
             }
           })
-        } else {
-          onTransitionEnd()
         }
       })
     })
@@ -167,7 +161,6 @@ export default {
       wrapperRef,
       inputRef,
       expanded,
-      show,
       ellipsis,
       toggle,
       ...field(props, emit)

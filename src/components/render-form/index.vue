@@ -324,6 +324,14 @@ export default {
       -webkit-box-orient: vertical;
     }
   }
+  .expanded {
+    cursor: pointer;
+    color: var(--el-color-primary);
+  }
+  .noexpanded {
+    cursor: pointer;
+    color: var(--el-color-primary);
+  }
 }
 
 </style>
