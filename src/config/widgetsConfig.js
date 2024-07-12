@@ -41,8 +41,9 @@ export const basicFields = [
       autosize: false,
       showWordLimit: true,
       expanded: false, // 详情内容，自动展开
+      hideTips: false, // 关闭Tips提示
       expandTips: '显示全文 >',
-      retractTips: '收起',
+      retractTips: '收起 >',
       placeholder: '请输入多行内容',
       disabled: false,
       readonly: false,

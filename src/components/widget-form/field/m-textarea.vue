@@ -36,7 +36,7 @@
             readonly=""
           />
         </div>
-        <div v-if="ellipsis" class="tips">
+        <div v-if="ellipsis && !item.options.hideTips" class="tips">
           <div v-if="!expanded" class="expanded" @click.stop="expanded=true">{{ item.options.expandTips || '显示全文 >' }}</div>
           <div v-if="expanded" class="noexpanded" @click.stop="expanded=false">{{ item.options.retractTips || '收起 >' }}</div>
         </div>
