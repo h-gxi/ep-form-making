@@ -534,11 +534,11 @@
 }
 .render-form-container .expanded {
   cursor: pointer;
-  color: var(--el-color-primary);
+  color: var(--van-primary-color);
 }
 .render-form-container .noexpanded {
   cursor: pointer;
-  color: var(--el-color-primary);
+  color: var(--van-primary-color);
 }.el-image-viewer__disabled[data-v-dbe26efb] {
   display: none;
 }

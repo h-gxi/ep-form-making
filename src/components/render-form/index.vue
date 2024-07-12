@@ -326,11 +326,11 @@ export default {
   }
   .expanded {
     cursor: pointer;
-    color: var(--el-color-primary);
+    color: var(--van-primary-color);
   }
   .noexpanded {
     cursor: pointer;
-    color: var(--el-color-primary);
+    color: var(--van-primary-color);
   }
 }
 
