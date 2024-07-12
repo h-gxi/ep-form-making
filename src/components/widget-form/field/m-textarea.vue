@@ -22,7 +22,7 @@
   >
     <template v-if="detail" #input>
       <div style="width: 100%;">
-        <div ref="wrapperRef" class="textarea-detail__wrapper">
+        <div ref="wrapperRef" class="textarea-detail__wrapper" @click.stop="toggle">
           <textarea
             id="van-field"
             ref="inputRef"
@@ -36,9 +36,9 @@
             readonly=""
           />
         </div>
-        <div v-if="ellipsis">
-          <div v-if="!expanded" class="expanded" @click.stop="expanded=true">显示全文 ></div>
-          <div v-if="expanded" class="noexpanded" @click.stop="expanded=false">收起 ></div>
+        <div v-if="ellipsis" class="tips">
+          <div v-if="!expanded" class="expanded" @click.stop="expanded=true">{{ item.options.expandTips || '显示全文 >' }}</div>
+          <div v-if="expanded" class="noexpanded" @click.stop="expanded=false">{{ item.options.retractTips || '收起 >' }}</div>
         </div>
       </div>
     </template>
@@ -95,11 +95,14 @@ export default {
         const height = input.scrollHeight
         if (height) {
           input.style.height = `${height}px`
-          const maxHeight = height > 75 ? 75 : height
-          if (wrapperRef.value) {
-            wrapperRef.value.style.height = `${maxHeight}px`
+
+          if (!props.item.options.expanded) { // 展开收起开关
+            const maxHeight = height > 75 ? 75 : height
+            if (wrapperRef.value) {
+              wrapperRef.value.style.height = `${maxHeight}px`
+            }
+            ellipsis.value = maxHeight === 75
           }
-          ellipsis.value = maxHeight === 75
         }
       }
     }
@@ -145,6 +148,9 @@ export default {
     })
 
     const toggle = () => {
+      if (!ellipsis.value) {
+        return
+      }
       if (expanded.value) {
         expanded.value = false
       } else {
