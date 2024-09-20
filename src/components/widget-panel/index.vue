@@ -257,6 +257,7 @@ export default {
     width: 48%;
     float: left;
     margin: 1%;
+    padding: 0 10px;
     cursor: move;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -264,8 +265,8 @@ export default {
     background: #F1F2F3;
     border: 1px solid #F4F6FC;
     .svg-icon {
-      margin-left: 8px;
       margin-right: 8px;
+      font-size: 14px;
     }
 
     &:hover {
