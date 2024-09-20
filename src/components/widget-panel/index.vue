@@ -20,8 +20,8 @@
                 >
                   <template #item="{ element: el }">
                     <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
+                      <m-icon :name="el.icon" />
                       <span>{{ el.name }}</span>
-                      <el-icon color="#909399"><Rank /></el-icon>
                     </li>
                   </template>
                 </draggable>
@@ -37,8 +37,8 @@
                 >
                   <template #item="{ element: el }">
                     <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
+                      <m-icon :name="el.icon" />
                       <span>{{ el.name }}</span>
-                      <el-icon color="#909399"><Rank /></el-icon>
                     </li>
                   </template>
                 </draggable>
@@ -263,10 +263,10 @@ export default {
     overflow: hidden;
     background: #F1F2F3;
     border: 1px solid #F4F6FC;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 15px;
+    .svg-icon {
+      margin-left: 8px;
+      margin-right: 8px;
+    }
 
     &:hover {
       background: #F4F6FC;

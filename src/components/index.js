@@ -4,20 +4,24 @@ import WidgetForm from './widget-form/index.vue'
 import WidgetFormItem from './widget-form-item/index.vue'
 import WidgetPanel from './widget-panel/index.vue'
 import Designer from './designer/index.vue'
+import DesignerMobile from './designer-mobile/index.vue'
 import DetailForm from './detail-form/index.vue'
 import RenderForm from './render-form/index.vue'
 import ImageViewer from './image-viewer/index.vue'
+import SvgIcon from './svg-icon/index.vue'
 
 const components = [
   { name: 'CodeEditor', component: CodeEditor },
   { name: 'EpFormMaking', component: Designer },
+  { name: 'VanFormMaking', component: DesignerMobile },
   { name: 'DetailForm', component: DetailForm },
   { name: 'ImageViewer', component: ImageViewer },
   { name: 'RenderForm', component: RenderForm },
   { name: 'SettingPanel', component: SettingPanel },
   { name: 'WidgetForm', component: WidgetForm },
   { name: 'WidgetFormItem', component: WidgetFormItem },
-  { name: 'WidgetPanel', component: WidgetPanel }
+  { name: 'WidgetPanel', component: WidgetPanel },
+  { name: 'MIcon', component: SvgIcon }
 ]
 
 export default App => {
