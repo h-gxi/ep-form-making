@@ -3,6 +3,7 @@ import App from './App.vue'
 import axios from './http'
 import useMessage from './composables/message'
 import components from './components'
+import router from './router'
 
 // element plus
 import ElementPlus from 'element-plus'
@@ -47,4 +48,5 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(key, component)
 }
 app.use(components)
+app.use(router)
 app.mount('#app')
