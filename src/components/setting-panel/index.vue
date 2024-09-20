@@ -75,7 +75,7 @@
               label-position="right"
             >
               <el-form-item label="组件尺寸">
-                <el-radio-group v-model="settingConfig.size" label="组件尺寸">
+                <el-radio-group v-model="settingConfig.size">
                   <el-radio-button label="large" value="large">large</el-radio-button>
                   <el-radio-button label="default" value="default">default</el-radio-button>
                   <el-radio-button label="small" value="small">small</el-radio-button>
@@ -85,14 +85,14 @@
                 <el-input-number v-model="settingConfig.labelWidth" :min="50" :max="150" />
               </el-form-item>
               <el-form-item label="标签位置">
-                <el-radio-group v-model="settingConfig.labelPosition" label="标签位置">
+                <el-radio-group v-model="settingConfig.labelPosition">
                   <el-radio-button label="left" value="left">left</el-radio-button>
                   <el-radio-button label="right" value="right">right</el-radio-button>
                   <el-radio-button label="top" value="top">top</el-radio-button>
                 </el-radio-group>
               </el-form-item>
               <el-form-item label="内容对齐">
-                <el-radio-group v-model="settingConfig.inputPosition" label="内容对齐">
+                <el-radio-group v-model="settingConfig.inputPosition">
                   <el-radio-button label="left" value="left">left</el-radio-button>
                   <el-radio-button label="center" value="center">center</el-radio-button>
                   <el-radio-button label="right" value="right">right</el-radio-button>
