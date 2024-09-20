@@ -103,10 +103,9 @@ export default {
       }
       .value {
         margin-top: 4px;
+        border-radius: 8px;
+        background: #fff;
         .van-cell {
-          border-radius: 8px;
-          padding: 8px 16px;
-          margin-bottom: 4px;
           background: transparent;
         }
       }
