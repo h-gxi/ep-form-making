@@ -561,10 +561,10 @@ export default {
         padding-top: 10px !important
       }
     }
-    .van-field__label {
-      width: 6.2em !important;
-      margin-right: 12px !important;
-    }
+    // .van-field__label {
+    //   width: 6.2em !important;
+    //   margin-right: 12px !important;
+    // }
     .van-field__label--required:before {
       margin-right: 2px !important
     }

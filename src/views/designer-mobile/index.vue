@@ -40,10 +40,6 @@ const state = reactive({
       size: 'default',
       labelWidth: 263,
       labelPosition: 'top',
-      inputPosition: 'left',
-      flex: true,
-      paddingLeft: 8,
-      paddingRight: 8,
       useTemplate: 0,
       editable: 0
     }

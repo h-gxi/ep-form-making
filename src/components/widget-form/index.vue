@@ -7,13 +7,12 @@
           :style="{height: panelHeight}"
           :validate-on-rule-change="false"
           :hide-required-asterisk="false"
-          :label-position="labelPosition"
+          :label-position="formConfig.labelPosition"
           :label-width="labelWidth"
           :size="size"
         >
           <draggable
-            class="form-widget-list"
-            :class="[{flex}]"
+            class="form-widget-list flex"
             tag="transition-group"
             item-key="id"
             v-bind="dragOptions"
@@ -127,26 +126,13 @@ export default {
     })
 
     const itemStype = (width) => {
-      if (props.layoutType === 'H5' || !props.formConfig.flex) {
-        return { width: '100%' }
-      }
       return {
-        width: width + '%',
-        paddingLeft: props.formConfig.paddingLeft + 'px',
-        paddingRight: props.formConfig.paddingRight + 'px'
+        width: width + '%'
       }
     }
 
-    const labelPosition = computed(() => {
-      const positon = props.formConfig && props.formConfig.labelPosition || 'left'
-      if (props.layoutType === 'H5' && positon === 'top') {
-        return 'left' // h5表单中顶部对齐方式替换成左对齐
-      }
-      return positon
-    })
     const labelWidth = computed(() => props.formConfig && props.formConfig.labelWidth || '100px')
     const size = computed(() => props.formConfig && props.formConfig.size || 'default')
-    const flex = computed(() => props.formConfig && props.formConfig.flex || false)
     const useTemplate = computed(() => props.formConfig && props.formConfig.useTemplate || 0)
 
     const drag = reactive({
@@ -218,10 +204,8 @@ export default {
       panelHeight,
       cardStyle,
       itemStype,
-      labelPosition,
       labelWidth,
       size,
-      flex,
       useTemplate,
       ...toRefs(drag),
       formModel,

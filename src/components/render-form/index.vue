@@ -5,7 +5,8 @@
         ref="widgetFormRef"
         :class="[{detail}]"
         :label-align="labelPosition"
-        :input-align="inputPosition"
+        input-align="right"
+        :label-width="labelWidth"
         error-message-align="right"
         validate-first
         scroll-to-error
@@ -77,8 +78,7 @@
     <el-config-provider v-else :locale="locale">
       <el-form
         ref="widgetFormRef"
-        class="ep-form-widget-list"
-        :class="[{flex}]"
+        class="ep-form-widget-list flex"
         :model="formModel"
         :validate-on-rule-change="false"
         :hide-required-asterisk="false"
@@ -187,35 +187,22 @@ export default {
   emits: ['change'],
   setup(props, { emit }) {
     const itemStype = (width) => {
-      if (!props.jsonObject.formConfig.flex) {
-        return { width: '100%' }
-      }
       return {
-        width: width + '%',
-        paddingLeft: props.jsonObject.formConfig.paddingLeft + 'px',
-        paddingRight: props.jsonObject.formConfig.paddingRight + 'px'
+        width: width + '%'
       }
     }
 
     const locale = computed(() => (props.language === 'zh-cn' ? zhCn : en))
 
-    const labelPosition = computed(() => {
-      const positon = props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition || 'left'
-      if (props.h5) {
-        return 'left' // h5表单中左对齐
-      }
-      return positon
-    })
+    const labelPosition = computed(() => props.jsonObject.formConfig.labelPosition || 'left')
 
-    const inputPosition = computed(() => {
-      if (props.h5) {
-        return props.jsonObject.formConfig && props.jsonObject.formConfig.inputPosition || 'right'
+    const labelWidth = computed(() => {
+      if (props.jsonObject.formConfig.labelPosition === 'top') {
+        return '100%'
       }
-      return 'left'
+      return props.jsonObject.formConfig && props.jsonObject.formConfig.labelWidth
     })
-    const labelWidth = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.labelWidth || '100px')
     const size = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.size || 'default')
-    const flex = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.flex || false)
 
     const widgetFormRef = ref(null)
 
@@ -275,10 +262,8 @@ export default {
       itemStype,
       locale,
       labelPosition,
-      inputPosition,
       labelWidth,
       size,
-      flex,
       widgetFormRef,
       formModel,
       getFormModel,
@@ -306,7 +291,7 @@ export default {
   // 移动端支持上下布局方式
   .van-form {
     .van-field--label-top {
-      flex-direction: column;
+      flex-wrap: wrap;
     }
   }
   // 多行输入框动画效果
