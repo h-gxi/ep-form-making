@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "m-icon"; /* Project id 3815510 */
+  src: url('iconfont.woff2?t=1727067398851') format('woff2'),
+       url('iconfont.ttf?t=1727067398851') format('truetype'),
+       url('iconfont.svg?t=1727067398851#m-icon') format('svg');
+}
+
+.m-icon {
+  font-family: "m-icon" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.m-icon-jiantouxia:before {
+  content: "\e907";
+}
+
+.m-icon-jiantoushang:before {
+  content: "\e908";
+}
+
+.m-icon-remove:before {
+  content: "\e6d5";
+}
+
+.m-icon-leave:before {
+  content: "\e623";
+}
+
+.m-icon-fileupload:before {
+  content: "\e639";
+}
+
+.m-icon-select-field:before {
+  content: "\e64f";
+}
+
+.m-icon-time-field:before {
+  content: "\e6e7";
+}
+
+.m-icon-text-field:before {
+  content: "\e6b2";
+}
+
+.m-icon-checkbox-field:before {
+  content: "\e62e";
+}
+
+.m-icon-radio-field:before {
+  content: "\e7bc";
+}
+
+.m-icon-number-field:before {
+  content: "\e6ea";
+}
+
+.m-icon-input-field:before {
+  content: "\e621";
+}
+
+.m-icon-textarea-field:before {
+  content: "\e61f";
+}
+
+.m-icon-cascader-field:before {
+  content: "\e61e";
+}
+
+.m-icon-correlation:before {
+  content: "\e615";
+}
+
+.m-icon-date-field:before {
+  content: "\e60f";
+}
+

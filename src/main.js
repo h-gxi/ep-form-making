@@ -22,6 +22,7 @@ import 'vant/lib/index.css'
 
 import '@/styles/index.scss'
 import './assets/iconfont'
+import './assets/iconfont.css'
 
 const app = createApp(App)
 app.use(ElementPlus)

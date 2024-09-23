@@ -36,7 +36,7 @@ export const basicFields = [
       label: '',
       width: 100,
       defaultValue: '',
-      maxlength: '100',
+      maxlength: '2000',
       rows: 3,
       autosize: false,
       showWordLimit: true,
