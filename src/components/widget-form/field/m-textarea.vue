@@ -12,7 +12,7 @@
     :maxlength="item.options && item.options.maxlength || null"
     :rows="detail ? 1 : item.options && item.options.rows"
     :show-word-limit="item.options && !detail && item.options.showWordLimit"
-    :autosize="true"
+    :autosize="autosize"
     :required="item.options && !detail && item.options.required"
     :rules="rules"
     :border="!detail"
@@ -63,7 +63,7 @@
       :maxlength="item.options && item.options.maxlength"
       :rows="item.options && item.options.rows"
       :show-word-limit="item.options && item.options.showWordLimit || true"
-      :autosize="item.options && item.options.autosize"
+      :autosize="autosize"
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
     />
@@ -71,7 +71,7 @@
 </template>
 
 <script>
-import { ref, watch, nextTick, onMounted } from 'vue'
+import { ref, computed, watch, nextTick, onMounted } from 'vue'
 import { raf, doubleRaf } from '@vant/use'
 import props from './props'
 import field from './field'
@@ -158,6 +158,16 @@ export default {
       }
     }
 
+    const autosize = computed(() => {
+      if (props.h5) {
+        return props.item.options.autosize
+      }
+      if (props.item.options.autosize) {
+        return { minRows: props.item.options.rows, maxRows: 7 }
+      }
+      return false
+    })
+
     onMounted(() => {
       nextTick(adjustTextareaSize)
     })
@@ -169,6 +179,7 @@ export default {
       expanded,
       ellipsis,
       toggle,
+      autosize,
       ...field(props, emit)
     }
   }

@@ -2,7 +2,12 @@
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
       <el-form-item v-if="fieldConfig.defaultValue!==undefined && hideOptions('defaultValue')" label="默认值">
-        <el-input v-model="fieldConfig.defaultValue" />
+        <el-input
+          v-model="fieldConfig.defaultValue"
+          type="textarea"
+          :autosize="{ minRows: 2, maxRows: 7}"
+          :maxlength="fieldConfig.maxlength"
+        />
       </el-form-item>
 
       <el-form-item v-if="fieldConfig.maxlength!==undefined && fieldConfig.type!=='number' && hideOptions('maxlength')" label="长度限制">

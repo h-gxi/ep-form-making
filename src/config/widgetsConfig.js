@@ -40,7 +40,7 @@ export const basicFields = [
       defaultValue: '',
       maxlength: '2000',
       rows: 3,
-      autosize: false,
+      autosize: true,
       showWordLimit: true,
       expanded: false, // 详情内容，自动展开
       hideTips: false, // 关闭Tips提示
