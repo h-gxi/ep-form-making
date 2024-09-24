@@ -7,7 +7,7 @@
           :style="{height: panelHeight}"
           :validate-on-rule-change="false"
           :hide-required-asterisk="false"
-          :label-position="formConfig.labelPosition"
+          :label-position="labelPosition"
           :label-width="labelWidth"
           :size="size"
         >
@@ -134,6 +134,7 @@ export default {
     const labelWidth = computed(() => props.formConfig && props.formConfig.labelWidth || '100px')
     const size = computed(() => props.formConfig && props.formConfig.size || 'default')
     const useTemplate = computed(() => props.formConfig && props.formConfig.useTemplate || 0)
+    const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'left')
 
     const drag = reactive({
       dragging: false,
@@ -205,6 +206,7 @@ export default {
       cardStyle,
       itemStype,
       labelWidth,
+      labelPosition,
       size,
       useTemplate,
       ...toRefs(drag),
