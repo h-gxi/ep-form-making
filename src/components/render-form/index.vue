@@ -305,7 +305,6 @@ export default {
       display: -webkit-box !important;
       overflow: hidden;
       text-overflow: ellipsis;
-      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
     }
   }

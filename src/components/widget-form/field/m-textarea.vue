@@ -28,7 +28,6 @@
             ref="inputRef"
             v-model="fieldModel"
             :name="item.options && item.options.name"
-            rows="1"
             class="van-field__control van-field__control--left"
             :class="[{'van-multi-ellipsis--l3': !expanded}]"
             placeholder=""
@@ -108,7 +107,7 @@ export default {
     }
 
     watch(
-      () => props.modelValue,
+      () => [props.modelValue, props.detail],
       () => {
         nextTick(adjustTextareaSize)
       }

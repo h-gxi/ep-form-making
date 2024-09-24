@@ -22,6 +22,12 @@
       <el-form-item v-if="fieldConfig.showWordLimit!==undefined && hideOptions('showWordLimit')" label="显示字数">
         <el-switch v-model="fieldConfig.showWordLimit" />
       </el-form-item>
+      <el-form-item v-if="fieldConfig.expanded!==undefined && hideOptions('expanded')" label="自动展开">
+        <el-switch v-model="fieldConfig.expanded" />
+      </el-form-item>
+      <el-form-item v-if="fieldConfig.hideTips!==undefined && hideOptions('hideTips')" label="隐藏展开提示">
+        <el-switch v-model="fieldConfig.hideTips" />
+      </el-form-item>
     </template>
   </base-option>
 </template>
