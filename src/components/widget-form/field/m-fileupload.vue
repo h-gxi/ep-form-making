@@ -8,6 +8,7 @@
       :required="item.options && !detail && item.options.required"
       :rules="rules"
       :border="!detail"
+      :input-align="item.options.inputAlign || undefined"
       readonly
       autocomplete="off"
     >

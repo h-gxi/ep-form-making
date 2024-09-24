@@ -1,12 +1,13 @@
 export const basicFields = [
   {
     type: 'input',
-    name: '输入框',
+    name: '文本输入',
     icon: 'input-field',
     options: {
       name: '',
       label: '',
       width: 100,
+      inputAlign: undefined, // 输入框对齐方式
       defaultValue: '',
       type: 'text', // number 只允许输入数字
       min: 0, // number类型限制
@@ -35,6 +36,7 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
+      inputAlign: undefined, // 输入框对齐方式
       defaultValue: '',
       maxlength: '2000',
       rows: 3,
@@ -58,12 +60,13 @@ export const basicFields = [
   },
   {
     type: 'number',
-    name: '步进器',
+    name: '数字输入',
     icon: 'number-field',
     options: {
       name: '',
       label: '',
       width: 100,
+      inputAlign: undefined, // 输入框对齐方式
       defaultValue: 0,
       min: 0,
       max: 9,
@@ -85,12 +88,13 @@ export const basicFields = [
   },
   {
     type: 'radio',
-    name: '单选框',
+    name: '单项选择',
     icon: 'radio-field',
     options: {
       name: '',
       label: '',
       width: 100,
+      inputAlign: undefined, // 输入框对齐方式
       defaultValue: '1',
       optionItems: [
         { label: 'radio 1', value: '1' },
@@ -109,12 +113,13 @@ export const basicFields = [
   },
   {
     type: 'checkbox',
-    name: '复选框',
+    name: '多项选择',
     icon: 'checkbox-field',
     options: {
       name: '',
       label: '',
       width: 100,
+      inputAlign: undefined, // 输入框对齐方式
       defaultValue: [],
       optionItems: [
         { label: 'checkbox 1', value: '1' },
@@ -133,12 +138,13 @@ export const basicFields = [
   },
   {
     type: 'select',
-    name: '选择器',
+    name: '选择列表',
     icon: 'select-field',
     options: {
       name: '',
       label: '',
       width: 100,
+      inputAlign: undefined, // 输入框对齐方式
       defaultValue: '1',
       optionItems: [
         { label: 'select 1', value: '1' },
@@ -167,6 +173,7 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
+      inputAlign: undefined, // 输入框对齐方式
       defaultValue: '',
       format: '', // 时间格式
       placeholder: '',
@@ -193,6 +200,7 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
+      inputAlign: undefined, // 输入框对齐方式
       defaultValue: '',
       type: 'datetime', // 时间类型
       format: '', // 时间格式
@@ -220,6 +228,7 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
+      inputAlign: undefined, // 输入框对齐方式
       // defaultValue: [],
       optionItems: [
         { label: 'select 1', value: 1, children: [{ label: 'child 1', value: 11 }] },
@@ -242,7 +251,7 @@ export const basicFields = [
   },
   {
     type: 'text',
-    name: '描述文字',
+    name: '文字描述',
     icon: 'text-field',
     notFormItem: true, // 非表单项
     options: {
@@ -258,12 +267,13 @@ export const basicFields = [
   },
   {
     type: 'fileupload',
-    name: '附件',
+    name: '附件上传',
     icon: 'fileupload',
     options: {
       name: '',
       label: '',
       width: 100,
+      inputAlign: undefined, // 输入框对齐方式
       defaultValue: [],
       btn: '添加',
       camera: false, // 手机端仅拍照上传
@@ -288,6 +298,7 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
+      inputAlign: undefined, // 输入框对齐方式
       defaultValue: [],
       selectType: false, // 可选范围 默认全部
       selectRange: [], // 选择审批

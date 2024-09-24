@@ -8,6 +8,7 @@
     :required="item.options && !detail && item.options.required"
     :rules="vantRules"
     :border="!detail"
+    :input-align="item.options.inputAlign || undefined"
     :error="false"
   >
     <template #input>

@@ -11,6 +11,7 @@
     :placeholder="detail ? '' : item.options && item.options.placeholder"
     :required="item.options && !detail && item.options.required"
     :rules="rules"
+    :input-align="item.options.inputAlign || undefined"
     @click="onShowPicker"
     @focus="handleFocusEvent"
     @blur="handleBlurEvent"
