@@ -13,6 +13,13 @@
       :marks="{50: ''}"
     />
   </el-form-item>
+  <el-form-item v-if="fieldConfig.label!==undefined && hideOptions('inputAlign')" label="输入框位置">
+    <el-select v-model="fieldConfig.inputAlign">
+      <el-option label="继承" value="undefined" />
+      <el-option label="左边对齐" value="left" />
+      <el-option label="右边对齐" value="right" />
+    </el-select>
+  </el-form-item>
   <el-form-item v-if="fieldConfig.label!==undefined && hideOptions('label')" label="标签名称">
     <el-input v-model="fieldConfig.label" />
   </el-form-item>
