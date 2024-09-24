@@ -86,7 +86,7 @@
           />
         </el-main>
       </el-container>
-      <el-aside width="350px">
+      <el-aside width="300px">
         <setting-panel
           :form-config="state.formConfig"
           :selected="state.selected"

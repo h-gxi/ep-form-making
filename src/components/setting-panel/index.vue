@@ -15,7 +15,8 @@
               :disabled="isFormReadonly"
               style="padding: 10px;"
               label-width="100px"
-              label-position="right"
+              label-position="left"
+              size="small"
               @change="handleChange"
             >
               <component
@@ -71,8 +72,9 @@
             <el-form
               :model="settingConfig"
               style="padding: 10px;"
-              label-width="90px"
-              label-position="right"
+              label-width="80px"
+              label-position="left"
+              size="small"
             >
               <el-form-item label="组件尺寸">
                 <el-radio-group v-model="settingConfig.size">
@@ -91,7 +93,6 @@
                   <el-radio-button label="top" value="top">top</el-radio-button>
                 </el-radio-group>
               </el-form-item>
-              <!-- <el-divider /> -->
             </el-form>
           </el-tab-pane>
         </el-tabs>
