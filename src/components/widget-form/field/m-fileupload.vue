@@ -607,13 +607,11 @@ export default {
   }
 
   .m-van-cell {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
 
-    :deep .van-cell__value.van-field__value {
-      margin-top: 8px;
+    :deep .van-field__label {
+      margin-bottom: 8px;
+      width: 100% !important;
     }
   }
 </style>

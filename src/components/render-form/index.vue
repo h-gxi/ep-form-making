@@ -5,9 +5,8 @@
         ref="widgetFormRef"
         :class="[{detail}]"
         :label-align="labelPosition"
-        input-align="right"
+        :input-align="inputPosition"
         :label-width="labelWidth"
-        error-message-align="right"
         validate-first
         scroll-to-error
         show-error
@@ -204,6 +203,14 @@ export default {
     })
     const size = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.size || 'default')
 
+    /** H5 输入框对齐方式，label对齐方式为top时左对齐 */
+    const inputPosition = computed(() => {
+      if (props.jsonObject.formConfig.labelPosition === 'top') {
+        return 'left'
+      }
+      return 'right'
+    })
+
     const widgetFormRef = ref(null)
 
     /** 允许作为流程条件的组件 */
@@ -264,6 +271,7 @@ export default {
       labelPosition,
       labelWidth,
       size,
+      inputPosition,
       widgetFormRef,
       formModel,
       getFormModel,
@@ -292,6 +300,9 @@ export default {
   .van-form {
     .van-field--label-top {
       flex-wrap: wrap;
+    }
+    .van-field__label--top {
+      margin-bottom: 8px;
     }
   }
   // 多行输入框动画效果
