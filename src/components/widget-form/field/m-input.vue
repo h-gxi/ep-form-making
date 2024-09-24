@@ -11,7 +11,7 @@
     :readonly="detail || designer || item.options && item.options.readonly"
     :placeholder="detail ? '' : item.options && item.options.placeholder"
     :clearable="item.options && item.options.clearable"
-    :maxlength="item.options && item.options.maxlength || null"
+    :maxlength="item.options && item.options.maxlength || undefined"
     :required="item.options && !detail && item.options.required"
     :rules="rules"
     :border="!detail"

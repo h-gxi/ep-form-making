@@ -17,7 +17,7 @@
     <el-input v-model="fieldConfig.label" />
   </el-form-item>
 
-  <el-form-item v-if="fieldConfig.placeholder!==undefined && fieldConfig.type!=='number' && hideOptions('placeholder')" label="占位提示">
+  <el-form-item v-if="fieldConfig.placeholder!==undefined && hideOptions('placeholder')" label="占位提示">
     <el-input v-model="fieldConfig.placeholder" />
   </el-form-item>
 

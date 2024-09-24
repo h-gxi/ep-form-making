@@ -9,11 +9,11 @@ export const basicFields = [
       width: 100,
       inputAlign: undefined, // 输入框对齐方式
       defaultValue: '',
-      type: 'text', // number 只允许输入数字
+      type: 'text',
       min: 0, // number类型限制
       max: 9,
       maxlength: '', // 仅text类型时限制
-      placeholder: '请输入内容',
+      placeholder: '可以填写任意文本',
       append: '',
       disabled: false,
       readonly: false,
@@ -46,7 +46,7 @@ export const basicFields = [
       hideTips: false, // 关闭Tips提示
       expandTips: '显示全文 >',
       retractTips: '收起 >',
-      placeholder: '请输入多行内容',
+      placeholder: '可以填写任意文本',
       disabled: false,
       readonly: false,
       required: false,
@@ -59,7 +59,7 @@ export const basicFields = [
     }
   },
   {
-    type: 'number',
+    type: 'input',
     name: '数字输入',
     icon: 'number-field',
     options: {
@@ -67,15 +67,15 @@ export const basicFields = [
       label: '',
       width: 100,
       inputAlign: undefined, // 输入框对齐方式
-      defaultValue: 0,
-      min: 0,
+      defaultValue: '',
+      type: 'number', // number 只允许输入数字
+      min: 0, // number类型限制
       max: 9,
-      step: 1,
-      precision: 0, // 精度
-      controlsPosition: '', // pc按钮位置
-      themeRound: false, // h5圆角风格
+      placeholder: '只能填写数字',
+      append: '',
       disabled: false,
-      readonly: false, // h5不支持，disable-plus、disable-minus、disable-input代替
+      readonly: false,
+      clearable: false,
       required: false,
       requiredMessage: '不能为空！'
     },

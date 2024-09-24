@@ -1,12 +1,12 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item v-if="!formConfig.useTemplate && hideOptions('type')" label="输入类型">
+      <!-- <el-form-item v-if="!formConfig.useTemplate && hideOptions('type')" label="输入类型">
         <el-select v-model="fieldConfig.type" @change="inputTypeChange">
           <el-option label="文本(text)" value="text" />
           <el-option label="数字(number)" value="number" />
         </el-select>
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item v-if="fieldConfig.defaultValue!==undefined && hideOptions('defaultValue')" label="默认值">
         <el-input-number
           v-if="fieldConfig.type==='number'"
