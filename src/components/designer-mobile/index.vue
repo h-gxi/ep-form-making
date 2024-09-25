@@ -1,144 +1,38 @@
 <template>
   <div class="m-designer">
-    <div class="m-designer-card">
-      <div class="m-designer-card-wrapper input-field">
+    <div v-for="(item,i) in designerCardList" :key="i" class="m-designer-card">
+      <div class="m-designer-card-wrapper">
         <div class="title">
-          <van-field v-model="title1" type="textarea" rows="1" autosize label="01." placeholder="请输入标题" :required="required" />
-          <van-icon name="jiantoushang" class-prefix="m-icon" color="#999" />
-          <van-icon name="jiantouxia" class-prefix="m-icon" color="#4A4A4A" />
+          <van-field v-model="item.options.label" type="textarea" rows="1" autosize :label="labelNum(i+1)" placeholder="请输入标题" :required="item.options.required" />
+          <van-icon name="jiantoushang" class-prefix="m-icon" :color="iconColor(i,0)" @click="moveUp(i)" />
+          <van-icon name="jiantouxia" class-prefix="m-icon" :color="iconColor(i,1)" @click="moveDown(i)" />
         </div>
-        <div class="value">
-          <van-field readonly placeholder="可以填写任意文本" />
-        </div>
-        <div class="footer flex-end">
-          <div class="right">
-            <span><van-checkbox v-model="required">必填</van-checkbox></span>
-            <van-icon name="ellipsis" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="m-designer-card">
-      <div class="m-designer-card-wrapper number-field">
-        <div class="title">
-          <van-field v-model="title2" type="textarea" rows="1" autosize label="02." placeholder="请输入标题" :required="required" />
-          <van-icon name="jiantoushang" class-prefix="m-icon" color="#4A4A4A" />
-          <van-icon name="jiantouxia" class-prefix="m-icon" color="#4A4A4A" />
-        </div>
-        <div class="value">
-          <van-field type="number" readonly placeholder="只能填写数字" />
-        </div>
-        <div class="footer flex-end">
-          <div class="right">
-            <span><van-checkbox v-model="required">必填</van-checkbox></span>
-            <van-icon name="ellipsis" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="m-designer-card">
-      <div class="m-designer-card-wrapper textarea-field">
-        <div class="title">
-          <van-field v-model="title3" type="textarea" rows="1" autosize label="03." placeholder="请输入标题" :required="required" />
-          <van-icon name="jiantoushang" class-prefix="m-icon" color="#4A4A4A" />
-          <van-icon name="jiantouxia" class-prefix="m-icon" color="#4A4A4A" />
-        </div>
-        <div class="value">
-          <van-field type="textarea" rows="1" autosize maxlength="2000" show-word-limit readonly placeholder="可以填写任意文本" />
-        </div>
-        <div class="footer flex-end">
-          <div class="right">
-            <span><van-checkbox v-model="required">必填</van-checkbox></span>
-            <van-icon name="ellipsis" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="m-designer-card">
-      <div class="m-designer-card-wrapper radio-field">
-        <div class="title">
-          <van-field v-model="title4" type="textarea" rows="1" autosize label="04." placeholder="请输入标题" :required="required" />
-          <van-icon name="jiantoushang" class-prefix="m-icon" color="#4A4A4A" />
-          <van-icon name="jiantouxia" class-prefix="m-icon" color="#4A4A4A" />
-        </div>
-        <div class="value">
-          <van-field right-icon="remove" icon-prefix="m-icon" placeholder="请输入单选项名称">
-            <template #right-icon>
-              <van-icon name="remove" class-prefix="m-icon" color="#FF4848" />
-            </template>
-          </van-field>
-          <van-field right-icon="remove" icon-prefix="m-icon" placeholder="请输入单选项名称">
-            <template #right-icon>
-              <van-icon name="remove" class-prefix="m-icon" color="#FF4848" />
-            </template>
-          </van-field>
-        </div>
-        <div class="footer">
-          <div class="left">
-            <span><van-icon name="add-o" />选项</span>
-          </div>
-          <div class="right">
-            <span><van-checkbox v-model="required">必填</van-checkbox></span>
-            <van-icon name="ellipsis" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="m-designer-card">
-      <div class="m-designer-card-wrapper checkbox-field">
-        <div class="title">
-          <van-field v-model="title5" type="textarea" rows="1" autosize label="05." placeholder="请输入标题" :required="required" />
-          <van-icon name="jiantoushang" class-prefix="m-icon" color="#4A4A4A" />
-          <van-icon name="jiantouxia" class-prefix="m-icon" color="#4A4A4A" />
-        </div>
-        <div class="value">
-          <van-field right-icon="remove" icon-prefix="m-icon" placeholder="请输入复选项名称">
-            <template #right-icon>
-              <van-icon name="remove" class-prefix="m-icon" color="#FF4848" />
-            </template>
-          </van-field>
-          <van-field right-icon="remove" icon-prefix="m-icon" placeholder="请输入复选项名称">
-            <template #right-icon>
-              <van-icon name="remove" class-prefix="m-icon" color="#FF4848" />
-            </template>
-          </van-field>
-        </div>
-        <div class="footer">
-          <div class="left">
-            <span><van-icon name="add-o" />选项</span>
-          </div>
-          <div class="right">
-            <span><van-checkbox v-model="required">必填</van-checkbox></span>
-            <van-icon name="ellipsis" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="m-designer-card">
-      <div class="m-designer-card-wrapper fileupload-field">
-        <div class="title">
-          <van-field v-model="title6" type="textarea" rows="1" autosize label="06." placeholder="请输入标题" :required="required" />
-          <van-icon name="jiantoushang" class-prefix="m-icon" color="#999" />
-          <van-icon name="jiantouxia" class-prefix="m-icon" color="#4A4A4A" />
-        </div>
-        <div class="uploader">
+        <div v-if="item.type==='fileupload'" class="uploader">
           <van-icon name="photograph" />
-          <div><span>最多可以上传10个附件</span></div>
+          <div><span>{{ item.options.tip }}</span></div>
         </div>
-        <div class="footer flex-end">
+        <div v-else class="value">
+          <van-field v-if="item.type==='textarea'" type="textarea" rows="1" autosize maxlength="2000" show-word-limit readonly :placeholder="item.options.placeholder" />
+          <template v-else-if="item.options.optionItems">
+            <van-field v-for="(opt,n) in item.options.optionItems" :key="n" v-model="opt.label" :placeholder="item.options.placeholder">
+              <template #right-icon>
+                <van-icon name="remove" class-prefix="m-icon" color="#FF4848" @click="delOptionItem(item,n)" />
+              </template>
+            </van-field>
+          </template>
+          <van-field v-else readonly :placeholder="item.options.placeholder" />
+        </div>
+        <div class="footer" :class="{'flex-end': !item.options.optionItems}">
+          <div v-if="item.options.optionItems" class="left">
+            <span @click="addOptionItem(item)"><van-icon name="add-o" />选项</span>
+          </div>
           <div class="right">
-            <span><van-checkbox v-model="required">必填</van-checkbox></span>
+            <span><van-checkbox v-model="item.options.required">必填</van-checkbox></span>
             <van-icon name="ellipsis" />
           </div>
         </div>
       </div>
     </div>
-
     <div class="m-designer-btn-add">
       <van-icon name="plus" />{{ addBtn }}
     </div>
@@ -146,30 +40,281 @@
 </template>
 
 <script>
-import { reactive, toRefs } from 'vue'
+import _ from 'lodash'
+import { ref, computed, onMounted } from 'vue'
+import { defaultFormConfig } from '@/config/formConfig'
 
 export default {
   props: {
     /** 配置双向绑定 */
     modelValue: {
       type: Object,
-      default: null
+      default: () => {}
+    },
+    /** 添加按钮名称 */
+    addBtn: {
+      type: String,
+      default: '提交项'
     }
   },
-  setup() {
-    const state = reactive({
-      addBtn: '提交项',
-      required: true,
-      title1: '第一个问题？',
-      title2: '',
-      title3: '',
-      title4: '',
-      title5: '',
-      title6: ''
+  emits: ['update:modelValue'],
+  setup(props, { emit }) {
+    /** 表单配置项初始化不再更新 */
+    const formConfig = _.defaultsDeep(props.modelValue.formConfig || { labelPosition: 'top' }, defaultFormConfig)
+
+    /** 初始化绑定格式异常处理 */
+    if (!Array.isArray(props.modelValue.widgetList)) {
+      emit('update:modelValue', { widgetList: [], formConfig })
+    }
+
+    /** 自定义表单组件列表 */
+    const designerCardList = computed(() => props.modelValue.widgetList)
+
+    /** 添加文本输入组件 */
+    const addInput = () => {
+      designerCardList.value.push({
+        type: 'input',
+        name: '文本输入',
+        icon: 'input-field',
+        options: {
+          name: '',
+          label: '',
+          width: 100,
+          inputAlign: 'undefined', // 输入框位置
+          defaultValue: '',
+          type: 'text',
+          min: 0, // number类型限制
+          max: 9,
+          maxlength: '', // 仅text类型时限制
+          placeholder: '可以填写任意文本',
+          append: '',
+          disabled: false,
+          readonly: false,
+          clearable: false,
+          required: true,
+          requiredMessage: '不能为空！'
+        },
+        events: {
+          onChange: '',
+          onFocus: '',
+          onBlur: '',
+          onValidate: ''
+        }
+      })
+    }
+    /** 添加数字输入组件 */
+    const addNumber = () => {
+      designerCardList.value.push({
+        type: 'input',
+        name: '数字输入',
+        icon: 'number-field',
+        options: {
+          name: '',
+          label: '',
+          width: 100,
+          inputAlign: 'undefined', // 输入框位置
+          defaultValue: '',
+          type: 'number', // number 只允许输入数字
+          min: 0, // number类型限制
+          max: 99999999999,
+          placeholder: '只能填写数字',
+          append: '',
+          disabled: false,
+          readonly: false,
+          clearable: false,
+          required: true,
+          requiredMessage: '不能为空！'
+        },
+        events: {
+          onChange: '',
+          onFocus: '',
+          onBlur: '',
+          onValidate: ''
+        }
+      })
+    }
+    /** 添加多行输入组件 */
+    const addTextarea = () => {
+      designerCardList.value.push({
+        type: 'textarea',
+        name: '多行输入',
+        icon: 'textarea-field',
+        options: {
+          name: '',
+          label: '',
+          width: 100,
+          inputAlign: 'undefined', // 输入框位置
+          defaultValue: '',
+          maxlength: '2000',
+          rows: 3,
+          autosize: true,
+          showWordLimit: true,
+          expanded: true, // 详情内容，自动展开
+          hideTips: true, // 关闭Tips提示
+          expandTips: '显示全文 >',
+          retractTips: '收起 >',
+          placeholder: '可以填写任意文本',
+          disabled: false,
+          readonly: false,
+          required: true,
+          requiredMessage: '不能为空！'
+        },
+        events: {
+          onChange: '',
+          onFocus: '',
+          onBlur: ''
+        }
+      })
+    }
+    /** 添加单项选择组件 */
+    const addRadio = () => {
+      designerCardList.value.push({
+        type: 'radio',
+        name: '单项选择',
+        icon: 'radio-field',
+        options: {
+          name: '',
+          label: '',
+          width: 100,
+          inputAlign: 'undefined', // 输入框位置
+          defaultValue: '',
+          optionItems: [{ label: '', value: '1' }],
+          placeholder: '请输入单选项名称',
+          horizontal: false, // 水平排列
+          styleButton: false, // pc按钮样式
+          disabled: false,
+          required: true,
+          requiredMessage: '不能为空！'
+        },
+        events: {
+          onChange: ''
+        }
+      })
+    }
+    /** 添加多项选择组件 */
+    const addCheckbox = () => {
+      designerCardList.value.push({
+        type: 'checkbox',
+        name: '多项选择',
+        icon: 'checkbox-field',
+        options: {
+          name: '',
+          label: '',
+          width: 100,
+          inputAlign: 'undefined', // 输入框位置
+          defaultValue: [],
+          optionItems: [{ label: '', value: '1' }],
+          placeholder: '请输入复选项名称',
+          horizontal: false, // 水平排列
+          styleButton: false, // pc按钮样式
+          disabled: false,
+          required: true,
+          requiredMessage: '不能为空！'
+        },
+        events: {
+          onChange: ''
+        }
+      })
+    }
+    /** 添加附件上传组件 */
+    const addFileupload = () => {
+      designerCardList.value.push({
+        type: 'fileupload',
+        name: '附件上传',
+        icon: 'fileupload',
+        options: {
+          name: '',
+          label: '',
+          width: 100,
+          inputAlign: 'undefined', // 输入框位置
+          defaultValue: [],
+          btn: '添加',
+          camera: false, // 手机端仅拍照上传
+          action: '/api/basic/image-manage/upload', // 上传接口
+          actionBlob: '/api/basic/image-manage', // 服务器地址
+          reduce: true, // 使用压缩图片上传
+          limit: 10, // 最大数量
+          fileMaxSize: 10, // 文件大小MB
+          listType: 'picture-card', // 文件列表类型
+          fileTypes: ['jpg', 'jpeg', 'png'], // ['doc', 'docx', 'xls', 'xlsx']
+          tip: '最多上传10个附件', // 提示
+          disabled: false,
+          required: true,
+          requiredMessage: '不能为空！'
+        }
+      })
+    }
+
+    /** 组件序号排序显示 */
+    const labelNum = (index) => index < 10 ? `0${index}.` : `${index}.`
+
+    /** 上下按钮颜色 */
+    const iconColor = (index, last) => {
+      if (last) {
+        if (index === designerCardList.value.length - 1) {
+          return '#999'
+        }
+      } else {
+        if (index === 0) {
+          return '#999'
+        }
+      }
+      return '#4A4A4A'
+    }
+
+    /** 添加选项 */
+    const addOptionItem = (item) => {
+      if (Array.isArray(item.options.optionItems)) {
+        const last = item.options.optionItems[item.options.optionItems.length - 1]
+        if (last) {
+          item.options.optionItems.push({ label: '', value: Number(last.value) + 1 })
+        } else {
+          item.options.optionItems.push({ label: '', value: Number(item.options.optionItems.length) + 1 })
+        }
+      }
+    }
+    /** 移除选项 */
+    const delOptionItem = (item, index) => {
+      if (Array.isArray(item.options.optionItems)) {
+        item.options.optionItems.splice(index, 1)
+      }
+    }
+
+    /** 向上移动排序 */
+    const moveUp = (index) => {
+      if (index === 0) {
+        return false
+      }
+      designerCardList.value.splice(index, 1, ...designerCardList.value.splice(index - 1, 1, designerCardList.value[index]))
+    }
+
+    /** 向下移动排序 */
+    const moveDown = (index) => {
+      if (index === designerCardList.value.length - 1) {
+        return false
+      }
+      designerCardList.value.splice(index, 1, ...designerCardList.value.splice(index + 1, 1, designerCardList.value[index]))
+    }
+
+    onMounted(() => {
+      // 模拟已添加自定义组件
+      addInput()
+      addNumber()
+      addTextarea()
+      addRadio()
+      addCheckbox()
+      addFileupload()
+      console.log('designerCardList :>> ', designerCardList.value)
     })
 
     return {
-      ...toRefs(state)
+      designerCardList,
+      labelNum,
+      iconColor,
+      addOptionItem,
+      delOptionItem,
+      moveUp,
+      moveDown
     }
   }
 }

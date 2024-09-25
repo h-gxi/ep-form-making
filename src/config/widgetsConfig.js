@@ -101,6 +101,7 @@ export const basicFields = [
         { label: 'radio 2', value: '2' },
         { label: 'radio 3', value: '3' }
       ],
+      placeholder: '请输入单选项名称',
       horizontal: false, // 水平排列
       styleButton: false, // pc按钮样式
       disabled: false,
@@ -126,6 +127,7 @@ export const basicFields = [
         { label: 'checkbox 2', value: '2' },
         { label: 'checkbox 3', value: '3' }
       ],
+      placeholder: '请输入复选项名称',
       horizontal: false, // 水平排列
       styleButton: false, // pc按钮样式
       disabled: false,
