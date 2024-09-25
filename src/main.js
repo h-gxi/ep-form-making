@@ -16,7 +16,7 @@ import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import { ConfigProvider, Button, Form, Field, CellGroup,
   Radio, RadioGroup, Checkbox, CheckboxGroup,
   Stepper, Cascader, NavBar,
-  Popup, Picker, DatetimePicker, Uploader, Icon
+  Popup, Picker, DatetimePicker, Uploader, Icon, ActionSheet
 } from 'vant'
 import 'vant/lib/index.css'
 
@@ -43,6 +43,7 @@ app.use(Picker)
 app.use(DatetimePicker)
 app.use(Uploader)
 app.use(Icon)
+app.use(ActionSheet)
 app.config.globalProperties.$message = useMessage()
 app.config.globalProperties.$axios = axios
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {

@@ -28,14 +28,56 @@
           </div>
           <div class="right">
             <span><van-checkbox v-model="item.options.required">必填</van-checkbox></span>
-            <van-icon name="ellipsis" />
+            <van-icon name="ellipsis" @click="onShowAction(item)" />
           </div>
         </div>
       </div>
     </div>
-    <div class="m-designer-btn-add">
+    <div class="m-designer-btn-add" @click="showAdd=true">
       <van-icon name="plus" />{{ addBtn }}
     </div>
+    <van-popup
+      v-model:show="showAdd"
+      round
+      position="bottom"
+    >
+      <div class="m-designer-create">
+        <div class="m-designer-create-header">自定义组件</div>
+        <div class="m-designer-create-wrapper">
+          <div class="item" @click="addInput">
+            <m-icon name="input-field" />
+            <div>文本输入</div>
+          </div>
+          <div class="item" @click="addNumber">
+            <m-icon name="number-field" />
+            <div>数字输入</div>
+          </div>
+          <div class="item" @click="addTextarea">
+            <m-icon name="textarea-field" />
+            <div>多行输入</div>
+          </div>
+          <div class="item" @click="addRadio">
+            <m-icon name="radio-field" />
+            <div>单项选择</div>
+          </div>
+          <div class="item" @click="addCheckbox">
+            <m-icon name="checkbox-field" />
+            <div>多项选择</div>
+          </div>
+          <div class="item" @click="addFileupload">
+            <m-icon name="fileupload" />
+            <div>附件上传</div>
+          </div>
+        </div>
+      </div>
+    </van-popup>
+    <van-action-sheet
+      v-model:show="showAction"
+      :actions="actions"
+      cancel-text="取消"
+      close-on-click-action
+      @select="onActionSelect"
+    />
   </div>
 </template>
 
@@ -70,6 +112,9 @@ export default {
     /** 自定义表单组件列表 */
     const designerCardList = computed(() => props.modelValue.widgetList)
 
+    /** 添加自定义组件面板 */
+    const showAdd = ref(false)
+
     /** 添加文本输入组件 */
     const addInput = () => {
       designerCardList.value.push({
@@ -101,6 +146,7 @@ export default {
           onValidate: ''
         }
       })
+      showAdd.value = false
     }
     /** 添加数字输入组件 */
     const addNumber = () => {
@@ -132,6 +178,7 @@ export default {
           onValidate: ''
         }
       })
+      showAdd.value = false
     }
     /** 添加多行输入组件 */
     const addTextarea = () => {
@@ -165,6 +212,7 @@ export default {
           onBlur: ''
         }
       })
+      showAdd.value = false
     }
     /** 添加单项选择组件 */
     const addRadio = () => {
@@ -190,6 +238,7 @@ export default {
           onChange: ''
         }
       })
+      showAdd.value = false
     }
     /** 添加多项选择组件 */
     const addCheckbox = () => {
@@ -215,6 +264,7 @@ export default {
           onChange: ''
         }
       })
+      showAdd.value = false
     }
     /** 添加附件上传组件 */
     const addFileupload = () => {
@@ -243,6 +293,7 @@ export default {
           requiredMessage: '不能为空！'
         }
       })
+      showAdd.value = false
     }
 
     /** 组件序号排序显示 */
@@ -296,15 +347,27 @@ export default {
       designerCardList.value.splice(index, 1, ...designerCardList.value.splice(index + 1, 1, designerCardList.value[index]))
     }
 
+    /** 弹窗更多操作面板 */
+    const showAction = ref(false)
+    const selected = ref(null)
+    const actions = [
+      { name: '删除' }
+    ]
+    /** 打开操作面板 */
+    const onShowAction = (item) => {
+      selected.value = item
+      showAction.value = true
+    }
+    /** 操作面板选项触发事件 */
+    const onActionSelect = (action, index) => {
+      if (selected.value) {
+        const n = designerCardList.value.findIndex(m => m === selected.value)
+        designerCardList.value.splice(n, 1)
+      }
+    }
+
     onMounted(() => {
-      // 模拟已添加自定义组件
-      addInput()
-      addNumber()
-      addTextarea()
-      addRadio()
-      addCheckbox()
-      addFileupload()
-      console.log('designerCardList :>> ', designerCardList.value)
+      // console.log('designerCardList :>> ', designerCardList.value)
     })
 
     return {
@@ -314,7 +377,18 @@ export default {
       addOptionItem,
       delOptionItem,
       moveUp,
-      moveDown
+      moveDown,
+      showAdd,
+      showAction,
+      actions,
+      onShowAction,
+      onActionSelect,
+      addInput,
+      addNumber,
+      addTextarea,
+      addRadio,
+      addCheckbox,
+      addFileupload
     }
   }
 }
@@ -324,6 +398,7 @@ export default {
 .m-designer {
   position: relative;
   padding: 16px;
+  font-size: 14px;
 
   &-card {
     background: #F4F5F9;
@@ -447,6 +522,59 @@ export default {
     justify-content: center;
     .van-icon-plus {
       margin-right: 4px;
+    }
+  }
+
+  &-create {
+    position: relative;
+    overflow: hidden;
+    &-header {
+      position: relative;
+      padding: 15px;
+      color: #999;
+      display: flex;
+      justify-content: center;
+      &::after {
+        position: absolute;
+        content: '';
+        right: 0;
+        left: 0;
+        bottom: 0;
+        border-bottom: 1px solid var(--van-cell-border-color);
+        transform: scaleY(.5);
+      }
+    }
+    &-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      padding: 16px;
+      height: 500px;
+      overflow-y: auto;
+      box-sizing: border-box;
+
+      .item {
+        width: 103px;
+        height: 103px;
+        border-radius: 8px;
+        background: #F4F5F9;
+        margin-right: 16px;
+        margin-bottom: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 500;
+
+        &:nth-child(3n) {
+          margin-right: 0;
+        }
+        .svg-icon {
+          margin-bottom: 8px;
+          font-size: 22px;
+        }
+      }
     }
   }
 }
