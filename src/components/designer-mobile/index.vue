@@ -3,7 +3,17 @@
     <div v-for="(item,i) in designerCardList" :key="i" class="m-designer-card">
       <div class="m-designer-card-wrapper">
         <div class="title">
-          <van-field v-model="item.options.label" type="textarea" rows="1" autosize maxlength="200" :label="labelNum(i+1)" placeholder="请输入标题" :required="item.options.required" />
+          <van-field
+            v-model="item.options.label"
+            type="textarea"
+            rows="1"
+            autosize
+            maxlength="200"
+            :label="labelNum(i+1)"
+            placeholder="请输入标题"
+            :required="item.options.required"
+            :border="false"
+          />
           <van-icon name="jiantoushang" class-prefix="m-icon" :color="iconColor(i,0)" @click="moveUp(i)" />
           <van-icon name="jiantouxia" class-prefix="m-icon" :color="iconColor(i,1)" @click="moveDown(i)" />
         </div>
