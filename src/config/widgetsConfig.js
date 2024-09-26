@@ -38,7 +38,7 @@ export const basicFields = [
       width: 100,
       inputAlign: 'undefined', // 输入框位置
       defaultValue: '',
-      maxlength: '2000',
+      maxlength: '3000',
       rows: 3,
       autosize: true,
       showWordLimit: true,

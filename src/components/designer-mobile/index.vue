@@ -3,7 +3,7 @@
     <div v-for="(item,i) in designerCardList" :key="i" class="m-designer-card">
       <div class="m-designer-card-wrapper">
         <div class="title">
-          <van-field v-model="item.options.label" type="textarea" rows="1" autosize :label="labelNum(i+1)" placeholder="请输入标题" :required="item.options.required" />
+          <van-field v-model="item.options.label" type="textarea" rows="1" autosize maxlength="200" :label="labelNum(i+1)" placeholder="请输入标题" :required="item.options.required" />
           <van-icon name="jiantoushang" class-prefix="m-icon" :color="iconColor(i,0)" @click="moveUp(i)" />
           <van-icon name="jiantouxia" class-prefix="m-icon" :color="iconColor(i,1)" @click="moveDown(i)" />
         </div>
@@ -12,7 +12,7 @@
           <div><span>{{ item.options.tip }}</span></div>
         </div>
         <div v-else class="value">
-          <van-field v-if="item.type==='textarea'" type="textarea" rows="1" autosize maxlength="2000" show-word-limit readonly :placeholder="item.options.placeholder" />
+          <van-field v-if="item.type==='textarea'" type="textarea" rows="1" autosize maxlength="3000" show-word-limit readonly :placeholder="item.options.placeholder" />
           <template v-else-if="item.options.optionItems">
             <van-field v-for="(opt,n) in item.options.optionItems" :key="n" v-model="opt.label" :placeholder="item.options.placeholder">
               <template #right-icon>
@@ -85,6 +85,7 @@
 import _ from 'lodash'
 import { ref, computed, onMounted } from 'vue'
 import { defaultFormConfig } from '@/config/formConfig'
+import { Toast } from 'vant'
 
 export default {
   props: {
@@ -112,17 +113,24 @@ export default {
     /** 自定义表单组件列表 */
     const designerCardList = computed(() => props.modelValue.widgetList)
 
+    /** 生成唯一ID */
+    const generateId = () => {
+      return Math.floor(Math.random() * 100000 + Math.random() * 20000 + Math.random() * 5000)
+    }
+
     /** 添加自定义组件面板 */
     const showAdd = ref(false)
 
     /** 添加文本输入组件 */
     const addInput = () => {
+      const id = 'input' + generateId()
       designerCardList.value.push({
+        id,
         type: 'input',
         name: '文本输入',
         icon: 'input-field',
         options: {
-          name: '',
+          name: id,
           label: '',
           width: 100,
           inputAlign: 'undefined', // 输入框位置
@@ -150,12 +158,14 @@ export default {
     }
     /** 添加数字输入组件 */
     const addNumber = () => {
+      const id = 'input' + generateId()
       designerCardList.value.push({
+        id,
         type: 'input',
         name: '数字输入',
         icon: 'number-field',
         options: {
-          name: '',
+          name: id,
           label: '',
           width: 100,
           inputAlign: 'undefined', // 输入框位置
@@ -182,17 +192,19 @@ export default {
     }
     /** 添加多行输入组件 */
     const addTextarea = () => {
+      const id = 'textarea' + generateId()
       designerCardList.value.push({
+        id,
         type: 'textarea',
         name: '多行输入',
         icon: 'textarea-field',
         options: {
-          name: '',
+          name: id,
           label: '',
           width: 100,
           inputAlign: 'undefined', // 输入框位置
           defaultValue: '',
-          maxlength: '2000',
+          maxlength: '3000',
           rows: 3,
           autosize: true,
           showWordLimit: true,
@@ -216,17 +228,18 @@ export default {
     }
     /** 添加单项选择组件 */
     const addRadio = () => {
+      const id = 'radio' + generateId()
       designerCardList.value.push({
         type: 'radio',
         name: '单项选择',
         icon: 'radio-field',
         options: {
-          name: '',
+          name: id,
           label: '',
           width: 100,
           inputAlign: 'undefined', // 输入框位置
           defaultValue: '',
-          optionItems: [{ label: '', value: '1' }],
+          optionItems: [{ label: '', value: '1' }, { label: '', value: '2' }],
           placeholder: '请输入单选项名称',
           horizontal: false, // 水平排列
           styleButton: false, // pc按钮样式
@@ -242,17 +255,19 @@ export default {
     }
     /** 添加多项选择组件 */
     const addCheckbox = () => {
+      const id = 'checkbox' + generateId()
       designerCardList.value.push({
+        id,
         type: 'checkbox',
         name: '多项选择',
         icon: 'checkbox-field',
         options: {
-          name: '',
+          name: id,
           label: '',
           width: 100,
           inputAlign: 'undefined', // 输入框位置
           defaultValue: [],
-          optionItems: [{ label: '', value: '1' }],
+          optionItems: [{ label: '', value: '1' }, { label: '', value: '2' }],
           placeholder: '请输入复选项名称',
           horizontal: false, // 水平排列
           styleButton: false, // pc按钮样式
@@ -268,12 +283,14 @@ export default {
     }
     /** 添加附件上传组件 */
     const addFileupload = () => {
+      const id = 'fileupload' + generateId()
       designerCardList.value.push({
+        id,
         type: 'fileupload',
         name: '附件上传',
         icon: 'fileupload',
         options: {
-          name: '',
+          name: id,
           label: '',
           width: 100,
           inputAlign: 'undefined', // 输入框位置
@@ -327,6 +344,9 @@ export default {
     /** 移除选项 */
     const delOptionItem = (item, index) => {
       if (Array.isArray(item.options.optionItems)) {
+        if (item.options.optionItems.length <= 2) {
+          return Toast('至少要保留两个选项')
+        }
         item.options.optionItems.splice(index, 1)
       }
     }
@@ -366,6 +386,41 @@ export default {
       }
     }
 
+    /** 校验表单组件设置项检查 */
+    const verification = (message = true) => {
+      return new Promise((resolve, reject) => {
+        const checked = []
+        // 标题不能为空
+        designerCardList.value.forEach((e, index) => {
+          if (!e.options.label) {
+            checked.push(index + 1)
+          }
+        })
+        if (checked.length > 0) {
+          if (message) {
+            Toast(`第 ${checked.join('、')} 个标题不能为空`)
+          }
+          return reject({ label: true, error: checked })
+        }
+        // 选项不能为空
+        designerCardList.value.forEach((e, index) => {
+          if (e.options.optionItems) {
+            const option = e.options.optionItems.some(v => !v.label)
+            if (option) {
+              checked.push(index + 1)
+            }
+          }
+        })
+        if (checked.length > 0) {
+          if (message) {
+            Toast(`第 ${checked.join('、')} 个选项名称不能为空`)
+          }
+          return reject({ option: true, error: checked })
+        }
+        resolve()
+      })
+    }
+
     onMounted(() => {
       // console.log('designerCardList :>> ', designerCardList.value)
     })
@@ -388,7 +443,8 @@ export default {
       addTextarea,
       addRadio,
       addCheckbox,
-      addFileupload
+      addFileupload,
+      verification
     }
   }
 }
