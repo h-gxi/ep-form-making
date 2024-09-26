@@ -15,7 +15,7 @@
           <van-field v-if="item.type==='textarea'" type="textarea" rows="1" autosize maxlength="3000" show-word-limit readonly :placeholder="item.options.placeholder" />
           <template v-else-if="item.options.optionItems">
             <van-field v-for="(opt,n) in item.options.optionItems" :key="n" v-model="opt.label" :placeholder="item.options.placeholder">
-              <template #right-icon>
+              <template #left-icon>
                 <van-icon name="remove" class-prefix="m-icon" color="#FF4848" @click="delOptionItem(item,n)" />
               </template>
             </van-field>
@@ -481,6 +481,7 @@ export default {
         }
         .m-icon {
           margin-left: 8px;
+          font-size: 14px;
         }
       }
       .value {
@@ -491,8 +492,11 @@ export default {
           background: transparent;
           padding: 8px 16px;
         }
+        .van-field__left-icon {
+          margin-right: 10px;
+        }
         .m-icon {
-          font-size: 14px;
+          font-size: 12px;
         }
       }
       .uploader {
