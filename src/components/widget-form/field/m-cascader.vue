@@ -12,7 +12,7 @@
     :clearable="item.options && item.options.clearable"
     :required="item.options && !detail && item.options.required"
     :rules="rules"
-    :input-align="item.options.inputAlign || undefined"
+    :input-align="item.options.inputAlign==='undefined'?undefined:item.options.inputAlign"
     @click="onShowPicker"
   />
   <widget-form-item
