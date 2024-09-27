@@ -72,13 +72,20 @@
 </template>
 
 <script>
-import { computed, ref } from 'vue'
+import _ from 'lodash'
+import { ref } from 'vue'
 import props from './props'
 import field from './field'
 
+const checkboxProps = _.defaultsDeep({
+  modelValue: {
+    type: Array,
+    default: []
+  }}, props)
+
 export default {
   name: 'MCheckbox',
-  props,
+  props: checkboxProps,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const fieldRef = ref(null)

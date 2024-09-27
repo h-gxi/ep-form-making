@@ -21,6 +21,9 @@ const init = (props, emit) => {
     if (!props.modelValue) {
       fieldModel.value = val
     }
+    if (Array.isArray(props.modelValue) && props.modelValue.length === 0) {
+      fieldModel.value = val
+    }
     // 设计器中修改默认值显示
     if (props.designer) {
       emit('update:modelValue', val)
