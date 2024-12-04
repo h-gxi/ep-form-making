@@ -37,6 +37,26 @@ const init = (props, emit) => {
     trigger: 'change'
   }])
 
+  /** 详情中是否隐藏标签显示 */
+  const labelText = computed(() => {
+    if (props.detail) {
+      if (props.item.details && props.item.details.hideLabel) {
+        return ''
+      }
+    }
+    return props.item.options && props.item.options.label
+  })
+
+  /** 额外样式 */
+  const extraClass = computed(() => {
+    if (props.detail) {
+      if (props.item.details) {
+        return props.item.details.extraClass
+      }
+    }
+    return ''
+  })
+
   /**
    * 表单组件事件处理
    */
@@ -113,6 +133,8 @@ const init = (props, emit) => {
   return {
     fieldModel,
     rules,
+    labelText,
+    extraClass,
     handleBlurEvent,
     handleFocusEvent
   }

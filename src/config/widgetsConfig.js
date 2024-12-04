@@ -7,7 +7,6 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      inputAlign: 'undefined', // 输入框位置
       defaultValue: '',
       type: 'text',
       min: 0, // number类型限制
@@ -36,21 +35,23 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      inputAlign: 'undefined', // 输入框位置
       defaultValue: '',
       maxlength: '3000',
       rows: 3,
       autosize: true,
       showWordLimit: true,
-      expanded: false, // 详情内容，自动展开
-      hideTips: false, // 关闭Tips提示
-      expandTips: '显示全文 >',
-      retractTips: '收起 >',
+      ellipsis: 3, // 详情展示的行数
+      expandTips: '展开',
+      retractTips: '收起',
       placeholder: '可以填写任意文本',
       disabled: false,
       readonly: false,
       required: false,
       requiredMessage: '不能为空！'
+    },
+    details: {
+      hideLabel: false, // 是否隐藏标签名称
+      extraClass: '' // 额外样式
     },
     events: {
       onChange: '',
@@ -66,7 +67,6 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      inputAlign: 'undefined', // 输入框位置
       defaultValue: '',
       type: 'number', // number 只允许输入数字
       min: 0, // number类型限制
@@ -94,7 +94,6 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      inputAlign: 'undefined', // 输入框位置
       defaultValue: '1',
       optionItems: [
         { label: 'radio 1', value: '1' },
@@ -120,7 +119,6 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      inputAlign: 'undefined', // 输入框位置
       defaultValue: [],
       optionItems: [
         { label: 'checkbox 1', value: '1' },
@@ -146,7 +144,6 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      inputAlign: 'undefined', // 输入框位置
       defaultValue: '1',
       optionItems: [
         { label: 'select 1', value: '1' },
@@ -175,7 +172,6 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      inputAlign: 'undefined', // 输入框位置
       defaultValue: '',
       format: '', // 时间格式
       placeholder: '',
@@ -202,7 +198,6 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      inputAlign: 'undefined', // 输入框位置
       defaultValue: '',
       type: 'datetime', // 时间类型
       format: '', // 时间格式
@@ -230,7 +225,6 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      inputAlign: 'undefined', // 输入框位置
       // defaultValue: [],
       optionItems: [
         { label: 'select 1', value: 1, children: [{ label: 'child 1', value: 11 }] },
@@ -290,6 +284,9 @@ export const basicFields = [
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'
+    },
+    details: {
+      hideLabel: false // 是否隐藏标签名称
     }
   },
   {
@@ -300,12 +297,32 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      inputAlign: 'undefined', // 输入框位置
       defaultValue: [],
       selectType: false, // 可选范围 默认全部
       selectRange: [], // 选择审批
       limit: 10, // 最大数量
       tip: '最多关联10个审批', // 提示
+      required: false,
+      requiredMessage: '不能为空！'
+    }
+  },
+  {
+    type: 'signature',
+    name: '签名',
+    icon: 'signature-field',
+    options: {
+      name: '',
+      label: '',
+      width: 100,
+      type: 'png',
+      penColor: '#000',
+      lineWidth: 3,
+      backgroundColor: '',
+      clearButtonText: '清空',
+      confirmButtonText: '确认',
+      signText: '点击去签名',
+      reSignText: '重新签名',
+      disabled: false,
       required: false,
       requiredMessage: '不能为空！'
     }
@@ -322,6 +339,7 @@ export const complexFields = [
       name: 'leave',
       width: 100
     },
+    hideOptions: ['labelPosition', 'inputAlign'],
     components: [
       {
         type: 'select',
@@ -331,7 +349,6 @@ export const complexFields = [
           name: 'Type',
           label: '请假类型',
           width: 100,
-          inputAlign: 'undefined',
           defaultValue: '',
           optionItems: [{ label: '年假', value: '1' }, { label: '事假', value: '2' }, { label: '病假', value: '3' }, { label: '调休假', value: '4' }, { label: '婚假', value: '5' }, { label: '丧假', value: '6' }, { label: '产假', value: '7' }, { label: '陪产假', value: '8' }, { label: '产检假', value: '9' }, { label: '哺乳假', value: '10' }, { label: '陪考假', value: '11' }, { label: '其他', value: '12' }],
           source: 'static',
@@ -350,7 +367,6 @@ export const complexFields = [
           name: 'BTime',
           label: '开始时间',
           width: 100,
-          inputAlign: 'undefined',
           defaultValue: '',
           type: 'datetime',
           format: '',
@@ -372,7 +388,6 @@ export const complexFields = [
           name: 'ETime',
           label: '结束时间',
           width: 100,
-          inputAlign: 'undefined',
           defaultValue: '',
           type: 'datetime',
           format: '',
@@ -393,7 +408,6 @@ export const complexFields = [
           name: 'leaveDays',
           label: '请假时长',
           width: 100,
-          inputAlign: 'undefined',
           defaultValue: '0',
           type: 'number',
           min: 0,
@@ -418,7 +432,8 @@ export const complexFields = [
           name: 'remark',
           label: '请假事由',
           width: 100,
-          inputAlign: 'undefined',
+          labelPosition: 'top',
+          inputAlign: 'left',
           defaultValue: '',
           maxlength: '100',
           rows: 3,
@@ -436,6 +451,7 @@ export const complexFields = [
           name: 'fileupload103853',
           label: '附件',
           width: 100,
+          labelPosition: 'top',
           inputAlign: 'left',
           defaultValue: [],
           btn: '添加',

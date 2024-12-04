@@ -11,6 +11,7 @@ import MSelect from './m-select.vue'
 import MText from './m-text.vue'
 import MTextarea from './m-textarea.vue'
 import MTime from './m-time.vue'
+import MSignature from './m-signature.vue'
 
 export default {
   MCard,
@@ -25,5 +26,6 @@ export default {
   MSelect,
   MText,
   MTextarea,
-  MTime
+  MTime,
+  MSignature
 }

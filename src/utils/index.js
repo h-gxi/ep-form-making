@@ -67,9 +67,10 @@ const getFileType = (file) => {
  * 保存图片到相册
  * @param picurl 需要下载的图片URL 支持图片文件（jpg/jpeg、png、bmp等格式）和视频文件（3gp、mov等格式）
  */
-import { Toast } from 'vant'
+import { showToast } from 'vant'
 const savePicture = (picurl) => {
-  Toast.loading({
+  showToast({
+    type: 'loading',
     message: '正在保存...',
     forbidClick: true,
     duration: 0,
@@ -82,16 +83,13 @@ const savePicture = (picurl) => {
     if (status === 200) {
       // eslint-disable-next-line no-undef
       plus.gallery.save(picurl, function() {
-        Toast.clear()
-        Toast('保存成功')
+        showToast('保存成功')
       }, function(e) {
-        Toast.clear()
         console.log('保存失败，请重试！', e)
-        Toast('保存失败，请重试！')
+        showToast('保存失败，请重试！')
       })
     } else {
-      Toast.clear()
-      Toast('Download failed: ' + status)
+      showToast('Download failed: ' + status)
     }
   })
   dtask.start()

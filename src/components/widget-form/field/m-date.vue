@@ -11,7 +11,9 @@
     :placeholder="detail ? '' : item.options && item.options.placeholder"
     :required="item.options && !detail && item.options.required"
     :rules="rules"
-    :input-align="item.options.inputAlign==='undefined'?undefined:item.options.inputAlign"
+    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
+    :label-align="item.options && item.options.labelPosition || undefined"
+    :input-align="item.options && item.options.inputAlign || undefined"
     @click="onShowPicker"
     @focus="handleFocusEvent"
     @blur="handleBlurEvent"
@@ -47,19 +49,18 @@
     <van-picker
       v-if="type==='datetime'"
       ref="fieldRef"
+      v-model="currentDate"
       :title="item.options.label"
       :columns="columns"
       @confirm="onConfirm2"
       @cancel="showPicker = false"
       @change="onChangeDate"
     />
-    <van-datetime-picker
+    <van-date-picker
       v-else
       ref="fieldRef"
-      v-model="currentDate"
+      v-model="currentDate1"
       :title="item.options.label"
-      type="date"
-      :formatter="formatter"
       @confirm="onConfirm"
       @cancel="showPicker = false"
     />
@@ -73,8 +74,9 @@ import field from './field'
 import moment from 'moment'
 import {
   columns,
-  formatAllDate,
   initDate,
+  formatAllDate,
+  currentDate,
   getcolumnsDate,
   onChangeDate,
   confirmchooseTime
@@ -87,7 +89,8 @@ export default {
   setup(props, { emit }) {
     const fieldRef = ref(null)
     const showPicker = ref(false)
-    const currentDate = ref(new Date())
+    const day = moment().toObject()
+    const currentDate1 = ref([day.years, day.months + 1, day.date])
 
     const type = computed(() => props.item.options.type || 'datetime')
     const autowidth = computed(() => {
@@ -125,15 +128,17 @@ export default {
       !props.item.options.disabled && !props.detail) {
         // H5 datetime 仿企业微信
         if (type.value === 'datetime') {
-          initDate()
-          columns.value = getcolumnsDate()
+          initDate(props.item.options.defaultValue)
+          const values = getcolumnsDate().map(g => g.values.map(m => { return { text: m, value: m } }))
+          columns.value = values
         }
         showPicker.value = true
       }
     }
 
-    const onConfirm = (val) => {
-      emit('update:modelValue', moment(val).format(format.value))
+    const onConfirm = ({ selectedValues }) => {
+      selectedValues[1]--
+      emit('update:modelValue', moment(selectedValues).format(format.value))
       showPicker.value = false
     }
 
@@ -147,6 +152,7 @@ export default {
       fieldRef,
       showPicker,
       currentDate,
+      currentDate1,
       formatAllDate,
       type,
       autowidth,

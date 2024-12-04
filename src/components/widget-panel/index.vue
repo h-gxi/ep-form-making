@@ -189,6 +189,7 @@ export default {
             newWidget.options.name = newWidget.id
           }
           newWidget.options.label = newWidget.options.label || newWidget.name || newWidget.type.toLowerCase()
+          newWidget.options.detailLabel = newWidget.options.label
         }
       }
       return newWidget

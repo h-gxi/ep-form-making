@@ -11,6 +11,7 @@ import TextOption from './text-option.vue'
 import FileuploadOption from './fileupload-option.vue'
 import CorrelationOption from './correlation-option.vue'
 import CardOption from './card-option.vue'
+import SignatureOption from './signature-option.vue'
 
 export default {
   InputOption,
@@ -25,5 +26,6 @@ export default {
   TextOption,
   FileuploadOption,
   CorrelationOption,
-  CardOption
+  CardOption,
+  SignatureOption
 }

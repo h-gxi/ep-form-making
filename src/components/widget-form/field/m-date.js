@@ -31,10 +31,14 @@ function dateTimeFormat(time) {
 const formatAllDatechange = ref('')
 
 // 选择的时间
-const formatAllDate = ref(dateTimeFormat(new Date().getTime()))
+const formatAllDate = ref(moment().format('YYYY-MM-DD 08:00:00'))
+const currentDate = ref([moment().format('MM月DD日今天'), '08时', '00分'])
 
-const initDate = () => {
-  formatAllDate.value = dateTimeFormat(new Date().getTime())
+// 默认时间
+const initDate = (value) => {
+  if (value) {
+    formatAllDate.value = value
+  }
 }
 
 // 含有年份的时间数组
@@ -187,21 +191,21 @@ const currentIndexs = (column, value) => {
 }
 
 // 日期选择改变
-const onChangeDate = (value) => {
+const onChangeDate = ({ selectedValues }) => {
   let currentyear = ''
   let currentmonth = ''
   let currentday = ''
-  const currenthour = value[1].replace('时', '') // 获取 月份 天 小时 也是为了判断下一级如何变化
-  const cirremtminutes = value[2].replace('分', '')
-  const type = isNaN(value[0].substr(0, 4))
+  const currenthour = selectedValues[1].replace('时', '') // 获取 月份 天 小时 也是为了判断下一级如何变化
+  const cirremtminutes = selectedValues[2].replace('分', '')
+  const type = isNaN(selectedValues[0].substr(0, 4))
   if (type) { // 当格式为xx月xx日
     currentyear = new Date().getFullYear()
-    currentmonth = value[0].substr(0, 2)
-    currentday = value[0].substr(3, 2)
+    currentmonth = selectedValues[0].substr(0, 2)
+    currentday = selectedValues[0].substr(3, 2)
   } else { // 当格式为xxxx年xx月xx日
-    currentyear = value[0].substr(0, 4)
-    currentmonth = value[0].substr(5, 2)
-    currentday = value[0].substr(8, 2)
+    currentyear = selectedValues[0].substr(0, 4)
+    currentmonth = selectedValues[0].substr(5, 2)
+    currentday = selectedValues[0].substr(8, 2)
   }
   // 日期变化转换
   const currentminhou = currentyear + '-' + currentmonth + '-' + currentday +
@@ -212,13 +216,10 @@ const onChangeDate = (value) => {
 
 // 确认时间
 const confirmchooseTime = () => {
-  if (!formatAllDatechange.value) {
-    // 没有选中时间 也得给个默认值
-    formatAllDate.value = dateTimeFormat(new Date().getTime())
-  } else {
+  if (formatAllDatechange.value) {
     // 有选中值就得 赋值 currentminhou
     formatAllDate.value = formatAllDatechange.value
   }
 }
 
-export { columns, formatAllDate, initDate, getcolumnsDate, onChangeDate, confirmchooseTime }
+export { columns, formatAllDate, currentDate, initDate, getcolumnsDate, onChangeDate, confirmchooseTime }

@@ -8,7 +8,9 @@
     :required="item.options && !detail && item.options.required"
     :rules="vantRules"
     :border="!detail"
-    :input-align="item.options.inputAlign==='undefined'?undefined:item.options.inputAlign"
+    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
+    :label-align="item.options && item.options.labelPosition || undefined"
+    :input-align="item.options && item.options.inputAlign || undefined"
     :error="false"
   >
     <template #input>
@@ -130,7 +132,7 @@
 import { ref, reactive, computed, watch, getCurrentInstance } from 'vue'
 import props from './props'
 import field from './field'
-import { Toast } from 'vant'
+import { showToast } from 'vant'
 
 export default {
   name: 'MCorrelation',
@@ -165,7 +167,7 @@ export default {
       const { limit, tip } = props.item.options
       if (list.length > limit) {
         if (props.h5) {
-          Toast({
+          showToast({
             message: tip || '超出最多关联数量',
             icon: 'info-o',
             iconSize: '20px'

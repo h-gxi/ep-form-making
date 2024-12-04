@@ -6,6 +6,34 @@
   "description": "表单设计器",
   "glyphs": [
     {
+      "icon_id": "31499493",
+      "name": "组件-文本输入框",
+      "font_class": "input-field",
+      "unicode": "e611",
+      "unicode_decimal": 58897
+    },
+    {
+      "icon_id": "7936399",
+      "name": "组件-数字输入框",
+      "font_class": "number-field",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    },
+    {
+      "icon_id": "14736193",
+      "name": "签名",
+      "font_class": "qianming",
+      "unicode": "e62f",
+      "unicode_decimal": 58927
+    },
+    {
+      "icon_id": "21060047",
+      "name": "组件-签名",
+      "font_class": "signature-field",
+      "unicode": "e7d9",
+      "unicode_decimal": 59353
+    },
+    {
       "icon_id": "4552962",
       "name": "箭头-下",
       "font_class": "jiantouxia",
@@ -74,20 +102,6 @@
       "font_class": "radio-field",
       "unicode": "e7bc",
       "unicode_decimal": 59324
-    },
-    {
-      "icon_id": "11389304",
-      "name": "组件-数字输入框",
-      "font_class": "number-field",
-      "unicode": "e6ea",
-      "unicode_decimal": 59114
-    },
-    {
-      "icon_id": "38943253",
-      "name": "组件-文本输入框",
-      "font_class": "input-field",
-      "unicode": "e621",
-      "unicode_decimal": 58913
     },
     {
       "icon_id": "38943258",

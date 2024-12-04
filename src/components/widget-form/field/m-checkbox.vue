@@ -6,7 +6,9 @@
     :required="item.options && !detail && item.options.required"
     :rules="rules"
     :border="!detail"
-    :input-align="item.options.inputAlign==='undefined'?undefined:item.options.inputAlign"
+    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
+    :label-align="item.options && item.options.labelPosition || undefined"
+    :input-align="item.options && item.options.inputAlign || undefined"
     autocomplete="off"
   >
     <template #input>

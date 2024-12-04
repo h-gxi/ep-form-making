@@ -387,7 +387,7 @@ export default {
     const previewRef = ref(null)
     const dialogPreview = ref(false)
     const isH5 = ref(false)
-    const dialogTitle = computed(() => isH5.value ? '预览 (H5 Vant3 UI组件)' : '预览 (PC Element Plus UI组件)')
+    const dialogTitle = computed(() => isH5.value ? '预览 (Vant 4组件)' : '预览 (Element Plus组件)')
     const isDetail = ref(false)
 
     /** 预览提交 */

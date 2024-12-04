@@ -21,6 +21,10 @@
           <van-icon name="photograph" />
           <div><span>{{ item.options.tip }}</span></div>
         </div>
+        <div v-else-if="item.type==='signature'" class="signature">
+          <van-icon name="edit" class="icon" />
+          <div><span>{{ item.options.signText }}</span></div>
+        </div>
         <div v-else class="value">
           <van-field v-if="item.type==='textarea'" type="textarea" rows="1" autosize maxlength="3000" show-word-limit readonly :placeholder="item.options.placeholder" />
           <template v-else-if="item.options.optionItems">
@@ -52,7 +56,7 @@
       position="bottom"
     >
       <div class="m-designer-create">
-        <div class="m-designer-create-header">自定义组件</div>
+        <div class="m-designer-create-header">自定义表单</div>
         <div class="m-designer-create-wrapper">
           <div class="item" @click="addInput">
             <m-icon name="input-field" />
@@ -78,6 +82,10 @@
             <m-icon name="fileupload" />
             <div>附件上传</div>
           </div>
+          <div class="item" @click="addSignature">
+            <m-icon name="signature-field" />
+            <div>签名</div>
+          </div>
         </div>
       </div>
     </van-popup>
@@ -95,7 +103,7 @@
 import _ from 'lodash'
 import { ref, computed, onMounted } from 'vue'
 import { defaultFormConfig } from '@/config/formConfig'
-import { Toast } from 'vant'
+import { showToast } from 'vant'
 
 export default {
   props: {
@@ -143,7 +151,6 @@ export default {
           name: id,
           label: '',
           width: 100,
-          inputAlign: 'undefined', // 输入框位置
           defaultValue: '',
           type: 'text',
           min: 0, // number类型限制
@@ -178,7 +185,6 @@ export default {
           name: id,
           label: '',
           width: 100,
-          inputAlign: 'undefined', // 输入框位置
           defaultValue: '',
           type: 'number', // number 只允许输入数字
           min: 0, // number类型限制
@@ -212,16 +218,14 @@ export default {
           name: id,
           label: '',
           width: 100,
-          inputAlign: 'undefined', // 输入框位置
           defaultValue: '',
           maxlength: '3000',
           rows: 3,
           autosize: true,
           showWordLimit: true,
-          expanded: true, // 详情内容，自动展开
-          hideTips: true, // 关闭Tips提示
-          expandTips: '显示全文 >',
-          retractTips: '收起 >',
+          ellipsis: 3, // 详情展示的行数
+          expandTips: '展开',
+          retractTips: '收起',
           placeholder: '可以填写任意文本',
           disabled: false,
           readonly: false,
@@ -247,7 +251,6 @@ export default {
           name: id,
           label: '',
           width: 100,
-          inputAlign: 'undefined', // 输入框位置
           defaultValue: '',
           optionItems: [{ label: '', value: '1' }, { label: '', value: '2' }],
           placeholder: '请输入单选项名称',
@@ -275,7 +278,6 @@ export default {
           name: id,
           label: '',
           width: 100,
-          inputAlign: 'undefined', // 输入框位置
           defaultValue: [],
           optionItems: [{ label: '', value: '1' }, { label: '', value: '2' }],
           placeholder: '请输入复选项名称',
@@ -303,7 +305,6 @@ export default {
           name: id,
           label: '',
           width: 100,
-          inputAlign: 'undefined', // 输入框位置
           defaultValue: [],
           btn: '添加',
           camera: false, // 手机端仅拍照上传
@@ -315,6 +316,32 @@ export default {
           listType: 'picture-card', // 文件列表类型
           fileTypes: ['jpg', 'jpeg', 'png'], // ['doc', 'docx', 'xls', 'xlsx']
           tip: '最多上传10个附件', // 提示
+          disabled: false,
+          required: true,
+          requiredMessage: '不能为空！'
+        }
+      })
+      showAdd.value = false
+    }
+    const addSignature = () => {
+      const id = 'signature' + generateId()
+      designerCardList.value.push({
+        id,
+        type: 'signature',
+        name: '签名',
+        icon: 'signature-field',
+        options: {
+          name: id,
+          label: '',
+          width: 100,
+          type: 'png',
+          penColor: '#000',
+          lineWidth: 3,
+          backgroundColor: '',
+          clearButtonText: '清空',
+          confirmButtonText: '确认',
+          signText: '点击去签名',
+          reSignText: '重新签名',
           disabled: false,
           required: true,
           requiredMessage: '不能为空！'
@@ -355,7 +382,7 @@ export default {
     const delOptionItem = (item, index) => {
       if (Array.isArray(item.options.optionItems)) {
         if (item.options.optionItems.length <= 2) {
-          return Toast('至少要保留两个选项')
+          return showToast('至少要保留两个选项')
         }
         item.options.optionItems.splice(index, 1)
       }
@@ -408,7 +435,7 @@ export default {
         })
         if (checked.length > 0) {
           if (message) {
-            Toast(`第 ${checked.join('、')} 个标题不能为空`)
+            showToast(`第 ${checked.join('、')} 个标题不能为空`)
           }
           return reject({ label: true, error: checked })
         }
@@ -423,7 +450,7 @@ export default {
         })
         if (checked.length > 0) {
           if (message) {
-            Toast(`第 ${checked.join('、')} 个选项名称不能为空`)
+            showToast(`第 ${checked.join('、')} 个选项名称不能为空`)
           }
           return reject({ option: true, error: checked })
         }
@@ -454,6 +481,7 @@ export default {
       addRadio,
       addCheckbox,
       addFileupload,
+      addSignature,
       verification
     }
   }
@@ -516,6 +544,7 @@ export default {
         width: 107px;
         height: 107px;
         background: #fff;
+        margin: 8px 0;
         align-items: center;
         justify-content: center;
         color: #dcdee0;
@@ -528,6 +557,26 @@ export default {
           font-size: 10px;
           color: #999999;
           line-height: 10px;
+        }
+      }
+      .signature {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        width: 80px;
+        height: 80px;
+        background: #fff;
+        color: #999;
+        span {
+          font-weight: 500;
+          font-size: 10px;
+          color: #999999;
+          line-height: 10px;
+        }
+        .icon {
+          font-size: 18px;
         }
       }
       .footer {

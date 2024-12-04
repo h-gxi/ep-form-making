@@ -13,7 +13,9 @@
     :clearable="item.options && item.options.clearable"
     :required="item.options && !detail && item.options.required"
     :rules="rules"
-    :input-align="item.options.inputAlign==='undefined'?undefined:item.options.inputAlign"
+    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
+    :label-align="item.options && item.options.labelPosition || undefined"
+    :input-align="item.options && item.options.inputAlign || undefined"
     @click="onShowPicker"
     @focus="handleFocusEvent"
     @blur="handleBlurEvent"
@@ -103,10 +105,10 @@ export default {
       }
     })
 
-    const onConfirm = (currentValue) => {
-      if (currentValue) {
-        emit('update:modelValue', currentValue.value)
-        valueTxt.value = currentValue.label
+    const onConfirm = ({ selectedOptions }) => {
+      if (selectedOptions) {
+        emit('update:modelValue', selectedOptions[0].value)
+        valueTxt.value = selectedOptions[0].label
       }
       showPicker.value = false
     }

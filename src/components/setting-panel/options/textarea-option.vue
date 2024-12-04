@@ -24,11 +24,21 @@
           controls-position="right"
         />
       </el-form-item>
+      <el-form-item v-if="fieldConfig.ellipsis!==undefined && hideOptions('ellipsis')" label="展示的行数">
+        <el-input-number
+          v-model="fieldConfig.ellipsis"
+          :min="1"
+          controls-position="right"
+        />
+      </el-form-item>
+      <el-form-item v-if="fieldConfig.expandTips!==undefined && hideOptions('expandTips')" label="展开操作">
+        <el-input v-model="fieldConfig.expandTips" placeholder="展开" />
+      </el-form-item>
+      <el-form-item v-if="fieldConfig.retractTips!==undefined && hideOptions('retractTips')" label="收起操作">
+        <el-input v-model="fieldConfig.retractTips" placeholder="收起" />
+      </el-form-item>
       <el-form-item v-if="fieldConfig.showWordLimit!==undefined && hideOptions('showWordLimit')" label="显示字数">
         <el-switch v-model="fieldConfig.showWordLimit" />
-      </el-form-item>
-      <el-form-item v-if="fieldConfig.expanded!==undefined && hideOptions('expanded')" label="自动展开">
-        <el-switch v-model="fieldConfig.expanded" />
       </el-form-item>
       <el-form-item v-if="fieldConfig.hideTips!==undefined && hideOptions('hideTips')" label="隐藏展开提示">
         <el-switch v-model="fieldConfig.hideTips" />

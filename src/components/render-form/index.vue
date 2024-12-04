@@ -193,10 +193,10 @@ export default {
 
     const locale = computed(() => (props.language === 'zh-cn' ? zhCn : en))
 
-    const labelPosition = computed(() => props.jsonObject.formConfig.labelPosition || 'left')
+    const labelPosition = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition || 'left')
 
     const labelWidth = computed(() => {
-      if (props.jsonObject.formConfig.labelPosition === 'top') {
+      if (props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition === 'top') {
         return '100%'
       }
       return props.jsonObject.formConfig && props.jsonObject.formConfig.labelWidth
@@ -205,7 +205,7 @@ export default {
 
     /** H5 输入框对齐方式，label对齐方式为top时左对齐 */
     const inputPosition = computed(() => {
-      if (props.jsonObject.formConfig.labelPosition === 'top') {
+      if (props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition === 'top') {
         return 'left'
       }
       return 'right'
@@ -304,28 +304,6 @@ export default {
     .van-field__label--top {
       margin-bottom: 8px;
     }
-  }
-  // 多行输入框动画效果
-  .textarea-detail__wrapper {
-    overflow: hidden;
-    transition: height 0.3s ease-in-out;
-    will-change: height;
-    width: 100%;
-
-    .van-multi-ellipsis--l3 {
-      display: -webkit-box !important;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      -webkit-box-orient: vertical;
-    }
-  }
-  .expanded {
-    cursor: pointer;
-    color: var(--van-primary-color);
-  }
-  .noexpanded {
-    cursor: pointer;
-    color: var(--van-primary-color);
   }
 }
 

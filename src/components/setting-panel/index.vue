@@ -123,7 +123,7 @@ export default {
     /** 表单配置 */
     formConfig: {
       type: Object,
-      default: null
+      default: () => {}
     },
     /** 设计表单当前选中项 */
     selected: {
@@ -144,7 +144,7 @@ export default {
 
     const fieldConfig = computed(() => props.selected.options || {})
     const fieldEvents = computed(() => props.selected.events)
-    const settingConfig = ref(props.formConfig)
+    const settingConfig = computed(() => props.formConfig)
 
     const rules = {
       name: [{ required: true, message: '组件名称不能为空！' }]

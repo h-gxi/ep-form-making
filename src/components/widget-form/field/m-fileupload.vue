@@ -4,11 +4,13 @@
       v-if="fileList.length > 0 || !detail"
       class="m-van-cell"
       :name="item.options && item.options.name"
-      :label="detail ? '' : item.options && item.options.label"
+      :label="labelText"
       :required="item.options && !detail && item.options.required"
       :rules="rules"
       :border="!detail"
-      :input-align="item.options.inputAlign==='undefined'?undefined:item.options.inputAlign"
+      :label-width="item.options?.labelPosition==='top'?'100%':undefined"
+      :label-align="item.options && item.options.labelPosition || undefined"
+      :input-align="item.options && item.options.inputAlign || undefined"
       readonly
       autocomplete="off"
     >
@@ -152,7 +154,7 @@ import { ref, computed, watch, getCurrentInstance, onMounted } from 'vue'
 import props from './props'
 import field from './field'
 import { getFileType, getIconByFileType, savePicture } from '../../../utils'
-import { Toast } from 'vant'
+import { showToast } from 'vant'
 
 export default {
   name: 'MFileupload',
@@ -281,11 +283,7 @@ export default {
       const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
       if (!fileTypes.some(ext => extFileName.toLowerCase() === ext.toLowerCase())) {
         if (props.h5) {
-          Toast({
-            message: `不支持格式：${file.type}`,
-            icon: 'info-o',
-            iconSize: '20px'
-          })
+          showToast(`不支持格式：${file.type}`)
         } else {
           proxy.$message.error(`不支持格式：${file.type}`)
         }
@@ -295,11 +293,7 @@ export default {
       const fileMaxSize = props.item.options.fileMaxSize || 5
       if (file.size >= Number(fileMaxSize) * 1024 * 1024) {
         if (props.h5) {
-          Toast({
-            message: `文件大小已超出：${fileMaxSize}MB`,
-            icon: 'info-o',
-            iconSize: '20px'
-          })
+          showToast(`文件大小已超出：${fileMaxSize}MB`)
         } else {
           proxy.$message.error(`文件大小已超出：${fileMaxSize}MB`)
         }
@@ -317,11 +311,7 @@ export default {
             error(err) {
               console.log(err.message)
               if (props.h5) {
-                Toast({
-                  message: '图片压缩错误！',
-                  icon: 'info-o',
-                  iconSize: '20px'
-                })
+                showToast('图片压缩错误！')
               } else {
                 proxy.$message.error('图片压缩错误！')
               }
@@ -359,6 +349,10 @@ export default {
       file.size = options.file.size
 
       const config = {
+        // axios 1.3.4 更新
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        },
         'Content-Type': 'multipart/form-data',
         timeout: 999999,
         onUploadProgress: progressEvent => {
@@ -413,11 +407,7 @@ export default {
         .catch(error => {
           console.log('error :>> ', error)
           handleRemove(content)
-          Toast({
-            message: '上传失败！',
-            icon: 'info-o',
-            iconSize: '20px'
-          })
+          showToast('上传失败！')
         })
     }
 
@@ -453,8 +443,16 @@ export default {
   }
 }
 </script>
+<style>
+  :root {
+    --van-uploader-size: 107px;
+    --van-uploader-icon-size: 25px;
+    --van-uploader-delete-icon-size: 22px;
+  }
+</style>
 
 <style lang="scss" scoped>
+
   .flex-center {
     display: flex;
     justify-content: center;
@@ -605,15 +603,6 @@ export default {
 
   :deep(.el-progress__text) {
     color: #fff;
-  }
-
-  .m-van-cell {
-    flex-wrap: wrap;
-
-    :deep .van-field__label {
-      margin-bottom: 8px;
-      width: 100% !important;
-    }
   }
 </style>
 

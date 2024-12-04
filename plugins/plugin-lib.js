@@ -31,7 +31,9 @@ export default function() {
       fse.pathExists(styleFilePath, (_err, exists) => {
         if (exists) {
           const entryFilePath = path.resolve(bundle.dir, 'index.js')
-          fs.appendFile(entryFilePath, "import './style.css';", () => {})
+          fs.appendFile(entryFilePath, "import './style.css';\n", () => {})
+          fs.appendFile(entryFilePath, "import './assets/iconfont.js';\n", () => {})
+          fs.appendFile(entryFilePath, "import './assets/iconfont.css';\n", () => {})
         }
       })
     }
