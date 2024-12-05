@@ -6,6 +6,13 @@
   "description": "表单设计器",
   "glyphs": [
     {
+      "icon_id": "7226335",
+      "name": "表格",
+      "font_class": "excel",
+      "unicode": "e61a",
+      "unicode_decimal": 58906
+    },
+    {
       "icon_id": "31499493",
       "name": "组件-文本输入框",
       "font_class": "input-field",
