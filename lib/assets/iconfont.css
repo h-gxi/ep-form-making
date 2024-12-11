@@ -1,8 +1,8 @@
 @font-face {
   font-family: "m-icon"; /* Project id 3815510 */
-  src: url('iconfont.woff2?t=1728895831135') format('woff2'),
-       url('iconfont.ttf?t=1728895831135') format('truetype'),
-       url('iconfont.svg?t=1728895831135#m-icon') format('svg');
+  src: url('iconfont.woff2?t=1733888168005') format('woff2'),
+       url('iconfont.ttf?t=1733888168005') format('truetype'),
+       url('iconfont.svg?t=1733888168005#m-icon') format('svg');
 }
 
 .m-icon {
@@ -11,6 +11,22 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.m-icon-unknown:before {
+  content: "\e6c5";
+}
+
+.m-icon-doc:before {
+  content: "\e643";
+}
+
+.m-icon-zip:before {
+  content: "\e653";
+}
+
+.m-icon-xls:before {
+  content: "\e6ca";
 }
 
 .m-icon-input-field:before {
