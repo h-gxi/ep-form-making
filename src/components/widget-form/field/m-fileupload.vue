@@ -504,7 +504,7 @@ export default {
 </script>
 <style>
   :root {
-    --van-uploader-size: 107px;
+    --van-uploader-size: 101px;
     --van-uploader-icon-size: 25px;
     --van-uploader-delete-icon-size: 22px;
   }
