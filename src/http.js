@@ -1,6 +1,7 @@
 import axios from 'axios'
 import combineURLs from 'axios/lib/helpers/combineURLs'
 import qs from 'qs'
+import dayjs from 'dayjs'
 
 function Http(options) {
   const _axios = axios.create(options)
@@ -32,6 +33,24 @@ function Http(options) {
         const url = window.URL.createObjectURL(response.data)
         // 预览模式直接返回
         if (response.config.headers['xzx_preview']) return url
+
+        let fileName = ''
+        const cd = response.headers['content-disposition']
+        if (cd) {
+          fileName = decodeURI(cd.split("''")[1])
+        }
+        // 如果文件名不存在，则使用时间戳
+        if (!fileName) {
+          fileName = dayjs().format('YYYYMMDDHHMMSSS')
+        }
+        // 通过模拟a标签点击事件下载文件
+        const link = document.createElement('a')
+        link.href = url
+        link.setAttribute('download', fileName)
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+        return
       } else if (response.data.success) {
         return response.data.result || { success: true }
       } else if (!response.data.success) {

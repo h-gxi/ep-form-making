@@ -26,8 +26,7 @@ function download(href, name) {
 }
 
 /** 获取文件类型图标 */
-const getIconByFileType = (file) => {
-  const type = getFileType(file)
+const getIconByFileType = (type) => {
   if (type.includes('image/')) {
     return ''
   }
@@ -35,20 +34,20 @@ const getIconByFileType = (file) => {
     return 'doc'
   }
   if (type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
-    return 'docx'
+    return 'doc'
   }
   if (type === 'application/vnd.ms-excel') {
     return 'xls'
   }
   if (type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
-    return 'xlsx'
+    return 'xls'
   }
-  if (type === 'application/vnd.ms-powerpoint') {
-    return 'ppt'
-  }
-  if (type === 'application/vnd.openxmlformats-officedocument.presentationml.presentation') {
-    return 'ppt'
-  }
+  // if (type === 'application/vnd.ms-powerpoint') {
+  //   return 'ppt'
+  // }
+  // if (type === 'application/vnd.openxmlformats-officedocument.presentationml.presentation') {
+  //   return 'ppt'
+  // }
   if (type === 'application/x-zip-compressed') {
     return 'zip'
   }

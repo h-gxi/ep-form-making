@@ -29,11 +29,17 @@
           :disabled="item.options && item.options.disabled"
           :preview-options="{closeable: true, showIndex: false}"
           result-type="dataUrl"
+          @click-preview="onClickPreview"
         >
           <div class="van-uploader__upload">
             <van-icon name="photograph" class="van-uploader__upload-icon" />
             <div class="van-uploader__tip">{{ item.options.tip }}</div>
           </div>
+          <template #preview-cover="{ type }">
+            <div v-if="getIconByFileType(type)" class="preview-cover-excel">
+              <m-icon :name="getIconByFileType(type)" />
+            </div>
+          </template>
         </van-uploader>
       </template>
     </van-field>
@@ -72,8 +78,11 @@
       <el-button v-if="item.options.listType!=='picture-card' && !detail && !hiddenUploadBtn" type="default">{{ item.options.btn || '添加' }}</el-button>
       <template v-if="item.options.listType!=='text'" #file="{ file }">
         <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
-          <el-icon v-if="getIconByFileType(file)" size="30" class="el-upload-list__item-thumbnail"><Document /></el-icon>
+          <div v-if="getIconByFileType(file.type)" class="preview-cover-excel">
+            <m-icon :name="getIconByFileType(file.type)" />
+          </div>
           <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+          <!-- <el-icon v-else size="30" class="el-upload-list__item-thumbnail"><Document /></el-icon> -->
           <div class="el-upload-list__item-info">
             <a class="el-upload-list__item-name">
               <span class="el-upload-list__item-file-name">{{ file.name }}</span>
@@ -99,10 +108,16 @@
           <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
             <el-icon v-show="getFileType(file).includes('image/')"><ZoomIn /></el-icon>
           </span>
+          <span v-if="detail" class="el-upload-list__item-action">
+            <el-icon class="action-icon" @click="downloadFile(file)"><Download /></el-icon>
+          </span>
         </div>
         <div v-if="item.options.listType==='picture-card'" class="flex-center">
-          <el-icon v-if="getIconByFileType(file)" size="30" class="el-upload-list__item-thumbnail"><Document /></el-icon>
+          <div v-if="getIconByFileType(file.type)" class="preview-cover-excel">
+            <m-icon :name="getIconByFileType(file.type)" />
+          </div>
           <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+          <!-- <el-icon v-else size="30" class="el-upload-list__item-thumbnail"><Document /></el-icon> -->
           <el-progress
             v-if="file.status === 'uploading'"
             type="circle"
@@ -118,6 +133,13 @@
               @click="handlePictureCardPreview(file)"
             >
               <el-icon><ZoomIn /></el-icon>
+            </span>
+            <span
+              v-if="detail"
+              class="el-upload-list__item-download"
+              @click="downloadFile(file)"
+            >
+              <el-icon><Download /></el-icon>
             </span>
             <span
               v-if="!detail"
@@ -153,7 +175,7 @@ import Compressor from 'compressorjs'
 import { ref, computed, watch, getCurrentInstance, onMounted } from 'vue'
 import props from './props'
 import field from './field'
-import { getFileType, getIconByFileType, savePicture } from '../../../utils'
+import { getFileType, downloadByBlob, getIconByFileType, savePicture } from '../../../utils'
 import { showToast } from 'vant'
 
 export default {
@@ -228,32 +250,48 @@ export default {
       console.log('fileList.value :>> ', fileList.value)
     }
 
+    /** PC端下载文件，照片采用downloadByBlob原下载方式 */
+    const downloadFile = (file) => {
+      if (getFileType(file).includes('image/')) {
+        downloadByBlob(file.url, file.name)
+      } else {
+        const { actionBlob } = props.item.options
+        proxy.$axios.download(actionBlob + '/' + file.id)
+      }
+    }
+
     watch(() => props.modelValue, (files) => {
       if (files) {
         setFileList(files)
       }
     }, { immediate: true })
 
-    // setTimeout(() => {
-    //   emit('update:modelValue', [
-    //     {
-    //       id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-    //       name: 'food1.doc',
-    //       type: 'application/msword',
-    //       size: 400960
-    //     }, {
-    //       id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
-    //       name: 'food2.jpeg',
-    //       type: 'image/jpeg',
-    //       size: 400960
-    //     }, {
-    //       id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
-    //       name: 'food3.jpeg',
-    //       type: 'image/jpeg',
-    //       size: 400960
-    //     }
-    //   ])
-    // }, 3000)
+    setTimeout(() => {
+      emit('update:modelValue', [
+        {
+          id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+          name: 'food1.doc',
+          type: 'application/msword',
+          size: 400960
+        }, {
+          id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
+          name: 'food2.jpeg',
+          type: 'image/jpeg',
+          size: 400960
+        }, {
+          id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
+          name: 'food3.jpeg',
+          type: 'image/jpeg',
+          size: 400960
+        },
+        {
+          id: '3a16a1e4-5a44-c1f2-edb8-7cb4ec0fcdd2',
+          name: '成绩模板.xlsx',
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          size: 9581
+        }
+      ])
+    }, 3000)
 
     /** 移除图片 */
     const handleRemove = (file) => {
@@ -416,6 +454,25 @@ export default {
       return fileList.value.length >= props.item.options.limit
     })
 
+    /** 移动端预览点击文件 */
+    const onClickPreview = (file) => {
+      if (!file.isImage) {
+        const { actionBlob } = props.item.options
+        const remoteUrl = proxy.$axios.getUrl(actionBlob + '/' + file.id)
+        const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
+        const params = {
+          fileName: file.uid || file.id, // 文件名
+          fileType: extFileName, // 文件类型  doc, docx, xls, xlsx, ppt, pptx, pdf
+          url: location.origin + remoteUrl // 下载资源的 url，完整的url地址 https://xxxxxx.xx
+        }
+        if (window.ECampus) {
+          window.ECampus.downloadFile(params)
+        } else {
+          proxy.$axios.download(actionBlob + '/' + file.id)
+        }
+      }
+    }
+
     return {
       fieldRef,
       preview,
@@ -429,6 +486,7 @@ export default {
       afterRead,
       getFileType,
       getIconByFileType,
+      downloadFile,
       savePicture,
       closeViewer,
       handleRemove,
@@ -438,6 +496,7 @@ export default {
       handleOnError,
       handleOnExceed,
       handleHttpRequest,
+      onClickPreview,
       ...field(props, emit)
     }
   }
@@ -585,16 +644,21 @@ export default {
     margin-right: 0 !important;
     // border-radius: 10px;
   }
-  :deep(.van-uploader__preview:nth-child(3n)) {
-    margin-right: 0 !important;
-  }
-  // .van-uploader__preview-image {
-  //   border-radius: 10px !important;
-  // }
 
-  // :deep(.van-uploader__preview-delete--shadow) {
-  //   border-radius: 0 0 0 10px !important;
-  // }
+  .van-field--label-top {
+    :deep(.van-uploader__preview:nth-child(3n)) {
+      margin-right: 0 !important;
+    }
+  }
+
+  .preview-cover-excel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    background: var(--van-uploader-file-background);
+    font-size: 45px;
+  }
 
   .van-uploader__tip {
     font-size: var(--van-font-size-xs);
