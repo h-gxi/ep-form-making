@@ -36,8 +36,8 @@
             <div class="van-uploader__tip">{{ item.options.tip }}</div>
           </div>
           <template #preview-cover="{ type }">
-            <div v-if="getIconByFileType(type)" class="preview-cover-excel">
-              <m-icon :name="getIconByFileType(type)" />
+            <div v-if="getIconByFileType({type})" class="preview-cover-excel">
+              <m-icon :name="getIconByFileType({type})" />
             </div>
           </template>
         </van-uploader>
@@ -78,8 +78,8 @@
       <el-button v-if="item.options.listType!=='picture-card' && !detail && !hiddenUploadBtn" type="default">{{ item.options.btn || '添加' }}</el-button>
       <template v-if="item.options.listType!=='text'" #file="{ file }">
         <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
-          <div v-if="getIconByFileType(file.type)" class="preview-cover-excel">
-            <m-icon :name="getIconByFileType(file.type)" />
+          <div v-if="getIconByFileType(file)" class="preview-cover-excel">
+            <m-icon :name="getIconByFileType(file)" />
           </div>
           <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
           <!-- <el-icon v-else size="30" class="el-upload-list__item-thumbnail"><Document /></el-icon> -->
@@ -113,8 +113,8 @@
           </span>
         </div>
         <div v-if="item.options.listType==='picture-card'" class="flex-center">
-          <div v-if="getIconByFileType(file.type)" class="preview-cover-excel">
-            <m-icon :name="getIconByFileType(file.type)" />
+          <div v-if="getIconByFileType(file)" class="preview-cover-excel">
+            <m-icon :name="getIconByFileType(file)" />
           </div>
           <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
           <!-- <el-icon v-else size="30" class="el-upload-list__item-thumbnail"><Document /></el-icon> -->
@@ -212,7 +212,12 @@ export default {
       showViewer.value = false
     }
 
+    /** 移动端部分IOS不支持accept格式问题 */
     const accept = computed(() => {
+      var ua = navigator.userAgent.toLowerCase()
+      if (ua.indexOf('iphone') !== -1) {
+        return ''
+      }
       let ext = 'image/*'
       const { fileTypes } = props.item.options
       if (fileTypes && fileTypes.length > 0) {
@@ -315,32 +320,31 @@ export default {
     })
 
     /** 上传文件之前的钩子 */
-    const handleBeforeUpload = async(file) => {
-      /** 判断照片格式 */
-      const fileTypes = props.item.options.fileTypes || []
-      const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
-      if (!fileTypes.some(ext => extFileName.toLowerCase() === ext.toLowerCase())) {
-        if (props.h5) {
-          showToast(`不支持格式：${file.type}`)
-        } else {
-          proxy.$message.error(`不支持格式：${file.type}`)
+    const handleBeforeUpload = (file) =>
+      new Promise((resolve, reject) => {
+        /** 判断照片格式 */
+        const fileTypes = props.item.options.fileTypes || []
+        const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
+        if (!fileTypes.some(ext => extFileName.toLowerCase() === ext.toLowerCase())) {
+          if (props.h5) {
+            showToast(`不支持格式：${file.type}`)
+          } else {
+            proxy.$message.error(`不支持格式：${file.type}`)
+          }
+          reject()
         }
-        return false
-      }
-      /** 判断文件大小 */
-      const fileMaxSize = props.item.options.fileMaxSize || 5
-      if (file.size >= Number(fileMaxSize) * 1024 * 1024) {
-        if (props.h5) {
-          showToast(`文件大小已超出：${fileMaxSize}MB`)
-        } else {
-          proxy.$message.error(`文件大小已超出：${fileMaxSize}MB`)
+        /** 判断文件大小 */
+        const fileMaxSize = props.item.options.fileMaxSize || 5
+        if (file.size >= Number(fileMaxSize) * 1024 * 1024) {
+          if (props.h5) {
+            showToast(`文件大小已超出：${fileMaxSize}MB`)
+          } else {
+            proxy.$message.error(`文件大小已超出：${fileMaxSize}MB`)
+          }
+          reject()
         }
-        return false
-      }
-      /** 图片压缩处理 */
-      if (props.item.options.reduce && file.type.includes('image')) {
-        return new Promise((resolve) => {
-        // 会将图片修正为正确方向
+        if (props.item.options.reduce && file.type.includes('image')) {
+          // 会将图片修正为正确方向
           new Compressor(file, {
             convertSize: 1000000, // 超出大小压缩
             maxWidth: 800, // 输出图像最大宽度
@@ -355,15 +359,16 @@ export default {
               }
             }
           })
-        })
-      }
-    }
+        }
+      })
+
     /** 文件上传成功时的钩子 */
     const handleOnSuccess = (response, uploadFile, uploadFiles) => {
       // 回写id
       const { id } = response
       if (id) uploadFile.id = id
       uploadFile.type = uploadFile.raw.type
+      console.log('uploadFile :>> ', uploadFile)
 
       const list = uploadFiles.map(m => {
         const { id, name, type, size } = m

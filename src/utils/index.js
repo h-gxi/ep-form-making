@@ -26,7 +26,8 @@ function download(href, name) {
 }
 
 /** 获取文件类型图标 */
-const getIconByFileType = (type) => {
+const getIconByFileType = (file) => {
+  const type = getFileType(file)
   if (type.includes('image/')) {
     return ''
   }
