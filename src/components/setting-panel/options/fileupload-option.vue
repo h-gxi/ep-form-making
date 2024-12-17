@@ -44,7 +44,7 @@
           multiple
           collapse-tags
           collapse-tags-tooltip
-          :max-collapse-tags="2"
+          :max-collapse-tags="4"
           placeholder=""
         >
           <el-option label=".jpg" value="jpg" />
