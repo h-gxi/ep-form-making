@@ -16,11 +16,11 @@
     <template #input>
       <div v-if="fieldModel" class="signature-image">
         <van-image class="image" :src="fieldModel" />
-        <div class="signature-input" @click="onClick">
+        <div v-if="!detail" class="signature-input" @click="onClick">
           <van-icon name="edit" class="icon" /><span>{{ item.options.reSignText || '重新签名' }}</span>
         </div>
       </div>
-      <div v-else class="signature-input" @click="onClick"><van-icon name="edit" class="icon" /><span>{{ item.options.signText || '点击去签名' }}</span></div>
+      <div v-else-if="!detail" class="signature-input" @click="onClick"><van-icon name="edit" class="icon" /><span>{{ item.options.signText || '点击去签名' }}</span></div>
     </template>
   </van-field>
   <widget-form-item
@@ -35,11 +35,11 @@
   >
     <div v-if="fieldModel" class="signature-image">
       <el-image class="image" :src="fieldModel" />
-      <div class="signature-input" @click="onClick">
+      <div v-if="!detail" class="signature-input" @click="onClick">
         <el-icon class="icon"><EditPen /></el-icon><span>{{ item.options.reSignText || '重新签名' }}</span>
       </div>
     </div>
-    <div v-else class="signature-input" @click="onClick"><el-icon class="icon"><EditPen /></el-icon><span>{{ item.options.signText || '点击去签名' }}</span></div>
+    <div v-else-if="!detail" class="signature-input" @click="onClick"><el-icon class="icon"><EditPen /></el-icon><span>{{ item.options.signText || '点击去签名' }}</span></div>
   </widget-form-item>
   <div v-if="show" class="signature-content">
     <van-signature :line-width="item.options.lineWidth" :background-color="item.options.backgroundColor" :pen-color="item.options.penColor" @submit="onSubmit" />
