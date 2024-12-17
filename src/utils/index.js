@@ -25,11 +25,20 @@ function download(href, name) {
   eleLink.remove()
 }
 
+/** 判断是否图片类型文件 */
+const isImageType = (file) => {
+  const type = getFileType(file)
+  if (type.includes('image/')) {
+    return true
+  }
+  return false
+}
+
 /** 获取文件类型图标 */
 const getIconByFileType = (file) => {
   const type = getFileType(file)
   if (type.includes('image/')) {
-    return ''
+    return 'jpg'
   }
   if (type === 'application/msword') {
     return 'doc'
@@ -43,13 +52,16 @@ const getIconByFileType = (file) => {
   if (type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
     return 'xls'
   }
-  // if (type === 'application/vnd.ms-powerpoint') {
-  //   return 'ppt'
-  // }
-  // if (type === 'application/vnd.openxmlformats-officedocument.presentationml.presentation') {
-  //   return 'ppt'
-  // }
+  if (type === 'application/vnd.ms-powerpoint') {
+    return 'ppt'
+  }
+  if (type === 'application/vnd.openxmlformats-officedocument.presentationml.presentation') {
+    return 'ppt'
+  }
   if (type === 'application/x-zip-compressed') {
+    return 'zip'
+  }
+  if (type === 'application/octet-stream') {
     return 'zip'
   }
   return 'unknown'
@@ -95,4 +107,4 @@ const savePicture = (picurl) => {
   dtask.start()
 }
 
-export { getFileType, getIconByFileType, downloadByBlob, savePicture }
+export { getFileType, isImageType, getIconByFileType, downloadByBlob, savePicture }

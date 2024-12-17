@@ -36,7 +36,7 @@
             <div class="van-uploader__tip">{{ item.options.tip }}</div>
           </div>
           <template #preview-cover="{ type }">
-            <div v-if="getIconByFileType({type})" class="preview-cover-excel">
+            <div v-if="!isImageType({type})" class="preview-cover-excel">
               <m-icon :name="getIconByFileType({type})" />
             </div>
           </template>
@@ -78,11 +78,10 @@
       <el-button v-if="item.options.listType!=='picture-card' && !detail && !hiddenUploadBtn" type="default">{{ item.options.btn || '添加' }}</el-button>
       <template v-if="item.options.listType!=='text'" #file="{ file }">
         <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
-          <div v-if="getIconByFileType(file)" class="preview-cover-excel">
+          <img v-if="isImageType(file)" class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+          <div v-else class="preview-cover-excel">
             <m-icon :name="getIconByFileType(file)" />
           </div>
-          <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
-          <!-- <el-icon v-else size="30" class="el-upload-list__item-thumbnail"><Document /></el-icon> -->
           <div class="el-upload-list__item-info">
             <a class="el-upload-list__item-name">
               <span class="el-upload-list__item-file-name">{{ file.name }}</span>
@@ -113,11 +112,10 @@
           </span>
         </div>
         <div v-if="item.options.listType==='picture-card'" class="flex-center">
-          <div v-if="getIconByFileType(file)" class="preview-cover-excel">
+          <img v-if="isImageType(file)" class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+          <div v-else class="preview-cover-excel">
             <m-icon :name="getIconByFileType(file)" />
           </div>
-          <img v-else class="el-upload-list__item-thumbnail" :src="file.url" alt="">
-          <!-- <el-icon v-else size="30" class="el-upload-list__item-thumbnail"><Document /></el-icon> -->
           <el-progress
             v-if="file.status === 'uploading'"
             type="circle"
@@ -175,7 +173,7 @@ import Compressor from 'compressorjs'
 import { ref, computed, watch, getCurrentInstance, onMounted } from 'vue'
 import props from './props'
 import field from './field'
-import { getFileType, downloadByBlob, getIconByFileType, savePicture } from '../../../utils'
+import { getFileType, downloadByBlob, isImageType, getIconByFileType, savePicture } from '../../../utils'
 import { showToast } from 'vant'
 
 export default {
@@ -324,8 +322,9 @@ export default {
       new Promise((resolve, reject) => {
         /** 判断照片格式 */
         const fileTypes = props.item.options.fileTypes || []
-        const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
-        if (!fileTypes.some(ext => extFileName.toLowerCase() === ext.toLowerCase())) {
+        // const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
+        const extFileName = getIconByFileType(file)
+        if (!fileTypes.some(ext => extFileName === ext.toLowerCase())) {
           if (props.h5) {
             showToast(`不支持格式：${file.type}`)
           } else {
@@ -490,6 +489,7 @@ export default {
       fileMaxSize,
       afterRead,
       getFileType,
+      isImageType,
       getIconByFileType,
       downloadFile,
       savePicture,

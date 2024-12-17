@@ -45,15 +45,11 @@
           collapse-tags
           collapse-tags-tooltip
           :max-collapse-tags="2"
-          placeholder="image/*"
+          placeholder=""
         >
           <el-option label=".jpg" value="jpg" />
-          <el-option label=".jpeg" value="jpeg" />
-          <el-option label=".png" value="png" />
           <el-option label=".doc" value="doc" />
-          <el-option label=".docx" value="docx" />
           <el-option label=".xls" value="xls" />
-          <el-option label=".xlsx" value="xlsx" />
           <el-option label=".zip" value="zip" />
         </el-select>
       </el-form-item>

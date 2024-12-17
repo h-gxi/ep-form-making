@@ -279,7 +279,7 @@ export const basicFields = [
       limit: 10, // 最大数量
       fileMaxSize: 10, // 文件大小MB
       listType: 'picture-card', // 文件列表类型
-      fileTypes: ['jpg', 'jpeg', 'png'], // ['doc', 'docx', 'xls', 'xlsx']
+      fileTypes: ['jpg', 'xls'], // ['jpg', 'doc', 'xls', 'zip']
       tip: '最多上传10个附件', // 提示
       disabled: false,
       required: false,
@@ -462,7 +462,7 @@ export const complexFields = [
           limit: 10,
           fileMaxSize: 10,
           listType: 'picture-card',
-          fileTypes: ['jpg', 'jpeg', 'png'],
+          fileTypes: ['jpg', 'doc', 'xls', 'zip'],
           tip: '最多上传10个附件',
           isHide: false,
           disabled: false,

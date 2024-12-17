@@ -425,9 +425,10 @@
             "fileMaxSize": 10,
             "listType": "picture-card",
             "fileTypes": [
-              "jpg",
-              "jpeg",
-              "png"
+              "jpg", 
+              "doc", 
+              "xls", 
+              "zip"
             ],
             "tip": "最多上传10个附件",
             "disabled": false,
