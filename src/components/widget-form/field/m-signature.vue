@@ -41,7 +41,7 @@
     </div>
     <div v-else-if="!detail" class="signature-input" @click="onClick"><el-icon class="icon"><EditPen /></el-icon><span>{{ item.options.signText || '点击去签名' }}</span></div>
   </widget-form-item>
-  <div v-if="show" class="signature-content">
+  <div v-if="show && !detail" class="signature-content">
     <van-signature :line-width="item.options.lineWidth" :background-color="item.options.backgroundColor" :pen-color="item.options.penColor" @submit="onSubmit" />
     <div v-if="showOverlay" class="overlay" @click="showOverlay = false">请在此空白处签名</div>
   </div>
