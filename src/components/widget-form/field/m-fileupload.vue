@@ -216,10 +216,13 @@ export default {
       if (ua.indexOf('iphone') !== -1) {
         return ''
       }
-      let ext = 'image/*'
+      let ext = ''
       const { fileTypes } = props.item.options
       if (fileTypes && fileTypes.length > 0) {
-        ext = '.' + props.item.options.fileTypes.join(',.')
+        if (fileTypes.includes('jpg')) {
+          ext = 'image/*'
+        }
+        ext = '.' + fileTypes.join(',.')
       }
       return ext
     })
@@ -322,16 +325,18 @@ export default {
       new Promise((resolve, reject) => {
         /** 判断照片格式 */
         const fileTypes = props.item.options.fileTypes || []
-        // const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
-        const extFileName = getIconByFileType(file)
-        if (!fileTypes.some(ext => extFileName === ext.toLowerCase())) {
-          if (props.h5) {
-            showToast(`不支持格式：${file.type}`)
-          } else {
-            proxy.$message.error(`不支持格式：${file.type}`)
+        if (fileTypes.length > 0) {
+          const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
+          if (!fileTypes.some(ext => getIconByFileType(file) === ext.toLowerCase())) {
+            if (props.h5) {
+              showToast(`不支持格式：${extFileName || file.type}`)
+            } else {
+              proxy.$message.error(`不支持格式：${extFileName || file.type}`)
+            }
+            reject()
           }
-          reject()
         }
+
         /** 判断文件大小 */
         const fileMaxSize = props.item.options.fileMaxSize || 5
         if (file.size >= Number(fileMaxSize) * 1024 * 1024) {

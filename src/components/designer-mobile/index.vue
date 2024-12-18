@@ -36,9 +36,20 @@
           </template>
           <van-field v-else readonly :placeholder="item.options.placeholder" />
         </div>
-        <div class="footer" :class="{'flex-end': !item.options.optionItems}">
-          <div v-if="item.options.optionItems" class="left">
-            <span @click="addOptionItem(item)"><van-icon name="add-o" />选项</span>
+        <div class="footer">
+          <div class="left">
+            <div v-if="item.options.optionItems">
+              <span class="primary" @click="addOptionItem(item)"><van-icon name="add-o" />选项</span>
+            </div>
+            <div v-if="item.options.fileTypes">
+              <van-checkbox-group v-model="item.options.fileTypes" direction="horizontal" style="align-items: center;">
+                <span>附件：</span>
+                <van-checkbox name="jpg">jpg</van-checkbox>
+                <van-checkbox name="doc">doc</van-checkbox>
+                <van-checkbox name="xls">xls</van-checkbox>
+                <van-checkbox name="zip">zip</van-checkbox>
+              </van-checkbox-group>
+            </div>
           </div>
           <div class="right">
             <span><van-checkbox v-model="item.options.required">必填</van-checkbox></span>
@@ -314,7 +325,7 @@ export default {
           limit: 10, // 最大数量
           fileMaxSize: 10, // 文件大小MB
           listType: 'picture-card', // 文件列表类型
-          fileTypes: ['jpg', 'jpeg', 'png'], // ['doc', 'docx', 'xls', 'xlsx']
+          fileTypes: ['jpg', 'doc', 'xls', 'zip'],
           tip: '最多上传10个附件', // 提示
           disabled: false,
           required: true,
@@ -582,16 +593,15 @@ export default {
       .footer {
         padding: 8px 0;
         display: flex;
-        justify-content: space-between;
         font-size: 12px;
         font-weight: 500;
 
-        &.flex-end {
-          justify-content: flex-end;
-        }
-
         .left {
-          color: var(--van-primary-color);
+          flex:1;
+          color: #999999;
+          .primary {
+            color: var(--van-primary-color);
+          }
         }
 
         .right {
