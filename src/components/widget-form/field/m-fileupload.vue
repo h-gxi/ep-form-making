@@ -216,15 +216,31 @@ export default {
       if (ua.indexOf('iphone') !== -1) {
         return ''
       }
-      let ext = ''
-      const { fileTypes } = props.item.options
-      if (fileTypes && fileTypes.length > 0) {
-        if (fileTypes.includes('jpg')) {
-          ext = 'image/*'
-        }
-        ext = '.' + fileTypes.join(',.')
+      const types = []
+      if (props.item.options.fileTypes) {
+        props.item.options.fileTypes.forEach(type => {
+          if (type === 'jpg') {
+            types.push('image/*')
+          }
+          if (type === 'doc') {
+            types.push('application/msword')
+            types.push('application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+          }
+          if (type === 'xls') {
+            types.push('application/vnd.ms-excel')
+            types.push('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+          }
+          if (type === 'ppt') {
+            types.push('application/vnd.ms-powerpoint')
+            types.push('application/vnd.openxmlformats-officedocument.presentationml.presentation')
+          }
+          if (type === 'zip') {
+            types.push('application/x-zip-compressed')
+            types.push('application/octet-stream')
+          }
+        })
       }
-      return ext
+      return types.join(',')
     })
 
     /** 上传文件列表 */
@@ -327,7 +343,8 @@ export default {
         const fileTypes = props.item.options.fileTypes || []
         if (fileTypes.length > 0) {
           const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
-          if (!fileTypes.some(ext => getIconByFileType(file) === ext.toLowerCase())) {
+          console.log('fileTypes :>> ', fileTypes, getIconByFileType(file))
+          if (!fileTypes.some(ext => getIconByFileType(file) === ext)) {
             if (props.h5) {
               showToast(`不支持格式：${extFileName || file.type}`)
             } else {
@@ -361,8 +378,11 @@ export default {
               } else {
                 proxy.$message.error('图片压缩错误！')
               }
+              reject()
             }
           })
+        } else {
+          resolve()
         }
       })
 

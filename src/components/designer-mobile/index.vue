@@ -43,10 +43,10 @@
             </div>
             <div v-if="item.options.fileTypes">
               <van-checkbox-group v-model="item.options.fileTypes" direction="horizontal" style="align-items: center;">
-                <span>附件：</span>
-                <van-checkbox name="jpg">jpg</van-checkbox>
-                <van-checkbox name="doc">doc</van-checkbox>
-                <van-checkbox name="xls">xls</van-checkbox>
+                <span>类型：</span>
+                <van-checkbox name="jpg">jpeg</van-checkbox>
+                <van-checkbox name="doc">docx</van-checkbox>
+                <van-checkbox name="xls">xlsx</van-checkbox>
                 <van-checkbox name="zip">zip</van-checkbox>
               </van-checkbox-group>
             </div>

@@ -47,10 +47,10 @@
           :max-collapse-tags="4"
           placeholder=""
         >
-          <el-option label=".jpg" value="jpg" />
-          <el-option label=".doc" value="doc" />
-          <el-option label=".xls" value="xls" />
-          <el-option label=".zip" value="zip" />
+          <el-option label="jpeg" value="jpg" />
+          <el-option label="docx" value="doc" />
+          <el-option label="xlsx" value="xls" />
+          <el-option label="zip" value="zip" />
         </el-select>
       </el-form-item>
 
