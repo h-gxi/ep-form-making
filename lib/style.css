@@ -81,19 +81,19 @@
     --van-uploader-icon-size: 25px;
     --van-uploader-delete-icon-size: 22px;
 }
-.flex-center[data-v-4e773c76] {
+.flex-center[data-v-2b13f02f] {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-grow: 1;
 }
-.ep-fileupload.isHide[data-v-4e773c76] {
+.ep-fileupload.isHide[data-v-2b13f02f] {
   opacity: 0.5;
 }
-.ep-fileupload.isHide[data-v-4e773c76] .el-form-item__content {
+.ep-fileupload.isHide[data-v-2b13f02f] .el-form-item__content {
   pointer-events: none !important;
 }
-.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions[data-v-4e773c76] {
+.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions[data-v-2b13f02f] {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -109,87 +109,87 @@
   background-color: rgba(0, 0, 0, 0.04);
   transition: opacity var(--el-transition-duration);
 }
-.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions[data-v-4e773c76]:hover {
+.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions[data-v-2b13f02f]:hover {
   opacity: 1;
 }
-.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions:hover span[data-v-4e773c76] {
+.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions:hover span[data-v-2b13f02f] {
   display: inline-flex;
 }
-.ep-fileupload .el-upload-list--picture .el-upload-list__item-name[data-v-4e773c76] {
+.ep-fileupload .el-upload-list--picture .el-upload-list__item-name[data-v-2b13f02f] {
   line-height: 16px;
 }
-.ep-fileupload .el-upload-list--picture .el-upload-list__item-thumbnail[data-v-4e773c76] {
+.ep-fileupload .el-upload-list--picture .el-upload-list__item-thumbnail[data-v-2b13f02f] {
   margin: 0;
   width: 30px;
   height: 30px;
   z-index: auto;
 }
-.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions span[data-v-4e773c76] {
+.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions span[data-v-2b13f02f] {
   display: none;
   cursor: pointer;
 }
-.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions span.el-upload-list__item-preview[data-v-4e773c76] {
+.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions span.el-upload-list__item-preview[data-v-2b13f02f] {
   width: 50%;
   padding-left: 8px;
 }
-.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions span.el-upload-list__item-action[data-v-4e773c76] {
+.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions span.el-upload-list__item-action[data-v-2b13f02f] {
   color: var(--el-text-color-regular);
   border-radius: 2px;
 }
-.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions span.el-upload-list__item-action[data-v-4e773c76]:hover {
+.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions span.el-upload-list__item-action[data-v-2b13f02f]:hover {
   background-color: rgba(0, 0, 0, 0.05);
 }
-.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions span .action-icon[data-v-4e773c76] {
+.ep-fileupload .el-upload-list--picture .el-upload-list__item-actions span .action-icon[data-v-2b13f02f] {
   margin: 5px;
 }
-.ep-fileupload .el-upload-list--picture .el-icon--close[data-v-4e773c76] {
+.ep-fileupload .el-upload-list--picture .el-icon--close[data-v-2b13f02f] {
   z-index: 1;
 }
-.ep-fileupload .el-upload__tip[data-v-4e773c76] {
+.ep-fileupload .el-upload__tip[data-v-2b13f02f] {
   font-size: 12px;
   color: var(--el-color-info);
   margin-top: 7px;
 }
-.ep-fileupload[data-v-4e773c76] .hiddenUploadBtn .el-upload-list .el-upload--picture-card {
+.ep-fileupload[data-v-2b13f02f] .hiddenUploadBtn .el-upload-list .el-upload--picture-card {
   display: none !important;
 }
-.ep-fileupload[data-v-4e773c76] .el-upload-list--picture-card .el-upload-list__item {
+.ep-fileupload[data-v-2b13f02f] .el-upload-list--picture-card .el-upload-list__item {
   width: 100px !important;
   height: 100px !important;
 }
-.ep-fileupload[data-v-4e773c76] .el-upload-list--picture-card .el-upload--picture-card {
+.ep-fileupload[data-v-2b13f02f] .el-upload-list--picture-card .el-upload--picture-card {
   width: 100px !important;
   height: 100px !important;
 }
-.ep-fileupload[data-v-4e773c76] .el-upload-list--picture-card .el-upload-list__item-thumbnail {
+.ep-fileupload[data-v-2b13f02f] .el-upload-list--picture-card .el-upload-list__item-thumbnail {
   height: auto !important;
 }
-.ep-fileupload[data-v-4e773c76] .el-progress__text {
+.ep-fileupload[data-v-2b13f02f] .el-progress__text {
   color: #fff;
 }
-.ep-fileupload[data-v-4e773c76] .el-upload-list--picture-card .el-upload-list__item {
+.ep-fileupload[data-v-2b13f02f] .el-upload-list--picture-card .el-upload-list__item {
   width: 100px !important;
   height: 100px !important;
 }
-.ep-fileupload[data-v-4e773c76] .el-upload-list--picture-card .el-upload--picture-card {
+.ep-fileupload[data-v-2b13f02f] .el-upload-list--picture-card .el-upload--picture-card {
   width: 100px !important;
   height: 100px !important;
 }
-.ep-fileupload[data-v-4e773c76] .el-upload-list--picture-card .el-upload-list__item-thumbnail {
+.ep-fileupload[data-v-2b13f02f] .el-upload-list--picture-card .el-upload-list__item-thumbnail {
   height: auto !important;
 }
-.van-upload__tip[data-v-4e773c76] {
+.van-upload__tip[data-v-2b13f02f] {
   font-size: 12px;
   color: var(--el-color-info);
   margin-top: 7px;
 }
-.van-uploader__upload[data-v-4e773c76] {
+.van-uploader__upload[data-v-2b13f02f] {
   margin-right: 0 !important;
 }
-.van-field--label-top[data-v-4e773c76] .van-uploader__preview:nth-child(3n) {
+.van-field--label-top[data-v-2b13f02f] .van-uploader__preview:nth-child(3n) {
   margin-right: 0 !important;
 }
-.preview-cover-excel[data-v-4e773c76] {
+.preview-cover-excel[data-v-2b13f02f] {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -197,11 +197,11 @@
   background: var(--van-uploader-file-background);
   font-size: 45px;
 }
-.van-uploader__tip[data-v-4e773c76] {
+.van-uploader__tip[data-v-2b13f02f] {
   font-size: var(--van-font-size-xs);
   color: var(--van-gray-6);
 }
-[data-v-4e773c76] .el-progress__text {
+[data-v-2b13f02f] .el-progress__text {
   color: #fff;
 }.signature-image {
   display: flex;
