@@ -32,7 +32,17 @@
           <div><span>{{ item.options.signText }}</span></div>
         </div>
         <div v-else class="value">
-          <van-field v-if="item.type==='textarea'" type="textarea" rows="1" autosize :maxlength="item.options.maxlength" show-word-limit readonly :placeholder="item.options.placeholder" />
+          <van-field
+            v-if="item.type==='textarea'"
+            type="textarea"
+            rows="1"
+            autosize
+            :maxlength="item.options.maxlength"
+            show-word-limit
+            readonly
+            :placeholder="item.options.placeholder"
+            @click-input.stop="onShowTextareaSetting(item)"
+          />
           <template v-else-if="item.options.optionItems">
             <van-field v-for="(opt,n) in item.options.optionItems" :key="n" v-model="opt.label" :placeholder="item.options.placeholder">
               <template #left-icon>
@@ -113,6 +123,11 @@
       close-on-click-action
       @select="onActionSelect"
     />
+    <van-dialog v-model:show="showDialog" title="选项设置" width="280" show-cancel-button>
+      <div class="dialog-textarea">
+        <van-field v-model="selected.options.maxlength" type="digit" :min="10" :max="3000" label="最大字符数" placeholder="请输入整数" />
+      </div>
+    </van-dialog>
   </div>
 </template>
 
@@ -451,6 +466,13 @@ export default {
       designerCardList.value.splice(index, 1, ...designerCardList.value.splice(index + 1, 1, designerCardList.value[index]))
     }
 
+    /** 弹窗修改配置项 */
+    const showDialog = ref(false)
+    const onShowTextareaSetting = (item) => {
+      selected.value = item
+      showDialog.value = true
+    }
+
     /** 弹窗更多操作面板 */
     const showAction = ref(false)
     const selected = ref(null)
@@ -518,8 +540,11 @@ export default {
       moveUp,
       moveDown,
       showAdd,
+      showDialog,
       showAction,
+      selected,
       actions,
+      onShowTextareaSetting,
       onShowAction,
       onActionSelect,
       addInput,
@@ -751,6 +776,10 @@ export default {
         }
       }
     }
+  }
+
+  .dialog-textarea {
+    padding: 15px;
   }
 }
 </style>
