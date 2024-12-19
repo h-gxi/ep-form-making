@@ -17,9 +17,15 @@
           <van-icon name="jiantoushang" class-prefix="m-icon" :color="iconColor(i,0)" @click="moveUp(i)" />
           <van-icon name="jiantouxia" class-prefix="m-icon" :color="iconColor(i,1)" @click="moveDown(i)" />
         </div>
-        <div v-if="item.type==='fileupload'" class="uploader">
-          <van-icon name="photograph" />
-          <div><span>{{ item.options.tip }}</span></div>
+        <div v-if="item.type==='fileupload'">
+          <div v-if="item.options.listType==='picture-card'" class="uploader-card">
+            <van-icon name="photograph" />
+            <div><span>{{ item.options.tip }}</span></div>
+          </div>
+          <div v-else class="uploader-file">
+            <van-button icon="plus" type="primary" size="small" disabled>上传文件</van-button>
+            <div class="tip"><span>{{ item.options.tip }}</span></div>
+          </div>
         </div>
         <div v-else-if="item.type==='signature'" class="signature">
           <van-icon name="edit" class="icon" />
@@ -354,9 +360,9 @@ export default {
           reduce: true, // 使用压缩图片上传
           limit: 10, // 最大数量
           fileMaxSize: 10, // 文件大小MB
-          listType: 'picture-card', // 文件列表类型
+          listType: 'picture', // 文件列表类型
           fileTypes: ['jpg', 'doc', 'xls', 'zip'],
-          tip: '最多上传10个附件', // 提示
+          tip: '最多上传10个文件', // 提示
           disabled: false,
           required: true,
           requiredMessage: '不能为空！'
@@ -579,7 +585,7 @@ export default {
           font-size: 12px;
         }
       }
-      .uploader {
+      .uploader-card {
         display: flex;
         flex-direction: column;
         border-radius: 8px;
@@ -599,6 +605,15 @@ export default {
           font-size: 10px;
           color: #999999;
           line-height: 10px;
+        }
+      }
+      .uploader-file {
+        margin: 8px 0;
+        .tip {
+          font-weight: 500;
+          font-size: 10px;
+          color: #999999;
+          margin-top: 10px;
         }
       }
       .signature {
