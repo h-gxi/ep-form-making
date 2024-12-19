@@ -6,6 +6,27 @@
   "description": "表单设计器",
   "glyphs": [
     {
+      "icon_id": "6233085",
+      "name": "PDF图标",
+      "font_class": "pdf",
+      "unicode": "e648",
+      "unicode_decimal": 58952
+    },
+    {
+      "icon_id": "6233087",
+      "name": "PPT图标",
+      "font_class": "ppt",
+      "unicode": "e64a",
+      "unicode_decimal": 58954
+    },
+    {
+      "icon_id": "1591987",
+      "name": "组件-图片",
+      "font_class": "picture",
+      "unicode": "e640",
+      "unicode_decimal": 58944
+    },
+    {
       "icon_id": "19397516",
       "name": "通用图标",
       "font_class": "unknown",
@@ -46,13 +67,6 @@
       "font_class": "number-field",
       "unicode": "e600",
       "unicode_decimal": 58880
-    },
-    {
-      "icon_id": "14736193",
-      "name": "签名",
-      "font_class": "qianming",
-      "unicode": "e62f",
-      "unicode_decimal": 58927
     },
     {
       "icon_id": "21060047",

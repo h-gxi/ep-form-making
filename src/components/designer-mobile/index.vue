@@ -26,7 +26,7 @@
           <div><span>{{ item.options.signText }}</span></div>
         </div>
         <div v-else class="value">
-          <van-field v-if="item.type==='textarea'" type="textarea" rows="1" autosize maxlength="3000" show-word-limit readonly :placeholder="item.options.placeholder" />
+          <van-field v-if="item.type==='textarea'" type="textarea" rows="1" autosize :maxlength="item.options.maxlength" show-word-limit readonly :placeholder="item.options.placeholder" />
           <template v-else-if="item.options.optionItems">
             <van-field v-for="(opt,n) in item.options.optionItems" :key="n" v-model="opt.label" :placeholder="item.options.placeholder">
               <template #left-icon>
@@ -41,7 +41,7 @@
             <div v-if="item.options.optionItems">
               <span class="primary" @click="addOptionItem(item)"><van-icon name="add-o" />选项</span>
             </div>
-            <div v-if="item.options.fileTypes">
+            <div v-if="item.icon === 'fileupload'">
               <van-checkbox-group v-model="item.options.fileTypes" direction="horizontal" style="align-items: center;">
                 <span>类型：</span>
                 <van-checkbox name="jpg">jpeg</van-checkbox>
@@ -69,29 +69,29 @@
       <div class="m-designer-create">
         <div class="m-designer-create-header">自定义表单</div>
         <div class="m-designer-create-wrapper">
-          <div class="item" @click="addInput">
-            <m-icon name="input-field" />
-            <div>文本输入</div>
-          </div>
-          <div class="item" @click="addNumber">
-            <m-icon name="number-field" />
-            <div>数字输入</div>
-          </div>
-          <div class="item" @click="addTextarea">
-            <m-icon name="textarea-field" />
-            <div>多行输入</div>
-          </div>
           <div class="item" @click="addRadio">
             <m-icon name="radio-field" />
-            <div>单项选择</div>
+            <div>单选</div>
           </div>
           <div class="item" @click="addCheckbox">
             <m-icon name="checkbox-field" />
-            <div>多项选择</div>
+            <div>多选</div>
+          </div>
+          <div class="item" @click="addTextarea">
+            <m-icon name="textarea-field" />
+            <div>文本填空</div>
+          </div>
+          <div class="item" @click="addNumber">
+            <m-icon name="number-field" />
+            <div>数字填空</div>
+          </div>
+          <div class="item" @click="addPicture">
+            <m-icon name="picture" />
+            <div>图片</div>
           </div>
           <div class="item" @click="addFileupload">
             <m-icon name="fileupload" />
-            <div>附件上传</div>
+            <div>文件</div>
           </div>
           <div class="item" @click="addSignature">
             <m-icon name="signature-field" />
@@ -230,7 +230,7 @@ export default {
           label: '',
           width: 100,
           defaultValue: '',
-          maxlength: '3000',
+          maxlength: '200',
           rows: 3,
           autosize: true,
           showWordLimit: true,
@@ -304,13 +304,43 @@ export default {
       })
       showAdd.value = false
     }
-    /** 添加附件上传组件 */
+    /** 添加图片组件 */
+    const addPicture = () => {
+      const id = 'picture' + generateId()
+      designerCardList.value.push({
+        id,
+        type: 'fileupload',
+        name: '图片上传',
+        icon: 'picture',
+        options: {
+          name: id,
+          label: '',
+          width: 100,
+          defaultValue: [],
+          btn: '添加',
+          camera: false, // 手机端仅拍照上传
+          action: '/api/basic/image-manage/upload', // 上传接口
+          actionBlob: '/api/basic/image-manage', // 服务器地址
+          reduce: true, // 使用压缩图片上传
+          limit: 10, // 最大数量
+          fileMaxSize: 10, // 文件大小MB
+          listType: 'picture-card', // 文件列表类型
+          fileTypes: ['jpg'],
+          tip: '最多上传10个图片', // 提示
+          disabled: false,
+          required: true,
+          requiredMessage: '不能为空！'
+        }
+      })
+      showAdd.value = false
+    }
+    /** 添加文件组件 */
     const addFileupload = () => {
       const id = 'fileupload' + generateId()
       designerCardList.value.push({
         id,
         type: 'fileupload',
-        name: '附件上传',
+        name: '文件上传',
         icon: 'fileupload',
         options: {
           name: id,
@@ -491,6 +521,7 @@ export default {
       addTextarea,
       addRadio,
       addCheckbox,
+      addPicture,
       addFileupload,
       addSignature,
       verification
