@@ -13,6 +13,7 @@
             placeholder="请输入标题"
             :required="item.options.required"
             :border="false"
+            :readonly="disabled"
           />
           <van-icon name="jiantoushang" class-prefix="m-icon" :color="iconColor(i,0)" @click="moveUp(i)" />
           <van-icon name="jiantouxia" class-prefix="m-icon" :color="iconColor(i,1)" @click="moveDown(i)" />
@@ -44,7 +45,7 @@
             @click-input.stop="onShowTextareaSetting(item)"
           />
           <template v-else-if="item.options.optionItems">
-            <van-field v-for="(opt,n) in item.options.optionItems" :key="n" v-model="opt.label" :placeholder="item.options.placeholder">
+            <van-field v-for="(opt,n) in item.options.optionItems" :key="n" v-model="opt.label" :placeholder="item.options.placeholder" :readonly="disabled">
               <template #left-icon>
                 <van-icon name="remove" class-prefix="m-icon" color="#FF4848" @click="delOptionItem(item,n)" />
               </template>
@@ -58,7 +59,7 @@
               <span class="primary" @click="addOptionItem(item)"><van-icon name="add-o" />选项</span>
             </div>
             <div v-if="item.icon === 'fileupload'">
-              <van-checkbox-group v-model="item.options.fileTypes" direction="horizontal" style="align-items: center;">
+              <van-checkbox-group v-model="item.options.fileTypes" direction="horizontal" :disabled="disabled" style="align-items: center;">
                 <span>类型：</span>
                 <van-checkbox name="jpg">jpeg</van-checkbox>
                 <van-checkbox name="doc">docx</van-checkbox>
@@ -68,13 +69,13 @@
             </div>
           </div>
           <div class="right">
-            <span><van-checkbox v-model="item.options.required">必填</van-checkbox></span>
+            <span><van-checkbox v-model="item.options.required" :disabled="disabled">必填</van-checkbox></span>
             <van-icon name="ellipsis" @click="onShowAction(item)" />
           </div>
         </div>
       </div>
     </div>
-    <div class="m-designer-btn-add" @click="showAdd=true">
+    <div class="m-designer-btn-add" @click="onShowAdd">
       <van-icon name="plus" />{{ addBtn }}
     </div>
     <van-popup
@@ -152,6 +153,11 @@ export default {
     addBtn: {
       type: String,
       default: '提交项'
+    },
+    /** 禁止修改 */
+    disabled: {
+      type: Boolean,
+      default: false
     }
   },
   emits: ['update:modelValue'],
@@ -174,6 +180,10 @@ export default {
 
     /** 添加自定义组件面板 */
     const showAdd = ref(false)
+    const onShowAdd = () => {
+      if (props.disabled) return false
+      showAdd.value = true
+    }
 
     /** 添加文本输入组件 */
     const addInput = () => {
@@ -435,6 +445,7 @@ export default {
 
     /** 添加选项 */
     const addOptionItem = (item) => {
+      if (props.disabled) return false
       if (Array.isArray(item.options.optionItems)) {
         const last = item.options.optionItems[item.options.optionItems.length - 1]
         if (last) {
@@ -446,6 +457,7 @@ export default {
     }
     /** 移除选项 */
     const delOptionItem = (item, index) => {
+      if (props.disabled) return false
       if (Array.isArray(item.options.optionItems)) {
         if (item.options.optionItems.length <= 2) {
           return showToast('至少要保留两个选项')
@@ -456,6 +468,7 @@ export default {
 
     /** 向上移动排序 */
     const moveUp = (index) => {
+      if (props.disabled) return false
       if (index === 0) {
         return false
       }
@@ -464,6 +477,7 @@ export default {
 
     /** 向下移动排序 */
     const moveDown = (index) => {
+      if (props.disabled) return false
       if (index === designerCardList.value.length - 1) {
         return false
       }
@@ -473,6 +487,7 @@ export default {
     /** 弹窗修改配置项 */
     const showDialog = ref(false)
     const onShowTextareaSetting = (item) => {
+      if (props.disabled) return false
       selected.value = item
       console.log('item :>> ', item)
       showDialog.value = true
@@ -486,11 +501,13 @@ export default {
     ]
     /** 打开操作面板 */
     const onShowAction = (item) => {
+      if (props.disabled) return false
       selected.value = item
       showAction.value = true
     }
     /** 操作面板选项触发事件 */
     const onActionSelect = (action, index) => {
+      if (props.disabled) return false
       if (selected.value) {
         const n = designerCardList.value.findIndex(m => m === selected.value)
         designerCardList.value.splice(n, 1)
@@ -549,6 +566,7 @@ export default {
       showAction,
       selected,
       actions,
+      onShowAdd,
       onShowTextareaSetting,
       onShowAction,
       onActionSelect,
