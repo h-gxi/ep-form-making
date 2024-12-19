@@ -67,7 +67,7 @@
       position="bottom"
     >
       <div class="m-designer-create">
-        <div class="m-designer-create-header">自定义表单</div>
+        <div class="m-designer-create-header">添加表单项类型</div>
         <div class="m-designer-create-wrapper">
           <div class="item" @click="addRadio">
             <m-icon name="radio-field" />
@@ -708,18 +708,18 @@ export default {
       display: flex;
       flex-wrap: wrap;
       align-content: flex-start;
-      padding: 16px;
+      padding: 15px;
       height: 500px;
       overflow-y: auto;
       box-sizing: border-box;
 
       .item {
-        width: 103px;
-        height: 103px;
+        width: 75px;
+        height: 75px;
         border-radius: 8px;
         background: #F4F5F9;
-        margin-right: 16px;
-        margin-bottom: 16px;
+        margin-right: 15px;
+        margin-bottom: 15px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -727,7 +727,7 @@ export default {
         font-size: 13px;
         font-weight: 500;
 
-        &:nth-child(3n) {
+        &:nth-child(4n) {
           margin-right: 0;
         }
         .svg-icon {
