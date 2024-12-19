@@ -50,7 +50,7 @@
               </template>
             </van-field>
           </template>
-          <van-field v-else readonly :placeholder="item.options.placeholder" />
+          <van-field v-else readonly :placeholder="item.options.placeholder" @click-input.stop="onShowTextareaSetting(item)" />
         </div>
         <div class="footer">
           <div class="left">
@@ -124,8 +124,12 @@
       @select="onActionSelect"
     />
     <van-dialog v-model:show="showDialog" title="选项设置" width="280" show-cancel-button>
-      <div class="dialog-textarea">
+      <div v-if="selected.type==='textarea'" class="dialog-content">
         <van-field v-model="selected.options.maxlength" type="digit" :min="10" :max="3000" label="最大字符数" placeholder="请输入整数" />
+      </div>
+      <div v-if="selected.type==='input' && selected.options.type==='number'" class="dialog-content">
+        <van-field v-model="selected.options.min" type="digit" :min="0" :max="selected.options.max" label="最小值" placeholder="请输入整数" />
+        <van-field v-model="selected.options.max" type="digit" :min="selected.options.min" :max="999999999" label="最大值" placeholder="请输入整数" />
       </div>
     </van-dialog>
   </div>
@@ -470,6 +474,7 @@ export default {
     const showDialog = ref(false)
     const onShowTextareaSetting = (item) => {
       selected.value = item
+      console.log('item :>> ', item)
       showDialog.value = true
     }
 
@@ -778,7 +783,7 @@ export default {
     }
   }
 
-  .dialog-textarea {
+  .dialog-content {
     padding: 15px;
   }
 }
