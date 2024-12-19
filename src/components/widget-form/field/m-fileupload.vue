@@ -28,15 +28,21 @@
           :deletable="!detail"
           :disabled="item.options && item.options.disabled"
           :preview-options="{closeable: true, showIndex: false}"
+          :class="[item.options.listType]"
           result-type="dataUrl"
           @click-preview="onClickPreview"
         >
-          <div class="van-uploader__upload">
+          <div v-if="item.options.listType==='picture-card'" class="van-uploader__upload">
             <van-icon name="photograph" class="van-uploader__upload-icon" />
             <div class="van-uploader__tip">{{ item.options.tip }}</div>
           </div>
+          <div v-else class="file-btn">
+            <van-button icon="plus" type="primary" size="small">上传文件</van-button>
+            <div class="van-uploader__tip">{{ item.options.tip }}</div>
+          </div>
+
           <template #preview-cover="{ type }">
-            <div v-if="!isImageType({type})" class="preview-cover-excel">
+            <div v-if="!isImageType({type})" class="preview-cover-file-icon">
               <m-icon :name="getIconByFileType({type})" />
             </div>
           </template>
@@ -79,7 +85,7 @@
       <template v-if="item.options.listType!=='text'" #file="{ file }">
         <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
           <img v-if="isImageType(file)" class="el-upload-list__item-thumbnail" :src="file.url" alt="">
-          <div v-else class="preview-cover-excel">
+          <div v-else class="ep-preview-cover-file-icon">
             <m-icon :name="getIconByFileType(file)" />
           </div>
           <div class="el-upload-list__item-info">
@@ -113,7 +119,7 @@
         </div>
         <div v-if="item.options.listType==='picture-card'" class="flex-center">
           <img v-if="isImageType(file)" class="el-upload-list__item-thumbnail" :src="file.url" alt="">
-          <div v-else class="preview-cover-excel">
+          <div v-else class="ep-preview-cover-file-icon">
             <m-icon :name="getIconByFileType(file)" />
           </div>
           <el-progress
@@ -288,32 +294,32 @@ export default {
       }
     }, { immediate: true })
 
-    // setTimeout(() => {
-    //   emit('update:modelValue', [
-    //     {
-    //       id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-    //       name: 'food1.doc',
-    //       type: 'application/msword',
-    //       size: 400960
-    //     }, {
-    //       id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
-    //       name: 'food2.jpeg',
-    //       type: 'image/jpeg',
-    //       size: 400960
-    //     }, {
-    //       id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
-    //       name: 'food3.jpeg',
-    //       type: 'image/jpeg',
-    //       size: 400960
-    //     },
-    //     {
-    //       id: '3a16a1e4-5a44-c1f2-edb8-7cb4ec0fcdd2',
-    //       name: '成绩模板.xlsx',
-    //       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    //       size: 9581
-    //     }
-    //   ])
-    // }, 3000)
+    setTimeout(() => {
+      emit('update:modelValue', [
+        {
+          id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
+          name: 'food1.doc',
+          type: 'application/msword',
+          size: 400960
+        }, {
+          id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
+          name: 'food2.jpeg',
+          type: 'image/jpeg',
+          size: 400960
+        }, {
+          id: '3a0f116a-95ce-35eb-0f87-d0f3d3224ab1',
+          name: 'food3.jpeg',
+          type: 'image/jpeg',
+          size: 400960
+        },
+        {
+          id: '3a16a1e4-5a44-c1f2-edb8-7cb4ec0fcdd2',
+          name: '成绩模板.xlsx',
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          size: 9581
+        }
+      ])
+    }, 3000)
 
     /** 移除图片 */
     const handleRemove = (file) => {
@@ -532,13 +538,6 @@ export default {
   }
 }
 </script>
-<style>
-  :root {
-    --van-uploader-size: 101px;
-    --van-uploader-icon-size: 25px;
-    --van-uploader-delete-icon-size: 22px;
-  }
-</style>
 
 <style lang="scss" scoped>
 
@@ -556,7 +555,17 @@ export default {
         pointer-events: none !important;
       }
     }
+    .ep-preview-cover-file-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      font-size: 45px;
+    }
     .el-upload-list--picture {
+      .ep-preview-cover-file-icon {
+        font-size: 30px;
+      }
       .el-upload-list__item-actions {
         position: absolute;
         width: 100%;
@@ -597,7 +606,7 @@ export default {
         cursor: pointer;
         &.el-upload-list__item-preview{
           width: 50%;
-          padding-left: 8px;
+          padding-left: 16px;
         }
 
         &.el-upload-list__item-action{
@@ -664,39 +673,83 @@ export default {
     }
   }
 
-  .van-upload__tip {
-    font-size: 12px;
-    color: var(--el-color-info);
-    margin-top: 7px;
-  }
-
-  .van-uploader__upload {
-    margin-right: 0 !important;
-    // border-radius: 10px;
-  }
-
-  .van-field--label-top {
-    :deep(.van-uploader__preview:nth-child(3n)) {
-      margin-right: 0 !important;
+  .van-uploader {
+    &.picture {
+      .van-uploader__upload {
+        width: 78px;
+        height: 78px;
+        border-radius: 10px;
+      }
+      :deep(.van-uploader__file) {
+        width: 78px;
+        height: 78px;
+        border-radius: 10px;
+      }
+      :deep(.van-uploader__preview-image) {
+        width: 78px;
+        height: 78px;
+        border-radius: 10px;
+      }
+      :deep(.van-uploader__preview:nth-child(4n)) {
+        margin-right: 0;
+      }
+      :deep(.van-uploader__preview-delete--shadow) {
+        border-radius: 0 10px 0 8px;
+        width: 18px;
+        height: 16px;
+        background: rgba(0, 0, 0, .5);
+      }
+      :deep(.van-uploader__preview-delete-icon) {
+        top: 1px;
+        right: 3px;
+      }
     }
-  }
 
-  .preview-cover-excel {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    background: var(--van-uploader-file-background);
-    font-size: 45px;
-  }
-
-  .van-uploader__tip {
-    font-size: var(--van-font-size-xs);
-    color: var(--van-gray-6);
-  }
-
-  :deep(.el-progress__text) {
-    color: #fff;
+    &.picture-card {
+      position: relative;
+      .van-uploader__upload {
+        width: 101px;
+        height: 101px;
+        border-radius: 10px;
+      }
+      :deep(.van-uploader__file) {
+        width: 101px;
+        height: 101px;
+        border-radius: 10px;
+      }
+      :deep(.van-uploader__preview-image) {
+        width: 101px;
+        height: 101px;
+        border-radius: 10px;
+      }
+      :deep(.van-uploader__preview:nth-child(3n)) {
+        margin-right: 0;
+      }
+      :deep(.van-uploader__preview-delete--shadow) {
+        border-radius: 0 10px 0 8px;
+        width: 20px;
+        height: 16px;
+      }
+      :deep(.van-uploader__preview-delete-icon) {
+        top: 1px;
+        right: 4px;
+      }
+    }
+    .file-btn {
+      min-width: 300px;
+    }
+    .van-uploader__tip {
+      font-size: var(--van-font-size-xs);
+      color: var(--van-gray-6);
+    }
+    .preview-cover-file-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      background: var(--van-uploader-file-background);
+      font-size: 45px;
+    }
   }
 </style>
 
