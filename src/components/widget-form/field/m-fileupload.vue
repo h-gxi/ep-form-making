@@ -21,7 +21,7 @@
           :max-count="detail? 0 : item.options && item.options.limit"
           :max-size="fileMaxSize"
           :accept="accept"
-          :capture="item.options.camera ? 'camera':null"
+          :capture="item.options.camera ? 'camera':undefined"
           :before-read="handleBeforeUpload"
           :after-read="afterRead"
           :before-delete="handleRemove"
@@ -218,35 +218,36 @@ export default {
 
     /** 移动端部分IOS不支持accept格式问题 */
     const accept = computed(() => {
-      var ua = navigator.userAgent.toLowerCase()
-      if (ua.indexOf('iphone') !== -1) {
-        return ''
-      }
-      const types = []
-      if (props.item.options.fileTypes) {
-        props.item.options.fileTypes.forEach(type => {
-          if (type === 'jpg') {
-            types.push('image/*')
-          }
-          if (type === 'doc') {
-            types.push('application/msword')
-            types.push('application/vnd.openxmlformats-officedocument.wordprocessingml.document')
-          }
-          if (type === 'xls') {
-            types.push('application/vnd.ms-excel')
-            types.push('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-          }
-          if (type === 'ppt') {
-            types.push('application/vnd.ms-powerpoint')
-            types.push('application/vnd.openxmlformats-officedocument.presentationml.presentation')
-          }
-          if (type === 'zip') {
-            types.push('application/x-zip-compressed')
-            types.push('application/octet-stream')
-          }
-        })
-      }
-      return types.join(',')
+      return ''
+      // var ua = navigator.userAgent.toLowerCase()
+      // if (ua.indexOf('iphone') !== -1) {
+      //   return ''
+      // }
+      // const types = []
+      // if (props.item.options.fileTypes) {
+      //   props.item.options.fileTypes.forEach(type => {
+      //     if (type === 'jpg') {
+      //       types.push('image/*')
+      //     }
+      //     if (type === 'doc') {
+      //       types.push('application/msword')
+      //       types.push('application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+      //     }
+      //     if (type === 'xls') {
+      //       types.push('application/vnd.ms-excel')
+      //       types.push('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+      //     }
+      //     if (type === 'ppt') {
+      //       types.push('application/vnd.ms-powerpoint')
+      //       types.push('application/vnd.openxmlformats-officedocument.presentationml.presentation')
+      //     }
+      //     if (type === 'zip') {
+      //       types.push('application/x-zip-compressed')
+      //       types.push('application/octet-stream')
+      //     }
+      //   })
+      // }
+      // return types.join(',')
     })
 
     /** 上传文件列表 */
