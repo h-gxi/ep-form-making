@@ -290,23 +290,6 @@ export const basicFields = [
     }
   },
   {
-    type: 'correlation',
-    name: '关联审批',
-    icon: 'correlation',
-    options: {
-      name: '',
-      label: '',
-      width: 100,
-      defaultValue: [],
-      selectType: false, // 可选范围 默认全部
-      selectRange: [], // 选择审批
-      limit: 10, // 最大数量
-      tip: '最多关联10个审批', // 提示
-      required: false,
-      requiredMessage: '不能为空！'
-    }
-  },
-  {
     type: 'signature',
     name: '签名',
     icon: 'signature-field',
@@ -327,10 +310,26 @@ export const basicFields = [
       requiredMessage: '不能为空！'
     }
   }
-
 ]
 
 export const complexFields = [
+  {
+    type: 'correlation',
+    name: '关联审批',
+    icon: 'correlation',
+    options: {
+      name: '',
+      label: '',
+      width: 100,
+      defaultValue: [],
+      selectType: false, // 可选范围 默认全部
+      selectRange: [], // 选择审批
+      limit: 10, // 最大数量
+      tip: '最多关联10个审批', // 提示
+      required: false,
+      requiredMessage: '不能为空！'
+    }
+  },
   {
     type: 'card',
     name: '请假组件',
@@ -472,5 +471,26 @@ export const complexFields = [
         hideOptions: ['name', 'width', 'defaultValue', 'action', 'actionBlob', 'disabled', 'required', 'requiredMessage']
       }
     ]
+  },
+  {
+    type: 'input',
+    name: '金额',
+    icon: 'number-field',
+    options: {
+      name: '',
+      label: '',
+      width: 100,
+      defaultValue: '',
+      type: 'number',
+      min: 0,
+      max: 999999999999999,
+      precision: 2, // 精度
+      omitEndZero: true, // 省略末尾0
+      placeholder: '只能填写数字',
+      append: '',
+      readonly: false,
+      required: false,
+      requiredMessage: '不能为空！'
+    }
   }
 ]

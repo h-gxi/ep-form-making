@@ -19,6 +19,7 @@
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
     autocomplete="off"
+    @update:model-value="handleInput"
     @focus="handleFocusEvent"
     @blur="limitInput(fieldModel) && handleBlurEvent"
   >
@@ -49,6 +50,7 @@
       :maxlength="item.options && item.options.maxlength"
       :min="item.options && item.options.min"
       :max="item.options && item.options.max"
+      @input="handleInput"
       @focus="handleFocusEvent"
       @blur="limitInput(fieldModel) && handleBlurEvent"
     >
@@ -89,14 +91,37 @@ export default {
           emit('update:modelValue', String(limitMin))
           return false
         }
+        // 省略末尾的0
+        if (props.item.options.omitEndZero && val.indexOf('.') !== -1) {
+          const filtered = val.replace(/\.?0*$/, '')
+          if (filtered !== val) {
+            emit('update:modelValue', String(filtered))
+          }
+        }
       }
       return true
+    }
+
+    const handleInput = (value) => {
+      let filtered = value.replace(/[^\d.]/g, '').replace(/^0+(\d)/, '$1')
+
+      // 保留小数位数处理
+      if (props.item.options.precision === 2) {
+        filtered = filtered.replace(/(\.\d{2})\d+/g, '$1')
+      } else {
+        filtered = filtered.replace(/(\.\d)\d+/g, '$1')
+      }
+
+      if (filtered !== value) {
+        emit('update:modelValue', String(filtered))
+      }
     }
 
     return {
       fieldRef,
       append,
       limitInput,
+      handleInput,
       ...field(props, emit)
     }
   }

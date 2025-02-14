@@ -527,7 +527,9 @@ export default {
   .el-main {
     padding: 10px;
   }
-
+  .el-input-number--small {
+    width: 150px;
+  }
 }
 
 .ep-dialog-H5 {
