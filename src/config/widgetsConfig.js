@@ -70,7 +70,7 @@ export const basicFields = [
       defaultValue: '',
       type: 'number', // number 只允许输入数字
       min: 0, // number类型限制
-      max: 9,
+      max: 9999,
       placeholder: '只能填写数字',
       append: '',
       disabled: false,
@@ -473,22 +473,19 @@ export const complexFields = [
     ]
   },
   {
-    type: 'input',
+    type: 'amount',
     name: '金额',
-    icon: 'number-field',
+    icon: 'amount',
     options: {
       name: '',
       label: '',
       width: 100,
-      defaultValue: '',
-      type: 'number',
       min: 0,
-      max: 999999999999999,
-      precision: 2, // 精度
+      max: 9999999999999,
+      decimalPlaces: 2, // 精度
       omitEndZero: true, // 省略末尾0
       selectUpperSumName: '', // 关联大写金额
-      placeholder: '只能填写数字',
-      append: '',
+      placeholder: '请输入金额',
       readonly: false,
       required: false,
       requiredMessage: '不能为空！'
@@ -497,7 +494,7 @@ export const complexFields = [
   {
     type: 'input',
     name: '大写金额',
-    icon: 'number-field',
+    icon: 'amount',
     options: {
       name: '',
       label: '',
@@ -506,7 +503,7 @@ export const complexFields = [
       type: 'text',
       maxlength: '20',
       selectSumName: '', // 关联金额
-      placeholder: '可以填写任意文本',
+      placeholder: '请输入大写金额',
       readonly: false,
       required: false,
       requiredMessage: '不能为空！'

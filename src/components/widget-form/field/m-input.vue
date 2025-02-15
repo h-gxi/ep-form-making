@@ -19,7 +19,6 @@
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
     autocomplete="off"
-    @update:model-value="handleInput"
     @focus="handleFocusEvent"
     @blur="limitInput(fieldModel) && handleBlurEvent"
   >
@@ -50,7 +49,6 @@
       :maxlength="item.options && item.options.maxlength"
       :min="item.options && item.options.min"
       :max="item.options && item.options.max"
-      @input="handleInput"
       @focus="handleFocusEvent"
       @blur="limitInput(fieldModel) && handleBlurEvent"
     >
@@ -91,78 +89,14 @@ export default {
           emit('update:modelValue', String(limitMin))
           return false
         }
-        // 省略末尾的0
-        if (props.item.options.omitEndZero && val.indexOf('.') !== -1) {
-          const filtered = val.replace(/\.?0*$/, '')
-          if (filtered !== val) {
-            emit('update:modelValue', String(filtered))
-          }
-        }
       }
       return true
-    }
-
-    const handleInput = (value) => {
-      let filtered = value.replace(/[^\d.]/g, '').replace(/^0+(\d)/, '$1')
-
-      // 保留小数位数处理
-      if (props.item.options.precision === 2) {
-        filtered = filtered.replace(/(\.\d{2})\d+/g, '$1')
-      } else {
-        filtered = filtered.replace(/(\.\d)\d+/g, '$1')
-      }
-
-      if (filtered !== value) {
-        emit('update:modelValue', String(filtered))
-      }
-
-      // 关联大写金额组件时，自动转大写金额输出
-      if (props.item.options.selectUpperSumName) {
-        console.log('11111 :>> ', filtered)
-        const value = convertToChineseCurrency(filtered)
-        console.log('value :>> ', value)
-      }
-    }
-
-    /** 大写金额转换 */
-    function convertToChineseCurrency(num) {
-      const fraction = ['角', '分']
-      const digit = [
-        '零', '壹', '贰', '叁', '肆',
-        '伍', '陆', '柒', '捌', '玖'
-      ]
-      const unit = [
-        ['元', '万', '亿'],
-        ['', '拾', '佰', '仟']
-      ]
-
-      const head = num < 0 ? '欠' : '' // 处理负数
-      num = Math.abs(num)
-
-      let s = ''
-      for (let i = 0; i < fraction.length; i++) {
-        s += (Math.floor(num * 10 * Math.pow(10, i)) % 10).toString() + fraction[i]
-      }
-      s = s || '整'
-      num = Math.floor(num)
-
-      for (let i = 0; i < unit[0].length && num > 0; i++) {
-        let p = ''
-        for (let j = 0; j < unit[1].length && num > 0; j++) {
-          p = digit[num % 10] + unit[1][j] + p
-          num = Math.floor(num / 10)
-        }
-        s = p.replace(/零+/g, '零').replace(/零([亿|万])/g, '$1').replace(/零+元/, '元') + unit[0][i] + s
-      }
-
-      return head + s.replace(/(零|元)万(零|元)/, '万元').replace(/(零|元)亿(零|元)/, '亿元')
     }
 
     return {
       fieldRef,
       append,
       limitInput,
-      handleInput,
       ...field(props, emit)
     }
   }

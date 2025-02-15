@@ -45,18 +45,8 @@
         <el-input-number
           v-model="fieldConfig.max"
           :min="fieldConfig.min"
-          :max="999999999999999"
           controls-position="right"
         />
-      </el-form-item>
-      <el-form-item v-if="fieldConfig.precision!==undefined && hideOptions('precision')" label="小数位数">
-        <el-radio-group
-          v-model="fieldConfig.precision"
-        >
-          <el-radio :value="1">1位</el-radio>
-          <el-radio :value="2">2位</el-radio>
-        </el-radio-group>
-        <el-checkbox v-model="fieldConfig.omitEndZero" label="省略末尾的0" />
       </el-form-item>
       <el-form-item
         v-show="fieldConfig.selectSumName!==undefined"
@@ -103,9 +93,11 @@ const inputNumberValue = computed({
     fieldConfig.value.defaultValue = String(val)
   }
 })
+
 const selectList = computed(() => {
   return widgetList.value.filter(m => m.name === '金额')
 })
+
 /** 关联大写金额 */
 const selectSumChange = (val) => {
   const find = widgetList.value.find(m => m.options.name === val)

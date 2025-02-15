@@ -1,3 +1,4 @@
+import AmountOption from './amount-option.vue'
 import InputOption from './input-option.vue'
 import TextareaOption from './textarea-option.vue'
 import NumberOption from './number-option.vue'
@@ -14,6 +15,7 @@ import CardOption from './card-option.vue'
 import SignatureOption from './signature-option.vue'
 
 export default {
+  AmountOption,
   InputOption,
   TextareaOption,
   NumberOption,

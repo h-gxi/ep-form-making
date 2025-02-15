@@ -26,7 +26,7 @@
                   </template>
                 </draggable>
               </el-collapse-item>
-              <el-collapse-item v-if="complexFieldsFilter.length>0" name="2" title="个性化组件">
+              <el-collapse-item v-if="complexFieldsFilter.length>0" name="2" title="高级组件">
                 <draggable
                   tag="ul"
                   :list="complexFieldsFilter"

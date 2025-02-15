@@ -1,3 +1,4 @@
+import MAmount from './m-amount.vue'
 import MCard from './m-card.vue'
 import MCascader from './m-cascader.vue'
 import MCheckbox from './m-checkbox.vue'
@@ -14,6 +15,7 @@ import MTime from './m-time.vue'
 import MSignature from './m-signature.vue'
 
 export default {
+  MAmount,
   MCard,
   MCascader,
   MCheckbox,
