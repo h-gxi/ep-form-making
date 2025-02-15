@@ -124,7 +124,7 @@ export default {
         clearTimeout(timeout)
         timeout = setTimeout(() => {
           if (filtered) {
-            const num = convertToChineseCurrency(Number(filtered))
+            const num = convertToChinese(Number(filtered))
             // eslint-disable-next-line vue/no-mutating-props
             props.formData[props.item.options.selectUpperSumName] = num
           } else {
@@ -136,43 +136,38 @@ export default {
     }
 
     /** 大写金额转换 */
-    function convertToChineseCurrency(num) {
+    function convertToChinese(num) {
+    // fraction数组定义了小数部分的单位
       const fraction = ['角', '分']
-      const digit = [
-        '零', '壹', '贰', '叁', '肆',
-        '伍', '陆', '柒', '捌', '玖'
-      ]
-      const unit = [
-        ['元', '万', '亿'],
-        ['', '拾', '佰', '仟']
-      ]
-
-      const head = num < 0 ? '欠' : '' // 处理负数
+      // digit数组定义了0-9的中文大写表示
+      const digit = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖']
+      // unit数组定义了整数部分的单位,包括个位、十位、百位等,以及元、万、亿等大单位
+      const unit = [['元', '万', '亿'], ['', '拾', '佰', '仟']]
+      // 如果num小于0,头部添加'欠'
+      const head = num < 0 ? '欠' : ''
+      // 取num的绝对值进行计算
       num = Math.abs(num)
       let s = ''
-      const a = (Math.floor(num * 10 * Math.pow(10, 0)) % 10)
-      const b = (Math.floor(num * 10 * Math.pow(10, 1)) % 10)
 
-      if (a > 0 || b > 0) {
-        s += digit[a] + fraction[0]
+      // 处理小数部分
+      for (let i = 0; i < fraction.length; i++) {
+        s += (digit[Math.floor(num * 10 * Math.pow(10, i)) % 10] + fraction[i]).replace(/零./, '')
       }
-      if (b > 0) {
-        s += digit[b] + fraction[1]
-      }
-
       s = s || '整'
-      num = Math.floor(num)
 
+      // 处理整数部分
+      num = Math.floor(num)
       for (let i = 0; i < unit[0].length && num > 0; i++) {
         let p = ''
         for (let j = 0; j < unit[1].length && num > 0; j++) {
           p = digit[num % 10] + unit[1][j] + p
           num = Math.floor(num / 10)
         }
-        s = p.replace(/零+/g, '零').replace(/零([亿|万])/g, '$1').replace(/零+元/, '元') + unit[0][i] + s
+        s = p.replace(/(零.)*零$/, '').replace(/^$/, '零') + unit[0][i] + s
       }
 
-      return head + s.replace(/(零|元)万(零|元)/, '万元').replace(/(零|元)亿(零|元)/, '亿元')
+      // 返回处理后的字符串
+      return head + s.replace(/(零.)*零元/, '元').replace(/(零.)+/g, '零').replace(/^整$/, '零元整')
     }
 
     return {
