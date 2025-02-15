@@ -58,6 +58,23 @@
         </el-radio-group>
         <el-checkbox v-model="fieldConfig.omitEndZero" label="省略末尾的0" />
       </el-form-item>
+      <el-form-item
+        v-show="fieldConfig.selectSumName!==undefined"
+        label="选择金额组件"
+        required
+      >
+        <el-select
+          v-model="fieldConfig.selectSumName"
+          @change="selectSumChange"
+        >
+          <el-option
+            v-for="item in selectList"
+            :key="item.options.name"
+            :label="item.options.label"
+            :value="item.options.name"
+          />
+        </el-select>
+      </el-form-item>
     </template>
   </base-option>
 </template>
@@ -67,7 +84,7 @@ import { defineProps, toRefs, computed } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
-const { selected, fieldConfig, formConfig } = toRefs(props)
+const { selected, widgetList, fieldConfig, formConfig } = toRefs(props)
 /** input文本框类型切换 */
 const inputTypeChange = (val) => {
   if (val === 'number') {
@@ -86,4 +103,12 @@ const inputNumberValue = computed({
     fieldConfig.value.defaultValue = String(val)
   }
 })
+const selectList = computed(() => {
+  return widgetList.value.filter(m => m.name === '金额')
+})
+/** 关联大写金额 */
+const selectSumChange = (val) => {
+  const find = widgetList.value.find(m => m.options.name === val)
+  find.options.selectUpperSumName = fieldConfig.value.name
+}
 </script>

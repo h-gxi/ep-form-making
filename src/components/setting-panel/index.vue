@@ -22,6 +22,7 @@
               <component
                 :is="`${selected.type}-option`"
                 :selected="selected"
+                :widget-list="widgetList"
                 :field-config="fieldConfig"
                 :form-config="formConfig"
               >
@@ -128,6 +129,11 @@ export default {
     /** 设计表单当前选中项 */
     selected: {
       type: Object,
+      default: null
+    },
+    /** Json表单 */
+    widgetList: {
+      type: Array,
       default: null
     }
   },

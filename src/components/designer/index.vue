@@ -90,6 +90,7 @@
         <setting-panel
           :form-config="state.formConfig"
           :selected="state.selected"
+          :widget-list="state.widgetList"
           :layout-type="layoutType"
           :height="panelHeight"
         />

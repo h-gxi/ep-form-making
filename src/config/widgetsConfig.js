@@ -486,8 +486,27 @@ export const complexFields = [
       max: 999999999999999,
       precision: 2, // 精度
       omitEndZero: true, // 省略末尾0
+      selectUpperSumName: '', // 关联大写金额
       placeholder: '只能填写数字',
       append: '',
+      readonly: false,
+      required: false,
+      requiredMessage: '不能为空！'
+    }
+  },
+  {
+    type: 'input',
+    name: '大写金额',
+    icon: 'number-field',
+    options: {
+      name: '',
+      label: '',
+      width: 100,
+      defaultValue: '',
+      type: 'text',
+      maxlength: '20',
+      selectSumName: '', // 关联金额
+      placeholder: '可以填写任意文本',
       readonly: false,
       required: false,
       requiredMessage: '不能为空！'
