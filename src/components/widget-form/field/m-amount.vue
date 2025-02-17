@@ -124,7 +124,7 @@ export default {
         clearTimeout(timeout)
         timeout = setTimeout(() => {
           if (filtered) {
-            const num = convertToChinese(Number(filtered))
+            const num = amountToChinese(filtered)
             // eslint-disable-next-line vue/no-mutating-props
             props.formData[props.item.options.selectUpperSumName] = num
           } else {
@@ -136,38 +136,95 @@ export default {
     }
 
     /** 大写金额转换 */
-    function convertToChinese(num) {
-    // fraction数组定义了小数部分的单位
-      const fraction = ['角', '分']
-      // digit数组定义了0-9的中文大写表示
-      const digit = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖']
-      // unit数组定义了整数部分的单位,包括个位、十位、百位等,以及元、万、亿等大单位
-      const unit = [['元', '万', '亿'], ['', '拾', '佰', '仟']]
-      // 如果num小于0,头部添加'欠'
-      const head = num < 0 ? '欠' : ''
-      // 取num的绝对值进行计算
-      num = Math.abs(num)
-      let s = ''
+    function amountToChinese(amount) {
+      const cnNums = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖']
+      const cnIntRadice = ['', '拾', '佰', '仟']
+      const cnIntUnits = ['', '万', '亿', '兆']
+      const cnDecUnits = ['角', '分']
+      const cnInteger = '整'
+      const cnIntLast = '元'
+      const maxNum = props.item.options.max || 999999999999999.99 // 最大金额限制
+      let integerNum
+      let decimalNum
+      let chineseStr = ''
+      let parts
 
-      // 处理小数部分
-      for (let i = 0; i < fraction.length; i++) {
-        s += (digit[Math.floor(num * 10 * Math.pow(10, i)) % 10] + fraction[i]).replace(/零./, '')
+      if (typeof amount !== 'string') {
+        amount = amount.toString()
       }
-      s = s || '整'
+
+      if (amount === '') { return '' }
+
+      // 处理负数
+      let isNegative = false
+      if (amount.startsWith('-')) {
+        isNegative = true
+        amount = amount.slice(1)
+      }
+
+      // 拆分整数和小数部分
+      if (amount.indexOf('.') === -1) {
+        integerNum = amount
+        decimalNum = ''
+      } else {
+        parts = amount.split('.')
+        integerNum = parts[0]
+        decimalNum = parts[1].substr(0, 2) // 只保留两位小数
+      }
+
+      if (integerNum > maxNum) {
+        return ''
+      }
 
       // 处理整数部分
-      num = Math.floor(num)
-      for (let i = 0; i < unit[0].length && num > 0; i++) {
-        let p = ''
-        for (let j = 0; j < unit[1].length && num > 0; j++) {
-          p = digit[num % 10] + unit[1][j] + p
-          num = Math.floor(num / 10)
+      if (parseInt(integerNum, 10) > 0) {
+        let zeroCount = 0
+        const IntLen = integerNum.length
+        for (let i = 0; i < IntLen; i++) {
+          const n = integerNum.substr(i, 1)
+          const p = IntLen - i - 1
+          const q = Math.floor(p / 4)
+          const m = p % 4
+          if (n === '0') {
+            zeroCount++
+          } else {
+            if (zeroCount > 0) {
+              chineseStr += cnNums[0]
+            }
+            zeroCount = 0
+            chineseStr += cnNums[parseInt(n)] + cnIntRadice[m]
+          }
+          if (m === 0 && zeroCount < 4) {
+            chineseStr += cnIntUnits[q]
+          }
         }
-        s = p.replace(/(零.)*零$/, '').replace(/^$/, '零') + unit[0][i] + s
+        chineseStr += cnIntLast
       }
 
-      // 返回处理后的字符串
-      return head + s.replace(/(零.)*零元/, '元').replace(/(零.)+/g, '零').replace(/^整$/, '零元整')
+      // 处理小数部分
+      if (decimalNum !== '') {
+        const decLen = decimalNum.length
+        for (let i = 0; i < decLen; i++) {
+          const n = decimalNum.substr(i, 1)
+          if (n !== '0') {
+            chineseStr += cnNums[Number(n)] + cnDecUnits[i]
+          }
+        }
+      }
+
+      // 处理零元整的情况
+      if (chineseStr === '') {
+        chineseStr += cnNums[0] + cnIntLast + cnInteger
+      } else if (decimalNum === '') {
+        chineseStr += cnInteger
+      }
+
+      // 处理负数
+      if (isNegative) {
+        chineseStr = '负' + chineseStr
+      }
+
+      return chineseStr
     }
 
     return {

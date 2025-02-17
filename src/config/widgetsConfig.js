@@ -481,7 +481,7 @@ export const complexFields = [
       label: '',
       width: 100,
       min: 0,
-      max: 9999999999999,
+      max: 999999999999999,
       decimalPlaces: 2, // 精度
       omitEndZero: true, // 省略末尾0
       selectUpperSumName: '', // 关联大写金额

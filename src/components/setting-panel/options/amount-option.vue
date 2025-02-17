@@ -1,7 +1,7 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item v-if="fieldConfig.type==='number' && hideOptions('min')" label="最小值">
+      <el-form-item v-if="hideOptions('min')" label="最小值">
         <el-input-number
           v-model="fieldConfig.min"
           :min="0"
@@ -9,11 +9,11 @@
           controls-position="right"
         />
       </el-form-item>
-      <el-form-item v-if="fieldConfig.type==='number' && hideOptions('max')" label="最大值">
+      <el-form-item v-if="hideOptions('max')" label="最大值">
         <el-input-number
           v-model="fieldConfig.max"
           :min="fieldConfig.min"
-          :max="9999999999999"
+          :max="999999999999999"
           controls-position="right"
         />
       </el-form-item>
