@@ -13,6 +13,7 @@ import MText from './m-text.vue'
 import MTextarea from './m-textarea.vue'
 import MTime from './m-time.vue'
 import MSignature from './m-signature.vue'
+import MComputedays from './m-computedays.vue'
 
 export default {
   MAmount,
@@ -29,5 +30,6 @@ export default {
   MText,
   MTextarea,
   MTime,
-  MSignature
+  MSignature,
+  MComputedays
 }

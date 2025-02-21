@@ -13,6 +13,7 @@ import FileuploadOption from './fileupload-option.vue'
 import CorrelationOption from './correlation-option.vue'
 import CardOption from './card-option.vue'
 import SignatureOption from './signature-option.vue'
+import ComputedaysOption from './computedays-option.vue'
 
 export default {
   AmountOption,
@@ -29,5 +30,6 @@ export default {
   FileuploadOption,
   CorrelationOption,
   CardOption,
-  SignatureOption
+  SignatureOption,
+  ComputedaysOption
 }

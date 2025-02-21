@@ -314,20 +314,59 @@ export const basicFields = [
 
 export const complexFields = [
   {
-    type: 'correlation',
-    name: '关联审批',
-    icon: 'correlation',
+    type: 'computedays',
+    name: '计算时长',
+    icon: 'number-field',
     options: {
       name: '',
       label: '',
       width: 100,
-      defaultValue: [],
-      selectType: false, // 可选范围 默认全部
-      selectRange: [], // 选择审批
-      limit: 10, // 最大数量
-      tip: '最多关联10个审批', // 提示
-      required: false,
-      requiredMessage: '不能为空！'
+      defaultValue: '',
+      placeholder: '',
+      append: '天',
+      selectStart: '', // 关联开始日期
+      selectEnd: '', // 关联结束日期
+      workdayMode: 1, // 0自然日 1工作日
+      holidays: [
+        '2025-01-01', // 元旦
+        '2025-01-29', // 春节
+        '2025-01-30', // 春节
+        '2025-01-31', // 春节
+        '2025-02-01', // 春节
+        '2025-02-02', // 春节
+        '2025-02-03', // 春节
+        '2025-04-04', // 清明节
+        '2025-04-05', // 清明节
+        '2025-04-06', // 清明节
+        '2025-05-01', // 劳动节
+        '2025-05-02', // 劳动节
+        '2025-05-03', // 劳动节
+        '2025-06-07', // 端午节
+        '2025-06-08', // 端午节
+        '2025-06-09', // 端午节
+        '2025-09-13', // 中秋节
+        '2025-09-14', // 中秋节
+        '2025-09-15', // 中秋节
+        '2025-10-01', // 国庆节
+        '2025-10-02', // 国庆节
+        '2025-10-03', // 国庆节
+        '2025-10-04', // 国庆节
+        '2025-10-05', // 国庆节
+        '2025-10-06', // 国庆节
+        '2025-10-07' // 国庆节
+      ],
+      workdays: [
+        '2025-02-08', // 调休工作日（春节）
+        '2025-02-09', // 调休工作日（春节）
+        '2025-04-27', // 调休工作日（劳动节）
+        '2025-05-04', // 调休工作日（劳动节）
+        '2025-09-28', // 调休工作日（国庆节）
+        '2025-10-11' // 调休工作日（国庆节）
+      ],
+      workTime: [
+        { start: '09:00', end: '12:00' },
+        { start: '13:00', end: '18:00' }
+      ]
     }
   },
   {
@@ -471,6 +510,23 @@ export const complexFields = [
         hideOptions: ['name', 'width', 'defaultValue', 'action', 'actionBlob', 'disabled', 'required', 'requiredMessage']
       }
     ]
+  },
+  {
+    type: 'correlation',
+    name: '关联审批',
+    icon: 'correlation',
+    options: {
+      name: '',
+      label: '',
+      width: 100,
+      defaultValue: [],
+      selectType: false, // 可选范围 默认全部
+      selectRange: [], // 选择审批
+      limit: 10, // 最大数量
+      tip: '最多关联10个审批', // 提示
+      required: false,
+      requiredMessage: '不能为空！'
+    }
   },
   {
     type: 'amount',
