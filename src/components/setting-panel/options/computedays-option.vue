@@ -10,15 +10,6 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.workdayMode!==undefined && hideOptions('workdayMode')" label="核算方式">
-        <el-select
-          v-model="fieldConfig.workdayMode"
-        >
-          <el-option label="按自然日计算时长" :value="0" />
-          <el-option label="按工作日计算时长" :value="1" />
-        </el-select>
-      </el-form-item>
-
       <el-form-item
         v-show="fieldConfig.selectStart!==undefined"
         label="开始日期组件"
@@ -47,16 +38,113 @@
           />
         </el-select>
       </el-form-item>
+
+      <el-form-item v-if="fieldConfig.workdayMode!==undefined && hideOptions('workdayMode')" label="核算方式">
+        <el-select
+          v-model="fieldConfig.workdayMode"
+        >
+          <el-option label="按自然日计算时长" :value="0" />
+          <el-option label="按工作日计算时长" :value="1" />
+        </el-select>
+      </el-form-item>
+
+      <el-form-item label="法定节假日">
+        <el-button type="info" link @click="dialogHolidays = true">
+          <el-icon><Edit /></el-icon>
+          <span>编辑</span>
+        </el-button>
+      </el-form-item>
+      <el-dialog
+        v-model="dialogHolidays"
+        title="法定节假日"
+        :close-on-click-modal="false"
+        :close-on-press-escape="false"
+        destroy-on-close
+      >
+        <code-editor v-model="holidays" mode="json" />
+        <template #footer>
+          <span class="dialog-footer">
+            <el-button type="primary" @click="saveHolidays">确定</el-button>
+            <el-button type="primary" @click="dialogHolidays=false">关闭</el-button>
+          </span>
+        </template>
+      </el-dialog>
+      <el-form-item label="调休工作日">
+        <el-button type="info" link @click="dialogWorkdays = true">
+          <el-icon><Edit /></el-icon>
+          <span>编辑</span>
+        </el-button>
+      </el-form-item>
+      <el-dialog
+        v-model="dialogWorkdays"
+        title="调休工作日"
+        :close-on-click-modal="false"
+        :close-on-press-escape="false"
+        destroy-on-close
+      >
+        <code-editor v-model="workdays" mode="json" />
+        <template #footer>
+          <span class="dialog-footer">
+            <el-button type="primary" @click="saveWorkdays">确定</el-button>
+            <el-button type="primary" @click="dialogWorkdays=false">关闭</el-button>
+          </span>
+        </template>
+      </el-dialog>
     </template>
   </base-option>
 </template>
 
 <script setup>
-import { defineProps, toRefs, computed } from 'vue'
+import { ref, defineProps, toRefs, computed } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
 const { selected, widgetList, fieldConfig, formConfig } = toRefs(props)
+
+const dialogHolidays = ref(false)
+const dialogWorkdays = ref(false)
+const newHolidays = ref(null)
+const newWorkdays = ref(null)
+const holidays = computed({
+  get() {
+    return JSON.stringify(props.fieldConfig.holidays, null, '\t')
+  },
+  set(value) {
+    try {
+      const arr = JSON.parse(value)
+      if (Array.isArray(arr)) {
+        newHolidays.value = arr
+      }
+    } catch (error) { console.log(error) }
+  }
+})
+const workdays = computed({
+  get() {
+    return JSON.stringify(props.fieldConfig.workdays, null, '\t')
+  },
+  set(value) {
+    try {
+      const arr = JSON.parse(value)
+      if (Array.isArray(arr)) {
+        newWorkdays.value = arr
+      }
+    } catch (error) { console.log(error) }
+  }
+})
+
+const saveHolidays = () => {
+  if (newHolidays.value) {
+    Object.assign(props.fieldConfig, { holidays: newHolidays.value })
+  }
+  dialogHolidays.value = false
+}
+
+const saveWorkdays = () => {
+  if (newWorkdays.value) {
+    Object.assign(props.fieldConfig, { workdays: newWorkdays.value })
+  }
+  dialogWorkdays.value = false
+}
 
 const selectList = computed(() => {
   return widgetList.value.filter(m => m.type === 'date')

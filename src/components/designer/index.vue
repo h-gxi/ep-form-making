@@ -519,10 +519,9 @@ export default {
 
   .el-header {
     padding: 0 10px;
-  }
-
-  .el-button.is-link {
-    padding: 8px 0;
+    .el-button.is-link {
+      padding: 8px 0;
+    }
   }
 
   .el-main {
