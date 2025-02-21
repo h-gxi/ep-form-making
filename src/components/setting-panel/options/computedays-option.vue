@@ -15,6 +15,22 @@
         label="开始日期组件"
         required
       >
+        <template #label>
+          <div>
+            开始日期组件
+            <el-popover
+              placement="top-start"
+              title=""
+              :width="200"
+              trigger="hover"
+              content="配套两个日期组件使用，请选择开始日期组件。"
+            >
+              <template #reference>
+                <el-icon><QuestionFilled /></el-icon>
+              </template>
+            </el-popover>
+          </div>
+        </template>
         <el-select v-model="fieldConfig.selectStart">
           <el-option
             v-for="item in selectList"
@@ -29,6 +45,22 @@
         label="结束日期组件"
         required
       >
+        <template #label>
+          <div>
+            结束日期组件
+            <el-popover
+              placement="top-start"
+              title=""
+              :width="200"
+              trigger="hover"
+              content="配套两个日期组件使用，请选择结束日期组件。"
+            >
+              <template #reference>
+                <el-icon><QuestionFilled /></el-icon>
+              </template>
+            </el-popover>
+          </div>
+        </template>
         <el-select v-model="fieldConfig.selectEnd">
           <el-option
             v-for="item in selectList"

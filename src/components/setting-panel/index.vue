@@ -14,8 +14,8 @@
               :rules="rules"
               :disabled="isFormReadonly"
               style="padding: 10px;"
-              label-width="100px"
-              label-position="left"
+              label-width="110px"
+              label-position="right"
               size="small"
               @change="handleChange"
             >
