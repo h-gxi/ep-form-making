@@ -14,6 +14,7 @@ import CorrelationOption from './correlation-option.vue'
 import CardOption from './card-option.vue'
 import SignatureOption from './signature-option.vue'
 import ComputedaysOption from './computedays-option.vue'
+import upperamountOption from './upperamount-option.vue'
 
 export default {
   AmountOption,
@@ -31,5 +32,6 @@ export default {
   CorrelationOption,
   CardOption,
   SignatureOption,
-  ComputedaysOption
+  ComputedaysOption,
+  upperamountOption
 }

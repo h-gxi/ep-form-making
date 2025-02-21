@@ -540,7 +540,6 @@ export const complexFields = [
       max: 999999999999999,
       decimalPlaces: 2, // 精度
       omitEndZero: true, // 省略末尾0
-      selectUpperSumName: '', // 关联大写金额
       placeholder: '请输入金额',
       readonly: false,
       required: false,
@@ -548,7 +547,7 @@ export const complexFields = [
     }
   },
   {
-    type: 'input',
+    type: 'upperamount',
     name: '大写金额',
     icon: 'amount',
     options: {
@@ -556,7 +555,6 @@ export const complexFields = [
       label: '',
       width: 100,
       defaultValue: '',
-      type: 'text',
       maxlength: '20',
       selectSumName: '', // 关联金额
       placeholder: '请输入大写金额',
