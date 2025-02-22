@@ -414,7 +414,6 @@ export const complexFields = [
         },
         hideOptions: ['name', 'width', 'defaultValue', 'required', 'requiredMessage'],
         events: {
-          onChange: "// 计算工作日天数，由百度AI自动生成\r\nfunction getWorkingDays(startDate, endDate) {\r\n  var workingDays = 0; // 初始化工作日为零\r\n\r\n  while (endDate >= startDate) {\r\n    if (!isWeekend(endDate)) { // 判断当前日期是否为周六或周日\r\n      workingDays++; // 如果不是周六或周日则加1\r\n    }\r\n\r\n    endDate.setDate(endDate.getDate() - 1); // 将结束日期向前移动一天\r\n  }\r\n\r\n  return workingDays;\r\n}\r\n// 定义 isWeekend 函数，判断传入的日期是否为周六或周日\r\nfunction isWeekend(date) {\r\n  var dayOfWeek = date.getDay(); // 获取星期几，其中 0 表示周日，6 表示周六\r\n  return dayOfWeek === 0 || dayOfWeek === 6;\r\n}\r\n// 自动计算请假时长\r\nconst { BTime, ETime, leaveDays } = formData;\r\nif (BTime && ETime) {\r\n  const startTime = new Date(BTime.replace(/\\s/, \"T\")); // 开始时间\r\n  const endTime = new Date(ETime.replace(/\\s/, \"T\")); // 结束时间\r\n  const diffDays = getWorkingDays(startTime, endTime);\r\n  formData['leaveDays'] = String(diffDays); // 这里给请假时长组件自动写入值\r\n}",
           onValidate: "const { BTime, ETime } = formData;\r\nif(BTime && ETime) {\r\n  const startTime = new Date(BTime.replace(/\\s/, \"T\")); // 开始时间\r\n  const endTime = new Date(ETime.replace(/\\s/, \"T\")); // 结束时间\r\n  if(startTime >= endTime) {\r\n    callback('开始时间不能大于结束时间')\r\n  }\r\n}\r\ncallback()"
         }
       },
@@ -435,32 +434,64 @@ export const complexFields = [
         },
         hideOptions: ['name', 'width', 'defaultValue', 'required', 'requiredMessage'],
         events: {
-          onChange: "// 计算工作日天数，由百度AI自动生成\r\nfunction getWorkingDays(startDate, endDate) {\r\n  var workingDays = 0; // 初始化工作日为零\r\n\r\n  while (endDate >= startDate) {\r\n    if (!isWeekend(endDate)) { // 判断当前日期是否为周六或周日\r\n      workingDays++; // 如果不是周六或周日则加1\r\n    }\r\n\r\n    endDate.setDate(endDate.getDate() - 1); // 将结束日期向前移动一天\r\n  }\r\n\r\n  return workingDays;\r\n}\r\n// 定义 isWeekend 函数，判断传入的日期是否为周六或周日\r\nfunction isWeekend(date) {\r\n  var dayOfWeek = date.getDay(); // 获取星期几，其中 0 表示周日，6 表示周六\r\n  return dayOfWeek === 0 || dayOfWeek === 6;\r\n}\r\n// 自动计算请假时长\r\nconst { BTime, ETime, leaveDays } = formData;\r\nif (BTime && ETime) {\r\n  const startTime = new Date(BTime.replace(/\\s/, \"T\")); // 开始时间\r\n  const endTime = new Date(ETime.replace(/\\s/, \"T\")); // 结束时间\r\n  const diffDays = getWorkingDays(startTime, endTime);\r\n  formData['leaveDays'] = String(diffDays); // 这里给请假时长组件自动写入值\r\n}"
         }
       },
       {
-        type: 'input',
-        name: '输入框',
-        icon: 'input-field',
+        type: 'computedays',
+        name: '计算时长',
+        icon: 'number-field',
         options: {
           name: 'leaveDays',
           label: '请假时长',
           width: 100,
-          defaultValue: '0',
-          type: 'number',
-          min: 0,
-          max: 30,
-          maxlength: '',
+          defaultValue: '',
           placeholder: '',
           append: '天',
-          readonly: true,
-          required: true,
-          requiredMessage: '请输入请假时长'
+          selectStart: 'BTime',
+          selectEnd: 'ETime',
+          workdayMode: 1,
+          holidays: [
+            '2025-01-01',
+            '2025-01-29',
+            '2025-01-30',
+            '2025-01-31',
+            '2025-02-01',
+            '2025-02-02',
+            '2025-02-03',
+            '2025-04-04',
+            '2025-04-05',
+            '2025-04-06',
+            '2025-05-01',
+            '2025-05-02',
+            '2025-05-03',
+            '2025-06-07',
+            '2025-06-08',
+            '2025-06-09',
+            '2025-09-13',
+            '2025-09-14',
+            '2025-09-15',
+            '2025-10-01',
+            '2025-10-02',
+            '2025-10-03',
+            '2025-10-04',
+            '2025-10-05',
+            '2025-10-06',
+            '2025-10-07'
+          ],
+          workdays: [
+            '2025-02-08',
+            '2025-02-09',
+            '2025-04-27',
+            '2025-05-04',
+            '2025-09-28',
+            '2025-10-11'
+          ],
+          workTime: [
+            { start: '09:00', end: '12:00' },
+            { start: '13:00', end: '18:00' }
+          ]
         },
-        hideOptions: ['name', 'width', 'defaultValue', 'type', 'min', 'max', 'required', 'requiredMessage'],
-        events: {
-          onValidate: "// 计算工作日天数，由百度AI自动生成\r\nfunction getWorkingDays(startDate, endDate) {\r\n  var workingDays = 0; // 初始化工作日为零\r\n\r\n  while (endDate >= startDate) {\r\n    if (!isWeekend(endDate)) { // 判断当前日期是否为周六或周日\r\n      workingDays++; // 如果不是周六或周日则加1\r\n    }\r\n\r\n    endDate.setDate(endDate.getDate() - 1); // 将结束日期向前移动一天\r\n  }\r\n\r\n  return workingDays;\r\n}\r\n\r\n// 定义 isWeekend 函数，判断传入的日期是否为周六或周日\r\nfunction isWeekend(date) {\r\n  var dayOfWeek = date.getDay(); // 获取星期几，其中 0 表示周日，6 表示周六\r\n  return dayOfWeek === 0 || dayOfWeek === 6;\r\n}\r\n\r\n// 请假时长组件自定义校验，不需要验证可以删除以下代码\r\nif (value === '') {\r\n  callback(new Error('请输入请假时长'))\r\n} else {\r\n  const { BTime, ETime, leaveDays } = formData;\r\n  if (BTime && ETime) {\r\n    const startTime = new Date(BTime.replace(/\\s/, \"T\")); // 开始时间\r\n    const endTime = new Date(ETime.replace(/\\s/, \"T\")); // 结束时间\r\n    const diffDays = getWorkingDays(startTime, endTime)\r\n    if (leaveDays != diffDays) {\r\n      callback('请假时长不一致')\r\n    }\r\n  }\r\n  callback()\r\n}"
-        }
+        hideOptions: ['name', 'width', 'defaultValue', 'required', 'requiredMessage']
       },
       {
         type: 'textarea',
