@@ -1,7 +1,26 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item v-if="fieldConfig.append!==undefined && hideOptions('append')" label="计算单位">
+      <el-form-item
+        v-if="fieldConfig.append!==undefined && hideOptions('append')"
+        label="计算单位"
+      >
+        <template #label>
+          <div>
+            计算单位
+            <el-popover
+              placement="top-start"
+              title=""
+              :width="200"
+              trigger="hover"
+              content="单位天，最小单位0.5天。"
+            >
+              <template #reference>
+                <el-icon><QuestionFilled /></el-icon>
+              </template>
+            </el-popover>
+          </div>
+        </template>
         <el-select
           v-model="fieldConfig.append"
         >
@@ -71,13 +90,91 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.workdayMode!==undefined && hideOptions('workdayMode')" label="核算方式">
+      <el-form-item
+        v-if="fieldConfig.workdayMode!==undefined && hideOptions('workdayMode')"
+        label="核算方式"
+      >
+        <template #label>
+          <div>
+            核算方式
+            <el-popover
+              placement="top-start"
+              title=""
+              :width="200"
+              trigger="hover"
+              content="按工作日计算时长，仅计算有效工时。"
+            >
+              <template #reference>
+                <el-icon><QuestionFilled /></el-icon>
+              </template>
+            </el-popover>
+          </div>
+        </template>
         <el-select
           v-model="fieldConfig.workdayMode"
         >
           <el-option label="按自然日计算时长" :value="0" />
           <el-option label="按工作日计算时长" :value="1" />
         </el-select>
+      </el-form-item>
+
+      <el-form-item label="每日工作时间段">
+        <el-col :span="11">
+          <el-time-select
+            v-model="fieldConfig.workTime[0].start"
+            placeholder="开始时间"
+            :max-time="fieldConfig.workTime[0].end"
+            start="06:00"
+            step="00:10"
+            end="20:00"
+            :clearable="false"
+            prefix-icon=""
+          />
+        </el-col>
+        <el-col :span="2" style="display: flex;justify-content: center;">
+          <span style="color: #6b7280;">-</span>
+        </el-col>
+        <el-col :span="11">
+          <el-time-select
+            v-model="fieldConfig.workTime[0].end"
+            placeholder="结束时间"
+            :min-time="fieldConfig.workTime[0].start"
+            start="06:00"
+            step="00:10"
+            end="20:00"
+            :clearable="false"
+            prefix-icon=""
+          />
+        </el-col>
+        <div style="width: 100%;height: 8px;" />
+        <el-col :span="11">
+          <el-time-select
+            v-model="fieldConfig.workTime[1].start"
+            placeholder="开始时间"
+            :min-time="fieldConfig.workTime[0].end"
+            :max-time="fieldConfig.workTime[1].end"
+            start="06:00"
+            step="00:10"
+            end="20:00"
+            :clearable="false"
+            prefix-icon=""
+          />
+        </el-col>
+        <el-col :span="2" style="display: flex;justify-content: center;">
+          <span style="color: #6b7280;">-</span>
+        </el-col>
+        <el-col :span="11">
+          <el-time-select
+            v-model="fieldConfig.workTime[1].end"
+            placeholder="结束时间"
+            :min-time="fieldConfig.workTime[1].start"
+            start="06:00"
+            step="00:10"
+            end="20:00"
+            :clearable="false"
+            prefix-icon=""
+          />
+        </el-col>
       </el-form-item>
 
       <el-form-item label="法定节假日">

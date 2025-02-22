@@ -1,7 +1,7 @@
 <template>
   <el-config-provider :locale="locale">
     <el-container v-show="show" ref="designerMain" class="ep-designer-container" :class="[layoutType+'-layout']">
-      <el-aside width="250px">
+      <el-aside width="280px">
         <widget-panel
           v-model:widget-list="state.widgetList"
           v-model:selected="state.selected"
@@ -86,7 +86,7 @@
           />
         </el-main>
       </el-container>
-      <el-aside width="300px">
+      <el-aside width="340px">
         <setting-panel
           :form-config="state.formConfig"
           :selected="state.selected"
