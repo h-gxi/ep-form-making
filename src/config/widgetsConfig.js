@@ -432,9 +432,7 @@ export const complexFields = [
           required: true,
           requiredMessage: '请选择结束时间'
         },
-        hideOptions: ['name', 'width', 'defaultValue', 'required', 'requiredMessage'],
-        events: {
-        }
+        hideOptions: ['name', 'width', 'defaultValue', 'required', 'requiredMessage']
       },
       {
         type: 'computedays',
