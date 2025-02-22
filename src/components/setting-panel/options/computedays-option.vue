@@ -276,6 +276,12 @@ const saveWorkdays = () => {
 }
 
 const selectList = computed(() => {
-  return widgetList.value.filter(m => m.type === 'date')
+  const list = widgetList.value.filter(m => m.type === 'date')
+  const cards = widgetList.value.filter(m => m.type === 'card')
+  cards.forEach(e => {
+    const items = e.components.filter(m => m.type === 'date')
+    list.push(...items)
+  })
+  return list
 })
 </script>
