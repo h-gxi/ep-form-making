@@ -449,11 +449,14 @@
 .ep-designer-container .el-header {
   padding: 0 10px;
 }
-.ep-designer-container .el-button.is-link {
+.ep-designer-container .el-header .el-button.is-link {
   padding: 8px 0;
 }
 .ep-designer-container .el-main {
   padding: 10px;
+}
+.ep-designer-container .el-input-number--small {
+  width: 150px;
 }
 .ep-dialog-H5 {
   height: 690px;
