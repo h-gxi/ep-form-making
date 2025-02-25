@@ -70,7 +70,7 @@ export const basicFields = [
       label: '',
       width: 100,
       defaultValue: '',
-      type: 'number', // number 只允许输入数字
+      type: 'number', // number 只允许输入数字, 另外配合流程条件类型使用
       min: 0, // number类型限制
       max: 9999,
       placeholder: '只能填写数字',
@@ -328,6 +328,7 @@ export const complexFields = [
       label: '',
       width: 100,
       defaultValue: '',
+      type: 'number',
       placeholder: '',
       append: '天',
       selectStart: '', // 关联开始日期
@@ -454,6 +455,7 @@ export const complexFields = [
           label: '请假时长',
           width: 100,
           defaultValue: '',
+          type: 'number',
           placeholder: '',
           append: '天',
           selectStart: 'BTime',
@@ -577,6 +579,7 @@ export const complexFields = [
       name: '',
       label: '',
       width: 100,
+      type: 'number',
       min: 0,
       max: 999999999999999,
       decimalPlaces: 2, // 精度
