@@ -17,7 +17,7 @@ export const basicFields = [
       disabled: false,
       readonly: false,
       clearable: false,
-      required: false,
+      required: true,
       requiredMessage: '不能为空！'
     },
     events: {
@@ -46,7 +46,7 @@ export const basicFields = [
       placeholder: '可以填写任意文本',
       disabled: false,
       readonly: false,
-      required: false,
+      required: true,
       requiredMessage: '不能为空！'
     },
     details: {
@@ -76,7 +76,7 @@ export const basicFields = [
       disabled: false,
       readonly: false,
       clearable: false,
-      required: false,
+      required: true,
       requiredMessage: '不能为空！'
     },
     events: {
@@ -104,7 +104,7 @@ export const basicFields = [
       horizontal: false, // 水平排列
       styleButton: false, // pc按钮样式
       disabled: false,
-      required: false,
+      required: true,
       requiredMessage: '不能为空！'
     },
     events: {
@@ -155,7 +155,7 @@ export const basicFields = [
       placeholder: '',
       disabled: false,
       clearable: false,
-      required: false,
+      required: true,
       requiredMessage: '不能为空！'
     },
     events: {
@@ -366,8 +366,11 @@ export const complexFields = [
       workTime: [
         { start: '09:00', end: '12:00' },
         { start: '13:00', end: '18:00' }
-      ]
-    }
+      ],
+      required: true,
+      requiredMessage: '不能为空！'
+    },
+    hideOptions: ['required', 'requiredMessage']
   },
   {
     type: 'card',
@@ -487,9 +490,11 @@ export const complexFields = [
           workTime: [
             { start: '09:00', end: '12:00' },
             { start: '13:00', end: '18:00' }
-          ]
+          ],
+          required: true,
+          requiredMessage: '不能为空！'
         },
-        hideOptions: ['name', 'width', 'defaultValue', 'required', 'requiredMessage']
+        hideOptions: ['name', 'width', 'defaultValue', 'selectStart', 'selectEnd', 'required', 'requiredMessage']
       },
       {
         type: 'textarea',
@@ -571,7 +576,7 @@ export const complexFields = [
       omitEndZero: true, // 省略末尾0
       placeholder: '请输入金额',
       readonly: false,
-      required: false,
+      required: true,
       requiredMessage: '不能为空！'
     }
   },

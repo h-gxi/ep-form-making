@@ -279,7 +279,7 @@ export default {
         }
       }
       if (props.conditions) {
-        const widgetTypes = ['input', 'textarea', 'number', 'radio', 'checkbox', 'select']
+        const widgetTypes = ['input', 'textarea', 'number', 'radio', 'checkbox', 'select', 'computedays', 'amount']
         const conditions = widgetList.filter(m => widgetTypes.includes(m.type) && m.options && m.options.required)
         // 处理自定义组件
         const cards = widgetList.filter(m => m.type === 'card')

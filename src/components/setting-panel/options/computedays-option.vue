@@ -30,7 +30,7 @@
       </el-form-item>
 
       <el-form-item
-        v-show="fieldConfig.selectStart!==undefined"
+        v-show="fieldConfig.selectStart!==undefined && hideOptions('selectStart')"
         label="开始日期组件"
         required
       >
@@ -60,7 +60,7 @@
         </el-select>
       </el-form-item>
       <el-form-item
-        v-show="fieldConfig.selectEnd!==undefined"
+        v-show="fieldConfig.selectEnd!==undefined && hideOptions('selectEnd')"
         label="结束日期组件"
         required
       >
