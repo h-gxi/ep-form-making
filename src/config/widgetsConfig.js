@@ -591,7 +591,7 @@ export const complexFields = [
   {
     type: 'upperamount',
     name: '大写金额',
-    icon: 'amount',
+    icon: 'upperamount',
     options: {
       name: '',
       label: '',
