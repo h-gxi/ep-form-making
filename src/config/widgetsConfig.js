@@ -17,6 +17,7 @@ export const basicFields = [
       disabled: false,
       readonly: false,
       clearable: false,
+      workflow: true, // 加入审批流程条件使用
       required: true,
       requiredMessage: '不能为空！'
     },
@@ -46,6 +47,7 @@ export const basicFields = [
       placeholder: '可以填写任意文本',
       disabled: false,
       readonly: false,
+      workflow: false, // 加入审批流程条件使用
       required: true,
       requiredMessage: '不能为空！'
     },
@@ -76,6 +78,7 @@ export const basicFields = [
       disabled: false,
       readonly: false,
       clearable: false,
+      workflow: true, // 加入审批流程条件使用
       required: true,
       requiredMessage: '不能为空！'
     },
@@ -104,6 +107,7 @@ export const basicFields = [
       horizontal: false, // 水平排列
       styleButton: false, // pc按钮样式
       disabled: false,
+      workflow: true, // 加入审批流程条件使用
       required: true,
       requiredMessage: '不能为空！'
     },
@@ -129,6 +133,7 @@ export const basicFields = [
       horizontal: false, // 水平排列
       styleButton: false, // pc按钮样式
       disabled: false,
+      workflow: true, // 加入审批流程条件使用
       required: false,
       requiredMessage: '不能为空！'
     },
@@ -155,6 +160,7 @@ export const basicFields = [
       placeholder: '',
       disabled: false,
       clearable: false,
+      workflow: true, // 加入审批流程条件使用
       required: true,
       requiredMessage: '不能为空！'
     },
@@ -367,6 +373,7 @@ export const complexFields = [
         { start: '09:00', end: '12:00' },
         { start: '13:00', end: '18:00' }
       ],
+      workflow: true, // 加入审批流程条件使用
       required: true,
       requiredMessage: '不能为空！'
     },
@@ -395,6 +402,7 @@ export const complexFields = [
           source: 'static',
           action: '/api/basic/approval/leave-types',
           placeholder: '请选择',
+          workflow: true,
           required: true,
           requiredMessage: '请选择请假类型'
         },
@@ -491,10 +499,9 @@ export const complexFields = [
             { start: '09:00', end: '12:00' },
             { start: '13:00', end: '18:00' }
           ],
-          required: true,
-          requiredMessage: '不能为空！'
+          workflow: true
         },
-        hideOptions: ['name', 'width', 'defaultValue', 'selectStart', 'selectEnd', 'required', 'requiredMessage']
+        hideOptions: ['name', 'width', 'defaultValue', 'selectStart', 'selectEnd']
       },
       {
         type: 'textarea',
@@ -576,6 +583,7 @@ export const complexFields = [
       omitEndZero: true, // 省略末尾0
       placeholder: '请输入金额',
       readonly: false,
+      workflow: true, // 加入审批流程条件使用
       required: true,
       requiredMessage: '不能为空！'
     }

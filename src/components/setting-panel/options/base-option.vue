@@ -62,6 +62,9 @@
   <el-form-item v-if="fieldConfig.required!==undefined && hideOptions('requiredMessage')" label="校验提示">
     <el-input v-model="fieldConfig.requiredMessage" :disabled="!fieldConfig.required" />
   </el-form-item>
+  <el-form-item v-if="fieldConfig.workflow!==undefined && hideOptions('workflow')" label="">
+    <el-checkbox v-model="fieldConfig.workflow" label="加入审批流程条件使用" />
+  </el-form-item>
 </template>
 
 <script setup>

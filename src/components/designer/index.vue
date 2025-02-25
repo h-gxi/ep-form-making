@@ -200,18 +200,11 @@ export default {
       type: Boolean,
       default: true
     },
-    /** 已使用流程条件项ids
+    /** 禁止移除项ids
      * 配合流程设计器使用，已作为流程判断条件不能删除 */
     usedConditionIds: {
       type: Array,
       default: null
-    },
-    /** 必选项字段
-     * 可作为流程设计器条件使用
-     */
-    conditions: {
-      type: Array,
-      default: () => []
     },
     /** 多语言 */
     language: {
@@ -229,7 +222,7 @@ export default {
       default: null
     }
   },
-  emits: ['update:modelValue', 'update:conditions'],
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const { proxy } = getCurrentInstance()
 
@@ -277,17 +270,6 @@ export default {
         if (JSON.stringify(props.modelValue) !== JSON.stringify(state)) {
           emit('update:modelValue', { widgetList, formConfig })
         }
-      }
-      if (props.conditions) {
-        const widgetTypes = ['input', 'textarea', 'number', 'radio', 'checkbox', 'select', 'computedays', 'amount']
-        const conditions = widgetList.filter(m => widgetTypes.includes(m.type) && m.options && m.options.required)
-        // 处理自定义组件
-        const cards = widgetList.filter(m => m.type === 'card')
-        cards.forEach(e => {
-          const items = e.components.filter(m => widgetTypes.includes(m.type) && m.options && m.options.required)
-          conditions.push(...items)
-        })
-        emit('update:conditions', conditions)
       }
     })
 
