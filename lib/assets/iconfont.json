@@ -6,6 +6,13 @@
   "description": "表单设计器",
   "glyphs": [
     {
+      "icon_id": "32494440",
+      "name": "大写金额",
+      "font_class": "upperamount",
+      "unicode": "e610",
+      "unicode_decimal": 58896
+    },
+    {
       "icon_id": "12184885",
       "name": "金额",
       "font_class": "amount",
