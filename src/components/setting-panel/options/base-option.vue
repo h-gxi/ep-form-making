@@ -1,5 +1,5 @@
 <template>
-  <el-form-item v-if="!formConfig.useTemplate && selected.type!=='card' && hideOptions('name')" label="组件名称" prop="name">
+  <el-form-item v-if="selected.type!=='card' && hideOptions('name')" label="组件名称" prop="name">
     <el-tooltip effect="light" content="组件名称必须唯一名称" placement="bottom">
       <el-input v-model="fieldConfig.name" :disabled="globalConfig.nameReadonly" />
     </el-tooltip>
@@ -83,7 +83,7 @@ const isDisabled = computed(() => {
   return false
 })
 
-/** 自定义组件、模板隐藏指定属性 */
+/** 组件隐藏指定属性 */
 const hideOptions = (opt) => {
   const _opts = selected.value.hideOptions || []
   if (_opts.includes(opt)) {

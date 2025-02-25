@@ -5,7 +5,6 @@
         <el-tabs v-model="leftTabs" stretch>
           <el-tab-pane name="basic">
             <template #label>
-              <el-icon><SetUp /></el-icon>
               <span>组件库</span>
             </template>
             <el-collapse v-model="activeNames">
@@ -44,29 +43,6 @@
                 </draggable>
               </el-collapse-item>
             </el-collapse>
-          </el-tab-pane>
-          <el-tab-pane v-if="formTemplates" name="custom">
-            <template #label>
-              <el-icon><Guide /></el-icon>
-              <span>表单模板</span>
-            </template>
-
-            <template v-for="(ft, idx) in formTemplates" :key="idx">
-              <el-card :bord-style="{ padding: '0' }" shadow="hover" class="ft-card">
-                <el-popover placement="right" trigger="hover" width="600px">
-                  <template #reference>
-                    <img :src="ft.img" style="width: 200px">
-                  </template>
-                  <img :src="ft.img" style="width: 570px">
-                </el-popover>
-                <div class="bottom clear-fix">
-                  <span class="ft-title">#{{ idx+1 }} {{ ft.title }}</span>
-                  <el-button type="primary" link class="right-button" @click="loadFormTemplate(ft.json)">
-                    点击使用模板
-                  </el-button>
-                </div>
-              </el-card>
-            </template>
           </el-tab-pane>
         </el-tabs>
       </el-scrollbar>
@@ -112,19 +88,9 @@ export default {
     selected: {
       type: Object,
       default: () => {}
-    },
-    /** 表单模板数据 */
-    formTemplates: {
-      type: Array,
-      default: () => []
-    },
-    /** 载入表单模板后事件 */
-    change: {
-      type: Function,
-      default: null
     }
   },
-  emits: ['change', 'update:widgetList', 'update:selected'],
+  emits: ['update:widgetList', 'update:selected'],
   setup(props, { emit }) {
     const { proxy } = getCurrentInstance()
 
@@ -134,8 +100,6 @@ export default {
     const panelHeight = computed(() => {
       return props.height + 'px'
     })
-
-    const useTemplate = computed(() => props.formConfig && props.formConfig.useTemplate || 0)
 
     const onlyCardName = (name) => {
       return props.widgetList.some(v => v.type === 'card' && v.options.name === name)
@@ -165,10 +129,6 @@ export default {
 
     /** 开始移动组件时触发，创建唯一ID */
     const handleFieldWidgetClone = (origin) => {
-      if (useTemplate.value) {
-        proxy.$message.error('使用模板时无法添加组件.')
-        return
-      }
       if (onlyCardName(origin.options.name)) {
         proxy.$message.error(`不能重复添加${origin.name}.`)
         return
@@ -206,33 +166,6 @@ export default {
       }
     }
 
-    /** 使用模板 */
-    const loadFormTemplate = (json) => {
-      console.log('json :>> ', json)
-      proxy.$message.confirm(
-        '是否载入当前模板？加载后会覆盖设计器中表单组件.',
-        '提示',
-        {
-          confirmButtonText: '确认',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }
-      ).then(() => {
-        if (typeof json === 'string') {
-          emit('change', JSON.parse(json))
-        } else {
-          emit('change', json)
-        }
-
-        proxy.$message.success('表单模板加载成功.')
-      }).catch((error) => {
-        if (error !== 'cancel') {
-          console.log('error :>> ', error)
-          proxy.$message.error('表单模板加载失败.')
-        }
-      })
-    }
-
     return {
       leftTabs,
       activeNames,
@@ -240,8 +173,7 @@ export default {
       basicFieldsFilter,
       complexFieldsFilter,
       handleFieldWidgetClone,
-      addContainer,
-      loadFormTemplate
+      addContainer
     }
   }
 }

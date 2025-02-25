@@ -5,10 +5,10 @@
         <el-input v-model="fieldConfig.btn" placeholder="上传按钮显示名称" />
       </el-form-item> -->
       <!-- <el-form-item v-if="fieldConfig.action!==undefined && hideOptions('action')" label="上传地址">
-        <el-input v-model="fieldConfig.action" placeholder="上传文件api接口" :disabled="!!formConfig.useTemplate" />
+        <el-input v-model="fieldConfig.action" placeholder="上传文件api接口" />
       </el-form-item>
       <el-form-item v-if="fieldConfig.actionBlob!==undefined && hideOptions('actionBlob')" label="访问图片">
-        <el-input v-model="fieldConfig.actionBlob" placeholder="图片服务器地址" :disabled="!!formConfig.useTemplate" />
+        <el-input v-model="fieldConfig.actionBlob" placeholder="图片服务器地址" />
       </el-form-item> -->
       <el-form-item v-if="fieldConfig.limit!==undefined && hideOptions('limit')" label="最大上传数量">
         <el-input-number

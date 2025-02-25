@@ -8,8 +8,6 @@
           :height="panelHeight"
           :hide-fields="hideFields"
           :form-config="state.formConfig"
-          :form-templates="formTemplates"
-          @change="changeFormTemplates"
         />
       </el-aside>
       <el-container>
@@ -211,11 +209,6 @@ export default {
       type: String,
       default: 'zh-cn'
     },
-    /** 表单模板数据 */
-    formTemplates: {
-      type: Array,
-      default: null
-    },
     /** 关联审批应用列表 { label, options: [{label, value}]} */
     correlationOptions: {
       type: Array,
@@ -314,10 +307,6 @@ export default {
           }
         }
         if (type === 'remove') {
-          if (state.formConfig.useTemplate) {
-            proxy.$message.error('使用模板时禁止修改表单组件.')
-            return false
-          }
           const field = state.widgetList[index]
           if (props.usedConditionIds && props.usedConditionIds.includes(field.id)) {
             proxy.$message.error('该组件已作为流程判断条件，无法删除.')
@@ -424,14 +413,6 @@ export default {
       })
     }
 
-    /** 载入模板后触发事件 */
-    const changeFormTemplates = (data) => {
-      console.log('data :>> ', data)
-      const { widgetList, formConfig } = data
-      _.merge(state, { widgetList, formConfig })
-      state.selected = {}
-    }
-
     onMounted(async() => {
       if (props.height) {
         designerHeight.value = props.height
@@ -473,7 +454,6 @@ export default {
       submitPreview,
       resetPreview,
       clear,
-      changeFormTemplates,
       renderChange
     }
   }
