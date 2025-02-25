@@ -3,16 +3,11 @@
     <el-card shadow="never">
       <el-scrollbar :style="{height: panelHeight}">
         <el-tabs v-model="rightTabs" stretch>
-          <el-tab-pane name="field">
-            <template #label>
-              <el-icon><Link /></el-icon>
-              <span>组件属性</span>
-            </template>
+          <el-tab-pane name="field" label="属性">
             <el-form
               v-if="selected.id"
               :model="fieldConfig"
               :rules="rules"
-              :disabled="isFormReadonly"
               style="padding: 10px;"
               label-width="110px"
               label-position="right"
@@ -32,44 +27,48 @@
                   :option-items="fieldConfig.optionItems"
                 />
               </component>
-              <template v-if="fieldEvents!==undefined">
-                <el-divider>事件属性</el-divider>
-                <event-editor
-                  v-if="fieldEvents.onChange!==undefined"
-                  v-model="fieldEvents.onChange"
-                  :name="fieldConfig.name"
-                  event-name="onChange"
-                  :event-params="['value', 'formData']"
-                />
-                <event-editor
-                  v-if="fieldEvents.onFocus!==undefined"
-                  v-model="fieldEvents.onFocus"
-                  :name="fieldConfig.name"
-                  event-name="onFocus"
-                  :event-params="['event']"
-                />
-                <event-editor
-                  v-if="fieldEvents.onBlur!==undefined"
-                  v-model="fieldEvents.onBlur"
-                  :name="fieldConfig.name"
-                  event-name="onBlur"
-                  :event-params="['event']"
-                />
-                <event-editor
-                  v-if="fieldEvents.onValidate!==undefined"
-                  v-model="fieldEvents.onValidate"
-                  :name="fieldConfig.name"
-                  event-name="onValidate"
-                  :event-params="['value', 'formData', 'callback']"
-                />
-              </template>
             </el-form>
           </el-tab-pane>
-          <el-tab-pane v-if="globalConfig.formConfigShow" name="form">
-            <template #label>
-              <el-icon><Setting /></el-icon>
-              <span>表单属性</span>
-            </template>
+          <el-tab-pane name="event" label="事件">
+            <el-form
+              v-if="fieldEvents!==undefined"
+              :model="fieldEvents"
+              style="padding: 10px;"
+              label-width="110px"
+              label-position="right"
+              size="small"
+            >
+              <event-editor
+                v-if="fieldEvents.onChange!==undefined"
+                v-model="fieldEvents.onChange"
+                :name="fieldConfig.name"
+                event-name="onChange"
+                :event-params="['value', 'formData']"
+              />
+              <event-editor
+                v-if="fieldEvents.onFocus!==undefined"
+                v-model="fieldEvents.onFocus"
+                :name="fieldConfig.name"
+                event-name="onFocus"
+                :event-params="['event']"
+              />
+              <event-editor
+                v-if="fieldEvents.onBlur!==undefined"
+                v-model="fieldEvents.onBlur"
+                :name="fieldConfig.name"
+                event-name="onBlur"
+                :event-params="['event']"
+              />
+              <event-editor
+                v-if="fieldEvents.onValidate!==undefined"
+                v-model="fieldEvents.onValidate"
+                :name="fieldConfig.name"
+                event-name="onValidate"
+                :event-params="['value', 'formData', 'callback']"
+              />
+            </el-form>
+          </el-tab-pane>
+          <el-tab-pane v-if="globalConfig.formConfigShow" name="form" label="全局">
             <el-form
               :model="settingConfig"
               style="padding: 10px;"
@@ -156,8 +155,6 @@ export default {
       name: [{ required: true, message: '组件名称不能为空！' }]
     }
 
-    const isFormReadonly = computed(() => !!props.formConfig.editable)
-
     const handleChange = () => {
       if (!fieldConfig.value.name) {
         fieldConfig.value.name = props.selected.id
@@ -182,7 +179,6 @@ export default {
       fieldEvents,
       settingConfig,
       rules,
-      isFormReadonly,
       handleChange
     }
   }

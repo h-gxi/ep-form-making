@@ -202,8 +202,7 @@
         "size": "default",
         "labelWidth": 80,
         "labelPosition": "left",
-        "useTemplate": 1,
-        "editable": 0
+        "useTemplate": 1
       }
     }
   },
@@ -453,8 +452,7 @@
         "size": "default",
         "labelWidth": 80,
         "labelPosition": "left",
-        "useTemplate": 1,
-        "editable": 0
+        "useTemplate": 1
       }
     }
   }
