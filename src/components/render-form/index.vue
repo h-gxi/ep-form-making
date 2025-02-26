@@ -302,7 +302,7 @@ export default {
       flex-wrap: wrap;
     }
     .van-field__label--top {
-      margin-bottom: 8px;
+      margin-bottom: var(--van-padding-xs);
     }
   }
 }

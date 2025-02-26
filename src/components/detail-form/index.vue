@@ -286,20 +286,19 @@ export default {
     }
   }
 
-  /** 隐藏上传按钮 */
-  :deep .el-upload--picture-card {
+  :deep(.el-upload--picture-card) {
     display: none;
   }
-  :deep .el-upload--picture {
+  :deep(.el-upload--picture) {
     display: none;
   }
-  :deep .el-upload-list__item-status-label {
+  :deep(.el-upload-list__item-status-label) {
     display: none !important;
   }
-  :deep .el-icon--close {
+  :deep(.el-icon--close) {
     display: none !important;
   }
-  :deep .m-van-cell {
+  :deep(.m-van-cell) {
     padding: 0;
   }
 }

@@ -514,9 +514,9 @@ export default {
         margin-top: 7px !important;
       }
 
-      .el-upload.el-upload--picture-card {
-        width: 74px !important;
-        height: 74px !important;
+      .van-uploader.picture-card .van-uploader__upload {
+        width: 101px !important;
+        height: 101px !important;
       }
       .van-correlation__tip {
         margin-top: 7px !important

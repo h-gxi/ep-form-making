@@ -552,7 +552,7 @@ export default {
   .ep-fileupload {
     &.isHide {
       opacity: 0.5; //隐藏组件
-      :deep .el-form-item__content {
+      :deep(.el-form-item__content) {
         pointer-events: none !important;
       }
     }
@@ -635,11 +635,11 @@ export default {
       margin-top: 7px;
     }
 
-    :deep .hiddenUploadBtn .el-upload-list .el-upload--picture-card {
+    :deep(.hiddenUploadBtn .el-upload-list .el-upload--picture-card) {
       display: none !important;
     }
 
-    :deep .el-upload-list--picture-card {
+    :deep(.el-upload-list--picture-card) {
       .el-upload-list__item {
         width: 100px !important;
         height: 100px !important;
@@ -654,23 +654,8 @@ export default {
       }
     }
 
-    :deep .el-progress__text {
+    :deep(.el-progress__text) {
       color: #fff;
-    }
-
-    :deep .el-upload-list--picture-card {
-      .el-upload-list__item {
-        width: 100px !important;
-        height: 100px !important;
-      }
-      .el-upload--picture-card {
-        width: 100px !important;
-        height: 100px !important;
-      }
-
-      .el-upload-list__item-thumbnail {
-        height: auto !important;
-      }
     }
   }
 
