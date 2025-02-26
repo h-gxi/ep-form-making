@@ -469,6 +469,7 @@
 .ep-dialog-H5 .el-dialog__body .van-cell .van-uploader.picture-card .van-uploader__upload {
   width: 101px !important;
   height: 101px !important;
+  border-radius: 10px !important;
 }
 .ep-dialog-H5 .el-dialog__body .van-cell .van-correlation__tip {
   margin-top: 7px !important;

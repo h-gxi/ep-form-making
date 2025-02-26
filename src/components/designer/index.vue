@@ -517,6 +517,7 @@ export default {
       .van-uploader.picture-card .van-uploader__upload {
         width: 101px !important;
         height: 101px !important;
+        border-radius: 10px !important;
       }
       .van-correlation__tip {
         margin-top: 7px !important
