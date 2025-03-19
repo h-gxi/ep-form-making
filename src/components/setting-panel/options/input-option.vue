@@ -22,7 +22,7 @@
       </el-form-item>
 
       <el-form-item v-if="fieldConfig.maxlength!==undefined && fieldConfig.type!=='number' && hideOptions('maxlength')" label="长度限制">
-        <el-input v-model="fieldConfig.maxlength" placeholder="最大字符长度">
+        <el-input v-model="fieldConfig.maxlength" type="number" min="1" max="100" placeholder="最大字符长度" @blur="limitInput">
           <template #append>个字符</template>
         </el-input>
       </el-form-item>
@@ -61,4 +61,12 @@ const inputNumberValue = computed({
     fieldConfig.value.defaultValue = String(val)
   }
 })
+const limitInput = () => {
+  if (fieldConfig.value.maxlength > 100) {
+    fieldConfig.value.maxlength = '100'
+  }
+  if (fieldConfig.value.maxlength < 1) {
+    fieldConfig.value.maxlength = '1'
+  }
+}
 </script>

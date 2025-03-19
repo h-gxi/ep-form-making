@@ -11,7 +11,7 @@
       </el-form-item>
 
       <el-form-item v-if="fieldConfig.maxlength!==undefined && fieldConfig.type!=='number' && hideOptions('maxlength')" label="长度限制">
-        <el-input v-model="fieldConfig.maxlength" placeholder="最大字符长度">
+        <el-input v-model="fieldConfig.maxlength" type="number" min="10" max="3000" placeholder="最大字符长度" @blur="limitInput">
           <template #append>个字符</template>
         </el-input>
       </el-form-item>
@@ -53,5 +53,14 @@ import baseOption from './base-option.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig, formConfig } = toRefs(props)
+
+const limitInput = () => {
+  if (fieldConfig.value.maxlength > 3000) {
+    fieldConfig.value.maxlength = '3000'
+  }
+  if (fieldConfig.value.maxlength < 10) {
+    fieldConfig.value.maxlength = '10'
+  }
+}
 </script>
 

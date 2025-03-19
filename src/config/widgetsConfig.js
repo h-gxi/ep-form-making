@@ -9,9 +9,7 @@ export const basicFields = [
       width: 100,
       defaultValue: '',
       type: 'text',
-      min: 0, // number类型限制
-      max: 9,
-      maxlength: '', // 仅text类型时限制
+      maxlength: '20',
       placeholder: '可以填写任意文本',
       append: '',
       disabled: false,
@@ -47,7 +45,7 @@ export const basicFields = [
       placeholder: '可以填写任意文本',
       disabled: false,
       readonly: false,
-      workflow: false, // 加入审批流程条件使用
+      workflow: false,
       required: true,
       requiredMessage: '不能为空！'
     },
@@ -70,15 +68,15 @@ export const basicFields = [
       label: '',
       width: 100,
       defaultValue: '',
-      type: 'number', // number 只允许输入数字, 另外配合流程条件类型使用
-      min: 0, // number类型限制
+      type: 'number',
+      min: 0,
       max: 9999,
       placeholder: '只能填写数字',
       append: '',
       disabled: false,
       readonly: false,
       clearable: false,
-      workflow: true, // 加入审批流程条件使用
+      workflow: true,
       required: true,
       requiredMessage: '不能为空！'
     },
@@ -107,7 +105,7 @@ export const basicFields = [
       horizontal: false, // 水平排列
       styleButton: false, // pc按钮样式
       disabled: false,
-      workflow: true, // 加入审批流程条件使用
+      workflow: true,
       required: true,
       requiredMessage: '不能为空！'
     },
@@ -133,7 +131,7 @@ export const basicFields = [
       horizontal: false, // 水平排列
       styleButton: false, // pc按钮样式
       disabled: false,
-      workflow: true, // 加入审批流程条件使用
+      workflow: true,
       required: false,
       requiredMessage: '不能为空！'
     },
@@ -160,7 +158,7 @@ export const basicFields = [
       placeholder: '',
       disabled: false,
       clearable: false,
-      workflow: true, // 加入审批流程条件使用
+      workflow: true,
       required: true,
       requiredMessage: '不能为空！'
     },
@@ -374,7 +372,7 @@ export const complexFields = [
         { start: '09:00', end: '12:00' },
         { start: '13:00', end: '18:00' }
       ],
-      workflow: true, // 加入审批流程条件使用
+      workflow: true,
       required: true,
       requiredMessage: '不能为空！'
     },
@@ -586,7 +584,7 @@ export const complexFields = [
       omitEndZero: true, // 省略末尾0
       placeholder: '请输入金额',
       readonly: false,
-      workflow: true, // 加入审批流程条件使用
+      workflow: true,
       required: true,
       requiredMessage: '不能为空！'
     }
