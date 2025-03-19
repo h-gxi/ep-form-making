@@ -51,15 +51,19 @@ export default {
   setup(props, { emit }) {
     const fieldRef = ref(null)
 
+    let timeout
     watch(() => props.formData, data => {
       const { selectSumName } = props.item.options
       if (selectSumName) {
-        if (data[selectSumName]) {
-          const num = amountToChinese(data[selectSumName])
-          emit('update:modelValue', num)
-        } else {
-          emit('update:modelValue', '')
-        }
+        clearTimeout(timeout)
+        timeout = setTimeout(() => {
+          if (data[selectSumName]) {
+            const num = amountToChinese(data[selectSumName])
+            emit('update:modelValue', num)
+          } else {
+            emit('update:modelValue', '')
+          }
+        }, 50)
       }
     }, { deep: true })
 

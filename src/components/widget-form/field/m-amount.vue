@@ -96,8 +96,6 @@ export default {
       }
     }
 
-    let timeout
-
     const handleInput = (value) => {
       // 基础过滤：允许数字、负号、单个小数点
       // value.replace(/[^-\d.]/g, '')
