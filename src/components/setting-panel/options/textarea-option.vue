@@ -11,9 +11,7 @@
       </el-form-item>
 
       <el-form-item v-if="fieldConfig.maxlength!==undefined && fieldConfig.type!=='number' && hideOptions('maxlength')" label="长度限制">
-        <el-input v-model="fieldConfig.maxlength" type="number" min="10" max="3000" placeholder="最大字符长度" @blur="limitInput">
-          <template #append>个字符</template>
-        </el-input>
+        <el-input v-model="fieldConfig.maxlength" type="number" min="10" max="3000" placeholder="最大字符长度" @blur="limitInput" />
       </el-form-item>
 
       <el-form-item v-if="fieldConfig.rows!==undefined && hideOptions('rows')" label="行数高度">
