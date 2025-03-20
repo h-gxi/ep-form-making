@@ -39,6 +39,7 @@
     :card-index="cardIndex"
   >
     <el-input
+      v-if="!detail"
       ref="fieldRef"
       v-model="fieldModel"
       type="textarea"
@@ -52,6 +53,7 @@
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
     />
+    <div v-else>{{ fieldModel }}</div>
   </widget-form-item>
 </template>
 

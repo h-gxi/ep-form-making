@@ -57,7 +57,10 @@
     >
       <template v-if="append" #append>{{ append }}</template>
     </el-input>
-    <div v-else>{{ fieldModel }}</div>
+    <div v-else>
+      {{ fieldModel }}
+      <span v-if="append" style="padding-left: 8px">{{ append }}</span>
+    </div>
   </widget-form-item>
 </template>
 
