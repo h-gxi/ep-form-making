@@ -39,6 +39,7 @@
     :card-index="cardIndex"
   >
     <el-input
+      v-if="!detail"
       ref="fieldRef"
       :key="item.options.type"
       v-model="fieldModel"
@@ -56,6 +57,7 @@
     >
       <template v-if="append" #append>{{ append }}</template>
     </el-input>
+    <div v-else>{{ fieldModel }}</div>
   </widget-form-item>
 </template>
 
