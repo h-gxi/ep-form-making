@@ -288,7 +288,6 @@ export default {
 
   .ep-form-widget-list {
     height: 100%;
-    padding: 3px;
 
     &.flex {
       display: flex;
