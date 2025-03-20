@@ -31,6 +31,7 @@
     :card-index="cardIndex"
   >
     <el-select
+      v-if="!detail"
       ref="fieldRef"
       v-model="fieldModel"
       value-key="value"
@@ -48,6 +49,7 @@
         :value="r.value"
       />
     </el-select>
+    <div v-else>{{ valueTxt }}</div>
   </widget-form-item>
   <van-popup v-model:show="showPicker" round position="bottom">
     <van-picker

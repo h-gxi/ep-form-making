@@ -31,6 +31,7 @@
     :card-index="cardIndex"
   >
     <el-input
+      v-if="!detail"
       ref="fieldRef"
       :key="item.options.type"
       v-model="fieldModel"
@@ -42,6 +43,9 @@
       @input="handleInput"
       @blur="handleBlurEvent(fieldModel)"
     />
+    <div v-else>
+      {{ fieldModel }}
+    </div>
   </widget-form-item>
 </template>
 

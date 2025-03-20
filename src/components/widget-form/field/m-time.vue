@@ -28,6 +28,7 @@
     :card-index="cardIndex"
   >
     <el-time-picker
+      v-if="!detail"
       ref="fieldRef"
       v-model="fieldModel"
       style="display: inline-flex;"
@@ -42,6 +43,9 @@
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
     />
+    <div v-else>
+      {{ fieldModel }}
+    </div>
   </widget-form-item>
   <van-popup v-model:show="showPicker" round position="bottom">
     <van-time-picker

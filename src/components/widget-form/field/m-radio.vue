@@ -43,7 +43,7 @@
     <el-radio-group
       ref="fieldRef"
       v-model="fieldModel"
-      :disabled="item.options && item.options.disabled"
+      :disabled="detail || item.options && item.options.disabled"
     >
       <template v-if="item.options.styleButton">
         <el-radio-button

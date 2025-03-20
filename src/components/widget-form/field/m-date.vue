@@ -29,6 +29,7 @@
     :card-index="cardIndex"
   >
     <el-date-picker
+      v-if="!detail"
       ref="fieldRef"
       v-model="fieldModel"
       :type="type"
@@ -44,6 +45,9 @@
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
     />
+    <div v-else>
+      {{ fieldModel }}
+    </div>
   </widget-form-item>
   <van-popup v-model:show="showPicker" round position="bottom">
     <van-picker

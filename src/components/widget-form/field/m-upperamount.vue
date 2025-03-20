@@ -30,12 +30,16 @@
     :card-index="cardIndex"
   >
     <el-input
+      v-if="!detail"
       ref="fieldRef"
       v-model="fieldModel"
       :readonly="designer || item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
       :maxlength="item.options && item.options.maxlength"
     />
+    <div v-else>
+      {{ fieldModel }}
+    </div>
   </widget-form-item>
 </template>
 
