@@ -78,6 +78,7 @@
       <el-form
         ref="widgetFormRef"
         class="ep-form-widget-list flex"
+        :class="[{detail}]"
         :model="formModel"
         :validate-on-rule-change="false"
         :hide-required-asterisk="false"

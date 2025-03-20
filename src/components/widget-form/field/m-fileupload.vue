@@ -762,5 +762,18 @@ export default {
       }
     }
   }
+
+</style>
+
+<style lang="scss">
+  /** 详情样式处理 */
+  .render-form-container .detail {
+    .el-upload--picture-card {
+      display: none !important;
+    }
+    .el-upload--picture {
+      display: none !important;
+    }
+  }
 </style>
 
