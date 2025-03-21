@@ -526,13 +526,6 @@ export default {
         padding-top: 10px !important
       }
     }
-    // .van-field__label {
-    //   width: 6.2em !important;
-    //   margin-right: 12px !important;
-    // }
-    .van-field__label--required:before {
-      margin-right: 2px !important
-    }
     .van-cell__right-icon {
       margin-left: 4px !important;
     }
@@ -544,9 +537,6 @@ export default {
     .van-field__right-icon {
       top: -25px !important;
     }
-    // .van-icon {
-    //   font: 16px/1 vant-icon;
-    // }
     .van-cell:after {
       right: 16px !important;
       left: 16px !important;

@@ -312,6 +312,23 @@ export default {
       margin-bottom: var(--van-padding-xs);
     }
   }
+  // vant 星号显示标签右侧
+  .van-field__label--required:before {
+    margin-right: 0 !important;
+    content: "";
+  }
+  .van-field__label--required {
+    label {
+      position: relative;
+      padding-right: 10px;
+      &::before {
+        content: "*";
+        color: var(--van-field-required-mark-color);
+        position: absolute;
+        right: 0;
+      }
+    }
+  }
 }
 
 </style>
