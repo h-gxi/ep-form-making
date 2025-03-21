@@ -484,9 +484,6 @@
 .ep-dialog-H5 .el-dialog__body .van-cell .footer {
   padding-top: 10px !important;
 }
-.ep-dialog-H5 .el-dialog__body .van-field__label--required:before {
-  margin-right: 2px !important;
-}
 .ep-dialog-H5 .el-dialog__body .van-cell__right-icon {
   margin-left: 4px !important;
 }
@@ -834,6 +831,20 @@
 }
 .render-form-container .van-form .van-field__label--top {
   margin-bottom: var(--van-padding-xs);
+}
+.render-form-container .van-field__label--required:before {
+  margin-right: 0 !important;
+  content: "";
+}
+.render-form-container .van-field__label--required label {
+  position: relative;
+  padding-right: 10px;
+}
+.render-form-container .van-field__label--required label::before {
+  content: "*";
+  color: var(--van-field-required-mark-color);
+  position: absolute;
+  right: 0;
 }.el-image-viewer__disabled[data-v-dbe26efb] {
   display: none;
 }.svg-icon[data-v-3f5989e6] {
