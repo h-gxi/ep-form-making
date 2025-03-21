@@ -194,7 +194,14 @@ export default {
 
     const locale = computed(() => (props.language === 'zh-cn' ? zhCn : en))
 
-    const labelPosition = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition || 'left')
+    /** H5 标签对齐方式，只允许上和左对齐方式 */
+    const labelPosition = computed(() => {
+      const position = props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition || 'left'
+      if (props.h5 && position === 'right') {
+        return 'left'
+      }
+      return position
+    })
 
     const labelWidth = computed(() => {
       if (props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition === 'top') {
