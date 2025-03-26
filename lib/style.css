@@ -396,7 +396,8 @@
   height: 100%;
 }
 .ep-widget-panel-container .field-widget-item {
-  display: block;
+  display: flex;
+  align-items: center;
   height: 28px;
   line-height: 28px;
   width: 48%;
