@@ -184,7 +184,8 @@ export default {
   height: 100%;
 
   .field-widget-item {
-    display: block;
+    display: flex;
+    align-items: center;
     height: 28px;
     line-height: 28px;
     width: 48%;
