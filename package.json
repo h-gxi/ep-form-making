@@ -1,7 +1,7 @@
 {
   "name": "ep-form-making",
   "description": "基于element-plus、vant4封装的可拖拽表单设计器",
-  "version": "1.4.7",
+  "version": "1.4.8",
   "author": "一如既往 <h_gxi@foxmail.com>",
   "type": "module",
   "files": [
@@ -33,7 +33,7 @@
     "@babel/eslint-parser": "^7.22.15",
     "@typescript-eslint/parser": "^6.9.0",
     "@vitejs/plugin-vue": "^4.2.3",
-    "ace-builds": "^1.11.2",
+    "ace-builds": "^1.32.3",
     "eslint": "^7.32.0",
     "eslint-plugin-import": "^2.23.3",
     "eslint-plugin-vue": "^9.4.0",

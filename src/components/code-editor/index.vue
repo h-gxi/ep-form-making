@@ -1,16 +1,16 @@
 <template>
   <div class="ace-container">
-    <div ref="editorform" class="ep-ace-editor" />
+    <div ref="editorRef" class="ep-ace-editor" />
   </div>
 </template>
 
 <script>
-// import '../../../plugins/ace/src-min-noconflict/ace.js'
-// import '../../../plugins/ace/src-min-noconflict/ext-language_tools'
-import ace from 'ace-builds'
-import 'ace-builds/src-min-noconflict/ext-language_tools'
-
 import { onMounted, onBeforeUnmount, ref, computed } from 'vue'
+import ace from 'ace-builds'
+import 'ace-builds/src-noconflict/mode-javascript' // 导入JavaScript模式
+import 'ace-builds/src-min-noconflict/mode-json5' // 导入JSON模式
+import 'ace-builds/src-noconflict/theme-eclipse' // 导入主题
+import 'ace-builds/src-noconflict/ext-language_tools' // 可选，代码提示等功能
 
 export default {
   name: 'CodeEditor',
@@ -19,6 +19,7 @@ export default {
       type: String,
       default: ''
     },
+    /** 只读模式 */
     readonly: {
       type: Boolean,
       default: false
@@ -27,6 +28,21 @@ export default {
     mode: {
       type: String,
       default: 'javascript'
+    },
+    /** 显示行号 */
+    showGutter: {
+      type: Boolean,
+      default: true
+    },
+    /** 最大行数，超过会自动出现滚动条 */
+    maxLines: {
+      type: Number,
+      default: 20
+    },
+    /** 最小行数 */
+    minLines: {
+      type: Number,
+      default: 20
     },
     /** 是否开启语法检查 */
     userWorker: {
@@ -37,15 +53,20 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     let editor = null
-    const editorform = ref(null)
+    const editorRef = ref(null)
     const codeValue = computed(() => props.modelValue)
 
     const options = {
-      maxLines: 20, // 最大行数，超过会自动出现滚动条
-      minLines: 5, // 最小行数，还未到最大行数时，编辑器会自动伸缩大小
-      fontSize: 12, // 编辑器内字体大小
-      theme: 'ace/theme/sqlserver', // 默认设置的主题
-      mode: 'ace/mode/javascript', // 默认设置的语言模式
+      mode: `ace/mode/${props.mode}`, // 设置语法模式
+      theme: 'ace/theme/eclipse', // 设置主题
+      fontSize: 14, // 字体大小
+      showPrintMargin: false, // 隐藏边线
+      showGutter: props.showGutter, // 显示行号
+      enableSnippets: true, // 代码片段功能
+      enableBasicAutocompletion: true, // 启用自动补全
+      enableLiveAutocompletion: true, // 实时补全
+      maxLines: props.maxLines, // 最大行数，超过会自动出现滚动条
+      minLines: props.minLines, // 最小行数，还未到最大行数时，编辑器会自动伸缩大小
       tabSize: 2, // 制表符设置为2个空格大小
       readOnly: props.readonly,
       highlightActiveLine: true,
@@ -53,14 +74,13 @@ export default {
     }
 
     onMounted(() => {
-      window.ace.config.set('basePath', 'lib/ace/src-min-noconflict')
-      editor = window.ace.edit(editorform.value, options)
-      // 代码提示和自动补全
-      editor.setOptions({
-        enableSnippets: true,
-        enableLiveAutocompletion: true,
-        enableBasicAutocompletion: true
-      })
+      // 🔴 关键配置：设置Ace资源的基础路径
+      ace.config.set(
+        'basePath',
+        'https://cdn.jsdelivr.net/npm/ace-builds@1.32.3/src-noconflict/'
+        // 或本地路径：new URL('node_modules/ace-builds/src-noconflict/', import.meta.url).href
+      )
+      editor = window.ace.edit(editorRef.value, options)
       // 语法检查
       editor.getSession().setUseWrapMode(props.userWorker)
       // 数据更新
@@ -73,13 +93,8 @@ export default {
     onBeforeUnmount(() => {
       editor.destroy()
     })
-    return { editorform }
+    return { editorRef }
   }
 }
 </script>
 
-<style lang="scss" scoped>
-  .ep-ace-editor {
-    min-height: 300px;
-  }
-</style>
