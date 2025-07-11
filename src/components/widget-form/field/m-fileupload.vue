@@ -21,7 +21,7 @@
           :max-count="detail? 0 : item.options && item.options.limit"
           :max-size="fileMaxSize"
           :accept="accept"
-          :capture="item.options.camera ? 'camera':undefined"
+          :capture="camera"
           :before-read="handleBeforeUpload"
           :after-read="afterRead"
           :before-delete="handleRemove"
@@ -216,38 +216,31 @@ export default {
       showViewer.value = false
     }
 
+    /** 判断是否安卓手机
+     * 1.在安卓中必须加上capture，否则只能调用相册。
+     * 2.在ios中加上了capture就只能调用摄像头不能调用相册。
+     */
+    const camera = computed(() => {
+      const isAndroid = /android/i.test(navigator.userAgent.toLowerCase())
+      // 如果是安卓手机或开启了摄像头选项，则返回 'camera'，否则返回 undefined
+      if (isAndroid || props.item.options.camera) {
+        return 'camera'
+      }
+      return undefined
+    })
+
     /** 移动端部分IOS不支持accept格式问题 */
     const accept = computed(() => {
-      return ''
-      // var ua = navigator.userAgent.toLowerCase()
-      // if (ua.indexOf('iphone') !== -1) {
-      //   return ''
-      // }
-      // const types = []
-      // if (props.item.options.fileTypes) {
-      //   props.item.options.fileTypes.forEach(type => {
-      //     if (type === 'jpg') {
-      //       types.push('image/*')
-      //     }
-      //     if (type === 'doc') {
-      //       types.push('application/msword')
-      //       types.push('application/vnd.openxmlformats-officedocument.wordprocessingml.document')
-      //     }
-      //     if (type === 'xls') {
-      //       types.push('application/vnd.ms-excel')
-      //       types.push('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-      //     }
-      //     if (type === 'ppt') {
-      //       types.push('application/vnd.ms-powerpoint')
-      //       types.push('application/vnd.openxmlformats-officedocument.presentationml.presentation')
-      //     }
-      //     if (type === 'zip') {
-      //       types.push('application/x-zip-compressed')
-      //       types.push('application/octet-stream')
-      //     }
-      //   })
-      // }
-      // return types.join(',')
+      var ua = navigator.userAgent.toLowerCase()
+      if (ua.indexOf('iphone') !== -1) {
+        return ''
+      }
+      // 如果是文件上传，则返回空字符串
+      const isFile = props.item.options.fileTypes.filter(type => type !== 'jpg').length > 0
+      if (isFile) {
+        return ''
+      }
+      return 'image/*'
     })
 
     /** 上传文件列表 */
@@ -519,6 +512,7 @@ export default {
       accept,
       hiddenUploadBtn,
       fileMaxSize,
+      camera,
       afterRead,
       getFileType,
       isImageType,
