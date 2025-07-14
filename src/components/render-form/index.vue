@@ -222,7 +222,7 @@ export default {
     const widgetFormRef = ref(null)
 
     /** 允许作为流程条件的组件 */
-    const widgetTypes = ['input', 'textarea', 'number', 'radio', 'checkbox', 'select']
+    const widgetTypes = ['input', 'textarea', 'number', 'radio', 'checkbox', 'select', 'computedays', 'amount']
 
     /** 表单数据对象 */
     const formModel = ref({})
@@ -235,21 +235,26 @@ export default {
     /**
      * vue3监听对象时无法获取oldVal修改之前的值
      * 这里将监听对象序列化成字符串解决监听问题
+     * 通过workflow字段只监听允许作为流程条件的组件
+     * 如果使用了card组件，单独处理内部组件的值变化
+     * 监听表单数据变化，触发change事件
      */
     watch(() => _.cloneDeep(formModel.value), (val, oldVal) => {
       const { widgetList } = props.jsonObject
       if (widgetList) {
-        const filter = widgetList.filter(m => widgetTypes.includes(m.type) && m.options && m.options.required)
+        const filter = widgetList.filter(m => widgetTypes.includes(m.type) && m.options && m.options.workflow)
         const names = filter.map(p => p.options.name)
+        const cardFilter = widgetList.filter(m => m.type === 'card')
+        if (cardFilter.length > 0) {
+          const cardNames = cardFilter.map(c => c.components).flat().filter(m => widgetTypes.includes(m.type) && m.options && m.options.workflow).map(c => c.options.name)
+          names.push(...cardNames)
+        }
 
         const change = Object.keys(val).some(k => names.includes(k) && val[k] !== oldVal[k])
         if (change) {
           emit('change', val)
         }
       }
-      // console.log('change :>> ', change)
-      // console.log('val :>> ', val)
-      // console.log('oldVal :>> ', oldVal)
     })
 
     /** 获取表单数据 */
