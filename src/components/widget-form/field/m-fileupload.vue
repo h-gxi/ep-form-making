@@ -21,7 +21,7 @@
           :max-count="detail? 0 : item.options && item.options.limit"
           :max-size="fileMaxSize"
           :accept="accept"
-          :capture="camera"
+          :capture="item.options.camera ? 'camera':undefined"
           :before-read="handleBeforeUpload"
           :after-read="afterRead"
           :before-delete="handleRemove"
@@ -216,30 +216,13 @@ export default {
       showViewer.value = false
     }
 
-    /** 判断是否安卓手机
-     * 1.在安卓中必须加上capture，否则只能调用相册。
-     * 2.在ios中加上了capture就只能调用摄像头不能调用相册。
-     */
-    const camera = computed(() => {
-      const isAndroid = /android/i.test(navigator.userAgent.toLowerCase())
-      // 如果是安卓手机或开启了摄像头选项，则返回 'camera'，否则返回 undefined
-      if (isAndroid || props.item.options.camera) {
-        return 'camera'
-      }
-      return undefined
-    })
-
     /** 移动端部分IOS不支持accept格式问题 */
     const accept = computed(() => {
       var ua = navigator.userAgent.toLowerCase()
       if (ua.indexOf('iphone') !== -1) {
         return ''
       }
-      // 如果是文件上传，则返回空字符串
-      const isFile = props.item.options.fileTypes.filter(type => type !== 'jpg').length > 0
-      if (isFile) {
-        return ''
-      }
+      // 如果是安卓手机，必须返回 image/*，否则无法打开相机
       return 'image/*'
     })
 
@@ -512,7 +495,6 @@ export default {
       accept,
       hiddenUploadBtn,
       fileMaxSize,
-      camera,
       afterRead,
       getFileType,
       isImageType,
