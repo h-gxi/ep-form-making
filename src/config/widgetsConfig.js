@@ -517,7 +517,7 @@ export const complexFields = [
           defaultValue: '',
           maxlength: '100',
           rows: 3,
-          autosize: false,
+          autosize: true,
           placeholder: '请输入',
           required: false,
           requiredMessage: '不能为空！'

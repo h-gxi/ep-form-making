@@ -17,7 +17,7 @@
       <el-form-item v-if="fieldConfig.rows!==undefined && hideOptions('rows')" label="行数高度">
         <el-input-number
           v-model="fieldConfig.rows"
-          :min="2"
+          :min="1"
           :max="9"
           controls-position="right"
         />

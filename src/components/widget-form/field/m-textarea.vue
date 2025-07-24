@@ -2,6 +2,7 @@
   <van-field
     v-if="h5"
     ref="fieldRef"
+    :key="detail"
     v-model="fieldModel"
     type="textarea"
     :name="item.options && item.options.name"
