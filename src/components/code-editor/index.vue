@@ -77,7 +77,7 @@ export default {
       // 🔴 关键配置：设置Ace资源的基础路径
       ace.config.set(
         'basePath',
-        'https://cdn.jsdelivr.net/npm/ace-builds@1.32.3/src-noconflict/'
+        'https://fastly.jsdelivr.net/npm/ace-builds@1.32.3/src-noconflict/'
         // 或本地路径：new URL('node_modules/ace-builds/src-noconflict/', import.meta.url).href
       )
       editor = window.ace.edit(editorRef.value, options)
