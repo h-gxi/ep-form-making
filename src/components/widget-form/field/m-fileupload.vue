@@ -351,7 +351,7 @@ export default {
           // 会将图片修正为正确方向
           new Compressor(file, {
             convertSize: 2000000, // 超出大小压缩
-            maxWidth: props.item.options.reduce === 2 ? 1440 : undefined, // 输出图像最大宽度
+            maxWidth: props.item.options.reduce === 2 ? 1440 : 3024, // 输出图像最大宽度
             quality: props.item.options.reduce === 2 ? 0.8 : 0.9, // 压缩质量
             success: resolve,
             error(err) {
