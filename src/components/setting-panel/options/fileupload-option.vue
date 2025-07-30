@@ -54,11 +54,13 @@
         </el-select>
       </el-form-item>
 
-      <!-- <el-form-item v-if="fieldConfig.reduce!==undefined && hideOptions('reduce')" label="图片压缩">
-        <el-tooltip effect="light" content="提高性能，推荐使用" placement="right">
-          <el-switch v-model="fieldConfig.reduce" />
-        </el-tooltip>
-      </el-form-item> -->
+      <el-form-item v-if="fieldConfig.reduce!==undefined && hideOptions('reduce')" label="照片压缩">
+        <el-select v-model="fieldConfig.reduce" placeholder="">
+          <el-option label="原图" :value="0" />
+          <el-option label="高清无损" :value="1" />
+          <el-option label="高质量" :value="2" />
+        </el-select>
+      </el-form-item>
       <el-form-item v-if="fieldConfig.camera!==undefined && hideOptions('camera')" label="控制限制">
         <el-switch v-model="fieldConfig.camera" />
         <span class="label-switch" :class="{'color-g9': !fieldConfig.camera}">(成员仅可在手机端拍照上传)</span>

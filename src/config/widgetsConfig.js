@@ -280,7 +280,7 @@ export const basicFields = [
       camera: false, // 手机端仅拍照上传
       action: '/api/basic/image-manage/upload', // 上传接口
       actionBlob: '/api/basic/image-manage', // 服务器地址
-      reduce: true, // 使用压缩图片上传
+      reduce: 1, // 使用压缩图片上传 0原图 1无损高清 2高质量
       limit: 10, // 最大数量
       fileMaxSize: 10, // 文件大小MB
       listType: 'picture-card', // 文件列表类型
@@ -538,7 +538,7 @@ export const complexFields = [
           camera: false,
           action: '/api/basic/image-manage/upload',
           actionBlob: '/api/basic/image-manage',
-          reduce: true,
+          reduce: 1,
           limit: 10,
           fileMaxSize: 10,
           listType: 'picture-card',

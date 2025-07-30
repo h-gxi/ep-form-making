@@ -350,9 +350,9 @@ export default {
         if (props.item.options.reduce && file.type.includes('image')) {
           // 会将图片修正为正确方向
           new Compressor(file, {
-            convertSize: 1000000, // 超出大小压缩
-            maxWidth: 800, // 输出图像最大宽度
-            quality: 0.8, // 压缩质量
+            convertSize: 2000000, // 超出大小压缩
+            maxWidth: props.item.options.reduce === 2 ? 1440 : 1920, // 输出图像最大宽度
+            quality: props.item.options.reduce === 2 ? 0.8 : 1, // 压缩质量
             success: resolve,
             error(err) {
               console.log(err.message)
