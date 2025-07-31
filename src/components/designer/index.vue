@@ -1,125 +1,124 @@
 <template>
-  <el-config-provider :locale="locale">
-    <el-container v-show="show" ref="designerMain" class="ep-designer-container" :class="[layoutType+'-layout']">
-      <el-aside width="280px">
-        <widget-panel
-          v-model:widget-list="state.widgetList"
-          v-model:selected="state.selected"
-          :height="panelHeight"
-          :hide-fields="hideFields"
-          :form-config="state.formConfig"
-        />
-      </el-aside>
-      <el-container>
-        <el-header height="52px">
-          <el-card shadow="never">
-            <el-row justify="space-between">
-              <div class="left-toolbar">
-                <el-button-group>
-                  <el-button :type="layoutType === 'PC' ? 'info': ''" @click="changeLayoutType('PC')">
-                    <el-icon><Monitor /></el-icon>
-                    <span>PC</span>
+  <el-container v-show="show" ref="designerMain" class="ep-designer-container" :class="[layoutType+'-layout']">
+    <el-aside width="280px">
+      <widget-panel
+        v-model:widget-list="state.widgetList"
+        v-model:selected="state.selected"
+        :height="panelHeight"
+        :hide-fields="hideFields"
+        :form-config="state.formConfig"
+      />
+    </el-aside>
+    <el-container>
+      <el-header height="52px">
+        <el-card shadow="never">
+          <el-row justify="space-between">
+            <div class="left-toolbar">
+              <el-button-group>
+                <el-button :type="layoutType === 'PC' ? 'info': ''" @click="changeLayoutType('PC')">
+                  <el-icon><Monitor /></el-icon>
+                  <span>PC</span>
+                </el-button>
+                <el-button :type="layoutType === 'Pad' ? 'info': ''" @click="changeLayoutType('Pad')">
+                  <el-icon><Cellphone /></el-icon>
+                  <span>Pad</span>
+                </el-button>
+                <el-tooltip
+                  class="box-item"
+                  effect="light"
+                  content="H5移动端UI组件预览中查看"
+                  placement="bottom-start"
+                >
+                  <el-button :type="layoutType === 'H5' ? 'info': ''" @click="changeLayoutType('H5')">
+                    <el-icon><Iphone /></el-icon>
+                    <span>H5</span>
                   </el-button>
-                  <el-button :type="layoutType === 'Pad' ? 'info': ''" @click="changeLayoutType('Pad')">
-                    <el-icon><Cellphone /></el-icon>
-                    <span>Pad</span>
-                  </el-button>
-                  <el-tooltip
-                    class="box-item"
-                    effect="light"
-                    content="H5移动端UI组件预览中查看"
-                    placement="bottom-start"
-                  >
-                    <el-button :type="layoutType === 'H5' ? 'info': ''" @click="changeLayoutType('H5')">
-                      <el-icon><Iphone /></el-icon>
-                      <span>H5</span>
-                    </el-button>
-                  </el-tooltip>
-                </el-button-group>
-              </div>
-              <div class="right-toolbar">
-                <el-button
-                  v-if="globalConfig.exportJsonButtonShow"
-                  type="primary"
-                  link
-                  size="default"
-                  @click="exportJson"
-                >
-                  <span>导出JSON</span>
-                </el-button>
-                <el-button
-                  v-if="globalConfig.previewButtonShow"
-                  type="primary"
-                  link
-                  size="default"
-                  :disabled="isEmptyData"
-                  @click="dialogPreview = true"
-                >
-                  <el-icon><View /></el-icon>
-                  <span>预览</span>
-                </el-button>
-                <el-button
-                  v-if="globalConfig.clearButtonShow"
-                  type="primary"
-                  link
-                  size="default"
-                  :disabled="isEmptyData"
-                  @click="clear"
-                >
-                  <el-icon><Delete /></el-icon>
-                  <span>清空</span>
-                </el-button>
-              </div>
-            </el-row>
-          </el-card>
-        </el-header>
-        <el-main>
-          <widget-form
-            :selected="state.selected"
-            :list="state.widgetList"
-            :form-config="state.formConfig"
-            :layout-type="layoutType"
-            :height="formHeight"
-            :change-func="onChangeWidgetList"
-          />
-        </el-main>
-      </el-container>
-      <el-aside width="340px">
-        <setting-panel
-          :form-config="state.formConfig"
+                </el-tooltip>
+              </el-button-group>
+            </div>
+            <div class="right-toolbar">
+              <el-button
+                v-if="globalConfig.exportJsonButtonShow"
+                type="primary"
+                link
+                size="default"
+                @click="exportJson"
+              >
+                <span>导出JSON</span>
+              </el-button>
+              <el-button
+                v-if="globalConfig.previewButtonShow"
+                type="primary"
+                link
+                size="default"
+                :disabled="isEmptyData"
+                @click="dialogPreview = true"
+              >
+                <el-icon><View /></el-icon>
+                <span>预览</span>
+              </el-button>
+              <el-button
+                v-if="globalConfig.clearButtonShow"
+                type="primary"
+                link
+                size="default"
+                :disabled="isEmptyData"
+                @click="clear"
+              >
+                <el-icon><Delete /></el-icon>
+                <span>清空</span>
+              </el-button>
+            </div>
+          </el-row>
+        </el-card>
+      </el-header>
+      <el-main>
+        <widget-form
           :selected="state.selected"
-          :widget-list="state.widgetList"
+          :list="state.widgetList"
+          :form-config="state.formConfig"
           :layout-type="layoutType"
-          :height="panelHeight"
+          :height="formHeight"
+          :change-func="onChangeWidgetList"
         />
-      </el-aside>
+      </el-main>
     </el-container>
-    <el-dialog
-      v-model="dialogJSON"
-      title="导出JSON"
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-      destroy-on-close
-    >
-      <code-editor v-model="jsonContent" mode="json" />
-      <template #footer>
-        <span class="dialog-footer">
-          <el-button type="primary" @click="handleCopyJSON">复制JSON</el-button>
-          <el-button type="primary" @click="dialogJSON=false">关闭</el-button>
-        </span>
-      </template>
-    </el-dialog>
-    <el-dialog
-      v-model="dialogPreview"
-      :title="dialogTitle"
-      :width="isH5 ? '375px':'50%'"
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-      :class="isH5 ? 'ep-dialog-H5':'ep-dialog-PC'"
-      destroy-on-close
-    >
-      <el-scrollbar>
-        <render-form ref="previewRef" :json-object="state" :h5="isH5" :detail="isDetail" @change="renderChange">
+    <el-aside width="340px">
+      <setting-panel
+        :form-config="state.formConfig"
+        :selected="state.selected"
+        :widget-list="state.widgetList"
+        :layout-type="layoutType"
+        :height="panelHeight"
+      />
+    </el-aside>
+  </el-container>
+  <el-dialog
+    v-model="dialogJSON"
+    title="导出JSON"
+    :close-on-click-modal="false"
+    :close-on-press-escape="false"
+    destroy-on-close
+  >
+    <code-editor v-model="jsonContent" mode="json" />
+    <template #footer>
+      <span class="dialog-footer">
+        <el-button type="primary" @click="handleCopyJSON">复制JSON</el-button>
+        <el-button type="primary" @click="dialogJSON=false">关闭</el-button>
+      </span>
+    </template>
+  </el-dialog>
+  <el-dialog
+    v-model="dialogPreview"
+    :title="dialogTitle"
+    :width="isH5 ? '375px':'50%'"
+    :close-on-click-modal="false"
+    :close-on-press-escape="false"
+    :class="isH5 ? 'ep-dialog-H5':'ep-dialog-PC'"
+    destroy-on-close
+  >
+    <el-scrollbar>
+      <render-form ref="previewRef" :json-object="state" :h5="isH5" :detail="isDetail" @change="renderChange">
         <!-- 已选关联审批列表 -->
         <!-- <template #correlation="{ item, remove }">
             {{ item }}
@@ -150,26 +149,23 @@
               确定
             </van-button>
           </template> -->
-        </render-form>
-      </el-scrollbar>
-      <template #footer>
-        <span class="dialog-footer">
-          <el-switch v-model="isDetail" inactive-text="Detail" style="margin-right: 20px;" />
-          <el-switch v-model="isH5" inactive-text="H5" style="margin-right: 20px;" />
-          <el-button @click="resetPreview">重置</el-button>
-          <el-button type="primary" @click="submitPreview">提交</el-button>
-        </span>
-      </template>
-    </el-dialog>
-  </el-config-provider>
+      </render-form>
+    </el-scrollbar>
+    <template #footer>
+      <span class="dialog-footer">
+        <el-switch v-model="isDetail" inactive-text="Detail" style="margin-right: 20px;" />
+        <el-switch v-model="isH5" inactive-text="H5" style="margin-right: 20px;" />
+        <el-button @click="resetPreview">重置</el-button>
+        <el-button type="primary" @click="submitPreview">提交</el-button>
+      </span>
+    </template>
+  </el-dialog>
 </template>
 
 <script>
 import _ from 'lodash'
 import { ref, reactive, computed, onMounted, onUnmounted, watch, nextTick, getCurrentInstance, provide } from 'vue'
 import { defaultFormConfig } from '@/config/formConfig'
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
-import en from 'element-plus/dist/locale/en.mjs'
 
 export default {
   props: {
@@ -203,11 +199,6 @@ export default {
     usedConditionIds: {
       type: Array,
       default: null
-    },
-    /** 多语言 */
-    language: {
-      type: String,
-      default: 'zh-cn'
     },
     /** 关联审批应用列表 { label, options: [{label, value}]} */
     correlationOptions: {
@@ -244,8 +235,6 @@ export default {
     const renderChange = (val) => {
       console.log('renderChange :>> ', val)
     }
-
-    const locale = computed(() => (props.language === 'zh-cn' ? zhCn : en))
 
     // init
     watch(() => props.modelValue, (val) => {
@@ -433,7 +422,6 @@ export default {
       designerMain,
       designerHeight,
       state,
-      locale,
       panelHeight,
       formHeight,
       layoutType,

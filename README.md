@@ -83,26 +83,6 @@ conditions: {
 }
 ```
 
--- 多语言
-```
-language: {
-  type: String,
-  default: 'zh-cn'
-}
-```
-
--- 表单模板数据
-```
-formTemplates: {
-  type: Array,
-  default: () => [{
-    title: '请假表单',
-    img: new URL('../../assets/leave.jpg', import.meta.url).href,
-    json: new URL('../../assets/leave.json', import.meta.url).href
-  }]
-}
-```
-
 -- 关联审批应用列表 { label, options: [{label, value}]}
 ```
 correlationOptions: {

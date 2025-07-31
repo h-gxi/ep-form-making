@@ -74,85 +74,83 @@
         </div>
       </van-form>
     </van-config-provider>
-    <el-config-provider v-else :locale="locale">
-      <el-form
-        ref="widgetFormRef"
-        class="ep-form-widget-list flex"
-        :class="[{detail}]"
-        :model="formModel"
-        :validate-on-rule-change="false"
-        :hide-required-asterisk="false"
-        :label-position="labelPosition"
-        :label-width="labelWidth"
-        :size="size"
+
+    <el-form
+      v-else
+      ref="widgetFormRef"
+      class="ep-form-widget-list flex"
+      :class="[{detail}]"
+      :model="formModel"
+      :validate-on-rule-change="false"
+      :hide-required-asterisk="false"
+      :label-position="labelPosition"
+      :label-width="labelWidth"
+      :size="size"
+    >
+      <div
+        v-for="(widget,index) in jsonObject.widgetList"
+        :key="index"
+        :style="itemStype(widget.options.width)"
       >
-        <div
-          v-for="(widget,index) in jsonObject.widgetList"
-          :key="index"
-          :style="itemStype(widget.options.width)"
-        >
-          <div v-if="widget.type==='card'">
-            <component
-              :is="`m-${widget.type}`"
-              v-slot="{components}"
-              :form-data="formModel"
-              :item="widget"
-              :index="index"
-              :detail="detail"
-            >
-              <div v-for="(row,i) in components" :key="i" style="width: 100%;">
-                <component
-                  :is="`m-${row.type}`"
-                  v-if="!row.options.isHide"
-                  v-model="formModel[row.options.name]"
-                  :form-data="formModel"
-                  :item="row"
-                  :index="i"
-                  :card-index="index"
-                  :detail="detail"
-                />
-              </div>
-            </component>
-          </div>
-          <div v-else-if="widget.type==='correlation'">
-            <component
-              :is="`m-${widget.type}`"
-              v-if="!widget.options.isHide"
-              v-model="formModel[widget.options.name]"
-              :form-data="formModel"
-              :item="widget"
-              :index="index"
-              :detail="detail"
-            >
-              <template v-if="$slots.correlation" #default="{ item, remove }">
-                <slot name="correlation" :item="item" :remove="remove" />
-              </template>
-              <template v-if="$slots.correlationDialog" #dialog="{ options, callback }">
-                <slot name="correlationDialog" :options="options" :callback="callback" />
-              </template>
-            </component>
-          </div>
+        <div v-if="widget.type==='card'">
           <component
             :is="`m-${widget.type}`"
-            v-else-if="!widget.options.isHide"
+            v-slot="{components}"
+            :form-data="formModel"
+            :item="widget"
+            :index="index"
+            :detail="detail"
+          >
+            <div v-for="(row,i) in components" :key="i" style="width: 100%;">
+              <component
+                :is="`m-${row.type}`"
+                v-if="!row.options.isHide"
+                v-model="formModel[row.options.name]"
+                :form-data="formModel"
+                :item="row"
+                :index="i"
+                :card-index="index"
+                :detail="detail"
+              />
+            </div>
+          </component>
+        </div>
+        <div v-else-if="widget.type==='correlation'">
+          <component
+            :is="`m-${widget.type}`"
+            v-if="!widget.options.isHide"
             v-model="formModel[widget.options.name]"
             :form-data="formModel"
             :item="widget"
             :index="index"
             :detail="detail"
-          />
+          >
+            <template v-if="$slots.correlation" #default="{ item, remove }">
+              <slot name="correlation" :item="item" :remove="remove" />
+            </template>
+            <template v-if="$slots.correlationDialog" #dialog="{ options, callback }">
+              <slot name="correlationDialog" :options="options" :callback="callback" />
+            </template>
+          </component>
         </div>
-      </el-form>
-    </el-config-provider>
+        <component
+          :is="`m-${widget.type}`"
+          v-else-if="!widget.options.isHide"
+          v-model="formModel[widget.options.name]"
+          :form-data="formModel"
+          :item="widget"
+          :index="index"
+          :detail="detail"
+        />
+      </div>
+    </el-form>
   </div>
 </template>
 
 <script>
 import _ from 'lodash'
-import { ref, computed, watch, nextTick, provide } from 'vue'
+import { ref, computed, watch } from 'vue'
 import fields from '../widget-form/field/index'
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
-import en from 'element-plus/dist/locale/en.mjs'
 
 export default {
   name: 'RenderForm',
@@ -173,11 +171,6 @@ export default {
       type: Object,
       default: null
     },
-    /** 多语言 */
-    language: {
-      type: String,
-      default: 'zh-cn'
-    },
     /** 详情页中展示 */
     detail: {
       type: Boolean,
@@ -191,8 +184,6 @@ export default {
         width: width + '%'
       }
     }
-
-    const locale = computed(() => (props.language === 'zh-cn' ? zhCn : en))
 
     /** H5 标签对齐方式，只允许上和左对齐方式 */
     const labelPosition = computed(() => {
@@ -280,7 +271,6 @@ export default {
 
     return {
       itemStype,
-      locale,
       labelPosition,
       labelWidth,
       size,
