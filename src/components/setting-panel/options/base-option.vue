@@ -56,8 +56,7 @@
   </el-form-item>
 
   <el-form-item v-if="fieldConfig.required!==undefined && hideOptions('required')" label="必填字段">
-    <el-switch v-model="fieldConfig.required" :disabled="isDisabled" />
-    <span v-if="isDisabled" class="label-switch color-g9">(勾选后可作为流程条件)</span>
+    <el-switch v-model="fieldConfig.required" />
   </el-form-item>
   <el-form-item v-if="fieldConfig.required!==undefined && hideOptions('requiredMessage')" label="校验提示">
     <el-input v-model="fieldConfig.requiredMessage" :disabled="!fieldConfig.required" />
@@ -68,20 +67,11 @@
 </template>
 
 <script setup>
-import { defineProps, toRefs, inject, computed } from 'vue'
+import { defineProps, toRefs, inject } from 'vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
-const { selected, fieldConfig, formConfig } = toRefs(props)
+const { selected, fieldConfig } = toRefs(props)
 const globalConfig = inject('globalConfig', {})
-const usedConditionIds = inject('usedConditionIds', null)
-
-/** 禁用已使用流程条件项开关 */
-const isDisabled = computed(() => {
-  if (usedConditionIds && usedConditionIds.includes(selected.value.id)) {
-    return true
-  }
-  return false
-})
 
 /** 组件隐藏指定属性 */
 const hideOptions = (opt) => {

@@ -239,7 +239,6 @@ export default {
     })
 
     provide('globalConfig', globalConfig)
-    provide('usedConditionIds', props.usedConditionIds)
     provide('correlationOptions', computed(() => props.correlationOptions || []))
 
     const renderChange = (val) => {
