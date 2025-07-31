@@ -1,7 +1,7 @@
 <template>
   <el-divider>选项</el-divider>
   <template v-if="type==='cascader'">
-    <el-link class="ep-link-option" :underline="false" @click="dialogOption=true">
+    <el-link class="ep-link-option" underline="never" @click="dialogOption=true">
       <el-icon><CirclePlus /></el-icon>
       <span>选项设置</span>
     </el-link>
@@ -34,7 +34,7 @@
         </el-row>
       </template>
     </draggable>
-    <el-link class="ep-link-option" :underline="false" @click="addOption">
+    <el-link class="ep-link-option" underline="never" @click="addOption">
       <el-icon><CirclePlus /></el-icon>
       <span>添加选项</span>
     </el-link>
