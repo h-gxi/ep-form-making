@@ -20,7 +20,7 @@
           :max-collapse-tags="1"
         >
           <el-option-group
-            v-for="group in correlationOptions"
+            v-for="group in correlationOptionsList"
             :key="group.label"
             :label="group.label"
           >
@@ -50,10 +50,15 @@
 </template>
 
 <script setup>
-import { defineProps, toRefs, inject } from 'vue'
+import { defineProps, toRefs, inject, computed } from 'vue'
 import baseOption from './base-option.vue'
-const correlationOptions = inject('correlationOptions', null)
+const correlationOptions = inject('correlationOptions')
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig, formConfig } = toRefs(props)
+
+const correlationOptionsList = computed(() => {
+  return correlationOptions.value || []
+})
+
 </script>

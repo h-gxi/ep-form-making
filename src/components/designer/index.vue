@@ -240,7 +240,7 @@ export default {
 
     provide('globalConfig', globalConfig)
     provide('usedConditionIds', props.usedConditionIds)
-    provide('correlationOptions', props.correlationOptions)
+    provide('correlationOptions', computed(() => props.correlationOptions || []))
 
     const renderChange = (val) => {
       console.log('renderChange :>> ', val)
