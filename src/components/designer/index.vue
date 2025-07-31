@@ -184,11 +184,6 @@ export default {
       type: Object,
       default: null
     },
-    /** 容器高度，可由外部指定维护 */
-    height: {
-      type: Number,
-      default: null
-    },
     /** 是否显示容器 */
     show: {
       type: Boolean,
@@ -402,11 +397,7 @@ export default {
     }
 
     onMounted(async() => {
-      if (props.height) {
-        designerHeight.value = props.height
-      } else {
-        setDesignerHeight()
-      }
+      setDesignerHeight()
 
       window.onresize = () => {
         setDesignerHeight()

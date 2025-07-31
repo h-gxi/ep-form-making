@@ -49,14 +49,6 @@ hideFields: ['fileupload', 'imgupload']
 modelValue: {}
 ```
 
--- 容器高度，可由外部指定维护
-```
-height: {
-  type: Number,
-  default: null
-}
-```
-
 -- 是否显示容器
 ```
 show: {
