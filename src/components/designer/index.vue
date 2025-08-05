@@ -278,9 +278,9 @@ export default {
     const onChangeWidgetList = (type, index, cardIndex) => {
       if (cardIndex > -1) {
         if (type === 'selected') {
-          const { components } = state.widgetList[cardIndex]
+          const { components } = state.widgetList[index]
           if (components) {
-            state.selected = components[index]
+            state.selected = components[cardIndex]
           }
         }
       } else {

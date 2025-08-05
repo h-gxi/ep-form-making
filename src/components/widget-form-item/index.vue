@@ -22,9 +22,9 @@
       <el-icon><Rank /></el-icon>
     </div>
     <div v-if="designer && selected && cardIndex<0" class="drag-action">
-      <el-icon><Top @click.stop="moveup && moveup(index)" /></el-icon>
-      <el-icon><Bottom @click.stop="movedown && movedown(index)" /></el-icon>
-      <el-icon><Delete @click.stop="remove && remove(index)" /></el-icon>
+      <el-icon><Top @click.stop="moveup && moveup(index, cardIndex)" /></el-icon>
+      <el-icon><Bottom @click.stop="movedown && movedown(index, cardIndex)" /></el-icon>
+      <el-icon><Delete @click.stop="remove && remove(index, cardIndex)" /></el-icon>
     </div>
   </div>
 </template>

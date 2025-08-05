@@ -42,8 +42,8 @@
                       v-model="formModel[row.options.name]"
                       :form-data="formModel"
                       :item="row"
-                      :index="i"
-                      :card-index="index"
+                      :index="index"
+                      :card-index="i"
                       :selected="selected.id===row.id"
                       :designer="true"
                     />
@@ -166,18 +166,18 @@ export default {
     }
 
     /** 选中组件时触发 */
-    const setSelected = (n, cardIndex) => {
-      // 自定义组件中字段
+    const setSelected = (index, cardIndex) => {
+      // 子组件中字段
       if (cardIndex > -1) {
-        const obj = props.list[cardIndex]
+        const obj = props.list[index]
         if (obj.components) {
-          if (obj.components[n] !== props.selected) {
-            props.changeFunc && props.changeFunc('selected', n, cardIndex)
+          if (obj.components[index] !== props.selected) {
+            props.changeFunc && props.changeFunc('selected', index, cardIndex)
           }
         }
       } else {
-        if (props.list[n] !== props.selected) {
-          props.changeFunc && props.changeFunc('selected', n, cardIndex)
+        if (props.list[index] !== props.selected) {
+          props.changeFunc && props.changeFunc('selected', index, cardIndex)
         }
       }
     }
