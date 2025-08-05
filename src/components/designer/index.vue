@@ -282,7 +282,8 @@ export default {
         state.selected = selected
       }
       if (type === 'remove') {
-        const field = state.widgetList[index]
+        const { components } = state.widgetList[index]
+        const field = cardIndex > -1 && Array.isArray(components) ? components[cardIndex] : state.widgetList[index]
         if (props.usedConditionIds && props.usedConditionIds.includes(field.id)) {
           proxy.$message.error('该组件已作为流程判断条件，无法删除.')
           return false
@@ -293,8 +294,14 @@ export default {
             return false
           }
         }
+
         if (cardIndex > -1) {
-          //
+          if (field.options.isRemove) {
+            components.splice(cardIndex, 1)
+            state.selected = components[components.length - 1] || state.widgetList[index]
+          } else {
+            proxy.$message.error('自定义组件，无法删除.')
+          }
         } else {
           state.widgetList.splice(index, 1)
           state.selected = state.widgetList[state.widgetList.length - 1] || {}

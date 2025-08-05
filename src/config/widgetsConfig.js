@@ -544,7 +544,7 @@ export const complexFields = [
           listType: 'picture-card',
           fileTypes: ['jpg', 'doc', 'xls', 'zip'],
           tip: '最多上传10个附件',
-          isHide: false,
+          isRemove: true,
           disabled: false,
           required: false,
           requiredMessage: '不能为空！'
