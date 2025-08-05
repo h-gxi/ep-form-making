@@ -276,48 +276,39 @@ export default {
     }
 
     const onChangeWidgetList = (type, index, cardIndex) => {
-      if (cardIndex > -1) {
-        if (type === 'selected') {
-          const { components } = state.widgetList[index]
-          if (components) {
-            state.selected = components[cardIndex]
-          }
+      if (type === 'selected') {
+        const { components } = state.widgetList[index]
+        const selected = cardIndex > -1 && components ? components[cardIndex] : state.widgetList[index]
+        state.selected = selected
+      }
+      if (type === 'remove') {
+        const field = state.widgetList[index]
+        if (props.usedConditionIds && props.usedConditionIds.includes(field.id)) {
+          proxy.$message.error('该组件已作为流程判断条件，无法删除.')
+          return false
         }
-      } else {
-        if (type === 'push' || type === 'selected') {
-          if (state.widgetList[index]) {
-            state.selected = state.widgetList[index]
-          }
-        }
-        if (type === 'remove') {
-          const field = state.widgetList[index]
-          if (props.usedConditionIds && props.usedConditionIds.includes(field.id)) {
+        if (props.usedConditionIds && field.type === 'card') {
+          if (field.components.some(m => props.usedConditionIds.includes(m.id))) {
             proxy.$message.error('该组件已作为流程判断条件，无法删除.')
             return false
           }
-          if (props.usedConditionIds && field.type === 'card') {
-            if (field.components.some(m => props.usedConditionIds.includes(m.id))) {
-              proxy.$message.error('该组件已作为流程判断条件，无法删除.')
-              return false
-            }
-          }
-          state.widgetList.splice(index, 1)
-          state.selected = state.widgetList[state.widgetList.length - 1] || {}
         }
-        if (type === 'moveup') {
-          if (index === 0) {
-            proxy.$message.warning('已经移动到最上面.')
-            return false
-          }
-          state.widgetList.splice(index, 1, ...state.widgetList.splice(index - 1, 1, state.widgetList[index]))
+        state.widgetList.splice(index, 1)
+        state.selected = state.widgetList[state.widgetList.length - 1] || {}
+      }
+      if (type === 'moveup') {
+        if (index === 0) {
+          proxy.$message.warning('已经移动到最上面.')
+          return false
         }
-        if (type === 'movedown') {
-          if (index === state.widgetList.length - 1) {
-            proxy.$message.warning('已经移动到最下面.')
-            return false
-          }
-          state.widgetList.splice(index, 1, ...state.widgetList.splice(index + 1, 1, state.widgetList[index]))
+        state.widgetList.splice(index, 1, ...state.widgetList.splice(index - 1, 1, state.widgetList[index]))
+      }
+      if (type === 'movedown') {
+        if (index === state.widgetList.length - 1) {
+          proxy.$message.warning('已经移动到最下面.')
+          return false
         }
+        state.widgetList.splice(index, 1, ...state.widgetList.splice(index + 1, 1, state.widgetList[index]))
       }
 
       // console.log('state :>> ', state)

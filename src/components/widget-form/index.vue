@@ -154,7 +154,7 @@ export default {
 
     /** 拖拽组件进入表单时触发 */
     const onDragAdd = (evt) => {
-      props.changeFunc && props.changeFunc('push', evt.newIndex)
+      props.changeFunc && props.changeFunc('selected', evt.newIndex)
     }
     /** 拖拽移动组件时触发 */
     const checkMove = () => {
@@ -167,31 +167,19 @@ export default {
 
     /** 选中组件时触发 */
     const setSelected = (index, cardIndex) => {
-      // 子组件中字段
-      if (cardIndex > -1) {
-        const obj = props.list[index]
-        if (obj.components) {
-          if (obj.components[index] !== props.selected) {
-            props.changeFunc && props.changeFunc('selected', index, cardIndex)
-          }
-        }
-      } else {
-        if (props.list[index] !== props.selected) {
-          props.changeFunc && props.changeFunc('selected', index, cardIndex)
-        }
-      }
+      props.changeFunc && props.changeFunc('selected', index, cardIndex)
     }
     /** 移除组件时触发 */
-    const remove = (n) => {
-      props.changeFunc && props.changeFunc('remove', n)
+    const remove = (index, cardIndex) => {
+      props.changeFunc && props.changeFunc('remove', index, cardIndex)
     }
     /** 向上移动组件触发 */
-    const moveup = (n) => {
-      props.changeFunc && props.changeFunc('moveup', n)
+    const moveup = (index, cardIndex) => {
+      props.changeFunc && props.changeFunc('moveup', index, cardIndex)
     }
     /** 向下移动组件触发 */
-    const movedown = (n) => {
-      props.changeFunc && props.changeFunc('movedown', n)
+    const movedown = (index, cardIndex) => {
+      props.changeFunc && props.changeFunc('movedown', index, cardIndex)
     }
 
     provide('setSelected', setSelected)
