@@ -33,6 +33,7 @@
                   :form-data="formModel"
                   :item="widget"
                   :index="index"
+                  :last-index="list.length-1"
                   :selected="selected.id===widget.id"
                   :designer="true"
                 >
@@ -44,6 +45,7 @@
                       :item="row"
                       :index="index"
                       :card-index="i"
+                      :last-index="components.length-1"
                       :selected="selected.id===row.id"
                       :designer="true"
                     />
@@ -57,6 +59,7 @@
                   :form-data="formModel"
                   :item="widget"
                   :index="index"
+                  :last-index="list.length-1"
                   :selected="selected.id===widget.id"
                   :designer="true"
                 />

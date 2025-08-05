@@ -60,6 +60,7 @@
     :selected="selected"
     :index="index"
     :card-index="cardIndex"
+    :last-index="lastIndex"
   >
     <transition-group
       tag="ul"

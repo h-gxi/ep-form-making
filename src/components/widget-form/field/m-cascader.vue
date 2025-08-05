@@ -25,6 +25,7 @@
     :selected="selected"
     :index="index"
     :card-index="cardIndex"
+    :last-index="lastIndex"
   >
     <el-cascader
       ref="fieldRef"

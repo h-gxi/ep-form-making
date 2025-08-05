@@ -278,7 +278,7 @@ export default {
     const onChangeWidgetList = (type, index, cardIndex) => {
       if (type === 'selected') {
         const { components } = state.widgetList[index]
-        const selected = cardIndex > -1 && components ? components[cardIndex] : state.widgetList[index]
+        const selected = cardIndex > -1 && Array.isArray(components) ? components[cardIndex] : state.widgetList[index]
         state.selected = selected
       }
       if (type === 'remove') {
@@ -293,25 +293,49 @@ export default {
             return false
           }
         }
-        state.widgetList.splice(index, 1)
-        state.selected = state.widgetList[state.widgetList.length - 1] || {}
+        if (cardIndex > -1) {
+          //
+        } else {
+          state.widgetList.splice(index, 1)
+          state.selected = state.widgetList[state.widgetList.length - 1] || {}
+        }
       }
       if (type === 'moveup') {
-        if (index === 0) {
-          proxy.$message.warning('已经移动到最上面.')
-          return false
+        if (cardIndex > -1) {
+          const { components } = state.widgetList[index]
+          if (Array.isArray(components)) {
+            if (cardIndex === 0) {
+              proxy.$message.warning('已经移动到最上面.')
+              return false
+            }
+            components.splice(cardIndex, 1, ...components.splice(cardIndex - 1, 1, components[cardIndex]))
+          }
+        } else {
+          if (index === 0) {
+            proxy.$message.warning('已经移动到最上面.')
+            return false
+          }
+          state.widgetList.splice(index, 1, ...state.widgetList.splice(index - 1, 1, state.widgetList[index]))
         }
-        state.widgetList.splice(index, 1, ...state.widgetList.splice(index - 1, 1, state.widgetList[index]))
       }
       if (type === 'movedown') {
-        if (index === state.widgetList.length - 1) {
-          proxy.$message.warning('已经移动到最下面.')
-          return false
+        if (cardIndex > -1) {
+          const { components } = state.widgetList[index]
+          if (Array.isArray(components)) {
+            if (cardIndex === components.length - 1) {
+              proxy.$message.warning('已经移动到最下面.')
+              return false
+            }
+            components.splice(cardIndex, 1, ...components.splice(cardIndex + 1, 1, components[cardIndex]))
+          }
+        } else {
+          if (index === state.widgetList.length - 1) {
+            proxy.$message.warning('已经移动到最下面.')
+            return false
+          }
+          state.widgetList.splice(index, 1, ...state.widgetList.splice(index + 1, 1, state.widgetList[index]))
         }
-        state.widgetList.splice(index, 1, ...state.widgetList.splice(index + 1, 1, state.widgetList[index]))
       }
-
-      // console.log('state :>> ', state)
     }
 
     /** 导出JSON */

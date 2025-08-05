@@ -19,6 +19,11 @@ export default {
     type: Number,
     default: -1
   },
+  /** 最后一个索引位置 */
+  lastIndex: {
+    type: Number,
+    default: -1
+  },
   /** 是否当前选中项 */
   selected: {
     type: Boolean,

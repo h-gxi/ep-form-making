@@ -21,10 +21,12 @@
     <div v-if="designer && selected && cardIndex<0" class="drag-handler">
       <el-icon><Rank /></el-icon>
     </div>
-    <div v-if="designer && selected && cardIndex<0" class="drag-action">
-      <el-icon><Top @click.stop="moveup && moveup(index, cardIndex)" /></el-icon>
-      <el-icon><Bottom @click.stop="movedown && movedown(index, cardIndex)" /></el-icon>
-      <el-icon><Delete @click.stop="remove && remove(index, cardIndex)" /></el-icon>
+    <div v-if="designer && selected" class="drag-action">
+      <el-button-group>
+        <el-button :disabled="cardIndex==0 || (index==0 && cardIndex==-1)" type="primary" icon="Top" size="small" @click.stop="moveup && moveup(index, cardIndex)" />
+        <el-button :disabled="index==lastIndex || cardIndex==lastIndex" type="primary" icon="Bottom" size="small" @click.stop="movedown && movedown(index, cardIndex)" />
+        <el-button type="primary" icon="Delete" size="small" @click.stop="remove && remove(index, cardIndex)" />
+      </el-button-group>
     </div>
   </div>
 </template>
@@ -65,6 +67,11 @@ export default {
     },
     /** card索引位置 */
     cardIndex: {
+      type: Number,
+      default: -1
+    },
+    /** 最后一个索引位置 */
+    lastIndex: {
       type: Number,
       default: -1
     },

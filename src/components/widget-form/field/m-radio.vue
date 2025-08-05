@@ -39,6 +39,7 @@
     :selected="selected"
     :index="index"
     :card-index="cardIndex"
+    :last-index="lastIndex"
   >
     <el-radio-group
       ref="fieldRef"

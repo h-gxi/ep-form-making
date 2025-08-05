@@ -26,6 +26,7 @@
     :selected="selected"
     :index="index"
     :card-index="cardIndex"
+    :last-index="lastIndex"
   >
     <el-time-picker
       v-if="!detail"

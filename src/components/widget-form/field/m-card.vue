@@ -9,6 +9,7 @@
     :selected="selected"
     :index="index"
     :card-index="cardIndex"
+    :last-index="lastIndex"
   >
     <slot :components="item.components" />
   </widget-form-item>

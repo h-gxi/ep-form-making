@@ -62,6 +62,7 @@
     :selected="selected"
     :index="index"
     :card-index="cardIndex"
+    :last-index="lastIndex"
     :class="[{isHide:item.options.isHide}]"
   >
     <el-upload
