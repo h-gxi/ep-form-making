@@ -86,7 +86,7 @@
 </template>
 
 <script>
-import { ref, reactive, toRefs, computed, provide } from 'vue'
+import { ref, reactive, toRefs, computed, inject } from 'vue'
 import draggable from '@marshallswain/vuedraggable'
 import fields from './field/index'
 
@@ -112,15 +112,9 @@ export default {
     formConfig: {
       type: Object,
       default: null
-    },
-    /** 设计表单当前选中项 */
-    modelValue: {
-      type: Object,
-      default: () => {}
     }
   },
-  emits: ['update:modelValue'],
-  setup(props, { emit }) {
+  setup(props) {
     const panelHeight = computed(() => {
       return props.height + 'px'
     })
@@ -163,11 +157,13 @@ export default {
     /** 表单数据对象 */
     const formModel = ref({})
 
+    const setSelected = inject('setSelected', null)
+
     /** 拖拽组件进入表单时触发 */
     const onDragAdd = (evt, list) => {
       const newIndex = evt.newIndex
       if (list[newIndex]) {
-        emit('update:modelValue', list[newIndex])
+        setSelected(list[newIndex])
       }
     }
 
@@ -179,13 +175,6 @@ export default {
     const onDragUpdate = () => {
       console.log('onDragUpdate')
     }
-
-    /** 选中组件时触发 */
-    const setSelected = (item) => {
-      emit('update:modelValue', item)
-    }
-
-    provide('setSelected', setSelected)
 
     return {
       panelHeight,

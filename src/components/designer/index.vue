@@ -74,7 +74,6 @@
       </el-header>
       <el-main>
         <widget-form
-          v-model="state.selected"
           :list="state.widgetList"
           :form-config="state.formConfig"
           :layout-type="layoutType"
@@ -227,6 +226,9 @@ export default {
     provide('usedConditionIds', computed(() => props.usedConditionIds || []))
     provide('correlationOptions', computed(() => props.correlationOptions || []))
     provide('selected', computed(() => state.selected))
+    provide('setSelected', (item) => {
+      state.selected = item
+    })
 
     const renderChange = (val) => {
       console.log('renderChange :>> ', val)
