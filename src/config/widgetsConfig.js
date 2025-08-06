@@ -61,7 +61,7 @@ export const basicFields = [
     }
   },
   {
-    type: 'input',
+    type: 'number',
     name: '数字输入',
     icon: 'number-field',
     options: {

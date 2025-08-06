@@ -221,10 +221,10 @@ export default {
     }
     /** 添加数字输入组件 */
     const addNumber = () => {
-      const id = 'input' + generateId()
+      const id = 'number' + generateId()
       designerCardList.value.push({
         id,
-        type: 'input',
+        type: 'number',
         name: '数字输入',
         icon: 'number-field',
         options: {

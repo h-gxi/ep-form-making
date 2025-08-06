@@ -1,8 +1,18 @@
 <template>
   <van-field
     v-if="h5"
+    v-show="designer || item.options && !item.options.hidden"
+    ref="fieldRef"
+    v-model="fieldModel"
+    :type="item.options && item.options.type"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
+    :disabled="item.options && item.options.disabled"
+    :readonly="detail || designer || item.options && item.options.readonly"
+    :placeholder="detail ? '' : item.options && item.options.placeholder"
+    :clearable="item.options && item.options.clearable"
+    :maxlength="item.options && item.options.maxlength || undefined"
+    :show-word-limit="item.options && !detail && item.options.showWordLimit"
     :required="item.options && !detail && item.options.required"
     :rules="rules"
     :border="!detail"
@@ -10,64 +20,88 @@
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
     autocomplete="off"
+    @focus="handleFocusEvent"
+    @blur="limitInput(fieldModel) && handleBlurEvent"
   >
-    <template #input>
-      <van-stepper
-        ref="fieldRef"
-        v-model="fieldModel"
-        :disabled="detail || item.options && item.options.disabled"
-        :disable-plus="designer || item.options && item.options.readonly"
-        :disable-minus="designer || item.options && item.options.readonly"
-        :disable-input="designer || item.options && item.options.readonly || item.options.themeRound"
-        :placeholder="detail ? '' : item.options && item.options.placeholder"
-        :min="item.options && item.options.min"
-        :max="item.options && item.options.max"
-        :step="item.options && item.options.step"
-        :decimal-length="item.options && item.options.precision"
-        :integer="item.options && item.options.precision===0"
-        :theme="item.options && item.options.themeRound ? 'round':''"
-      />
+    <template v-if="append" #button>
+      {{ append }}
     </template>
   </van-field>
   <widget-form-item
     v-else
+    v-show="designer || item.options && !item.options.hidden"
     :designer="designer"
     :list="list"
     :item="item"
     :rules="detail? []:rules"
     :index="index"
   >
-    <el-input-number
+    <el-input
+      v-if="!detail"
       ref="fieldRef"
+      :key="item.options.type"
       v-model="fieldModel"
+      :type="item.options && item.options.type"
       :disabled="item.options && item.options.disabled"
       :readonly="designer || item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
+      :clearable="item.options && item.options.clearable"
+      :maxlength="item.options && item.options.maxlength"
+      :show-word-limit="item.options && item.options.showWordLimit"
       :min="item.options && item.options.min"
       :max="item.options && item.options.max"
-      :step="item.options && item.options.step"
-      :precision="item.options && item.options.precision"
-      :controls-position="item.options && item.options.controlsPosition"
       @focus="handleFocusEvent"
-      @blur="handleBlurEvent"
-    />
+      @blur="limitInput(fieldModel) && handleBlurEvent"
+    >
+      <template v-if="append" #append>{{ append }}</template>
+    </el-input>
+    <div v-else>
+      {{ fieldModel }}
+      <span v-if="append" style="padding-left: 8px">{{ append }}</span>
+    </div>
   </widget-form-item>
 </template>
 
 <script>
-import { computed, ref } from 'vue'
+import { ref, computed } from 'vue'
 import props from './props'
 import field from './field'
 
 export default {
-  name: 'MNumber',
+  name: 'MInput',
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const fieldRef = ref(null)
 
+    const append = computed(() => {
+      if (props.item.options.append) {
+        return props.item.options.append
+      }
+      return ''
+    })
+
+    /** 当number类型时限制输入大小范围 */
+    const limitInput = (val) => {
+      if (props.item.options.type === 'number') {
+        const limitMin = props.item.options.min || 0
+        const limitMax = props.item.options.max || 9
+        if (val > limitMax) {
+          emit('update:modelValue', String(limitMax))
+          return false
+        }
+        if (val < limitMin) {
+          emit('update:modelValue', String(limitMin))
+          return false
+        }
+      }
+      return true
+    }
+
     return {
       fieldRef,
+      append,
+      limitInput,
       ...field(props, emit)
     }
   }
