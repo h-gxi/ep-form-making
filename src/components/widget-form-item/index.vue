@@ -18,21 +18,21 @@
       <slot />
     </el-form-item>
 
-    <div v-if="designer && selected && cardIndex<0" class="drag-handler">
+    <div v-if="designer && selected && !removeDisabled" class="drag-handler">
       <el-icon><Rank /></el-icon>
     </div>
     <div v-if="designer && selected" class="drag-action">
       <el-button-group>
         <el-button :disabled="cardIndex==0 || (index==0 && cardIndex==-1)" type="primary" icon="Top" size="small" @click.stop="moveup && moveup(index, cardIndex)" />
         <el-button :disabled="index==lastIndex || cardIndex==lastIndex" type="primary" icon="Bottom" size="small" @click.stop="movedown && movedown(index, cardIndex)" />
-        <el-button type="primary" icon="Delete" size="small" @click.stop="remove && remove(index, cardIndex)" />
+        <el-button :disabled="removeDisabled" type="primary" icon="Delete" size="small" @click.stop="remove && remove(index, cardIndex)" />
       </el-button-group>
     </div>
   </div>
 </template>
 
 <script>
-import { inject } from 'vue'
+import { computed, inject } from 'vue'
 export default {
   props: {
     /** 设计器中展示 */
@@ -71,18 +71,29 @@ export default {
       default: -1
     }
   },
-  setup() {
+  setup(props) {
     const setSelected = inject('setSelected', null)
 
     const remove = inject('remove', null)
     const moveup = inject('moveup', null)
     const movedown = inject('movedown', null)
 
+    /** 自定义组件禁止删除的字段 */
+    const cardNotRemoveItems = ['Type', 'BTime', 'ETime', 'leaveDays', 'remark']
+
+    const removeDisabled = computed(() => {
+      if (cardNotRemoveItems.includes(props.item.options.name) && props.cardIndex > -1) {
+        return true
+      }
+      return false
+    })
+
     return {
       setSelected,
       remove,
       moveup,
-      movedown
+      movedown,
+      removeDisabled
     }
   }
 }

@@ -47,7 +47,7 @@
                     :move="checkMove"
                     @start="dragging = true"
                     @end="dragging = false"
-                    @add="onDragAdd2"
+                    @add="(evt) => onDragAdd2(evt, components)"
                     @update="onDragUpdate"
                   >
                     <template #item="{ element: colWidget, index: colIndex }">
@@ -175,8 +175,12 @@ export default {
     const onDragAdd = (evt) => {
       props.changeFunc && props.changeFunc('selected', evt.newIndex)
     }
-    const onDragAdd2 = (evt) => {
-      console.log('evt :>> ', evt)
+    const onDragAdd2 = (evt, subList) => {
+      console.log('evt :>> ', evt, subList)
+      const newIndex = evt.newIndex
+      if (subList[newIndex]) {
+        // props.changeFunc && props.changeFunc('selected', evt.newIndex)
+      }
     }
     /** 拖拽移动组件时触发 */
     const checkMove = () => {
