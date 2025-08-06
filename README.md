@@ -39,9 +39,9 @@ options: {
   formConfigShow: true // 显示表单设置项
 }
 ```
--- 隐藏常用组件
+-- 自定义显示组件，默认全部显示
 ```
-hideFields: ['fileupload', 'imgupload']
+fields: ['input', 'textarea']
 ```
 
 -- 配置双向绑定

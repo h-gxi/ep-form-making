@@ -5,7 +5,7 @@
         v-model:widget-list="state.widgetList"
         v-model:selected="state.selected"
         :height="panelHeight"
-        :hide-fields="hideFields"
+        :fields="fields"
         :form-config="state.formConfig"
       />
     </el-aside>
@@ -172,10 +172,10 @@ export default {
       type: Object,
       default: null
     },
-    /** 隐藏组件列表 */
-    hideFields: {
+    /** 自定义显示组件，默认全部显示 */
+    fields: {
       type: Array,
-      default: () => []
+      default: null
     },
     /** 配置双向绑定 */
     modelValue: {

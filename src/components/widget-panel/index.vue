@@ -69,8 +69,8 @@ export default {
       type: Object,
       default: null
     },
-    /** 隐藏组件列表 */
-    hideFields: {
+    /** 自定义显示组件，默认全部显示 */
+    fields: {
       type: Array,
       default: null
     },
@@ -106,19 +106,19 @@ export default {
     }
 
     const basicFieldsFilter = computed(() => basicFields.filter(m => {
-      if (props.hideFields) {
-        return !props.hideFields.includes(m.type)
+      if (props.fields) {
+        return props.fields.includes(m.type)
       }
       return true
     }))
 
     const complexFieldsFilter = computed(() => complexFields.filter(m => {
-      if (props.hideFields) {
+      if (props.fields) {
         // 过滤自定义组件
         if (m.type === 'card') {
-          return !props.hideFields.includes(m.options.name)
+          return props.fields.includes(m.options.name)
         }
-        return !props.hideFields.includes(m.type)
+        return props.fields.includes(m.type)
       }
       return true
     }))
