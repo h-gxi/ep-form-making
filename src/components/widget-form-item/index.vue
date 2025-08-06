@@ -3,7 +3,7 @@
     <div
       v-if="item.type==='card' || item.type==='text'"
       :class="[{'selected': designer && selected, 'card':designer}, 'form-item']"
-      @click="designer && setSelected && setSelected(index, cardIndex)"
+      @click="designer && setSelected && setSelected(item)"
     >
       <slot />
     </div>
@@ -13,7 +13,7 @@
       :rules="rules"
       :prop="item.options.name"
       :class="{'selected': designer && selected}"
-      @click.stop="designer && setSelected && setSelected(index, cardIndex)"
+      @click.stop="designer && setSelected && setSelected(item)"
     >
       <slot />
     </el-form-item>

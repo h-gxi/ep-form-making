@@ -74,7 +74,7 @@
       </el-header>
       <el-main>
         <widget-form
-          :selected="state.selected"
+          v-model="state.selected"
           :list="state.widgetList"
           :form-config="state.formConfig"
           :layout-type="layoutType"
@@ -225,6 +225,7 @@ export default {
     })
 
     provide('globalConfig', globalConfig)
+    provide('usedConditionIds', computed(() => props.usedConditionIds || []))
     provide('correlationOptions', computed(() => props.correlationOptions || []))
 
     const renderChange = (val) => {
@@ -276,11 +277,11 @@ export default {
     }
 
     const onChangeWidgetList = (type, index, cardIndex) => {
-      if (type === 'selected') {
-        const { components } = state.widgetList[index]
-        const selected = cardIndex > -1 && Array.isArray(components) ? components[cardIndex] : state.widgetList[index]
-        state.selected = selected
-      }
+      // if (type === 'selected') {
+      //   const { components } = state.widgetList[index]
+      //   const selected = cardIndex > -1 && Array.isArray(components) ? components[cardIndex] : state.widgetList[index]
+      //   state.selected = selected
+      // }
       if (type === 'remove') {
         const { components } = state.widgetList[index]
         const field = cardIndex > -1 && Array.isArray(components) ? components[cardIndex] : state.widgetList[index]

@@ -21,7 +21,7 @@
             :move="checkMove"
             @start="dragging = true"
             @end="dragging = false"
-            @add="onDragAdd"
+            @add="(evt) => onDragAdd(evt, list)"
             @update="onDragUpdate"
           >
             <template #item="{ element: widget, index }">
@@ -34,7 +34,7 @@
                   :item="widget"
                   :index="index"
                   :last-index="list.length-1"
-                  :selected="selected.id===widget.id"
+                  :selected="modelValue.id===widget.id"
                   :designer="true"
                 >
                   <draggable
@@ -47,7 +47,7 @@
                     :move="checkMove"
                     @start="dragging = true"
                     @end="dragging = false"
-                    @add="(evt) => onDragAdd2(evt, components)"
+                    @add="(evt) => onDragAdd(evt, components)"
                     @update="onDragUpdate"
                   >
                     <template #item="{ element: colWidget, index: colIndex }">
@@ -60,7 +60,7 @@
                           :index="index"
                           :card-index="colIndex"
                           :last-index="components.length-1"
-                          :selected="selected.id===colWidget.id"
+                          :selected="modelValue.id===colWidget.id"
                           :designer="true"
                         />
                       </div>
@@ -76,7 +76,7 @@
                   :item="widget"
                   :index="index"
                   :last-index="list.length-1"
-                  :selected="selected.id===widget.id"
+                  :selected="modelValue.id===widget.id"
                   :designer="true"
                 />
               </div>
@@ -90,7 +90,7 @@
 </template>
 
 <script>
-import { ref, reactive, toRefs, computed, provide } from 'vue'
+import { ref, reactive, toRefs, computed, provide, inject } from 'vue'
 import draggable from '@marshallswain/vuedraggable'
 import fields from './field/index'
 
@@ -123,12 +123,13 @@ export default {
       default: null
     },
     /** 设计表单当前选中项 */
-    selected: {
+    modelValue: {
       type: Object,
-      default: null
+      default: () => {}
     }
   },
-  setup(props) {
+  emits: ['update:modelValue'],
+  setup(props, { emit }) {
     const panelHeight = computed(() => {
       return props.height + 'px'
     })
@@ -168,20 +169,23 @@ export default {
       }
     })
 
+    const usedConditionIds = inject('usedConditionIds')
+
+    const usedConditionIdsList = computed(() => {
+      return usedConditionIds.value || []
+    })
+
     /** 表单数据对象 */
     const formModel = ref({})
 
     /** 拖拽组件进入表单时触发 */
-    const onDragAdd = (evt) => {
-      props.changeFunc && props.changeFunc('selected', evt.newIndex)
-    }
-    const onDragAdd2 = (evt, subList) => {
-      console.log('evt :>> ', evt, subList)
+    const onDragAdd = (evt, list) => {
       const newIndex = evt.newIndex
-      if (subList[newIndex]) {
-        // props.changeFunc && props.changeFunc('selected', evt.newIndex)
+      if (list[newIndex]) {
+        emit('update:modelValue', list[newIndex])
       }
     }
+
     /** 拖拽移动组件时触发 */
     const checkMove = () => {
       return true
@@ -192,8 +196,8 @@ export default {
     }
 
     /** 选中组件时触发 */
-    const setSelected = (index, cardIndex) => {
-      props.changeFunc && props.changeFunc('selected', index, cardIndex)
+    const setSelected = (item) => {
+      emit('update:modelValue', item)
     }
     /** 移除组件时触发 */
     const remove = (index, cardIndex) => {
@@ -224,7 +228,6 @@ export default {
       formModel,
       checkMove,
       onDragAdd,
-      onDragAdd2,
       onDragUpdate
     }
   }
