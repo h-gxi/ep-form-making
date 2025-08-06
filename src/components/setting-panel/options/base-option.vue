@@ -45,10 +45,6 @@
     <el-switch v-model="fieldConfig.disabled" />
   </el-form-item>
 
-  <el-form-item v-if="fieldConfig.isHide!==undefined && hideOptions('isHide')" label="隐藏">
-    <el-switch v-model="fieldConfig.isHide" />
-  </el-form-item>
-
   <el-form-item v-if="fieldConfig.clearable!==undefined && hideOptions('clearable')" label="一键清空">
     <el-tooltip effect="light" content="H5表单中不生效" placement="right">
       <el-switch v-model="fieldConfig.clearable" />

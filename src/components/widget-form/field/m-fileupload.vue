@@ -63,7 +63,6 @@
     :index="index"
     :card-index="cardIndex"
     :last-index="lastIndex"
-    :class="[{isHide:item.options.isHide}]"
   >
     <el-upload
       ref="fieldRef"
@@ -527,12 +526,6 @@ export default {
   }
 
   .ep-fileupload {
-    &.isHide {
-      opacity: 0.5; //隐藏组件
-      :deep(.el-form-item__content) {
-        pointer-events: none !important;
-      }
-    }
     .ep-preview-cover-file-icon {
       display: flex;
       justify-content: center;

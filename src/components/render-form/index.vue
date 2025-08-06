@@ -29,7 +29,6 @@
                 <div v-for="(row,i) in components" :key="i" style="width: 100%;">
                   <component
                     :is="`m-${row.type}`"
-                    v-if="!row.options.isHide"
                     v-model="formModel[row.options.name]"
                     :form-data="formModel"
                     :item="row"
@@ -44,7 +43,6 @@
             <div v-else-if="widget.type==='correlation'">
               <component
                 :is="`m-${widget.type}`"
-                v-if="!widget.options.isHide"
                 v-model="formModel[widget.options.name]"
                 :form-data="formModel"
                 :item="widget"
@@ -62,7 +60,7 @@
             </div>
             <component
               :is="`m-${widget.type}`"
-              v-else-if="!widget.options.isHide"
+              v-else
               v-model="formModel[widget.options.name]"
               :form-data="formModel"
               :item="widget"
@@ -104,7 +102,6 @@
             <div v-for="(row,i) in components" :key="i" style="width: 100%;">
               <component
                 :is="`m-${row.type}`"
-                v-if="!row.options.isHide"
                 v-model="formModel[row.options.name]"
                 :form-data="formModel"
                 :item="row"
@@ -118,7 +115,6 @@
         <div v-else-if="widget.type==='correlation'">
           <component
             :is="`m-${widget.type}`"
-            v-if="!widget.options.isHide"
             v-model="formModel[widget.options.name]"
             :form-data="formModel"
             :item="widget"
@@ -135,7 +131,7 @@
         </div>
         <component
           :is="`m-${widget.type}`"
-          v-else-if="!widget.options.isHide"
+          v-else
           v-model="formModel[widget.options.name]"
           :form-data="formModel"
           :item="widget"
