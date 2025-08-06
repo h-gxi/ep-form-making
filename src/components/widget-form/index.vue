@@ -37,19 +37,35 @@
                   :selected="selected.id===widget.id"
                   :designer="true"
                 >
-                  <div v-for="(row,i) in components" :key="i" style="width: 100%;">
-                    <component
-                      :is="`m-${row.type}`"
-                      v-model="formModel[row.options.name]"
-                      :form-data="formModel"
-                      :item="row"
-                      :index="index"
-                      :card-index="i"
-                      :last-index="components.length-1"
-                      :selected="selected.id===row.id"
-                      :designer="true"
-                    />
-                  </div>
+                  <draggable
+                    class="form-widget-list flex"
+                    tag="transition-group"
+                    item-key="id"
+                    v-bind="dragOptions"
+                    :component-data="componentData"
+                    :list="components"
+                    :move="checkMove"
+                    @start="dragging = true"
+                    @end="dragging = false"
+                    @add="onDragAdd2"
+                    @update="onDragUpdate"
+                  >
+                    <template #item="{ element: colWidget, index: colIndex }">
+                      <div style="width: 100%;">
+                        <component
+                          :is="`m-${colWidget.type}`"
+                          v-model="formModel[colWidget.options.name]"
+                          :form-data="formModel"
+                          :item="colWidget"
+                          :index="index"
+                          :card-index="colIndex"
+                          :last-index="components.length-1"
+                          :selected="selected.id===colWidget.id"
+                          :designer="true"
+                        />
+                      </div>
+                    </template>
+                  </draggable>
                 </component>
               </div>
               <div v-else :style="itemStype(widget.options.width)">
@@ -159,6 +175,9 @@ export default {
     const onDragAdd = (evt) => {
       props.changeFunc && props.changeFunc('selected', evt.newIndex)
     }
+    const onDragAdd2 = (evt) => {
+      console.log('evt :>> ', evt)
+    }
     /** 拖拽移动组件时触发 */
     const checkMove = () => {
       return true
@@ -201,6 +220,7 @@ export default {
       formModel,
       checkMove,
       onDragAdd,
+      onDragAdd2,
       onDragUpdate
     }
   }
