@@ -23,9 +23,8 @@
     v-else
     v-show="designer || item.options && !item.options.hidden"
     :designer="designer"
+    :item="item"
     :rules="detail? []:rules"
-    :prop="item.options.name"
-    :label="item.options.label"
     :selected="selected"
     :index="index"
     :card-index="cardIndex"

@@ -1,7 +1,7 @@
 <template>
   <div class="ep-widget-form-item-container">
     <div
-      v-if="type==='card' || type==='text'"
+      v-if="item.type==='card' || item.type==='text'"
       :class="[{'selected': designer && selected, 'card':designer}, 'form-item']"
       @click="designer && setSelected && setSelected(index, cardIndex)"
     >
@@ -9,9 +9,9 @@
     </div>
     <el-form-item
       v-else
-      :label="label"
+      :label="item.options.label"
       :rules="rules"
-      :prop="prop"
+      :prop="item.options.name"
       :class="{'selected': designer && selected}"
       @click.stop="designer && setSelected && setSelected(index, cardIndex)"
     >
@@ -35,25 +35,20 @@
 import { inject } from 'vue'
 export default {
   props: {
-    /** 组件类型 */
-    type: {
-      type: String,
-      default: ''
+    /** 设计器中展示 */
+    designer: {
+      type: Boolean,
+      default: false
+    },
+    /** 组件配置项 */
+    item: {
+      type: Object,
+      default: () => {}
     },
     /** 表单验证规则 */
     rules: {
       type: Array,
       default: null
-    },
-    /** 规则键名 */
-    prop: {
-      type: [String, Array],
-      default: ''
-    },
-    /** 标签文本 */
-    label: {
-      type: String,
-      default: ''
     },
     /** 选中组件，显示边框 */
     selected: {
@@ -74,11 +69,6 @@ export default {
     lastIndex: {
       type: Number,
       default: -1
-    },
-    /** 设计器中展示 */
-    designer: {
-      type: Boolean,
-      default: false
     }
   },
   setup() {

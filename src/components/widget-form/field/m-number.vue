@@ -32,9 +32,8 @@
   <widget-form-item
     v-else
     :designer="designer"
+    :item="item"
     :rules="detail? []:rules"
-    :prop="item.options.name"
-    :label="item.options.label"
     :selected="selected"
     :index="index"
     :card-index="cardIndex"

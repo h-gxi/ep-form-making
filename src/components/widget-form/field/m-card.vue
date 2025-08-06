@@ -5,7 +5,7 @@
   <widget-form-item
     v-else
     :designer="designer"
-    :type="item.type"
+    :item="item"
     :selected="selected"
     :index="index"
     :card-index="cardIndex"

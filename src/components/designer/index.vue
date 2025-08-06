@@ -296,12 +296,8 @@ export default {
         }
 
         if (cardIndex > -1) {
-          if (field.options.isRemove) {
-            components.splice(cardIndex, 1)
-            state.selected = components[components.length - 1] || state.widgetList[index]
-          } else {
-            proxy.$message.error('自定义组件，无法删除.')
-          }
+          components.splice(cardIndex, 1)
+          state.selected = components[components.length - 1] || state.widgetList[index]
         } else {
           state.widgetList.splice(index, 1)
           state.selected = state.widgetList[state.widgetList.length - 1] || {}
