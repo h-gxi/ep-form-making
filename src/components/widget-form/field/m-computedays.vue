@@ -25,7 +25,6 @@
     :designer="designer"
     :list="list"
     :item="item"
-    :selected="selected"
     :index="index"
   >
     <el-input

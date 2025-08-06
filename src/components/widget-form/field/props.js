@@ -19,11 +19,6 @@ export default {
     type: Number,
     default: 0
   },
-  /** 是否当前选中项 */
-  selected: {
-    type: Boolean,
-    default: false
-  },
   /** 是否设计器中展示 */
   designer: {
     type: Boolean,

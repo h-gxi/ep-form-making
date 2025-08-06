@@ -33,7 +33,6 @@
                     :form-data="formModel"
                     :item="row"
                     :index="i"
-                    :card-index="index"
                     :h5="true"
                     :detail="detail"
                   />
@@ -106,7 +105,6 @@
                 :form-data="formModel"
                 :item="row"
                 :index="i"
-                :card-index="index"
                 :detail="detail"
               />
             </div>

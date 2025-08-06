@@ -226,6 +226,7 @@ export default {
     provide('globalConfig', globalConfig)
     provide('usedConditionIds', computed(() => props.usedConditionIds || []))
     provide('correlationOptions', computed(() => props.correlationOptions || []))
+    provide('selected', computed(() => state.selected))
 
     const renderChange = (val) => {
       console.log('renderChange :>> ', val)

@@ -59,7 +59,6 @@
     :list="list"
     :item="item"
     :rules="(item.options.camera||detail)?[]:rules"
-    :selected="selected"
     :index="index"
   >
     <el-upload

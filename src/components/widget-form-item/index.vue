@@ -2,7 +2,7 @@
   <div class="ep-widget-form-item-container">
     <div
       v-if="item.type==='card' || item.type==='text'"
-      :class="[{'selected': designer && selected, 'card':designer}, 'form-item']"
+      :class="[{'selected': designerSelected, 'card':designer}, 'form-item']"
       @click="designer && setSelected && setSelected(item)"
     >
       <slot />
@@ -12,16 +12,16 @@
       :label="item.options.label"
       :rules="rules"
       :prop="item.options.name"
-      :class="{'selected': designer && selected}"
+      :class="{'selected': designerSelected}"
       @click.stop="designer && setSelected && setSelected(item)"
     >
       <slot />
     </el-form-item>
 
-    <div v-if="designer && selected && !removeDisabled" class="drag-handler">
+    <div v-if="designerSelected && !removeDisabled" class="drag-handler">
       <el-icon><Rank /></el-icon>
     </div>
-    <div v-if="designer && selected" class="drag-action">
+    <div v-if="designerSelected" class="drag-action">
       <el-button-group>
         <el-button :disabled="index==0" type="primary" icon="Top" size="small" @click.stop="moveup" />
         <el-button :disabled="index==list.length-1" type="primary" icon="Bottom" size="small" @click.stop="movedown" />
@@ -55,11 +55,6 @@ export default {
       type: Array,
       default: null
     },
-    /** 选中组件，显示边框 */
-    selected: {
-      type: Boolean,
-      default: false
-    },
     /** 组件索引 */
     index: {
       type: Number,
@@ -68,6 +63,13 @@ export default {
   },
   setup(props) {
     const { proxy } = getCurrentInstance()
+    const selected = inject('selected')
+    const designerSelected = computed(() => {
+      if (props.designer && selected.value.id === props.item.id) {
+        return true
+      }
+      return false
+    })
     const setSelected = inject('setSelected', null)
     const usedConditionIds = inject('usedConditionIds')
     const usedConditionIdsList = computed(() => {
@@ -122,6 +124,7 @@ export default {
     }
 
     return {
+      designerSelected,
       setSelected,
       remove,
       moveup,

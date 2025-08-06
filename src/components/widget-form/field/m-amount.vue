@@ -26,7 +26,6 @@
     :list="list"
     :item="item"
     :rules="detail? []:rules"
-    :selected="selected"
     :index="index"
   >
     <el-input

@@ -29,7 +29,6 @@
     :list="list"
     :item="item"
     :rules="detail? []:rules"
-    :selected="selected"
     :index="index"
   >
     <div v-if="fieldModel" class="signature-image">

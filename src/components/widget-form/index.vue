@@ -34,7 +34,6 @@
                   :list="list"
                   :item="widget"
                   :index="index"
-                  :selected="modelValue.id===widget.id"
                   :designer="true"
                 >
                   <draggable
@@ -59,7 +58,6 @@
                           :list="components"
                           :item="colWidget"
                           :index="colIndex"
-                          :selected="modelValue.id===colWidget.id"
                           :designer="true"
                         />
                       </div>
@@ -75,7 +73,6 @@
                   :list="list"
                   :item="widget"
                   :index="index"
-                  :selected="modelValue.id===widget.id"
                   :designer="true"
                 />
               </div>
