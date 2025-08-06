@@ -387,7 +387,7 @@ export const complexFields = [
       name: 'leave',
       width: 100
     },
-    hideOptions: ['labelPosition', 'inputAlign'],
+    hideOptions: [],
     components: [
       {
         type: 'select',
@@ -406,7 +406,7 @@ export const complexFields = [
           required: true,
           requiredMessage: '请选择请假类型'
         },
-        hideOptions: ['name', 'width', 'source', 'action', 'max', 'required', 'requiredMessage']
+        hideOptions: ['name', 'source', 'action', 'max', 'required', 'requiredMessage']
       },
       {
         type: 'date',
@@ -423,7 +423,7 @@ export const complexFields = [
           required: true,
           requiredMessage: '请选择开始时间'
         },
-        hideOptions: ['name', 'width', 'defaultValue', 'required', 'requiredMessage'],
+        hideOptions: ['name', 'defaultValue', 'required', 'requiredMessage'],
         events: {
           onValidate: "const { BTime, ETime } = formData;\r\nif(BTime && ETime) {\r\n  const startTime = new Date(BTime.replace(/\\s/, \"T\")); // 开始时间\r\n  const endTime = new Date(ETime.replace(/\\s/, \"T\")); // 结束时间\r\n  if(startTime >= endTime) {\r\n    callback('开始时间不能大于结束时间')\r\n  }\r\n}\r\ncallback()"
         }
@@ -443,7 +443,7 @@ export const complexFields = [
           required: true,
           requiredMessage: '请选择结束时间'
         },
-        hideOptions: ['name', 'width', 'defaultValue', 'required', 'requiredMessage']
+        hideOptions: ['name', 'defaultValue', 'required', 'requiredMessage']
       },
       {
         type: 'computedays',
@@ -502,7 +502,7 @@ export const complexFields = [
           ],
           workflow: true
         },
-        hideOptions: ['name', 'width', 'defaultValue', 'selectStart', 'selectEnd']
+        hideOptions: ['name', 'defaultValue', 'selectStart', 'selectEnd']
       },
       {
         type: 'textarea',
@@ -522,7 +522,7 @@ export const complexFields = [
           required: false,
           requiredMessage: '不能为空！'
         },
-        hideOptions: ['name', 'width', 'defaultValue', 'required', 'requiredMessage']
+        hideOptions: ['name', 'defaultValue', 'required', 'requiredMessage']
       },
       { type: 'fileupload',
         name: '附件',
@@ -548,7 +548,7 @@ export const complexFields = [
           required: false,
           requiredMessage: '不能为空！'
         },
-        hideOptions: ['name', 'width', 'defaultValue', 'action', 'actionBlob', 'disabled', 'required', 'requiredMessage']
+        hideOptions: ['name', 'defaultValue', 'action', 'actionBlob', 'disabled', 'required', 'requiredMessage']
       }
     ]
   },

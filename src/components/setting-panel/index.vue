@@ -68,6 +68,40 @@
               />
             </el-form>
           </el-tab-pane>
+          <el-tab-pane name="layout" label="布局">
+            <el-form
+              v-if="selected.id"
+              :model="fieldConfig"
+              style="padding: 10px;"
+              label-width="90px"
+              label-position="left"
+              size="small"
+            >
+              <el-form-item label="组件宽度">
+                <el-slider
+                  v-model="fieldConfig.width"
+                  :style="{padding: '0 5px'}"
+                  :step="2"
+                  :marks="{50: ''}"
+                />
+              </el-form-item>
+              <el-form-item v-if="selected.type!=='card'" label="H5标签位置">
+                <el-select v-model="fieldConfig.labelPosition" placeholder="继承">
+                  <el-option label="继承" value />
+                  <el-option label="左侧对齐" value="left" />
+                  <el-option label="右侧对齐" value="right" />
+                  <el-option label="顶部对齐" value="top" />
+                </el-select>
+              </el-form-item>
+              <el-form-item v-if="selected.type!=='card'" label="H5输入框位置">
+                <el-select v-model="fieldConfig.inputAlign" placeholder="继承">
+                  <el-option label="继承" value />
+                  <el-option label="左侧对齐" value="left" />
+                  <el-option label="右侧对齐" value="right" />
+                </el-select>
+              </el-form-item>
+            </el-form>
+          </el-tab-pane>
           <el-tab-pane v-if="globalConfig.formConfigShow" name="form" label="全局">
             <el-form
               :model="settingConfig"
