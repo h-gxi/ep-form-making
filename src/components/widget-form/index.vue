@@ -31,9 +31,9 @@
                   v-slot="{components}"
                   v-model="formModel[widget.options.name]"
                   :form-data="formModel"
+                  :list="list"
                   :item="widget"
                   :index="index"
-                  :last-index="list.length-1"
                   :selected="modelValue.id===widget.id"
                   :designer="true"
                 >
@@ -56,10 +56,9 @@
                           :is="`m-${colWidget.type}`"
                           v-model="formModel[colWidget.options.name]"
                           :form-data="formModel"
+                          :list="components"
                           :item="colWidget"
-                          :index="index"
-                          :card-index="colIndex"
-                          :last-index="components.length-1"
+                          :index="colIndex"
                           :selected="modelValue.id===colWidget.id"
                           :designer="true"
                         />
@@ -73,9 +72,9 @@
                   :is="`m-${widget.type}`"
                   v-model="formModel[widget.options.name]"
                   :form-data="formModel"
+                  :list="list"
                   :item="widget"
                   :index="index"
-                  :last-index="list.length-1"
                   :selected="modelValue.id===widget.id"
                   :designer="true"
                 />
@@ -90,7 +89,7 @@
 </template>
 
 <script>
-import { ref, reactive, toRefs, computed, provide, inject } from 'vue'
+import { ref, reactive, toRefs, computed, provide } from 'vue'
 import draggable from '@marshallswain/vuedraggable'
 import fields from './field/index'
 
@@ -115,11 +114,6 @@ export default {
     /** 表单配置 */
     formConfig: {
       type: Object,
-      default: null
-    },
-    /** 设计表单变更时触发钩子 */
-    changeFunc: {
-      type: Function,
       default: null
     },
     /** 设计表单当前选中项 */
@@ -169,12 +163,6 @@ export default {
       }
     })
 
-    const usedConditionIds = inject('usedConditionIds')
-
-    const usedConditionIdsList = computed(() => {
-      return usedConditionIds.value || []
-    })
-
     /** 表单数据对象 */
     const formModel = ref({})
 
@@ -199,23 +187,8 @@ export default {
     const setSelected = (item) => {
       emit('update:modelValue', item)
     }
-    /** 移除组件时触发 */
-    const remove = (index, cardIndex) => {
-      props.changeFunc && props.changeFunc('remove', index, cardIndex)
-    }
-    /** 向上移动组件触发 */
-    const moveup = (index, cardIndex) => {
-      props.changeFunc && props.changeFunc('moveup', index, cardIndex)
-    }
-    /** 向下移动组件触发 */
-    const movedown = (index, cardIndex) => {
-      props.changeFunc && props.changeFunc('movedown', index, cardIndex)
-    }
 
     provide('setSelected', setSelected)
-    provide('remove', remove)
-    provide('moveup', moveup)
-    provide('movedown', movedown)
 
     return {
       panelHeight,

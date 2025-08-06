@@ -1,5 +1,5 @@
 <template>
-  <ep-form-making v-model="formMaking" />
+  <ep-form-making v-model="formMaking" :used-condition-ids="usedConditionIds" />
 </template>
 
 <script setup>
@@ -9,9 +9,10 @@ const state = reactive({
   formMaking: { // 表单设计器
     widgetList: [], // 表单数据
     formConfig: {}
-  }
+  },
+  usedConditionIds: []
 })
-const { formMaking } = toRefs(state)
+const { formMaking, usedConditionIds } = toRefs(state)
 
 onMounted(() => {
 })

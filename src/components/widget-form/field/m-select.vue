@@ -23,12 +23,11 @@
   <widget-form-item
     v-else
     :designer="designer"
+    :list="list"
     :item="item"
     :rules="detail? []:rules"
     :selected="selected"
     :index="index"
-    :card-index="cardIndex"
-    :last-index="lastIndex"
   >
     <el-select
       v-if="!detail"

@@ -23,22 +23,27 @@
     </div>
     <div v-if="designer && selected" class="drag-action">
       <el-button-group>
-        <el-button :disabled="cardIndex==0 || (index==0 && cardIndex==-1)" type="primary" icon="Top" size="small" @click.stop="moveup && moveup(index, cardIndex)" />
-        <el-button :disabled="index==lastIndex || cardIndex==lastIndex" type="primary" icon="Bottom" size="small" @click.stop="movedown && movedown(index, cardIndex)" />
-        <el-button :disabled="removeDisabled" type="primary" icon="Delete" size="small" @click.stop="remove && remove(index, cardIndex)" />
+        <el-button :disabled="index==0" type="primary" icon="Top" size="small" @click.stop="moveup" />
+        <el-button :disabled="index==list.length-1" type="primary" icon="Bottom" size="small" @click.stop="movedown" />
+        <el-button :disabled="removeDisabled" type="primary" icon="Delete" size="small" @click.stop="remove" />
       </el-button-group>
     </div>
   </div>
 </template>
 
 <script>
-import { computed, inject } from 'vue'
+import { computed, inject, getCurrentInstance } from 'vue'
 export default {
   props: {
     /** 设计器中展示 */
     designer: {
       type: Boolean,
       default: false
+    },
+    /** 组件列表 */
+    list: {
+      type: Array,
+      default: () => []
     },
     /** 组件配置项 */
     item: {
@@ -59,34 +64,62 @@ export default {
     index: {
       type: Number,
       default: 0
-    },
-    /** card索引位置 */
-    cardIndex: {
-      type: Number,
-      default: -1
-    },
-    /** 最后一个索引位置 */
-    lastIndex: {
-      type: Number,
-      default: -1
     }
   },
   setup(props) {
+    const { proxy } = getCurrentInstance()
     const setSelected = inject('setSelected', null)
-
-    const remove = inject('remove', null)
-    const moveup = inject('moveup', null)
-    const movedown = inject('movedown', null)
+    const usedConditionIds = inject('usedConditionIds')
+    const usedConditionIdsList = computed(() => {
+      return usedConditionIds.value || []
+    })
 
     /** 自定义组件禁止删除的字段 */
     const cardNotRemoveItems = ['Type', 'BTime', 'ETime', 'leaveDays', 'remark']
 
     const removeDisabled = computed(() => {
-      if (cardNotRemoveItems.includes(props.item.options.name) && props.cardIndex > -1) {
+      if (cardNotRemoveItems.includes(props.item.options.name)) {
         return true
       }
       return false
     })
+
+    const list = computed(() => props.list)
+
+    const moveup = () => {
+      if (Array.isArray(list.value)) {
+        if (props.index === 0) {
+          proxy.$message.warning('已经移动到最上面.')
+          return false
+        }
+        list.value.splice(props.index, 1, ...list.value.splice(props.index - 1, 1, list.value[props.index]))
+      }
+    }
+
+    const movedown = () => {
+      if (Array.isArray(list.value)) {
+        if (props.index === list.value.length - 1) {
+          proxy.$message.warning('已经移动到最下面.')
+          return false
+        }
+        list.value.splice(props.index, 1, ...list.value.splice(props.index + 1, 1, list.value[props.index]))
+      }
+    }
+
+    const remove = () => {
+      if (usedConditionIdsList.value.includes(props.item.id)) {
+        proxy.$message.error('该组件已作为流程判断条件，无法删除.')
+        return false
+      }
+      if (props.item.type === 'card') {
+        if (props.item.components.some(m => usedConditionIdsList.value.includes(m.id))) {
+          proxy.$message.error('该组件已作为流程判断条件，无法删除.')
+          return false
+        }
+      }
+      list.value.splice(props.index, 1)
+      setSelected(list.value[list.value.length - 1] || {})
+    }
 
     return {
       setSelected,

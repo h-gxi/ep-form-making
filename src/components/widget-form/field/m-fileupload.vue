@@ -56,12 +56,11 @@
     v-show="!item.options.camera||designer"
     class="ep-fileupload"
     :designer="designer"
+    :list="list"
     :item="item"
     :rules="(item.options.camera||detail)?[]:rules"
     :selected="selected"
     :index="index"
-    :card-index="cardIndex"
-    :last-index="lastIndex"
   >
     <el-upload
       ref="fieldRef"

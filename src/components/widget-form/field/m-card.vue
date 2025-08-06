@@ -5,11 +5,10 @@
   <widget-form-item
     v-else
     :designer="designer"
+    :list="list"
     :item="item"
     :selected="selected"
     :index="index"
-    :card-index="cardIndex"
-    :last-index="lastIndex"
   >
     <slot :components="item.components" />
   </widget-form-item>

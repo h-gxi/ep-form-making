@@ -26,12 +26,11 @@
   <widget-form-item
     v-else
     :designer="designer"
+    :list="list"
     :item="item"
     :rules="detail? []:rules"
     :selected="selected"
     :index="index"
-    :card-index="cardIndex"
-    :last-index="lastIndex"
   >
     <div v-if="fieldModel" class="signature-image">
       <el-image class="image" :src="fieldModel" />

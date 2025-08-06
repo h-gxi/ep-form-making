@@ -4,6 +4,11 @@ export default {
     type: Boolean,
     default: false
   },
+  /** 组件列表 */
+  list: {
+    type: Array,
+    default: []
+  },
   /** 组件配置项 */
   item: {
     type: Object,
@@ -13,16 +18,6 @@ export default {
   index: {
     type: Number,
     default: 0
-  },
-  /** card索引位置 */
-  cardIndex: {
-    type: Number,
-    default: -1
-  },
-  /** 最后一个索引位置 */
-  lastIndex: {
-    type: Number,
-    default: -1
   },
   /** 是否当前选中项 */
   selected: {

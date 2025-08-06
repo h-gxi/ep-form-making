@@ -31,12 +31,11 @@
     v-else
     v-show="designer || item.options && !item.options.hidden"
     :designer="designer"
+    :list="list"
     :item="item"
     :rules="detail? []:rules"
     :selected="selected"
     :index="index"
-    :card-index="cardIndex"
-    :last-index="lastIndex"
   >
     <el-input
       v-if="!detail"
