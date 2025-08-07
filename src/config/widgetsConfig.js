@@ -7,7 +7,9 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
+      defaultValueType: 0, // 0自定义 1公式编辑
       defaultValue: '',
+      defaultValueFunc: '', // 公式表达式
       type: 'text',
       maxlength: '10',
       showWordLimit: false,

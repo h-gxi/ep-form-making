@@ -1,4 +1,5 @@
 import CodeEditor from './code-editor/index.vue'
+import CodeEditorFormula from './code-editor-formula/index.vue'
 import SettingPanel from './setting-panel/index.vue'
 import WidgetForm from './widget-form/index.vue'
 import WidgetFormItem from './widget-form-item/index.vue'
@@ -12,6 +13,7 @@ import SvgIcon from './svg-icon/index.vue'
 
 const components = [
   { name: 'CodeEditor', component: CodeEditor },
+  { name: 'CodeEditorFormula', component: CodeEditorFormula },
   { name: 'EpFormMaking', component: Designer },
   { name: 'VanFormMaking', component: DesignerMobile },
   { name: 'DetailForm', component: DetailForm },
