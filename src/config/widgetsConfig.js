@@ -389,6 +389,31 @@ export const complexFields = [
       name: 'leave',
       width: 100
     },
+    // 公共变量
+    publicVars: {
+      // 餐段配置
+      '早餐时段': [7, 9], // 7:00-9:00
+      '午餐时段': [11, 13], // 11:00-13:00
+      '晚餐时段': [17, 19], // 17:00-19:00
+      '早餐价格': 5.00,
+      '午餐价格': 10.00,
+      '晚餐价格': 15.00,
+      // 辅助函数
+      '创建日期': (date, hours) => {
+        const d = new Date(date)
+        d.setHours(hours, 0, 0, 0)
+        return d
+      },
+      // 日期差计算（天数）
+      '日期差': (date1, date2) => {
+        return Math.ceil(Math.abs(date2 - date1) / (1000 * 60 * 60 * 24))
+      },
+      // 是否在请假期间
+      '在请假期间': (time, startDate, endDate) => {
+        return time >= startDate &&
+             time <= endDate
+      }
+    },
     hideOptions: [],
     components: [
       {
