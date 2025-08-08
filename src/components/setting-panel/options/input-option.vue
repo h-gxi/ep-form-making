@@ -55,7 +55,7 @@
     destroy-on-close
   >
     <el-card shadow="never">
-      <code-editor-formula v-model="formulaCode" />
+      <code-editor-formula ref="editorRef" v-model="formulaCode" />
     </el-card>
 
     <el-row :gutter="20" style="margin-top: 20px;height: 230px;">
@@ -75,7 +75,7 @@
                   :content="item.value"
                   placement="right"
                 >
-                  <el-link underline="never">{{ item.label }}</el-link>
+                  <el-link underline="never" @click="handleInsertVar(item)">{{ item.label }}</el-link>
                 </el-tooltip>
                 <el-tag v-if="item.label.includes('DATA.')" type="primary" size="small">{{ item.type }}</el-tag>
                 <el-tag v-else type="warning" size="small">{{ item.type }}</el-tag>
@@ -188,6 +188,8 @@ import baseOption from './base-option.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig, formConfig, widgetList } = toRefs(props)
+
+const editorRef = ref(null)
 const dialogCode = ref(false)
 const formulaCode = ref(`SUM(
       MAP(
@@ -277,6 +279,19 @@ const handleSave = () => {
   fieldConfig.value.defaultValue = ''
   fieldConfig.value.defaultValueFunc = formulaCode.value
   dialogCode.value = false
+}
+
+// 插入变量
+const handleInsertVar = (item) => {
+  if (item.type === 'Function') {
+    // 使用正则表达式匹配括号内的参数列表
+    const paramsMatch = item.value.match(/\(([^)]*)\)/)
+    // 提取完整参数列表（包含括号）
+    const paramsString = paramsMatch ? paramsMatch[0] : '()'
+    editorRef.value.insertValue('{' + item.label + '}' + paramsString)
+  } else {
+    editorRef.value.insertValue('{' + item.label + '}')
+  }
 }
 
 const limitInput = () => {

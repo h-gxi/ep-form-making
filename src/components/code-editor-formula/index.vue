@@ -57,7 +57,13 @@ export default {
     onBeforeUnmount(() => {
       editor.destroy()
     })
-    return { editorRef }
+
+    // 插入数据
+    const insertValue = (text) => {
+      const cursor = editor.getCursorPosition()
+      editor.session.insert(cursor, String(text))
+    }
+    return { editorRef, insertValue }
   }
 }
 </script>
