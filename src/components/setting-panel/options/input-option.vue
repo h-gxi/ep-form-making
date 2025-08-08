@@ -194,32 +194,32 @@ const dialogCode = ref(false)
 const formulaCode = ref(`SUM(
       MAP(
         // 生成日期范围
-        ARRAY({日期差}({DATA.开始时间}, {DATA.结束时间}) + 1, 
+        ARRAY({日期差}(new Date({DATA.开始时间}), new Date({DATA.结束时间})) + 1, 
               (_, i) => new Date(
-                {DATA.开始时间}.getFullYear(),
-                {DATA.开始时间}.getMonth(),
-                {DATA.开始时间}.getDate() + i
+                new Date({DATA.开始时间}).getFullYear(),
+                new Date({DATA.开始时间}).getMonth(),
+                new Date({DATA.开始时间}).getDate() + i
               )),
         
         // 每天计算三餐
         date => SUM(
           // 早餐
           IF(
-            {在请假期间}({创建日期}(date, {早餐时段}[0]), {DATA.开始时间}, {DATA.结束时间}),
+            {在请假期间}({创建日期}(date, {早餐时段}[0]), new Date({DATA.开始时间}), new Date({DATA.结束时间})),
             {早餐价格}, 
             0
           ),
           
           // 午餐
           IF(
-            {在请假期间}({创建日期}(date, {午餐时段}[0]), {DATA.开始时间}, {DATA.结束时间}),
+            {在请假期间}({创建日期}(date, {午餐时段}[0]), new Date({DATA.开始时间}), new Date({DATA.结束时间})),
             {午餐价格}, 
             0
           ),
           
           // 晚餐
           IF(
-            {在请假期间}({创建日期}(date, {晚餐时段}[0]), {DATA.开始时间}, {DATA.结束时间}),
+            {在请假期间}({创建日期}(date, {晚餐时段}[0]), new Date({DATA.开始时间}), new Date({DATA.结束时间})),
             {晚餐价格}, 
             0
           )
