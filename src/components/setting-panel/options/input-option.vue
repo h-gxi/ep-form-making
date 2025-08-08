@@ -68,8 +68,17 @@
           </template>
           <el-scrollbar height="170px">
             <ul style="color: #606266;line-height: 2;">
-              <li v-for="item in formFields" :key="item.key">
-                <el-link underline="never">{{ item.key }}</el-link>
+              <li v-for="(item,i) in formFields" :key="i" style="display: flex;justify-content: space-between;align-items: center;">
+                <el-tooltip
+                  class="box-item"
+                  effect="light"
+                  :content="item.value"
+                  placement="right"
+                >
+                  <el-link underline="never">{{ item.label }}</el-link>
+                </el-tooltip>
+                <el-tag v-if="item.label.includes('DATA.')" type="primary" size="small">{{ item.type }}</el-tag>
+                <el-tag v-else type="warning" size="small">{{ item.type }}</el-tag>
               </li>
             </ul>
           </el-scrollbar>
@@ -178,37 +187,37 @@ import { ref, defineProps, toRefs, computed } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
-const { selected, fieldConfig, formConfig } = toRefs(props)
+const { selected, fieldConfig, formConfig, widgetList } = toRefs(props)
 const dialogCode = ref(false)
 const formulaCode = ref(`SUM(
       MAP(
         // 生成日期范围
-        ARRAY({日期差}({请假开始日期}, {请假结束日期}) + 1, 
+        ARRAY({日期差}({DATA.开始时间}, {DATA.结束时间}) + 1, 
               (_, i) => new Date(
-                {请假开始日期}.getFullYear(),
-                {请假开始日期}.getMonth(),
-                {请假开始日期}.getDate() + i
+                {DATA.开始时间}.getFullYear(),
+                {DATA.开始时间}.getMonth(),
+                {DATA.开始时间}.getDate() + i
               )),
         
         // 每天计算三餐
         date => SUM(
           // 早餐
           IF(
-            {在请假期间}({创建日期}(date, {早餐时段}[0])),
+            {在请假期间}({创建日期}(date, {早餐时段}[0]), {DATA.开始时间}, {DATA.结束时间}),
             {早餐价格}, 
             0
           ),
           
           // 午餐
           IF(
-            {在请假期间}({创建日期}(date, {午餐时段}[0])),
+            {在请假期间}({创建日期}(date, {午餐时段}[0]), {DATA.开始时间}, {DATA.结束时间}),
             {午餐价格}, 
             0
           ),
           
           // 晚餐
           IF(
-            {在请假期间}({创建日期}(date, {晚餐时段}[0])),
+            {在请假期间}({创建日期}(date, {晚餐时段}[0]), {DATA.开始时间}, {DATA.结束时间}),
             {晚餐价格}, 
             0
           )
@@ -217,32 +226,51 @@ const formulaCode = ref(`SUM(
     )`)
 
 const activeName = ref('0')
+const fields = ['input', 'number', 'textarea', 'date', 'select', 'computedays', 'amount']
 
-// 生成表单内字段和全局变量列表
-const formFields = ref([
-  { key: 'DATA.请假类型', value: 'Type' },
-  { key: 'DATA.开始时间', value: 'BTime' },
-  { key: 'DATA.结束时间', value: 'ETime' },
-  { key: 'DATA.请假时长', value: 'leaveDays' },
-  { key: '早餐时段', value: [7, 9] },
-  { key: '午餐时段', value: [11, 13] },
-  { key: '晚餐时段', value: [17, 19] },
-  { key: '早餐价格', value: 5.00 },
-  { key: '午餐价格', value: 10.00 },
-  { key: '晚餐价格', value: 15.00 },
-  { key: '创建日期', value: (date, hours) => {
-    const d = new Date(date)
-    d.setHours(hours, 0, 0, 0)
-    return d
-  } },
-  { key: '日期差', value: (date1, date2) => {
-    return Math.ceil(Math.abs(date2 - date1) / (1000 * 60 * 60 * 24))
-  } },
-  { key: '在请假期间', value: (time) => {
-    return time >= this.publicVars['请假开始日期'] &&
-             time <= this.publicVars['请假结束日期']
-  } }
-])
+function objToList(obj) {
+  return Object.entries(obj).map(([key, value]) => {
+    let type = 'Object'
+    if (typeof value === 'number') {
+      type = 'Number'
+    }
+    if (typeof value === 'string') {
+      type = 'String'
+    }
+    if (Array.isArray(value)) {
+      type = 'Array'
+    }
+    if (typeof value === 'function') {
+      type = 'Function'
+    }
+    return {
+      label: key,
+      value: value,
+      type: type
+    }
+  })
+}
+
+// 表单内字段和全局变量列表
+const formFields = computed(() => {
+  const arr = []
+  const config = widgetList.value.find(x => x.type === 'card')
+  if (config && Array.isArray(config.components)) {
+    const names = config.components.filter(x => fields.includes(x.type)).map(x => {
+      return {
+        label: 'DATA.' + x.options.label,
+        value: '表单组件',
+        type: x.name
+      }
+    })
+    arr.push(...names)
+  }
+  if (config.publicVars) {
+    arr.push(...objToList(config.publicVars))
+  }
+
+  return arr
+})
 
 // 保存编辑公式
 const handleSave = () => {
