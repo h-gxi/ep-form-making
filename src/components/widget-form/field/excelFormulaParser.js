@@ -363,6 +363,29 @@ class ExcelFormulaParser {
   }
 }
 
+/**
+ * Excel公式计算服务
+ */
+class ExcelFormulaParserService {
+  /**
+   * 构造函数
+   * @param {Object} config - 配置信息
+   */
+  constructor(config) {
+    this.parser = new ExcelFormulaParser(config.publicVars)
+    this.formula = config.formula
+  }
+
+  /**
+   * 计算并返回结果
+   */
+  parse(widgetList, formData) {
+    return this.parser.parse(this.formula)
+  }
+}
+
+export { ExcelFormulaParserService }
+
 // /**
 //  * 退餐费计算服务（完全通过公式计算）
 //  */

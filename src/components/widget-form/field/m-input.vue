@@ -63,9 +63,10 @@
 </template>
 
 <script>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import props from './props'
 import field from './field'
+import { ExcelFormulaParserService } from './excelFormulaParser'
 
 export default {
   name: 'MInput',
@@ -97,6 +98,19 @@ export default {
       }
       return true
     }
+
+    // 创建服务实例
+    const CONFIG = {
+      publicVars: {}
+    }
+    const refundService = new ExcelFormulaParserService(CONFIG)
+
+    watch(() => props.formData, (val) => {
+      if (props.item.options.defaultValueFunc && props.item.options.defaultValueType === 1) {
+        console.log('props.list :>> ', props.list)
+        console.log('defaultValueFunc :>> ', props.item.options.defaultValueFunc)
+      }
+    }, { deep: true })
 
     return {
       fieldRef,
