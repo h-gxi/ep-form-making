@@ -363,6 +363,27 @@ class ExcelFormulaParser {
   }
 }
 
+const ExcelFields = ['input', 'number', 'textarea', 'date', 'select', 'computedays', 'amount']
+
+/**
+ * 判断对象中是否存在空值
+ * @param {*} obj
+ * @returns 返回布尔值
+ */
+function hasEmptyValue(obj) {
+  // 遍历对象的所有值
+  return Object.values(obj).some(value => {
+    // 检查值是否为 null 或 undefined
+    if (value == null) return true
+
+    // 检查值是否为字符串（包括空白字符串）
+    if (typeof value === 'string') {
+      return value.trim() === ''
+    }
+    return false
+  })
+}
+
 /**
  * Excel公式计算服务
  */
@@ -380,7 +401,27 @@ class ExcelFormulaParserService {
    * 计算并返回结果
    */
   parse(widgetList, formData) {
-    return this.parser.parse(this.formula)
+    if (Array.isArray(widgetList)) {
+      const widget = widgetList.filter(x => ExcelFields.includes(x.type)).map(x => {
+        return {
+          label: 'DATA.' + x.options.label,
+          value: x.options.name
+        }
+      })
+
+      console.log('this.parser :>> ', this.parser)
+
+      // 使用 reduce 方法转换数组
+      const fieldVars = widget.filter(x => this.formula.includes(x.label)).reduce((obj, item) => {
+        obj[item.label] = formData[item.value] // 动态设置键值对
+        return obj
+      }, {})
+      this.parser.setPublicVars(fieldVars)
+      if (!hasEmptyValue(fieldVars)) {
+        return this.parser.parse(this.formula)
+      }
+    }
+    return ''
   }
 }
 

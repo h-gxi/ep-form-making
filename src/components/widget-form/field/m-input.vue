@@ -100,15 +100,17 @@ export default {
     }
 
     // 创建服务实例
+    const card = props.list.find(x => x.type === 'card')
     const CONFIG = {
-      publicVars: {}
+      publicVars: card?.publicVars || {},
+      formula: props.item.options.defaultValueFunc
     }
+    // console.log('CONFIG :>> ', CONFIG)
     const refundService = new ExcelFormulaParserService(CONFIG)
 
     watch(() => props.formData, (val) => {
       if (props.item.options.defaultValueFunc && props.item.options.defaultValueType === 1) {
-        console.log('props.list :>> ', props.list)
-        console.log('defaultValueFunc :>> ', props.item.options.defaultValueFunc)
+        const result = refundService.parse(card.components, val)
       }
     }, { deep: true })
 

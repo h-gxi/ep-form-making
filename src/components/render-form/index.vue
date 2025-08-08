@@ -104,7 +104,7 @@
                 :is="`m-${row.type}`"
                 v-model="formModel[row.options.name]"
                 :form-data="formModel"
-                :list="components"
+                :list="jsonObject.widgetList"
                 :item="row"
                 :index="i"
                 :detail="detail"
