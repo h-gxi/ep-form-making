@@ -245,18 +245,18 @@ function objToList(obj) {
     }
     return {
       label: key,
-      value: value,
+      value: String(value),
       type: type
     }
   })
 }
 
-// 表单内字段和全局变量列表
+// 表单内字段和全局变量列表，必须使用自定义组件内表单和全局变量，并且排除自身文本框
 const formFields = computed(() => {
   const arr = []
   const config = widgetList.value.find(x => x.type === 'card')
   if (config && Array.isArray(config.components)) {
-    const names = config.components.filter(x => fields.includes(x.type)).map(x => {
+    const names = config.components.filter(x => fields.includes(x.type) && x.id !== selected.value.id).map(x => {
       return {
         label: 'DATA.' + x.options.label,
         value: '表单组件',
