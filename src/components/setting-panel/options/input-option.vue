@@ -186,7 +186,7 @@
 </template>
 
 <script setup>
-import { ref, defineProps, toRefs, computed } from 'vue'
+import { ref, defineProps, toRefs, computed, watch } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
 import { ExcelFields, FastCodes } from '../../widget-form/field/excelFormulaParser'
@@ -282,6 +282,12 @@ const showFastCodeLinks = computed(() => {
 const onFastCode = (n) => {
   editorRef.value.setValue(FastCodes[n])
 }
+
+watch(dialogCode, val => {
+  if (val) {
+    formulaCode.value = fieldConfig.value.defaultValueFunc || ''
+  }
+})
 
 const limitInput = () => {
   if (fieldConfig.value.maxlength > 20) {

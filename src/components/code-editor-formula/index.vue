@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import { onMounted, onBeforeUnmount, ref, computed } from 'vue'
+import { onMounted, onBeforeUnmount, ref, computed, watch } from 'vue'
 import ace from 'ace-builds'
 import 'ace-builds/src-min-noconflict/mode-text'
 import 'ace-builds/src-noconflict/theme-eclipse' // 导入主题
@@ -39,6 +39,12 @@ export default {
       highlightActiveLine: true,
       value: codeValue.value
     }
+
+    watch(codeValue, (val) => {
+      if (editor && val !== editor.getValue()) {
+        editor.setValue(val)
+      }
+    })
 
     onMounted(() => {
       ace.config.set(
