@@ -19,7 +19,7 @@ export const basicFields = [
       readonly: false,
       clearable: false,
       workflow: true, // 加入审批流程条件使用
-      required: true,
+      required: false,
       requiredMessage: '不能为空！'
     },
     events: {
@@ -49,7 +49,7 @@ export const basicFields = [
       disabled: false,
       readonly: false,
       workflow: false,
-      required: true,
+      required: false,
       requiredMessage: '不能为空！'
     },
     details: {
@@ -80,7 +80,7 @@ export const basicFields = [
       readonly: false,
       clearable: false,
       workflow: true,
-      required: true,
+      required: false,
       requiredMessage: '不能为空！'
     },
     events: {
@@ -109,7 +109,7 @@ export const basicFields = [
       styleButton: false, // pc按钮样式
       disabled: false,
       workflow: true,
-      required: true,
+      required: false,
       requiredMessage: '不能为空！'
     },
     events: {
@@ -162,7 +162,7 @@ export const basicFields = [
       disabled: false,
       clearable: false,
       workflow: true,
-      required: true,
+      required: false,
       requiredMessage: '不能为空！'
     },
     events: {
