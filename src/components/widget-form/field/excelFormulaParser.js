@@ -336,11 +336,26 @@ class ExcelFormulaParser {
 
   // 循环函数
   _parseSum(args) {
-    return `([${args.join(',')}].reduce((a, b) => a + b, 0))`
+    if (args.length === 1) {
+      console.log('111111 :>> ', args[0])
+      // 当只有一个参数时，直接展开数组元素求和
+      return `(Array.isArray(${args[0]}) ? 
+            ${args[0]}.reduce((a, b) => a + b, 0) : 
+            ${args[0]})`
+    } else {
+    // 多个参数时保持原逻辑
+      return `([${args.join(',')}].reduce((a, b) => a + b, 0))`
+    }
   }
 
   _parseProduct(args) {
-    return `([${args.join(',')}].reduce((a, b) => a * b, 1))`
+    if (args.length === 1) {
+      return `(Array.isArray(${args[0]}) ? 
+            ${args[0]}.reduce((a, b) => a * b, 1) : 
+            ${args[0]})`
+    } else {
+      return `([${args.join(',')}].reduce((a, b) => a * b, 1))`
+    }
   }
 
   _parseCount(args) {
@@ -348,8 +363,19 @@ class ExcelFormulaParser {
   }
 
   _parseAverage(args) {
-    return `(() => { const arr = [${args.join(',')}]; ` +
-           `return arr.reduce((a, b) => a + b, 0) / arr.length; })()`
+    if (args.length === 1) {
+      return `(() => {
+      const arr = Array.isArray(${args[0]}) ? 
+                 ${args[0]} : 
+                 [${args[0]}];
+      return arr.reduce((a, b) => a + b, 0) / arr.length;
+    })()`
+    } else {
+      return `(() => {
+      const arr = [${args.join(',')}];
+      return arr.reduce((a, b) => a + b, 0) / arr.length;
+    })()`
+    }
   }
 
   _parseMin(args) {
