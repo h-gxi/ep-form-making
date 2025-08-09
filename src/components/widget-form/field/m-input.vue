@@ -111,6 +111,7 @@ export default {
     watch(() => props.formData, (val) => {
       if (props.item.options.defaultValueFunc && props.item.options.defaultValueType === 1) {
         const result = refundService.parse(card.components, val)
+        console.log('result :>> ', result)
       }
     }, { deep: true })
 

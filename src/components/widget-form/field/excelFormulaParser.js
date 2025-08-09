@@ -87,6 +87,9 @@ class ExcelFormulaParser {
     // 解析Excel函数
     jsCode = this._parseFunctions(jsCode)
 
+    console.log('jsCode :>> ', jsCode)
+    console.log('this.publicVars :>> ', this.publicVars)
+
     // 创建执行函数并返回结果
     try {
       const func = new Function(`
@@ -134,29 +137,101 @@ class ExcelFormulaParser {
   }
 
   /**
-   * 递归解析函数
+   * 递归解析函数调用（支持多层嵌套）
    * @private
    */
   _parseFunctions(expression) {
-    // 函数调用模式：函数名(参数)
-    const functionPattern = /([A-Z]+)\(([^()]*|\([^()]*\)*)\)/
+    // 按函数名长度降序排序（避免短名前缀误匹配）
+    const funcNames = Object.keys(this.functions).sort((a, b) => b.length - a.length)
+    let output = ''
+    let index = 0
+    const n = expression.length
 
-    let match
-    while ((match = functionPattern.exec(expression)) !== null) {
-      const [fullMatch, funcName, argsStr] = match
+    while (index < n) {
+      let found = false
 
-      if (this.functions[funcName]) {
-        // 解析参数
-        const parsedArgs = this._parseArguments(argsStr)
-          .map(arg => this._parseFunctions(arg.trim()))
+      // 尝试匹配所有已知函数
+      for (const funcName of funcNames) {
+        if (expression.startsWith(funcName, index)) {
+          // 检查函数名边界（前无字母数字，后接括号）
+          const prevChar = index > 0 ? expression[index - 1] : ''
+          const nextCharIndex = index + funcName.length
+          const nextChar = nextCharIndex < n ? expression[nextCharIndex] : ''
 
-        // 生成替换代码
-        const replacement = this.functions[funcName](parsedArgs)
-        expression = expression.replace(fullMatch, replacement)
+          if (
+            (!/[A-Za-z0-9_]/.test(prevChar)) && // 确保不是子字符串
+            (nextChar === '(' || /[\s]/.test(nextChar)) // 允许函数名后接空格
+          ) {
+            // 跳过函数名后的空格
+            let parenIndex = nextCharIndex
+            while (parenIndex < n && expression[parenIndex] === ' ') {
+              parenIndex++
+            }
+
+            if (parenIndex < n && expression[parenIndex] === '(') {
+              found = true
+              // 提取函数参数部分
+              const [argsStr, newIndex] = this._extractArguments(expression, parenIndex)
+              // 递归解析参数
+              const parsedArgs = this._parseArguments(argsStr).map(arg =>
+                this._parseFunctions(arg.trim())
+              )
+              // 生成函数代码并添加到输出
+              output += this.functions[funcName](parsedArgs)
+              index = newIndex // 更新解析位置
+              break
+            }
+          }
+        }
+      }
+
+      if (!found) {
+        // 未匹配到函数，直接复制字符
+        output += expression[index]
+        index++
       }
     }
 
-    return expression
+    return output
+  }
+
+  /**
+   * 提取函数参数（带括号匹配）
+   * @private
+   */
+  _extractArguments(expression, startIndex) {
+    let depth = 1
+    let i = startIndex + 1
+    const n = expression.length
+
+    while (i < n && depth > 0) {
+      switch (expression[i]) {
+        case '(':
+          depth++
+          break
+        case ')':
+          depth--
+          break
+        case '"': // 跳过字符串内容
+          i++
+          while (i < n && expression[i] !== '"') {
+            if (expression[i] === '\\') i++ // 处理转义字符
+            i++
+          }
+          break
+      }
+      i++
+    }
+
+    if (depth !== 0) {
+      throw new Error(`括号不匹配: ${expression.substring(startIndex)}`)
+    }
+
+    // 返回参数内容(不含外层括号)和结束位置
+    return [
+      expression.substring(startIndex + 1, i - 1),
+      i
+    ]
   }
 
   /**
