@@ -67,7 +67,7 @@ import _ from 'lodash'
 import { ref, computed, watch } from 'vue'
 import props from './props'
 import field from './field'
-import { ExcelFormulaParserService } from './excelFormulaParser'
+import { ExcelFormulaParserService, ExcelFields } from './excelFormulaParser'
 
 export default {
   name: 'MInput',
@@ -100,6 +100,16 @@ export default {
       return true
     }
 
+    const formFields = computed(() => {
+      const arr = props.list.filter(x => ExcelFields.includes(x.type) && x.id !== props.item.id)
+      const card = props.list.find(x => x.type === 'card')
+      if (card && Array.isArray(card.components)) {
+        const components = card.components.filter(x => ExcelFields.includes(x.type) && x.id !== props.item.id)
+        arr.push(...components)
+      }
+      return arr
+    })
+
     // 创建服务实例
     const card = props.list.find(x => x.type === 'card')
     const CONFIG = {
@@ -112,7 +122,7 @@ export default {
     watch(() => _.cloneDeep(props.formData), (newValue, oldValue) => {
       if (props.item.options.defaultValueFunc && props.item.options.defaultValueType === 1) {
         if (newValue !== oldValue) {
-          const result = refundService.parse(card.components, newValue)
+          const result = refundService.parse(formFields.value, newValue)
           console.log('result :>> ', result)
           emit('update:modelValue', String(result))
         }
