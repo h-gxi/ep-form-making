@@ -63,7 +63,12 @@ export default {
       const cursor = editor.getCursorPosition()
       editor.session.insert(cursor, String(text))
     }
-    return { editorRef, insertValue }
+
+    // 覆盖内容
+    const setValue = (text) => {
+      editor.session.setValue(String(text))
+    }
+    return { editorRef, insertValue, setValue }
   }
 }
 </script>

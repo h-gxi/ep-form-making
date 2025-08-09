@@ -169,6 +169,9 @@
             <li>配合自定义组件内使用，支持公共变量设定</li>
             <li>简单公式计算：SUM({基本工资}, {加班工资})</li>
           </ul>
+          <div style="display: flex;flex-wrap: wrap;">
+            <el-link v-if="showFastCodeLinks.includes(0)" underline="never" style="padding-left: 20px;" @click="onFastCode(0)">[请假组件-退餐统计]</el-link>
+          </div>
         </el-card>
       </el-col>
     </el-row>
@@ -186,41 +189,15 @@
 import { ref, defineProps, toRefs, computed } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
+import { ExcelFields, FastCodes } from '../../widget-form/field/excelFormulaParser'
+
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig, formConfig, widgetList } = toRefs(props)
 
 const editorRef = ref(null)
 const dialogCode = ref(false)
-const formulaCode = ref(`SUM(
-      MAP(
-        ARRAY({日期差}(new Date({DATA.开始时间}), new Date({DATA.结束时间})) + 1, 
-              (_, i) => new Date(
-                new Date({DATA.开始时间}).getFullYear(),
-                new Date({DATA.开始时间}).getMonth(),
-                new Date({DATA.开始时间}).getDate() + i
-              )),
-        date => SUM(
-          IF(
-            {在请假期间}({创建日期}(date, {早餐时段}[0]), new Date({DATA.开始时间}), new Date({DATA.结束时间})),
-            {早餐价格}, 
-            0
-          ),
-          IF(
-            {在请假期间}({创建日期}(date, {午餐时段}[0]), new Date({DATA.开始时间}), new Date({DATA.结束时间})),
-            {午餐价格}, 
-            0
-          ),
-          IF(
-            {在请假期间}({创建日期}(date, {晚餐时段}[0]), new Date({DATA.开始时间}), new Date({DATA.结束时间})),
-            {晚餐价格}, 
-            0
-          )
-        )
-      )
-    )`)
-
+const formulaCode = ref('')
 const activeName = ref('0')
-const fields = ['input', 'number', 'textarea', 'date', 'select', 'computedays', 'amount']
 
 function objToList(obj) {
   return Object.entries(obj).map(([key, value]) => {
@@ -247,10 +224,16 @@ function objToList(obj) {
 
 // 表单内字段和全局变量列表，必须使用自定义组件内表单和全局变量，并且排除自身文本框
 const formFields = computed(() => {
-  const arr = []
+  const arr = widgetList.value.filter(x => ExcelFields.includes(x.type) && x.id !== selected.value.id).map(x => {
+    return {
+      label: 'DATA.' + x.options.label,
+      value: '表单组件',
+      type: x.name
+    }
+  })
   const config = widgetList.value.find(x => x.type === 'card')
   if (config && Array.isArray(config.components)) {
-    const names = config.components.filter(x => fields.includes(x.type) && x.id !== selected.value.id).map(x => {
+    const names = config.components.filter(x => ExcelFields.includes(x.type) && x.id !== selected.value.id).map(x => {
       return {
         label: 'DATA.' + x.options.label,
         value: '表单组件',
@@ -259,7 +242,7 @@ const formFields = computed(() => {
     })
     arr.push(...names)
   }
-  if (config.publicVars) {
+  if (config && config.publicVars) {
     arr.push(...objToList(config.publicVars))
   }
 
@@ -284,6 +267,20 @@ const handleInsertVar = (item) => {
   } else {
     editorRef.value.insertValue('{' + item.label + '}')
   }
+}
+
+// 检查表单中自定义组件，显示对于的快速公式按钮
+const showFastCodeLinks = computed(() => {
+  const links = []
+  if (widgetList.value.find(x => x.type === 'card' && x.options.name === 'leave')) {
+    links.push(0)
+  }
+  return links
+})
+
+// 使用快速公式
+const onFastCode = (n) => {
+  editorRef.value.setValue(FastCodes[n])
 }
 
 const limitInput = () => {
