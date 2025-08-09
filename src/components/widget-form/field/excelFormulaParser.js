@@ -399,9 +399,11 @@ class ExcelFormulaParser {
            `return str.substring(str.length - ${args[1]})) })()`
   }
 
-  // 数组函数
+  /**
+   * 改进的MAP函数解析
+   */
   _parseMap(args) {
-    return `([${args[0]}].map(item => ${args[1]}))`
+    return `(${args[0]}.map(${args[1]}))`
   }
 
   _parseFilter(args) {
@@ -412,16 +414,21 @@ class ExcelFormulaParser {
     return `([${args[0]}].reduce((${args[1]}, ${args[2]}) => ${args[3]}, ${args[4] || '0'}))`
   }
 
-  // ARRAY函数
+  /**
+   * 改进的ARRAY函数解析
+   */
   _parseArray(args) {
     if (args.length === 1) {
       // ARRAY(5) -> 创建长度为5的数组
-      return `Array.from({length: ${args[0]}}).map((_, i) => i)`
+      return `Array.from({length: ${args[0]}}, (_, i) => i)`
+    } else if (args.length === 2 && args[1].includes('=>')) {
+      // ARRAY(长度, mapper函数)
+      return `Array.from({length: ${args[0]}}, ${args[1]})`
     } else if (args.length === 2) {
-      // ARRAY(start, end) -> 创建从start到end的序列
+      // ARRAY(start, end)
       return `Array.from({length: ${args[1]} - ${args[0]} + 1}, (_, i) => ${args[0]} + i)`
     } else if (args.length === 3) {
-      // ARRAY(start, end, step) -> 创建带步长的序列
+      // ARRAY(start, end, step)
       return `(() => {
         const result = [];
         for (let i = ${args[0]}; i <= ${args[1]}; i += ${args[2]}) {
@@ -429,10 +436,6 @@ class ExcelFormulaParser {
         }
         return result;
       })()`
-    } else if (args.length === 4 && args[3].includes('=>')) {
-      // ARRAY(length, mapperFunction) -> 使用函数创建数组
-      const mapper = args[3].replace('_', 'i')
-      return `Array.from({length: ${args[0]}}).map((_, i) => ${mapper})`
     }
     throw new Error(`无效的ARRAY参数: ${args.join(', ')}`)
   }
@@ -484,8 +487,6 @@ class ExcelFormulaParserService {
         }
       })
 
-      console.log('this.parser :>> ', this.parser)
-
       // 使用 reduce 方法转换数组
       const fieldVars = widget.filter(x => this.formula.includes(x.label)).reduce((obj, item) => {
         obj[item.label] = formData[item.value] // 动态设置键值对
@@ -502,177 +503,3 @@ class ExcelFormulaParserService {
 
 export { ExcelFormulaParserService }
 
-// /**
-//  * 退餐费计算服务（完全通过公式计算）
-//  */
-// class MealRefundService {
-//   /**
-//    * 构造函数
-//    * @param {Object} config - 配置信息
-//    */
-//   constructor(config) {
-//     this.parser = new ExcelFormulaParser(config.publicVars)
-//     this.config = config
-//   }
-
-//   /**
-//    * 计算退餐费（完全通过公式计算）
-//    * @param {Date} startDate - 请假开始日期
-//    * @param {Date} endDate - 请假结束日期
-//    * @returns {number} 退餐费总额
-//    */
-//   calculateRefund(startDate, endDate) {
-//     // 更新公共变量中的日期
-//     this.parser.setPublicVars({
-//       '请假开始日期': new Date(startDate),
-//       '请假结束日期': new Date(endDate)
-//     })
-
-//     // 计算并返回结果
-//     return this.parser.parse(this.config.refundFormula)
-//   }
-// }
-
-// 使用示例 =================================================================
-
-// 1. 配置公共变量和公式
-// const CONFIG = {
-//   // 公共变量定义
-//   publicVars: {
-//     // 餐段配置
-//     '早餐时段': [7, 9], // 7:00-9:00
-//     '午餐时段': [11, 13], // 11:00-13:00
-//     '晚餐时段': [17, 19], // 17:00-19:00
-//     '早餐价格': 5.00,
-//     '午餐价格': 10.00,
-//     '晚餐价格': 15.00,
-
-//     // 辅助函数
-//     '创建日期': (date, hours) => {
-//       const d = new Date(date)
-//       d.setHours(hours, 0, 0, 0)
-//       return d
-//     },
-
-//     // 日期差计算（天数）
-//     '日期差': (date1, date2) => {
-//       return Math.ceil(Math.abs(date2 - date1) / (1000 * 60 * 60 * 24))
-//     },
-
-//     // 是否在请假期间
-//     '在请假期间': (time) => {
-//       return time >= this.publicVars['请假开始日期'] &&
-//              time <= this.publicVars['请假结束日期']
-//     }
-//   },
-
-//   // 退餐费计算公式（完全通过公共变量计算）
-//   refundFormula: `
-//     SUM(
-//       MAP(
-//         // 生成日期范围
-//         ARRAY({日期差}({请假开始日期}, {请假结束日期}) + 1,
-//               (_, i) => new Date(
-//                 {请假开始日期}.getFullYear(),
-//                 {请假开始日期}.getMonth(),
-//                 {请假开始日期}.getDate() + i
-//               )),
-
-//         // 每天计算三餐
-//         date => SUM(
-//           // 早餐
-//           IF(
-//             {在请假期间}({创建日期}(date, {早餐时段}[0])),
-//             {早餐价格},
-//             0
-//           ),
-
-//           // 午餐
-//           IF(
-//             {在请假期间}({创建日期}(date, {午餐时段}[0])),
-//             {午餐价格},
-//             0
-//           ),
-
-//           // 晚餐
-//           IF(
-//             {在请假期间}({创建日期}(date, {晚餐时段}[0])),
-//             {晚餐价格},
-//             0
-//           )
-//         )
-//       )
-//     )
-//   `
-// }
-
-// 2. 创建服务实例
-// const refundService = new MealRefundService(CONFIG)
-
-// 3. 学生请假时间段
-// const leaveStart = new Date('2025-08-10 08:00:00')
-// const leaveEnd = new Date('2025-08-12 14:00:00')
-
-// 4. 计算退餐费（完全通过公式）
-// const refund = refundService.calculateRefund(leaveStart, leaveEnd)
-// console.log(`应退餐费总额: ¥${refund.toFixed(2)}`)
-
-// 周末特殊处理
-// const refundFormula = `
-//   SUM(
-//     MAP(
-//       ARRAY({日期差}({请假开始日期}, {请假结束日期}) + 1,
-//             (_, i) => new Date(
-//               {请假开始日期}.getFullYear(),
-//               {请假开始日期}.getMonth(),
-//               {请假开始日期}.getDate() + i
-//             )),
-
-//       date => {
-//         const isWeekend = date.getDay() === 0 || date.getDay() === 6;
-//         const multiplier = isWeekend ? 1.5 : 1;
-
-//         return SUM(
-//           IF({在请假期间}({创建日期}(date, {早餐时段}[0])),
-//               {早餐价格} * multiplier, 0),
-
-//           IF({在请假期间}({创建日期}(date, {午餐时段}[0])),
-//               {午餐价格} * multiplier, 0),
-
-//           IF({在请假期间}({创建日期}(date, {晚餐时段}[0])),
-//               {晚餐价格} * multiplier, 0)
-//         );
-//       }
-//     )
-//   )
-// `
-// 部分时段退款
-// const refundFormula2 = `
-//   SUM(
-//     MAP(
-//       // 生成所有餐段时间点
-//       [
-//         ...MAP(ARRAY(...), date => ({创建日期}(date, {早餐时段}[0]))),
-//         ...MAP(ARRAY(...), date => ({创建日期}(date, {午餐时段}[0]))),
-//         ...MAP(ARRAY(...), date => ({创建日期}(date, {晚餐时段}[0])))
-//       ],
-
-//       // 计算每个餐段的退款比例
-//       mealTime => {
-//         const inRange = mealTime >= {请假开始日期} &&
-//                        mealTime <= {请假结束日期};
-
-//         // 如果完全在请假期间，100%退款
-//         if (inRange) {
-//           // 根据时间判断餐段类型
-//           const hour = mealTime.getHours();
-
-//           return hour >= {早餐时段}[0] && hour < {早餐时段}[1] ? {早餐价格} :
-//                  hour >= {午餐时段}[0] && hour < {午餐时段}[1] ? {午餐价格} :
-//                  {晚餐价格};
-//         }
-//         return 0;
-//       }
-//     )
-//   )
-// `
