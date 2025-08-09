@@ -337,7 +337,6 @@ class ExcelFormulaParser {
   // 循环函数
   _parseSum(args) {
     if (args.length === 1) {
-      console.log('111111 :>> ', args[0])
       // 当只有一个参数时，直接展开数组元素求和
       return `(Array.isArray(${args[0]}) ? 
             ${args[0]}.reduce((a, b) => a + b, 0) : 

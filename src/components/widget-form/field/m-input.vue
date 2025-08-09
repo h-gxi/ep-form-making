@@ -63,6 +63,7 @@
 </template>
 
 <script>
+import _ from 'lodash'
 import { ref, computed, watch } from 'vue'
 import props from './props'
 import field from './field'
@@ -108,10 +109,13 @@ export default {
     // console.log('CONFIG :>> ', CONFIG)
     const refundService = new ExcelFormulaParserService(CONFIG)
 
-    watch(() => props.formData, (val) => {
+    watch(() => _.cloneDeep(props.formData), (newValue, oldValue) => {
       if (props.item.options.defaultValueFunc && props.item.options.defaultValueType === 1) {
-        const result = refundService.parse(card.components, val)
-        console.log('result :>> ', result)
+        if (newValue !== oldValue) {
+          const result = refundService.parse(card.components, newValue)
+          console.log('result :>> ', result)
+          emit('update:modelValue', String(result))
+        }
       }
     }, { deep: true })
 
