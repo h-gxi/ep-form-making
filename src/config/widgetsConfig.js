@@ -404,10 +404,6 @@ export const complexFields = [
         d.setHours(hours, 0, 0, 0)
         return d
       },
-      // 日期差计算（天数）
-      '日期差': (date1, date2) => {
-        return Math.ceil(Math.abs(date2 - date1) / (1000 * 60 * 60 * 24))
-      },
       // 是否在请假期间
       '在请假期间': (time, startDate, endDate) => {
         return time >= startDate &&

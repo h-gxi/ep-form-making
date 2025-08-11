@@ -390,8 +390,34 @@ class ExcelFormulaParser {
     return `(new Date(${args[0]}, ${args[1]}-1, ${args[2]}))`
   }
 
+  // 修复后的日期差函数
   _parseDateDiff(args) {
-    return `((new Date(${args[0]}) - new Date(${args[1]})) / (1000 * 60 * 60 * 24)`
+    return `(() => {
+      const parseDate = (val) => {
+        if (val instanceof Date) return val;
+        if (typeof val === 'string' || typeof val === 'number') return new Date(val);
+        throw new Error('无效日期值: ' + val);
+      };
+      
+      const start = parseDate(${args[0]});
+      const end = parseDate(${args[1]});
+      
+      if (isNaN(start)) throw new Error('开始日期无效');
+      if (isNaN(end)) throw new Error('结束日期无效');
+      
+      const utcStart = Date.UTC(
+        start.getFullYear(),
+        start.getMonth(),
+        start.getDate()
+      );
+      const utcEnd = Date.UTC(
+        end.getFullYear(),
+        end.getMonth(),
+        end.getDate()
+      );
+      
+      return Math.floor((utcEnd - utcStart) / (1000 * 60 * 60 * 24));
+    })()`
   }
 
   _parseDay(args) {
@@ -531,7 +557,7 @@ const FastCodes = [
   /** 请假组件-退餐统计 */
   `SUM(
       MAP(
-        ARRAY({日期差}(new Date({DATA.开始时间}), new Date({DATA.结束时间})) + 1, 
+        ARRAY(DATEDIFF(new Date({DATA.开始时间}), new Date({DATA.结束时间})) + 1, 
               (_, i) => new Date(
                 new Date({DATA.开始时间}).getFullYear(),
                 new Date({DATA.开始时间}).getMonth(),
