@@ -392,9 +392,9 @@ export const complexFields = [
     // 公共变量
     publicVars: {
       // 餐段配置
-      '早餐时段': [7, 9], // 7:00-9:00
-      '午餐时段': [11, 13], // 11:00-13:00
-      '晚餐时段': [17, 19], // 17:00-19:00
+      '早餐时段': ['7:00', '9:00'],
+      '午餐时段': ['11:00', '12:30'],
+      '晚餐时段': ['17:00', '19:00'],
       '早餐价格': 5.00,
       '午餐价格': 10.00,
       '晚餐价格': 15.00,
@@ -404,14 +404,25 @@ export const complexFields = [
         return day !== 0 && day !== 6 // 0=周日, 6=周六
       },
       // 餐段退款判断函数
-      '应退早餐': (mealDate, startDate, endDate, breakfastHours) => {
+      '应退早餐': (mealDate, startDate, endDate, period) => {
+        // 解析餐段时间
+        const parseTime = (time) => {
+          if (typeof time === 'string') {
+            const [hours, minutes] = time.split(':').map(Number)
+            return { hours, minutes }
+          }
+          return time
+        }
+        const startTime = parseTime(period[0])
+        const endTime = parseTime(period[1])
+
         // 早餐时段开始时间
         const mealStart = new Date(mealDate)
-        mealStart.setHours(breakfastHours[0], 0, 0, 0)
+        mealStart.setHours(startTime.hours, startTime.minutes, 0, 0)
 
         // 早餐时段结束时间
         const mealEnd = new Date(mealDate)
-        mealEnd.setHours(breakfastHours[1], 0, 0, 0)
+        mealEnd.setHours(endTime.hours, endTime.minutes, 0, 0)
 
         // 检查是否为同一天
         const isSameDay = (d1, d2) =>
@@ -433,12 +444,23 @@ export const complexFields = [
         return true
       },
 
-      '应退午餐': (mealDate, startDate, endDate, lunchHours) => {
+      '应退午餐': (mealDate, startDate, endDate, period) => {
+        const parseTime = (time) => {
+          if (typeof time === 'string') {
+            const [hours, minutes] = time.split(':').map(Number)
+            return { hours, minutes }
+          }
+          return time
+        }
+
+        const startTime = parseTime(period[0])
+        const endTime = parseTime(period[1])
+
         const mealStart = new Date(mealDate)
-        mealStart.setHours(lunchHours[0], 0, 0, 0)
+        mealStart.setHours(startTime.hours, startTime.minutes, 0, 0)
 
         const mealEnd = new Date(mealDate)
-        mealEnd.setHours(lunchHours[1], 0, 0, 0)
+        mealEnd.setHours(endTime.hours, endTime.minutes, 0, 0)
 
         const isSameDay = (d1, d2) =>
           d1.getFullYear() === d2.getFullYear() &&
@@ -456,12 +478,23 @@ export const complexFields = [
         return true
       },
 
-      '应退晚餐': (mealDate, startDate, endDate, dinnerHours) => {
+      '应退晚餐': (mealDate, startDate, endDate, period) => {
+        const parseTime = (time) => {
+          if (typeof time === 'string') {
+            const [hours, minutes] = time.split(':').map(Number)
+            return { hours, minutes }
+          }
+          return time
+        }
+
+        const startTime = parseTime(period[0])
+        const endTime = parseTime(period[1])
+
         const mealStart = new Date(mealDate)
-        mealStart.setHours(dinnerHours[0], 0, 0, 0)
+        mealStart.setHours(startTime.hours, startTime.minutes, 0, 0)
 
         const mealEnd = new Date(mealDate)
-        mealEnd.setHours(dinnerHours[1], 0, 0, 0)
+        mealEnd.setHours(endTime.hours, endTime.minutes, 0, 0)
 
         const isSameDay = (d1, d2) =>
           d1.getFullYear() === d2.getFullYear() &&
