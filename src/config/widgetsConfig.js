@@ -404,6 +404,12 @@ export const complexFields = [
         d.setHours(hours, 0, 0, 0)
         return d
       },
+      // 新增工作日判断函数
+      '是否为工作日': (date) => {
+        const day = date.getDay()
+        // 0代表周日，6代表周六
+        return day !== 0 && day !== 6
+      },
       // 是否在请假期间
       '在请假期间': (time, startDate, endDate) => {
         return time >= startDate &&

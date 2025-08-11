@@ -387,7 +387,7 @@ class ExcelFormulaParser {
 
   // 日期函数
   _parseDate(args) {
-    return `(new Date(${args[0]}, ${args[1]}, ${args[2]}))`
+    return `(new Date(${args[0]}, ${args[1]}-1, ${args[2]}))`
   }
 
   // 修复后的日期差函数
@@ -404,19 +404,8 @@ class ExcelFormulaParser {
       
       if (isNaN(start)) throw new Error('开始日期无效');
       if (isNaN(end)) throw new Error('结束日期无效');
-      
-      const utcStart = Date.UTC(
-        start.getFullYear(),
-        start.getMonth(),
-        start.getDate()
-      );
-      const utcEnd = Date.UTC(
-        end.getFullYear(),
-        end.getMonth(),
-        end.getDate()
-      );
-      
-      return Math.floor((utcEnd - utcStart) / (1000 * 60 * 60 * 24));
+
+      return Math.floor((end - start) / (1000 * 60 * 60 * 24));
     })()`
   }
 
@@ -425,7 +414,7 @@ class ExcelFormulaParser {
   }
 
   _parseMonth(args) {
-    return `(new Date(${args[0]}).getMonth())`
+    return `(new Date(${args[0]}).getMonth() + 1)`
   }
 
   _parseYear(args) {
@@ -457,8 +446,26 @@ class ExcelFormulaParser {
     return `(${args[0]}.map(${args[1]}))`
   }
 
+  /**
+ * 改进的FILTER函数解析
+ */
   _parseFilter(args) {
-    return `([${args[0]}].filter(item => ${args[1]}))`
+  // 支持两种调用方式:
+  // 1. FILTER(数组, 条件表达式)
+  // 2. FILTER(数组, (item) => 条件表达式)
+
+    if (args.length !== 2) {
+      throw new Error(`FILTER函数需要2个参数，但收到了${args.length}个`)
+    }
+
+    // 检查第二个参数是否是箭头函数形式
+    if (args[1].includes('=>')) {
+    // 直接使用提供的箭头函数
+      return `(${args[0]}.filter(${args[1]}))`
+    } else {
+    // 自动包装为箭头函数
+      return `(${args[0]}.filter(item => ${args[1]}))`
+    }
   }
 
   _parseReduce(args) {
@@ -557,12 +564,15 @@ const FastCodes = [
   /** 请假组件-退餐统计 */
   `SUM(
       MAP(
-        ARRAY(DATEDIFF({DATA.开始时间}, {DATA.结束时间}) + 1, 
+        FILTER(
+          ARRAY(DATEDIFF({DATA.开始时间}, {DATA.结束时间}) + 1, 
               (_, i) => DATE(
                 YEAR({DATA.开始时间}),
                 MONTH({DATA.开始时间}),
                 DAY({DATA.开始时间}) + i
               )),
+          date => {是否为工作日}(date)
+        ),
         date => SUM(
           IF(
             {在请假期间}({创建日期}(date, {早餐时段}[0]), new Date({DATA.开始时间}), new Date({DATA.结束时间})),
