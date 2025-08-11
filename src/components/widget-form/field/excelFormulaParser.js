@@ -387,7 +387,7 @@ class ExcelFormulaParser {
 
   // 日期函数
   _parseDate(args) {
-    return `(new Date(${args[0]}, ${args[1]}-1, ${args[2]}))`
+    return `(new Date(${args[0]}, ${args[1]}, ${args[2]}))`
   }
 
   // 修复后的日期差函数
@@ -425,7 +425,7 @@ class ExcelFormulaParser {
   }
 
   _parseMonth(args) {
-    return `(new Date(${args[0]}).getMonth() + 1)`
+    return `(new Date(${args[0]}).getMonth())`
   }
 
   _parseYear(args) {
@@ -558,10 +558,10 @@ const FastCodes = [
   `SUM(
       MAP(
         ARRAY(DATEDIFF({DATA.开始时间}, {DATA.结束时间}) + 1, 
-              (_, i) => new Date(
-                new Date({DATA.开始时间}).getFullYear(),
-                new Date({DATA.开始时间}).getMonth(),
-                new Date({DATA.开始时间}).getDate() + i
+              (_, i) => DATE(
+                YEAR({DATA.开始时间}),
+                MONTH({DATA.开始时间}),
+                DAY({DATA.开始时间}) + i
               )),
         date => SUM(
           IF(
