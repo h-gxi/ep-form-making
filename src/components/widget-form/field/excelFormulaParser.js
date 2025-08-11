@@ -563,35 +563,36 @@ class ExcelFormulaParserService {
 const FastCodes = [
   /** 请假组件-退餐统计 */
   `SUM(
-      MAP(
-        FILTER(
-          ARRAY(DATEDIFF({DATA.开始时间}, {DATA.结束时间}) + 1, 
-              (_, i) => DATE(
-                YEAR({DATA.开始时间}),
-                MONTH({DATA.开始时间}),
-                DAY({DATA.开始时间}) + i
-              )),
-          date => {是否为工作日}(date)
-        ),
-        date => SUM(
-          IF(
-            {在请假期间}({创建日期}(date, {早餐时段}[0]), new Date({DATA.开始时间}), new Date({DATA.结束时间})),
-            {早餐价格}, 
-            0
-          ),
-          IF(
-            {在请假期间}({创建日期}(date, {午餐时段}[0]), new Date({DATA.开始时间}), new Date({DATA.结束时间})),
-            {午餐价格}, 
-            0
-          ),
-          IF(
-            {在请假期间}({创建日期}(date, {晚餐时段}[0]), new Date({DATA.开始时间}), new Date({DATA.结束时间})),
-            {晚餐价格}, 
-            0
-          )
+  MAP(
+    FILTER(
+      ARRAY(DATEDIFF({DATA.开始时间}, {DATA.结束时间}) + 1, 
+        (_, i) => DATE(
+          YEAR({DATA.开始时间}),
+          MONTH({DATA.开始时间}),
+          DAY({DATA.开始时间}) + i
         )
+      ),
+      date => {是否为工作日}(date)
+    ),
+    date => SUM(
+      IF(
+        {应退早餐}(date, new Date({DATA.开始时间}), new Date({DATA.结束时间}),{早餐时段}),
+        {早餐价格}, 
+        0
+      ),
+      IF(
+        {应退午餐}(date, new Date({DATA.开始时间}), new Date({DATA.结束时间}),{午餐时段}),
+        {午餐价格}, 
+        0
+      ),
+      IF(
+        {应退晚餐}(date, new Date({DATA.开始时间}), new Date({DATA.结束时间}),{晚餐时段}),
+        {晚餐价格}, 
+        0
       )
-    )`]
+    )
+  )
+)`]
 
 export { ExcelFormulaParserService, ExcelFields, FastCodes }
 

@@ -404,16 +404,85 @@ export const complexFields = [
         d.setHours(hours, 0, 0, 0)
         return d
       },
-      // 新增工作日判断函数
+      // 是否为工作日
       '是否为工作日': (date) => {
         const day = date.getDay()
-        // 0代表周日，6代表周六
-        return day !== 0 && day !== 6
+        return day !== 0 && day !== 6 // 0=周日, 6=周六
       },
-      // 是否在请假期间
-      '在请假期间': (time, startDate, endDate) => {
-        return time >= startDate &&
-             time <= endDate
+      // 餐段退款判断函数
+      '应退早餐': (mealDate, startDate, endDate, breakfastHours) => {
+        // 早餐时段开始时间
+        const mealStart = new Date(mealDate)
+        mealStart.setHours(breakfastHours[0], 0, 0, 0)
+
+        // 早餐时段结束时间
+        const mealEnd = new Date(mealDate)
+        mealEnd.setHours(breakfastHours[1], 0, 0, 0)
+
+        // 检查是否为同一天
+        const isSameDay = (d1, d2) =>
+          d1.getFullYear() === d2.getFullYear() &&
+          d1.getMonth() === d2.getMonth() &&
+          d1.getDate() === d2.getDate()
+
+        // 如果是开始日，检查请假开始时间是否在早餐时段之后
+        if (isSameDay(mealDate, startDate)) {
+          return startDate <= mealStart
+        }
+
+        // 如果是结束日，检查请假结束时间是否在早餐时段之前
+        if (isSameDay(mealDate, endDate)) {
+          return endDate >= mealEnd
+        }
+
+        // 中间日全额退款
+        return true
+      },
+
+      '应退午餐': (mealDate, startDate, endDate, lunchHours) => {
+        const mealStart = new Date(mealDate)
+        mealStart.setHours(lunchHours[0], 0, 0, 0)
+
+        const mealEnd = new Date(mealDate)
+        mealEnd.setHours(lunchHours[1], 0, 0, 0)
+
+        const isSameDay = (d1, d2) =>
+          d1.getFullYear() === d2.getFullYear() &&
+          d1.getMonth() === d2.getMonth() &&
+          d1.getDate() === d2.getDate()
+
+        if (isSameDay(mealDate, startDate)) {
+          return startDate <= mealStart
+        }
+
+        if (isSameDay(mealDate, endDate)) {
+          return endDate >= mealEnd
+        }
+
+        return true
+      },
+
+      '应退晚餐': (mealDate, startDate, endDate, dinnerHours) => {
+        const mealStart = new Date(mealDate)
+        mealStart.setHours(dinnerHours[0], 0, 0, 0)
+
+        const mealEnd = new Date(mealDate)
+        mealEnd.setHours(dinnerHours[1], 0, 0, 0)
+
+        const isSameDay = (d1, d2) =>
+          d1.getFullYear() === d2.getFullYear() &&
+          d1.getMonth() === d2.getMonth() &&
+          d1.getDate() === d2.getDate()
+
+        if (isSameDay(mealDate, startDate)) {
+          return startDate <= mealStart
+        }
+
+        if (isSameDay(mealDate, endDate)) {
+          return endDate >= mealEnd
+        }
+
+        return true
       }
     },
     hideOptions: [],
