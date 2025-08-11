@@ -399,12 +399,12 @@ export const complexFields = [
       '午餐价格': 10.00,
       '晚餐价格': 15.00,
       // 是否为工作日
-      '是否为工作日': (date) => {
+      '是否为工作日': `(date) => {
         const day = date.getDay()
         return day !== 0 && day !== 6 // 0=周日, 6=周六
-      },
+      }`,
       // 餐段退款判断函数
-      '应退早餐': (mealDate, startDate, endDate, period) => {
+      '应退早餐': `(mealDate, startDate, endDate, period) => {
         // 解析餐段时间
         const parseTime = (time) => {
           if (typeof time === 'string') {
@@ -442,9 +442,9 @@ export const complexFields = [
 
         // 中间日全额退款
         return true
-      },
+      }`,
 
-      '应退午餐': (mealDate, startDate, endDate, period) => {
+      '应退午餐': `(mealDate, startDate, endDate, period) => {
         const parseTime = (time) => {
           if (typeof time === 'string') {
             const [hours, minutes] = time.split(':').map(Number)
@@ -476,9 +476,9 @@ export const complexFields = [
         }
 
         return true
-      },
+      }`,
 
-      '应退晚餐': (mealDate, startDate, endDate, period) => {
+      '应退晚餐': `(mealDate, startDate, endDate, period) => {
         const parseTime = (time) => {
           if (typeof time === 'string') {
             const [hours, minutes] = time.split(':').map(Number)
@@ -510,7 +510,7 @@ export const complexFields = [
         }
 
         return true
-      }
+      }`
     },
     hideOptions: [],
     components: [

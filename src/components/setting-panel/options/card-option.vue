@@ -100,17 +100,19 @@ const initVars = ['早餐时段', '午餐时段', '晚餐时段', '早餐价格'
 function objToTree(obj) {
   return Object.entries(obj).map(([key, value]) => {
     let type = 'Object'
-    if (typeof value === 'number') {
-      type = 'Number'
-    }
-    if (typeof value === 'string') {
-      type = 'String'
-    }
     if (Array.isArray(value)) {
       type = 'Array'
-    }
+    } else
+    if (typeof value === 'number') {
+      type = 'Number'
+    } else
     if (typeof value === 'function') {
       type = 'Function'
+    } else
+    if (isFunctionString(value)) {
+      type = 'Function'
+    } else {
+      type = 'String'
     }
     return {
       label: key,
@@ -119,6 +121,16 @@ function objToTree(obj) {
       deleted: initVars.includes(key) // 是否为内置变量，内置变量不允许删除
     }
   })
+}
+
+// 尝试创建函数
+function isFunctionString(str) {
+  try {
+    new Function(str)
+    return true
+  } catch (e) {
+    return false
+  }
 }
 
 const treeData = computed(() => {
@@ -144,36 +156,6 @@ const addVars = () => {
   dialogCode.value = true
 }
 
-function isFunctionString(str) {
-  try {
-    new Function(str) // 尝试创建函数
-    return true
-  } catch (e) {
-    return false
-  }
-}
-
-function isArrowFunction(str) {
-  // 正则表达式解释：
-  // ^                  字符串开始
-  // \s*                可选的空白字符（如空格）
-  // (                  参数部分开始
-  // \(([^)]*)\)        括号内的内容，捕获参数，但不包括括号本身，允许括号内为空
-  // |                  或
-  // ([a-zA-Z_$][\w$]*) 单个参数，以字母、下划线或美元符号开头，后面可以跟任意数量的字母、数字、下划线或美元符号
-  // )?                 参数部分可选
-  // \s*                可选的空白字符（如空格）
-  // =>                 箭头符号
-  // \s*                可选的空白字符（如空格）
-  // (?:{[^}]*})        花括号内的内容，非捕获组，表示函数体，但不包括花括号本身，允许函数体为空
-  // $                  字符串结束
-  const arrowFunctionRegex = /^(\s*\(\s*([^)]*)\s*\)\s*=>|([a-zA-Z_$][\w$]*)\s*=>)\s*(?:{[^}]*})/
-  return arrowFunctionRegex.test(str)
-}
-
-// eslint-disable-next-line no-eval
-const createArrowFunction = (str) => eval(`(${str})`)
-
 const handleSave = () => {
   // 判断变量名称是否为空
   if (!variableName.value || variableName.value.trim() === '') {
@@ -185,22 +167,7 @@ const handleSave = () => {
     proxy.$message.error('变量名称已存在，请更换一个.')
     return
   }
-  if (isArrowFunction(variableCode.value.trim())) {
-    // eslint-disable-next-line no-eval
-    selected.value.publicVars[variableName.value.trim()] = eval(`(${variableCode.value.trim()})`)
-  } else
-  if (isFunctionString(variableCode.value.trim())) {
-    selected.value.publicVars[variableName.value.trim()] = new Function(variableCode.value)
-  } else {
-    try {
-      // 尝试将变量代码解析为 JSON 对象
-      selected.value.publicVars[variableName.value.trim()] = JSON.parse(variableCode.value)
-    } catch (e) {
-      // 如果解析失败，则将其作为字符串处理
-      selected.value.publicVars[variableName.value.trim()] = variableCode.value
-    }
-  }
-  console.log('variableCode.value :>> ', variableCode.value)
+  selected.value.publicVars[variableName.value.trim()] = variableCode.value
   console.log('selected.value.publicVars :>> ', selected.value.publicVars)
   dialogCode.value = false
 }

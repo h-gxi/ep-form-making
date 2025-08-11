@@ -202,17 +202,19 @@ const activeName = ref('0')
 function objToList(obj) {
   return Object.entries(obj).map(([key, value]) => {
     let type = 'Object'
-    if (typeof value === 'number') {
-      type = 'Number'
-    }
-    if (typeof value === 'string') {
-      type = 'String'
-    }
     if (Array.isArray(value)) {
       type = 'Array'
-    }
+    } else
+    if (typeof value === 'number') {
+      type = 'Number'
+    } else
     if (typeof value === 'function') {
       type = 'Function'
+    } else
+    if (isFunctionString(value)) {
+      type = 'Function'
+    } else {
+      type = 'String'
     }
     return {
       label: key,
@@ -220,6 +222,16 @@ function objToList(obj) {
       type: type
     }
   })
+}
+
+// 尝试创建函数
+function isFunctionString(str) {
+  try {
+    new Function(str)
+    return true
+  } catch (e) {
+    return false
+  }
 }
 
 // 表单内字段和全局变量列表，必须使用自定义组件内表单和全局变量，并且排除自身文本框
