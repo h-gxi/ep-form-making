@@ -398,12 +398,6 @@ export const complexFields = [
       '早餐价格': 5.00,
       '午餐价格': 10.00,
       '晚餐价格': 15.00,
-      // 辅助函数
-      '创建日期': (date, hours) => {
-        const d = new Date(date)
-        d.setHours(hours, 0, 0, 0)
-        return d
-      },
       // 是否为工作日
       '是否为工作日': (date) => {
         const day = date.getDay()
