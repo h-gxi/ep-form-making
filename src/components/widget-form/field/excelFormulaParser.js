@@ -557,7 +557,7 @@ const FastCodes = [
   /** 请假组件-退餐统计 */
   `SUM(
       MAP(
-        ARRAY(DATEDIFF(new Date({DATA.开始时间}), new Date({DATA.结束时间})) + 1, 
+        ARRAY(DATEDIFF({DATA.开始时间}, {DATA.结束时间}) + 1, 
               (_, i) => new Date(
                 new Date({DATA.开始时间}).getFullYear(),
                 new Date({DATA.开始时间}).getMonth(),
