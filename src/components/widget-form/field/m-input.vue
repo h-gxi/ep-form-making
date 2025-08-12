@@ -121,7 +121,10 @@ export default {
 
     watch(() => _.cloneDeep(props.formData), (newValue, oldValue) => {
       if (props.item.options.defaultValueFunc && props.item.options.defaultValueType === 1) {
-        if (newValue !== oldValue) {
+        const cleanedObj1 = _.omit(newValue, props.item.options.name)
+        const cleanedObj2 = _.omit(oldValue, props.item.options.name)
+        const isEqual = _.isEqual(cleanedObj1, cleanedObj2)
+        if (!isEqual) {
           const result = refundService.parse(formFields.value, newValue)
           console.log('result :>> ', result)
           emit('update:modelValue', String(result))
