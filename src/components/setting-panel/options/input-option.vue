@@ -170,7 +170,7 @@
             <li>简单公式计算：SUM({基本工资}, {加班工资})</li>
           </ul>
           <div style="display: flex;flex-wrap: wrap;">
-            <el-link v-if="showFastCodeLinks.includes(0)" underline="never" style="padding-left: 20px;" @click="onFastCode(0)">[请假组件-退餐统计]</el-link>
+            <el-link v-if="showFastCodeLinks.includes(0)" type="primary" underline="never" style="padding-left: 20px;" @click="onFastCode(0)">[请假组件-退餐统计]</el-link>
           </div>
         </el-card>
       </el-col>
