@@ -8,7 +8,7 @@
 import { onMounted, onBeforeUnmount, ref, computed, watch } from 'vue'
 import ace from 'ace-builds'
 import 'ace-builds/src-min-noconflict/mode-text'
-import 'ace-builds/src-noconflict/theme-eclipse' // 导入主题
+import 'ace-builds/src-noconflict/theme-chrome' // 导入主题
 import 'ace-builds/src-noconflict/ext-language_tools' // 可选，代码提示等功能
 
 export default {
@@ -27,7 +27,7 @@ export default {
 
     const options = {
       mode: `ace/mode/text`, // 设置语法模式
-      theme: 'ace/theme/eclipse', // 设置主题
+      theme: 'ace/theme/chrome', // 设置主题
       fontSize: 14, // 字体大小
       showPrintMargin: false, // 隐藏边线
       showGutter: false, // 不显示行号
@@ -38,6 +38,108 @@ export default {
       tabSize: 2, // 制表符设置为2个空格大小
       highlightActiveLine: true,
       value: codeValue.value
+    }
+
+    // 定义自定义高亮规则
+    const defineCustomHighlightRules = () => {
+      const oop = ace.require('ace/lib/oop')
+      const TextHighlightRules = ace.require('ace/mode/text_highlight_rules').TextHighlightRules
+
+      const CustomHighlightRules = function() {
+        // 定义所有函数名（关键字）
+        this.functionKeywords = [
+          // 逻辑函数
+          'IF', 'AND', 'OR', 'NOT', 'XOR',
+          // 比较函数
+          'EQ', 'NE', 'GT', 'GE', 'LT', 'LE',
+          // 数学函数
+          'ADD', 'SUB', 'MUL', 'DIV', 'MOD', 'POW',
+          // 循环函数
+          'SUM', 'PRODUCT', 'COUNT', 'AVERAGE', 'MIN', 'MAX',
+          // 日期函数
+          'DATE', 'DATEDIFF', 'DAY', 'MONTH', 'YEAR',
+          // 文本函数
+          'CONCAT', 'LEN', 'LEFT', 'RIGHT',
+          // 数组函数
+          'MAP', 'FILTER', 'REDUCE', 'ARRAY'
+        ]
+
+        // 构建函数名的正则表达式
+        var functionRegex = '\\b(' + this.functionKeywords.join('|') + ')\\b'
+
+        // 定义高亮规则
+        this.$rules = {
+          'start': [
+            {
+              token: 'entity.name.function', // 表单属性（变量）
+              regex: '\\{[^{}]+\\}'
+            },
+            {
+              token: 'keyword', // 函数名
+              regex: functionRegex
+            },
+            {
+              token: 'keyword', // 括号
+              regex: '[\\[\\(\\{\\)\\}\\]]'
+            },
+            {
+              token: 'variable.parameter', // 参数（变量）
+              regex: '[a-zA-Z_$][a-zA-Z0-9_$]*'
+            },
+            {
+              token: 'string', // 字符串
+              regex: '"(?:[^"\\\\]|\\\\.)*"'
+            },
+            {
+              token: 'comment', // 注释
+              regex: '//.*$',
+              next: 'start'
+            },
+            {
+              token: 'comment', // 多行注释
+              regex: '/\\*',
+              next: 'comment'
+            },
+            {
+              token: 'comment', // 多行注释结束
+              regex: '\\*/',
+              next: 'start'
+            },
+            {
+              token: 'constant.language.boolean', // 布尔值
+              regex: '\\b(?:true|false)\\b'
+            },
+            {
+              token: 'constant.numeric', // 数字
+              regex: '\\b\\d+(\\.\\d+)?\\b'
+            },
+            {
+              token: 'keyword.operator', // 操作符
+              regex: '[=<>!&|\\+\\-\\*/%]'
+            },
+            {
+              token: 'comma', // 逗号
+              regex: ','
+            }
+          ]
+        }
+      }
+
+      oop.inherits(CustomHighlightRules, TextHighlightRules)
+      return CustomHighlightRules
+    }
+
+    // 定义自定义模式
+    const defineCustomMode = (CustomHighlightRules) => {
+      const oop = ace.require('ace/lib/oop')
+      const TextMode = ace.require('ace/mode/text').Mode
+
+      const Mode = function() {
+        this.HighlightRules = CustomHighlightRules
+      }
+
+      oop.inherits(Mode, TextMode)
+      return Mode
     }
 
     watch(codeValue, (val) => {
@@ -53,6 +155,14 @@ export default {
       )
       editor = window.ace.edit(editorRef.value, options)
 
+      // 2. 创建自定义语法
+      const CustomHighlightRules = defineCustomHighlightRules()
+      const CustomMode = defineCustomMode(CustomHighlightRules)
+
+      // 3. 设置自定义模式
+      const customMode = new CustomMode()
+      editor.session.setMode(customMode)
+
       // 数据更新
       editor.on('change', () => {
         if (emit) {
@@ -62,6 +172,7 @@ export default {
     })
     onBeforeUnmount(() => {
       editor.destroy()
+      editor.container.remove()
     })
 
     // 插入数据
