@@ -189,7 +189,7 @@
 import { ref, defineProps, toRefs, computed, watch } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
-import { ExcelFields, FastCodes } from '../../widget-form/field/excelFormulaParser'
+import { ExcelFields, FastCodes, strTofunc } from '../../widget-form/field/excelFormulaParser'
 
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig, formConfig, widgetList } = toRefs(props)
@@ -202,19 +202,22 @@ const activeName = ref('0')
 function objToList(obj) {
   return Object.entries(obj).map(([key, value]) => {
     let type = 'Object'
-    if (Array.isArray(value)) {
-      type = 'Array'
-    } else
     if (typeof value === 'number') {
       type = 'Number'
-    } else
+    }
+    if (typeof value === 'string') {
+      type = 'String'
+    }
     if (typeof value === 'function') {
       type = 'Function'
-    } else
-    if (isFunctionString(value)) {
-      type = 'Function'
-    } else {
-      type = 'String'
+    }
+    if (Array.isArray(value)) {
+      type = 'Array'
+      try {
+        value = JSON.stringify(value)
+      } catch (e) {
+      // 如果转换失败，保留原始值
+      }
     }
     return {
       label: key,
@@ -222,16 +225,6 @@ function objToList(obj) {
       type: type
     }
   })
-}
-
-// 尝试创建函数
-function isFunctionString(str) {
-  try {
-    new Function(str)
-    return true
-  } catch (e) {
-    return false
-  }
 }
 
 // 表单内字段和全局变量列表，必须使用自定义组件内表单和全局变量，并且排除自身文本框
@@ -255,7 +248,9 @@ const formFields = computed(() => {
     arr.push(...names)
   }
   if (config && config.publicVars) {
-    arr.push(...objToList(config.publicVars))
+    const copypublicVars = JSON.parse(JSON.stringify(config.publicVars))
+    strTofunc(copypublicVars)
+    arr.push(...objToList(copypublicVars))
   }
 
   return arr
