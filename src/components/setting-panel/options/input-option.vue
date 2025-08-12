@@ -166,7 +166,7 @@
           <ul style="list-style: disc;padding-left: 20px;">
             <li>请从左侧面板选择字段名和函数，或输入函数</li>
             <li>支持50+常用Excel函数，支持多层嵌套函数调用</li>
-            <li>配合自定义组件内使用，支持公共变量设定</li>
+            <li>配合自定义组件使用，支持公共变量</li>
             <li>简单公式计算：SUM({基本工资}, {加班工资})</li>
           </ul>
           <div style="display: flex;flex-wrap: wrap;">
