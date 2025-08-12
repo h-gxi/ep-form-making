@@ -88,7 +88,7 @@ class ExcelFormulaParser {
     jsCode = this._parseFunctions(jsCode)
 
     console.log('jsCode :>> ', jsCode)
-    console.log('this.publicVars :>> ', this.publicVars)
+    // console.log('this.publicVars :>> ', this.publicVars)
 
     // 创建执行函数并返回结果
     try {
@@ -530,61 +530,9 @@ class ExcelFormulaParserService {
    */
   constructor(config) {
     const copypublicVars = JSON.parse(JSON.stringify(config.publicVars))
-    this.strTofunc(copypublicVars)
+    strTofunc(copypublicVars)
     this.parser = new ExcelFormulaParser(copypublicVars)
     this.formula = config.formula
-  }
-
-  /**
-   * 函数类型字符串进行转换
-   * @param {*} publicVars
-   */
-  strTofunc(publicVars) {
-    // 遍历 publicVars 对象的所有属性
-    for (const key in publicVars) {
-      if (Object.prototype.hasOwnProperty.call(publicVars, key)) {
-        const value = publicVars[key]
-
-        // 类型1：已经是函数，无需转换
-        if (typeof value === 'function') {
-          continue
-        }
-
-        // 类型2：函数字符串（箭头函数或传统函数）
-        if (typeof value === 'string') {
-          const trimmedValue = value.trim()
-
-          // 检测箭头函数特征 (以 '(' 开头且包含 '=>')
-          const isArrowFunction = (
-            trimmedValue.startsWith('(') &&
-        trimmedValue.includes('=>')
-          )
-
-          // 检测传统函数特征 (以 'function' 开头)
-          const isTraditionalFunction = (
-            trimmedValue.startsWith('function') ||
-        trimmedValue.startsWith('async function')
-          )
-
-          if (isArrowFunction || isTraditionalFunction) {
-            try {
-              // 安全地将函数字符串转换为实际函数
-              publicVars[key] = new Function(`return (${trimmedValue})`)()
-              console.log(`已转换函数: ${key}`)
-            } catch (e) {
-              console.error(`函数转换失败 (${key}):`, e)
-              // 保留原始字符串作为后备
-              publicVars[key] = trimmedValue
-            }
-          }
-          // 其他字符串保留原样
-          continue
-        }
-
-        // 类型3：数组、数字等其他类型保持原样
-        // 可根据需要添加其他类型的特殊处理
-      }
-    }
   }
 
   /**
@@ -610,6 +558,38 @@ class ExcelFormulaParserService {
       }
     }
     return ''
+  }
+}
+
+/**
+ * 函数类型字符串进行转换
+ * 遍历 publicVars 对象的所有属性
+ * @param {*} publicVars
+ */
+const strTofunc = (publicVars) => {
+  for (const key in publicVars) {
+    if (Object.prototype.hasOwnProperty.call(publicVars, key)) {
+      const value = publicVars[key]
+      if (typeof value === 'function') {
+        continue
+      }
+
+      // 函数字符串
+      if (typeof value === 'string') {
+        const trimmedValue = value.trim()
+        const isArrowFunction = (trimmedValue.startsWith('(') && trimmedValue.includes('=>'))
+        const isTraditionalFunction = (trimmedValue.startsWith('function') || trimmedValue.startsWith('async function'))
+
+        if (isArrowFunction || isTraditionalFunction) {
+          try {
+            publicVars[key] = new Function(`return (${trimmedValue})`)()
+          } catch (e) {
+            console.error(`函数转换失败 (${key}):`, e)
+          }
+        }
+        continue
+      }
+    }
   }
 }
 
@@ -648,5 +628,5 @@ const FastCodes = [
   )
 )`]
 
-export { ExcelFormulaParserService, ExcelFields, FastCodes }
+export { ExcelFormulaParserService, ExcelFields, FastCodes, strTofunc }
 
