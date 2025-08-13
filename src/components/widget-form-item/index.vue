@@ -179,6 +179,10 @@ export default {
     outline: 1px dashed #999;
     padding: 10px 0;
 
+    .form-widget-list {
+      min-height: 100px;
+    }
+
     &.selected {
       outline: 2px solid #409eff;
     }

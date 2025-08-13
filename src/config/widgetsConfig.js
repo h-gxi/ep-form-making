@@ -678,6 +678,19 @@ export const complexFields = [
     ]
   },
   {
+    type: 'card',
+    name: '自定义组件',
+    icon: 'card-field',
+    options: {
+      name: '',
+      width: 100
+    },
+    // 公共变量
+    publicVars: {},
+    hideOptions: [],
+    components: []
+  },
+  {
     type: 'correlation',
     name: '关联审批',
     icon: 'correlation',

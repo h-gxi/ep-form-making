@@ -6,6 +6,20 @@
   "description": "表单设计器",
   "glyphs": [
     {
+      "icon_id": "12975237",
+      "name": "容器",
+      "font_class": "container",
+      "unicode": "e650",
+      "unicode_decimal": 58960
+    },
+    {
+      "icon_id": "26269765",
+      "name": "自定义组件",
+      "font_class": "card-field",
+      "unicode": "e7a2",
+      "unicode_decimal": 59298
+    },
+    {
       "icon_id": "32494440",
       "name": "大写金额",
       "font_class": "upperamount",

@@ -137,9 +137,15 @@ export default {
       const newWidget = _.cloneDeep(origin)
       newWidget.id = newWidget.type.replace(/-/g, '') + generateId()
       if (newWidget.type === 'card') { // 自定义组件
+        if (!newWidget.options.name) {
+          newWidget.options.name = newWidget.id
+        }
         newWidget.components.forEach(item => {
           item.id = item.type.replace(/-/g, '') + generateId()
           item.options.label = item.options.label || item.name || item.type.toLowerCase()
+          if (!item.options.name) {
+            item.options.name = item.id
+          }
         })
       } else {
         if (origin.type === 'grid') {
