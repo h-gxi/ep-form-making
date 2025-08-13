@@ -382,6 +382,9 @@
   outline: 1px dashed #999;
   padding: 10px 0;
 }
+.ep-widget-form-item-container .card .form-widget-list {
+  min-height: 100px;
+}
 .ep-widget-form-item-container .card.selected {
   outline: 2px solid #409eff;
 }.ep-widget-panel-container {
@@ -509,6 +512,13 @@
 }
 .ep-dialog-H5 .el-dialog__body .van-picker-column__item {
   padding: 0 4px;
+}
+.ep-dialog-H5 .el-dialog__body .van-form .van-field__label--top {
+  margin-bottom: var(--van-padding-xs);
+}
+.ep-dialog-H5 .el-dialog__body .van-field__label--required label {
+  position: relative;
+  padding-right: 10px;
 }
 .ep-dialog-PC {
   height: 650px;
