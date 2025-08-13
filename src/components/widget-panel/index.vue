@@ -114,8 +114,8 @@ export default {
 
     const complexFieldsFilter = computed(() => complexFields.filter(m => {
       if (props.fields) {
-        // 过滤自定义组件
-        if (m.type === 'card') {
+        // 过滤请假组件
+        if (m.type === 'card' && m.options && m.options.name === 'leave') {
           return props.fields.includes(m.options.name)
         }
         return props.fields.includes(m.type)
