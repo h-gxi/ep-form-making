@@ -101,8 +101,11 @@ export default {
       return props.height + 'px'
     })
 
-    const onlyCardName = (name) => {
-      return props.widgetList.some(v => v.type === 'card' && v.options.name === name)
+    const onlyCardName = (origin) => {
+      if (origin.type !== 'card') {
+        return false
+      }
+      return props.widgetList.some(v => v.type === 'card')
     }
 
     const basicFieldsFilter = computed(() => basicFields.filter(m => {
@@ -129,8 +132,8 @@ export default {
 
     /** 开始移动组件时触发，创建唯一ID */
     const handleFieldWidgetClone = (origin) => {
-      if (onlyCardName(origin.options.name)) {
-        proxy.$message.error(`不能重复添加${origin.name}.`)
+      if (onlyCardName(origin)) {
+        proxy.$message.error(`不能重复添加自定义组件.`)
         return
       }
 
