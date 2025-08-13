@@ -491,6 +491,18 @@ export default {
     .van-picker-column__item {
       padding: 0 4px;
     }
+    // 移动端支持上下布局方式
+    .van-form {
+      .van-field__label--top {
+        margin-bottom: var(--van-padding-xs);
+      }
+    }
+    .van-field__label--required {
+      label {
+        position: relative;
+        padding-right: 10px;
+      }
+    }
   }
 }
 
