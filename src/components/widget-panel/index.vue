@@ -52,7 +52,7 @@
 
 <script>
 import { ref, computed, getCurrentInstance } from 'vue'
-import _ from 'lodash'
+import _, { clone } from 'lodash'
 import draggable from '@marshallswain/vuedraggable'
 import { basicFields, complexFields } from '@/config/widgetsConfig'
 
@@ -168,8 +168,20 @@ export default {
       const newWidget = handleFieldWidgetClone(origin)
       if (newWidget) {
         // console.log('newWidget :>> ', newWidget)
+        console.log('props.selected :>> ', props.selected)
         const list = props.widgetList.filter(x => x.id)
-        list.push(newWidget)
+        if (props.selected && props.selected.type === 'card') {
+          const cardIndex = list.findIndex(x => x.id === props.selected.id)
+          if (cardIndex !== -1) {
+            list[cardIndex].components.push(newWidget)
+          } else {
+            proxy.$message.error(`未找到对应的自定义组件，请刷新页面重试。`)
+            return
+          }
+        } else {
+          list.push(newWidget)
+        }
+
         emit('update:widgetList', list)
         emit('update:selected', list[list.length - 1])
       }
