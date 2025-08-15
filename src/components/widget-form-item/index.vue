@@ -7,16 +7,16 @@
     >
       <slot />
     </div>
-    <el-form-item
-      v-else
-      :label="item.options.label"
-      :rules="rules"
-      :prop="item.options.name"
-      :class="{'selected': designerSelected}"
-      @click.stop="designer && setSelected && setSelected(item)"
-    >
-      <slot />
-    </el-form-item>
+    <div v-else @click.stop="designer && setSelected && setSelected(item)">
+      <el-form-item
+        :label="item.options.label"
+        :rules="rules"
+        :prop="item.options.name"
+        :class="{'selected': designerSelected, 'deep-select': designer}"
+      >
+        <slot />
+      </el-form-item>
+    </div>
 
     <div v-if="designerSelected && !removeDisabled" class="drag-handler">
       <el-icon><Rank /></el-icon>
@@ -138,6 +138,10 @@ export default {
 <style lang="scss">
 .ep-widget-form-item-container {
   position: relative;
+
+  .deep-select {
+    pointer-events: none;
+  }
 
   .drag-handler {
     position: absolute;
