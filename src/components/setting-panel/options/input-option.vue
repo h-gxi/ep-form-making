@@ -69,14 +69,14 @@
           <el-scrollbar height="170px">
             <ul style="color: #606266;line-height: 2;">
               <li v-for="(item,i) in formFields" :key="i" style="display: flex;justify-content: space-between;align-items: center;">
-                <el-tooltip
+                <!-- <el-tooltip
                   class="box-item"
                   effect="light"
                   :content="item.value"
                   placement="right"
-                >
-                  <el-link underline="never" @click="handleInsertVar(item)">{{ item.label }}</el-link>
-                </el-tooltip>
+                > -->
+                <el-link underline="never" @click="handleInsertVar(item)">{{ item.label }}</el-link>
+                <!-- </el-tooltip> -->
                 <el-tag v-if="item.label.includes('DATA.')" type="primary" size="small">{{ item.type }}</el-tag>
                 <el-tag v-else type="warning" size="small">{{ item.type }}</el-tag>
               </li>
@@ -442,6 +442,8 @@ const onFastCode = (n) => {
 
 watch(dialogCode, val => {
   if (val) {
+    selectedFunKey.value = null
+    activeName.value = ''
     formulaCode.value = fieldConfig.value.defaultValueFunc || ''
   }
 })
