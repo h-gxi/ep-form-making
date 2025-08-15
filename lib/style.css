@@ -345,6 +345,9 @@
 }.ep-widget-form-item-container {
   position: relative;
 }
+.ep-widget-form-item-container .deep-select {
+  pointer-events: none;
+}
 .ep-widget-form-item-container .drag-handler {
   position: absolute;
   top: -2px;
