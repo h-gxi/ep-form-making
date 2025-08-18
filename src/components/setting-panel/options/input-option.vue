@@ -60,14 +60,14 @@
 
     <el-row :gutter="20" style="margin-top: 20px;height: 230px;">
       <el-col :span="7">
-        <el-card shadow="never">
+        <el-card shadow="never" :body-style="{'padding-right': '0px'}">
           <template #header>
             <div class="card-header">
               <span style="font-size: 12px;">当前表单字段与公共变量</span>
             </div>
           </template>
           <el-scrollbar height="170px">
-            <ul style="color: #606266;line-height: 2;">
+            <ul style="color: #606266;line-height: 2;padding-right: 12px;">
               <li v-for="(item,i) in formFields" :key="i" style="display: flex;justify-content: space-between;align-items: center;">
                 <el-link underline="never" style="font-size: 12px;" @click="handleInsertVar(item)">{{ item.label }}</el-link>
                 <el-tag v-if="item.label.includes('DATA.')" type="primary" size="small">{{ item.type }}</el-tag>
@@ -78,7 +78,7 @@
         </el-card>
       </el-col>
       <el-col :span="6">
-        <el-card shadow="never">
+        <el-card shadow="never" :body-style="{'padding': '0px'}">
           <template #header>
             <div class="card-header">
               <span style="font-size: 12px;">函数列表</span>
@@ -92,8 +92,9 @@
               @node-collapse="handleNodeCollapse"
             >
               <template #default="{ node, data }">
-                <div style="font-size: 12px;">
-                  <span @mouseover="handleNodeMouseover(data)">{{ node.label }}</span>
+                <div style="font-size: 12px;flex:1;display: flex;justify-content: space-between;align-items: center;" :style="{'margin': data.value?'0 12px 0 -18px':''}">
+                  <span @mouseover="handleNodeMouseover(data)">{{ data.value || node.label }}</span>
+                  <el-tag v-if="data.type" :type="data.type">{{ node.label }}</el-tag>
                 </div>
               </template>
             </el-tree>
@@ -146,131 +147,167 @@ const tipRedmer = computed(() => functions[selectedFunKey.value] || '')
 const functionsList = ref([{
   label: '逻辑函数',
   children: [{
-    label: 'IF',
-    value: 'IF'
+    label: '布尔',
+    value: 'IF',
+    type: 'warning'
   }, {
-    label: 'AND',
-    value: 'AND'
+    label: '布尔',
+    value: 'AND',
+    type: 'warning'
   }, {
-    label: 'OR',
-    value: 'OR'
+    label: '布尔',
+    value: 'OR',
+    type: 'warning'
   }, {
-    label: 'NOT',
-    value: 'NOT'
+    label: '布尔',
+    value: 'NOT',
+    type: 'warning'
   }, {
-    label: 'XOR',
-    value: 'XOR'
+    label: '布尔',
+    value: 'XOR',
+    type: 'warning'
   }]
 }, {
   label: '比较函数',
   children: [{
-    label: 'EQ',
-    value: 'EQ'
+    label: '布尔',
+    value: 'EQ',
+    type: 'warning'
   }, {
-    label: 'NE',
-    value: 'NE'
+    label: '布尔',
+    value: 'NE',
+    type: 'warning'
   }, {
-    label: 'GT',
-    value: 'GT'
+    label: '布尔',
+    value: 'GT',
+    type: 'warning'
   }, {
-    label: 'GE',
-    value: 'GE'
+    label: '布尔',
+    value: 'GE',
+    type: 'warning'
   }, {
-    label: 'LT',
-    value: 'LT'
+    label: '布尔',
+    value: 'LT',
+    type: 'warning'
   }, {
-    label: 'LE',
-    value: 'LE'
+    label: '布尔',
+    value: 'LE',
+    type: 'warning'
   }]
 }, {
   label: '数学函数',
   children: [{
-    label: 'ADD',
-    value: 'ADD'
+    label: '数字',
+    value: 'ADD',
+    type: 'primary'
   }, {
-    label: 'SUB',
-    value: 'SUB'
+    label: '数字',
+    value: 'SUB',
+    type: 'primary'
   }, {
-    label: 'MUL',
-    value: 'MUL'
+    label: '数字',
+    value: 'MUL',
+    type: 'primary'
   }, {
-    label: 'DIV',
-    value: 'DIV'
+    label: '数字',
+    value: 'DIV',
+    type: 'primary'
   }, {
-    label: 'MOD',
-    value: 'MOD'
+    label: '数字',
+    value: 'MOD',
+    type: 'primary'
   }, {
-    label: 'POW',
-    value: 'POW'
+    label: '数字',
+    value: 'POW',
+    type: 'primary'
   }]
 }, {
   label: '循环函数',
   children: [{
-    label: 'SUM',
-    value: 'SUM'
+    label: '数字',
+    value: 'SUM',
+    type: 'primary'
   }, {
-    label: 'PRODUCT',
-    value: 'PRODUCT'
+    label: '数字',
+    value: 'PRODUCT',
+    type: 'primary'
   }, {
-    label: 'COUNT',
-    value: 'COUNT'
+    label: '数字',
+    value: 'COUNT',
+    type: 'primary'
   }, {
-    label: 'AVERAGE',
-    value: 'AVERAGE'
+    label: '数字',
+    value: 'AVERAGE',
+    type: 'primary'
   }, {
-    label: 'MIN',
-    value: 'MIN'
+    label: '数字',
+    value: 'MIN',
+    type: 'primary'
   }, {
-    label: 'MAX',
-    value: 'MAX'
+    label: '数字',
+    value: 'MAX',
+    type: 'primary'
   }]
 }, {
   label: '日期函数',
   children: [{
-    label: 'DATE',
-    value: 'DATE'
+    label: '日期',
+    value: 'DATE',
+    type: 'success'
   }, {
-    label: 'DATEDIFF',
-    value: 'DATEDIFF'
+    label: '数字',
+    value: 'DATEDIFF',
+    type: 'primary'
   }, {
-    label: 'DAY',
-    value: 'DAY'
+    label: '数字',
+    value: 'DAY',
+    type: 'primary'
   }, {
-    label: 'MONTH',
-    value: 'MONTH'
+    label: '数字',
+    value: 'MONTH',
+    type: 'primary'
   }, {
-    label: 'YEAR',
-    value: 'YEAR'
+    label: '数字',
+    value: 'YEAR',
+    type: 'primary'
   }]
 }, {
   label: '文本函数',
   children: [{
-    label: 'CONCAT',
-    value: 'CONCAT'
+    label: '文本',
+    value: 'CONCAT',
+    type: 'warning'
   }, {
-    label: 'LEN',
-    value: 'LEN'
+    label: '数字',
+    value: 'LEN',
+    type: 'primary'
   }, {
-    label: 'LEFT',
-    value: 'LEFT'
+    label: '文本',
+    value: 'LEFT',
+    type: 'warning'
   }, {
-    label: 'RIGHT',
-    value: 'RIGHT'
+    label: '文本',
+    value: 'RIGHT',
+    type: 'warning'
   }]
 }, {
   label: '数组函数',
   children: [{
-    label: 'MAP',
-    value: 'MAP'
+    label: '数组',
+    value: 'MAP',
+    type: 'danger'
   }, {
-    label: 'FILTER',
-    value: 'FILTER'
+    label: '数组',
+    value: 'FILTER',
+    type: 'danger'
   }, {
-    label: 'REDUCE',
-    value: 'REDUCE'
+    label: '数字',
+    value: 'REDUCE',
+    type: 'primary'
   }, {
-    label: 'ARRAY',
-    value: 'ARRAY'
+    label: '数字',
+    value: 'ARRAY',
+    type: 'primary'
   }]
 }])
 // 函数说明
