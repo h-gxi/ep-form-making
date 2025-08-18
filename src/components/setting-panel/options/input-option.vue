@@ -63,20 +63,13 @@
         <el-card shadow="never">
           <template #header>
             <div class="card-header">
-              <span>当前表单字段与公共变量</span>
+              <span style="font-size: 12px;">当前表单字段与公共变量</span>
             </div>
           </template>
           <el-scrollbar height="170px">
             <ul style="color: #606266;line-height: 2;">
               <li v-for="(item,i) in formFields" :key="i" style="display: flex;justify-content: space-between;align-items: center;">
-                <!-- <el-tooltip
-                  class="box-item"
-                  effect="light"
-                  :content="item.value"
-                  placement="right"
-                > -->
-                <el-link underline="never" @click="handleInsertVar(item)">{{ item.label }}</el-link>
-                <!-- </el-tooltip> -->
+                <el-link underline="never" style="font-size: 12px;" @click="handleInsertVar(item)">{{ item.label }}</el-link>
                 <el-tag v-if="item.label.includes('DATA.')" type="primary" size="small">{{ item.type }}</el-tag>
                 <el-tag v-else type="warning" size="small">{{ item.type }}</el-tag>
               </li>
@@ -88,24 +81,27 @@
         <el-card shadow="never">
           <template #header>
             <div class="card-header">
-              <span>函数列表</span>
+              <span style="font-size: 12px;">函数列表</span>
             </div>
           </template>
           <el-scrollbar height="170px">
-            <el-collapse v-model="activeName" accordion>
-              <el-collapse-item v-for="(coll,i) in functionsList" :key="i" :title="coll.title" :name="i">
-                <ul>
-                  <li v-for="item in coll.list" :key="item">
-                    <el-link :type="selectedFunKey===item?'primary':'default'" underline="never" @click="onSelectFunKey(item)">{{ item }}</el-link>
-                  </li>
-                </ul>
-              </el-collapse-item>
-            </el-collapse>
+            <el-tree
+              :data="functionsList"
+              accordion
+              @node-click="handleNodeClick"
+              @node-collapse="handleNodeCollapse"
+            >
+              <template #default="{ node, data }">
+                <div style="font-size: 12px;">
+                  <span @mouseover="handleNodeMouseover(data)">{{ node.label }}</span>
+                </div>
+              </template>
+            </el-tree>
           </el-scrollbar>
         </el-card>
       </el-col>
       <el-col :span="11">
-        <el-card shadow="never" style="color: #606266;line-height: 2;">
+        <el-card shadow="never" style="color: #606266;line-height: 2;font-size: 12px;">
           <el-scrollbar height="210px">
             <div v-if="tipRedmer" v-html="tipRedmer" />
             <div v-else style="display: flex;flex-wrap: wrap;">
@@ -115,7 +111,7 @@
                 <li>配合自定义组件使用，支持公共变量</li>
                 <li>简单公式计算：SUM({基本工资}, {加班工资})</li>
               </ul>
-              <el-link v-if="showFastCodeLinks.includes(0)" type="primary" underline="never" style="padding-left: 20px;" @click="onFastCode(0)">[请假组件-退餐统计]</el-link>
+              <el-link v-if="showFastCodeLinks.includes(0)" type="primary" underline="never" style="padding-left: 20px;font-size: 12px;" @click="onFastCode(0)">[请假组件-退餐统计]</el-link>
             </div>
           </el-scrollbar>
         </el-card>
@@ -143,32 +139,139 @@ const { selected, fieldConfig, formConfig, widgetList } = toRefs(props)
 const editorRef = ref(null)
 const dialogCode = ref(false)
 const formulaCode = ref('')
-const activeName = ref('')
 const selectedFunKey = ref(null)
 const tipRedmer = computed(() => functions[selectedFunKey.value] || '')
 
 // 函数分类列表
 const functionsList = ref([{
-  title: '逻辑函数',
-  list: ['IF', 'AND', 'OR', 'NOT', 'XOR']
+  label: '逻辑函数',
+  children: [{
+    label: 'IF',
+    value: 'IF'
+  }, {
+    label: 'AND',
+    value: 'AND'
+  }, {
+    label: 'OR',
+    value: 'OR'
+  }, {
+    label: 'NOT',
+    value: 'NOT'
+  }, {
+    label: 'XOR',
+    value: 'XOR'
+  }]
 }, {
-  title: '比较函数',
-  list: ['EQ', 'NE', 'GT', 'GE', 'LT', 'LE']
+  label: '比较函数',
+  children: [{
+    label: 'EQ',
+    value: 'EQ'
+  }, {
+    label: 'NE',
+    value: 'NE'
+  }, {
+    label: 'GT',
+    value: 'GT'
+  }, {
+    label: 'GE',
+    value: 'GE'
+  }, {
+    label: 'LT',
+    value: 'LT'
+  }, {
+    label: 'LE',
+    value: 'LE'
+  }]
 }, {
-  title: '数学函数',
-  list: ['ADD', 'SUB', 'MUL', 'DIV', 'MOD', 'POW']
+  label: '数学函数',
+  children: [{
+    label: 'ADD',
+    value: 'ADD'
+  }, {
+    label: 'SUB',
+    value: 'SUB'
+  }, {
+    label: 'MUL',
+    value: 'MUL'
+  }, {
+    label: 'DIV',
+    value: 'DIV'
+  }, {
+    label: 'MOD',
+    value: 'MOD'
+  }, {
+    label: 'POW',
+    value: 'POW'
+  }]
 }, {
-  title: '循环函数',
-  list: ['SUM', 'PRODUCT', 'COUNT', 'AVERAGE', 'MIN', 'MAX']
+  label: '循环函数',
+  children: [{
+    label: 'SUM',
+    value: 'SUM'
+  }, {
+    label: 'PRODUCT',
+    value: 'PRODUCT'
+  }, {
+    label: 'COUNT',
+    value: 'COUNT'
+  }, {
+    label: 'AVERAGE',
+    value: 'AVERAGE'
+  }, {
+    label: 'MIN',
+    value: 'MIN'
+  }, {
+    label: 'MAX',
+    value: 'MAX'
+  }]
 }, {
-  title: '日期函数',
-  list: ['DATE', 'DATEDIFF', 'DAY', 'MONTH', 'YEAR']
+  label: '日期函数',
+  children: [{
+    label: 'DATE',
+    value: 'DATE'
+  }, {
+    label: 'DATEDIFF',
+    value: 'DATEDIFF'
+  }, {
+    label: 'DAY',
+    value: 'DAY'
+  }, {
+    label: 'MONTH',
+    value: 'MONTH'
+  }, {
+    label: 'YEAR',
+    value: 'YEAR'
+  }]
 }, {
-  title: '文本函数',
-  list: ['CONCAT', 'LEN', 'LEFT', 'RIGHT']
+  label: '文本函数',
+  children: [{
+    label: 'CONCAT',
+    value: 'CONCAT'
+  }, {
+    label: 'LEN',
+    value: 'LEN'
+  }, {
+    label: 'LEFT',
+    value: 'LEFT'
+  }, {
+    label: 'RIGHT',
+    value: 'RIGHT'
+  }]
 }, {
-  title: '数组函数',
-  list: ['MAP', 'FILTER', 'REDUCE', 'ARRAY']
+  label: '数组函数',
+  children: [{
+    label: 'MAP',
+    value: 'MAP'
+  }, {
+    label: 'FILTER',
+    value: 'FILTER'
+  }, {
+    label: 'REDUCE',
+    value: 'REDUCE'
+  }, {
+    label: 'ARRAY',
+    value: 'ARRAY'
+  }]
 }])
 // 函数说明
 const functions = {
@@ -341,12 +444,25 @@ const functions = {
   其中元素1, 元素2, ... 是要包含在数组中的元素。<br>`
 }
 
-const onSelectFunKey = (key) => {
-  if (selectedFunKey.value === key) {
-    selectedFunKey.value = null
-  } else {
-    selectedFunKey.value = key
+const handleNodeMouseover = (data) => {
+  const { value } = data
+  if (value) {
+    selectedFunKey.value = value
   }
+}
+
+const handleNodeClick = (data) => {
+  const { value } = data
+  if (value) {
+    editorRef.value.insertValue(value + '()')
+    editorRef.value.focus(-1)
+  } else {
+    selectedFunKey.value = null
+  }
+}
+
+const handleNodeCollapse = () => {
+  selectedFunKey.value = null
 }
 
 function objToList(obj) {
@@ -421,8 +537,10 @@ const handleInsertVar = (item) => {
     // 提取完整参数列表（包含括号）
     const paramsString = paramsMatch ? paramsMatch[0] : '()'
     editorRef.value.insertValue('{' + item.label + '}' + paramsString)
+    editorRef.value.focus()
   } else {
     editorRef.value.insertValue('{' + item.label + '}')
+    editorRef.value.focus()
   }
 }
 
@@ -443,7 +561,6 @@ const onFastCode = (n) => {
 watch(dialogCode, val => {
   if (val) {
     selectedFunKey.value = null
-    activeName.value = ''
     formulaCode.value = fieldConfig.value.defaultValueFunc || ''
   }
 })
@@ -457,3 +574,4 @@ const limitInput = () => {
   }
 }
 </script>
+

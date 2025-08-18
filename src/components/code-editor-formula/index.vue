@@ -185,7 +185,14 @@ export default {
     const setValue = (text) => {
       editor.session.setValue(String(text))
     }
-    return { editorRef, insertValue, setValue }
+
+    // 获取焦点指定位置
+    const focus = (n = 0) => {
+      const { row, column } = editor.getCursorPosition()
+      editor.focus()
+      editor.gotoLine(row + 1, column + n)
+    }
+    return { editorRef, insertValue, setValue, focus }
   }
 }
 </script>
