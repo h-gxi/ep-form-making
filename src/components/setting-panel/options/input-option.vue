@@ -92,8 +92,12 @@
               @node-collapse="handleNodeCollapse"
             >
               <template #default="{ node, data }">
-                <div style="font-size: 12px;flex:1;display: flex;justify-content: space-between;align-items: center;" :style="{'margin': data.value?'0 12px 0 -18px':''}">
-                  <span @mouseover="handleNodeMouseover(data)">{{ data.value || node.label }}</span>
+                <div
+                  style="font-size: 12px;flex:1;display: flex;justify-content: space-between;align-items: center;"
+                  :style="{'margin': data.value?'0 12px 0 -18px':''}"
+                  @mouseover="handleNodeMouseover(data)"
+                >
+                  <span>{{ data.value || node.label }}</span>
                   <el-tag v-if="data.type" :type="data.type">{{ node.label }}</el-tag>
                 </div>
               </template>
@@ -112,7 +116,15 @@
                 <li>配合自定义组件使用，支持公共变量</li>
                 <li>简单公式计算：SUM({基本工资}, {加班工资})</li>
               </ul>
-              <el-link v-if="showFastCodeLinks.includes(0)" type="primary" underline="never" style="padding-left: 20px;font-size: 12px;" @click="onFastCode(0)">[请假组件-退餐统计]</el-link>
+              <el-link
+                v-if="showFastCodeLinks.includes(0)"
+                type="primary"
+                underline="never"
+                style="padding-left: 20px;font-size: 12px;"
+                @click="onFastCode(0)"
+              >
+                [请假组件-退餐统计]
+              </el-link>
             </div>
           </el-scrollbar>
         </el-card>
