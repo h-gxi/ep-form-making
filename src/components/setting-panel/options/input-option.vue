@@ -43,7 +43,7 @@
         />
       </el-form-item>
       <el-form-item v-if="fieldConfig.showWordLimit!==undefined && hideOptions('showWordLimit')" label="显示字数">
-        <el-switch v-model="fieldConfig.showWordLimit" />
+        <el-switch v-model="fieldConfig.showWordLimit" size="default" />
       </el-form-item>
     </template>
   </base-option>

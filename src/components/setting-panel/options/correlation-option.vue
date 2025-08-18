@@ -1,9 +1,9 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item label="配置可选范围">
+      <el-form-item label="可选范围">
         <div style="display: block;">
-          <el-switch v-model="fieldConfig.selectType" @change="fieldConfig.selectRange=[]" />
+          <el-switch v-model="fieldConfig.selectType" size="default" @change="fieldConfig.selectRange=[]" />
           <span v-show="!fieldConfig.selectType" class="label-switch color-g9">(可关联全部审批单，并随着应用的新增/停用变化)</span>
         </div>
       </el-form-item>
@@ -34,7 +34,7 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.limit!==undefined && hideOptions('limit')" label="最多关联数量">
+      <el-form-item v-if="fieldConfig.limit!==undefined && hideOptions('limit')" label="最大关联数">
         <el-input-number
           v-model="fieldConfig.limit"
           :min="1"

@@ -13,12 +13,12 @@
       </el-form-item>
       <el-form-item v-if="fieldConfig.autowidth!==undefined && hideOptions('autowidth')" label="拉伸宽度">
         <el-tooltip effect="light" content="H5表单中自动拉伸" placement="right">
-          <el-switch v-model="fieldConfig.autowidth" />
+          <el-switch v-model="fieldConfig.autowidth" size="default" />
         </el-tooltip>
       </el-form-item>
       <el-form-item v-if="fieldConfig.editable!==undefined && hideOptions('editable')" label="允许输入">
         <el-tooltip effect="light" content="H5表单中不生效" placement="right">
-          <el-switch v-model="fieldConfig.editable" />
+          <el-switch v-model="fieldConfig.editable" size="default" />
         </el-tooltip>
       </el-form-item>
     </template>

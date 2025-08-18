@@ -10,7 +10,7 @@
       <el-form-item v-if="fieldConfig.actionBlob!==undefined && hideOptions('actionBlob')" label="访问图片">
         <el-input v-model="fieldConfig.actionBlob" placeholder="图片服务器地址" />
       </el-form-item> -->
-      <el-form-item v-if="fieldConfig.limit!==undefined && hideOptions('limit')" label="最大上传数量">
+      <el-form-item v-if="fieldConfig.limit!==undefined && hideOptions('limit')" label="附件数量">
         <el-input-number
           v-model="fieldConfig.limit"
           :min="1"
@@ -18,7 +18,7 @@
           controls-position="right"
         />
       </el-form-item>
-      <el-form-item v-if="fieldConfig.fileMaxSize!==undefined && hideOptions('fileMaxSize')" label="大小限制(MB)">
+      <el-form-item v-if="fieldConfig.fileMaxSize!==undefined && hideOptions('fileMaxSize')" label="附件大小">
         <el-input-number
           v-model="fieldConfig.fileMaxSize"
           :min="1"
@@ -26,11 +26,11 @@
           controls-position="right"
         />
       </el-form-item>
-      <el-form-item v-if="fieldConfig.tip!==undefined && hideOptions('tip')" label="上传提示内容">
+      <el-form-item v-if="fieldConfig.tip!==undefined && hideOptions('tip')" label="上传提示">
         <el-input v-model="fieldConfig.tip" placeholder="" style="font-size: 13px;" />
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.listType!==undefined && hideOptions('listType')" label="文件列表类型">
+      <el-form-item v-if="fieldConfig.listType!==undefined && hideOptions('listType')" label="展示样式">
         <el-select v-model="fieldConfig.listType" placeholder="">
           <el-option label="text" value="text" />
           <el-option label="picture" value="picture" />
@@ -38,7 +38,7 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.fileTypes!==undefined && hideOptions('fileTypes')" label="上传文件类型">
+      <el-form-item v-if="fieldConfig.fileTypes!==undefined && hideOptions('fileTypes')" label="文件类型">
         <el-select
           v-model="fieldConfig.fileTypes"
           multiple
@@ -62,7 +62,7 @@
         </el-select>
       </el-form-item>
       <el-form-item v-if="fieldConfig.camera!==undefined && hideOptions('camera')" label="控制限制">
-        <el-switch v-model="fieldConfig.camera" />
+        <el-switch v-model="fieldConfig.camera" size="default" />
         <span class="label-switch" :class="{'color-g9': !fieldConfig.camera}">(成员仅可在手机端拍照上传)</span>
       </el-form-item>
     </template>

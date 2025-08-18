@@ -32,7 +32,6 @@ app.mount('#app')
 -- 选项参数
 ```
 options: {
-  nameReadonly: false, // 禁止修改组件名称
   clearButtonShow: true, // 显示清空按钮
   previewButtonShow: true, // 显示预览按钮
   exportJsonButtonShow: true, // 显示导出JSON按钮

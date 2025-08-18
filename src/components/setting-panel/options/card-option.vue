@@ -4,7 +4,7 @@
       <el-card style="width: 300px" shadow="never">
         <template #header>
           <div style="display: flex;justify-content: space-between;">
-            <span>公共变量</span>
+            <span style="font-size: 14px;">公共变量</span>
             <el-button
               style="margin-left: 24px"
               type="primary"
@@ -23,7 +23,7 @@
             @node-click="handleNodeClick"
           >
             <template #default="{ node, data }">
-              <div style="flex:1;display: flex;justify-content: space-between;">
+              <div style="flex:1;display: flex;justify-content: space-between;font-size: 12px;">
                 <span>{{ node.label }}</span>
 
                 <div>

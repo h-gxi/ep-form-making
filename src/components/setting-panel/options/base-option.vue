@@ -1,8 +1,6 @@
 <template>
-  <el-form-item v-if="selected.type!=='card' && hideOptions('name')" label="组件名称" prop="name">
-    <el-tooltip effect="light" content="组件名称必须唯一名称" placement="bottom">
-      <el-input v-model="fieldConfig.name" :disabled="globalConfig.nameReadonly" />
-    </el-tooltip>
+  <el-form-item v-if="selected.type!=='card' && hideOptions('name')" label="唯一标识" prop="name">
+    <el-input v-model="fieldConfig.name" :readonly="true" />
   </el-form-item>
 
   <el-form-item v-if="fieldConfig.label!==undefined && hideOptions('label')" label="标签名称">
@@ -16,20 +14,20 @@
   <slot :hide-options="hideOptions" />
 
   <el-form-item v-if="fieldConfig.readonly!==undefined && hideOptions('readonly')" label="只读">
-    <el-switch v-model="fieldConfig.readonly" />
+    <el-switch v-model="fieldConfig.readonly" size="default" />
   </el-form-item>
   <el-form-item v-if="fieldConfig.disabled!==undefined && hideOptions('disabled')" label="禁用">
-    <el-switch v-model="fieldConfig.disabled" />
+    <el-switch v-model="fieldConfig.disabled" size="default" />
   </el-form-item>
 
   <el-form-item v-if="fieldConfig.clearable!==undefined && hideOptions('clearable')" label="一键清空">
     <el-tooltip effect="light" content="H5表单中不生效" placement="right">
-      <el-switch v-model="fieldConfig.clearable" />
+      <el-switch v-model="fieldConfig.clearable" size="default" />
     </el-tooltip>
   </el-form-item>
 
   <el-form-item v-if="fieldConfig.required!==undefined && hideOptions('required')" label="必填字段">
-    <el-switch v-model="fieldConfig.required" />
+    <el-switch v-model="fieldConfig.required" size="default" />
   </el-form-item>
   <el-form-item v-if="fieldConfig.required!==undefined && hideOptions('requiredMessage')" label="校验提示">
     <el-input v-model="fieldConfig.requiredMessage" :disabled="!fieldConfig.required" />

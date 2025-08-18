@@ -81,7 +81,7 @@
         />
       </el-main>
     </el-container>
-    <el-aside width="340px">
+    <el-aside width="320px">
       <setting-panel
         :form-config="state.formConfig"
         :selected="state.selected"
@@ -204,7 +204,6 @@ export default {
     const { proxy } = getCurrentInstance()
 
     const globalConfig = {
-      nameReadonly: false, // 禁止修改组件名称
       clearButtonShow: true, // 显示清空按钮
       previewButtonShow: true, // 显示预览按钮
       exportJsonButtonShow: true, // 显示导出JSON按钮

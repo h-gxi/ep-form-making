@@ -36,7 +36,7 @@
         <el-input v-model="fieldConfig.retractTips" placeholder="收起" />
       </el-form-item>
       <el-form-item v-if="fieldConfig.showWordLimit!==undefined && hideOptions('showWordLimit')" label="显示字数">
-        <el-switch v-model="fieldConfig.showWordLimit" />
+        <el-switch v-model="fieldConfig.showWordLimit" size="default" />
       </el-form-item>
       <el-form-item v-if="fieldConfig.hideTips!==undefined && hideOptions('hideTips')" label="隐藏展开提示">
         <el-switch v-model="fieldConfig.hideTips" />

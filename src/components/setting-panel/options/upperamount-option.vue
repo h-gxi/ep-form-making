@@ -17,12 +17,11 @@
 
       <el-form-item
         v-show="fieldConfig.selectSumName!==undefined"
-        label="选择金额组件"
-        required
+        label="金额组件"
       >
         <template #label>
           <div>
-            选择金额组件
+            金额组件
             <el-popover
               placement="top-start"
               title=""
@@ -36,7 +35,7 @@
             </el-popover>
           </div>
         </template>
-        <el-select v-model="fieldConfig.selectSumName">
+        <el-select v-model="fieldConfig.selectSumName" placeholder="请选择金额组件">
           <el-option
             v-for="item in selectList"
             :key="item.options.name"

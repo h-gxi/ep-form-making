@@ -24,8 +24,10 @@
           <el-radio :value="1">1位</el-radio>
           <el-radio :value="2">2位</el-radio>
         </el-radio-group>
-        <el-checkbox v-model="fieldConfig.omitEndZero" label="省略末尾的0" />
       </el-form-item>
+      <div style="padding-left: 82px;">
+        <el-checkbox v-model="fieldConfig.omitEndZero" label="省略末尾的0" />
+      </div>
     </template>
   </base-option>
 </template>

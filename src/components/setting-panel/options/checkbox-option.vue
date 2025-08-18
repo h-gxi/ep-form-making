@@ -20,11 +20,11 @@
       <slot />
 
       <el-form-item v-if="fieldConfig.horizontal!==undefined && hideOptions('horizontal')" label="水平排列">
-        <el-switch v-model="fieldConfig.horizontal" />
+        <el-switch v-model="fieldConfig.horizontal" size="default" />
       </el-form-item>
       <el-form-item v-if="fieldConfig.styleButton!==undefined && hideOptions('styleButton')" label="按钮样式">
         <el-tooltip effect="light" content="H5表单中不生效" placement="right">
-          <el-switch v-model="fieldConfig.styleButton" />
+          <el-switch v-model="fieldConfig.styleButton" size="default" />
         </el-tooltip>
       </el-form-item>
     </template>

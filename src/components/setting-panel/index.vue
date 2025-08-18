@@ -7,10 +7,8 @@
             <el-form
               v-if="selected.id"
               :model="fieldConfig"
-              :rules="rules"
-              style="padding: 10px;"
-              label-width="110px"
-              label-position="right"
+              label-width="80px"
+              label-position="left"
               size="small"
               @change="handleChange"
             >
@@ -185,10 +183,6 @@ export default {
     const fieldEvents = computed(() => props.selected.events)
     const settingConfig = computed(() => props.formConfig)
 
-    const rules = {
-      name: [{ required: true, message: '组件名称不能为空！' }]
-    }
-
     const handleChange = () => {
       if (!fieldConfig.value.name) {
         fieldConfig.value.name = props.selected.id
@@ -212,7 +206,6 @@ export default {
       fieldConfig,
       fieldEvents,
       settingConfig,
-      rules,
       handleChange
     }
   }
@@ -242,6 +235,27 @@ export default {
     font-size: 0;
     flex-direction: column;
     align-items: normal;
+  }
+
+  .el-form-item--small {
+    margin: 12px 2px;
+  }
+  .el-form-item {
+    display: flex;
+    align-items: center;
+
+    .el-input,.el-select {
+      height: 28px !important;
+    }
+    .el-switch {
+      height: 22px !important;
+    }
+    .el-select--small .el-select__wrapper {
+      height: 28px;
+    }
+    .el-select--small .el-select__input {
+      height: 22px;
+    }
   }
 }
 </style>

@@ -31,12 +31,11 @@
 
       <el-form-item
         v-show="fieldConfig.selectStart!==undefined && hideOptions('selectStart')"
-        label="开始日期组件"
-        required
+        label="开始日期"
       >
         <template #label>
           <div>
-            开始日期组件
+            开始日期
             <el-popover
               placement="top-start"
               title=""
@@ -50,7 +49,7 @@
             </el-popover>
           </div>
         </template>
-        <el-select v-model="fieldConfig.selectStart">
+        <el-select v-model="fieldConfig.selectStart" placeholder="请选择开始日期">
           <el-option
             v-for="item in selectList"
             :key="item.options.name"
@@ -61,12 +60,11 @@
       </el-form-item>
       <el-form-item
         v-show="fieldConfig.selectEnd!==undefined && hideOptions('selectEnd')"
-        label="结束日期组件"
-        required
+        label="结束日期"
       >
         <template #label>
           <div>
-            结束日期组件
+            结束日期
             <el-popover
               placement="top-start"
               title=""
@@ -80,7 +78,7 @@
             </el-popover>
           </div>
         </template>
-        <el-select v-model="fieldConfig.selectEnd">
+        <el-select v-model="fieldConfig.selectEnd" placeholder="请选择结束日期">
           <el-option
             v-for="item in selectList"
             :key="item.options.name"
@@ -118,7 +116,7 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item label="每日工作时间段">
+      <el-form-item label="每日工作时间段" style="display: flex;align-items: flex-start;">
         <el-col :span="11">
           <el-time-select
             v-model="fieldConfig.workTime[0].start"
