@@ -21,13 +21,12 @@
               />
             </el-form>
           </el-tab-pane>
-          <el-tab-pane name="event" label="事件">
+          <el-tab-pane name="advanced" label="高级">
             <el-form
               v-if="fieldEvents!==undefined"
               :model="fieldEvents"
-              style="padding: 10px;"
-              label-width="110px"
-              label-position="right"
+              label-width="80px"
+              label-position="left"
               size="small"
             >
               <event-editor

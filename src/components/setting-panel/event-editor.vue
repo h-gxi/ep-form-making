@@ -1,14 +1,11 @@
 <template>
-  <el-form-item class="ep-eventItem" :label="eventName">
-    <el-button type="info" link @click="handlerShow">
-      <el-icon><Edit /></el-icon>
-      <span>编写代码</span>
-    </el-button>
+  <el-form-item :label="eventNameText">
+    <el-button style="flex:1" plain @click="dialogCode=true">编辑事件</el-button>
   </el-form-item>
 
   <el-dialog
     v-model="dialogCode"
-    title="组件事件处理"
+    title="编辑事件"
     :close-on-click-modal="false"
     :close-on-press-escape="false"
     destroy-on-close
@@ -19,7 +16,7 @@
     <template #footer>
       <span class="dialog-footer">
         <el-button type="primary" @click="handleSave">确定</el-button>
-        <el-button type="primary" @click="dialogCode=false">关闭</el-button>
+        <el-button @click="dialogCode=false">关闭</el-button>
       </span>
     </template>
   </el-dialog>
@@ -64,6 +61,25 @@ export default {
       return `${props.name}.${props.eventName}(${parms}) {`
     })
 
+    const eventNameText = computed(() => {
+      if (props.eventName === 'onValidate') {
+        return '校验后触发'
+      }
+      if (props.eventName === 'onChange') {
+        return '值发生改变'
+      }
+      if (props.eventName === 'onClick') {
+        return '元素被点击'
+      }
+      if (props.eventName === 'onFocus') {
+        return '获得焦点时'
+      }
+      if (props.eventName === 'onBlur') {
+        return '失去焦点后'
+      }
+      return props.eventName
+    })
+
     const handlerShow = () => {
       dialogCode.value = true
     }
@@ -77,6 +93,7 @@ export default {
       dialogCode,
       eventCode,
       eventHeader,
+      eventNameText,
       handlerShow,
       handleSave
     }
