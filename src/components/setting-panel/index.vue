@@ -18,13 +18,7 @@
                 :widget-list="widgetList"
                 :field-config="fieldConfig"
                 :form-config="formConfig"
-              >
-                <option-items
-                  v-if="fieldConfig.optionItems!==undefined && fieldConfig.source!=='dynamic'"
-                  :type="selected.type"
-                  :option-items="fieldConfig.optionItems"
-                />
-              </component>
+              />
             </el-form>
           </el-tab-pane>
           <el-tab-pane name="event" label="事件">
@@ -136,11 +130,10 @@
 <script>
 import { ref, computed, watch, getCurrentInstance, inject } from 'vue'
 import EventEditor from './event-editor.vue'
-import OptionItems from './option-items.vue'
 import options from './options/index'
 
 export default {
-  components: { EventEditor, OptionItems, ...options },
+  components: { EventEditor, ...options },
   props: {
   /** 平台类型 PC/Pad/H5 */
     layoutType: {

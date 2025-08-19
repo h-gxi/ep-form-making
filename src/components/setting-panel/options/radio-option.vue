@@ -1,23 +1,12 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item v-if="fieldConfig.defaultValue!==undefined && hideOptions('defaultValue')" label="默认值">
-        <el-radio-group
-          v-model="fieldConfig.defaultValue"
-          class="radioGroup"
-        >
-          <el-radio
-            v-for="(r, i) in fieldConfig.optionItems"
-            :key="i"
-            :label="r.value"
-            :value="r.value"
-            :disabled="r.disabled"
-          >
-            {{ r.label }}
-          </el-radio>
-        </el-radio-group>
-      </el-form-item>
-      <slot />
+      <option-items
+        v-if="fieldConfig.optionItems!==undefined && fieldConfig.source!=='dynamic'"
+        :selected="selected"
+        :field-config="fieldConfig"
+        :form-config="formConfig"
+      />
 
       <el-form-item v-if="fieldConfig.horizontal!==undefined && hideOptions('horizontal')" label="水平排列">
         <el-switch v-model="fieldConfig.horizontal" size="default" />
@@ -32,9 +21,11 @@
 </template>
 
 <script setup>
-import { defineProps, toRefs, computed } from 'vue'
+import { defineProps, toRefs } from 'vue'
 import baseOption from './base-option.vue'
+import optionItems from '../option-items.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig, formConfig } = toRefs(props)
+
 </script>

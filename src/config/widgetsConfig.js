@@ -100,12 +100,12 @@ export const basicFields = [
       width: 100,
       defaultValue: '1',
       optionItems: [
-        { label: 'radio 1', value: '1' },
-        { label: 'radio 2', value: '2' },
-        { label: 'radio 3', value: '3' }
+        { label: '选项一', value: '1' },
+        { label: '选项二', value: '2' },
+        { label: '选项三', value: '3' }
       ],
       placeholder: '请输入单选项名称',
-      horizontal: false, // 水平排列
+      horizontal: true, // 水平排列
       styleButton: false, // pc按钮样式
       disabled: false,
       workflow: true,
@@ -126,9 +126,9 @@ export const basicFields = [
       width: 100,
       defaultValue: [],
       optionItems: [
-        { label: 'checkbox 1', value: '1' },
-        { label: 'checkbox 2', value: '2' },
-        { label: 'checkbox 3', value: '3' }
+        { label: '选项一', value: '1' },
+        { label: '选项二', value: '2' },
+        { label: '选项三', value: '3' }
       ],
       placeholder: '请输入复选项名称',
       horizontal: false, // 水平排列
@@ -152,9 +152,9 @@ export const basicFields = [
       width: 100,
       defaultValue: '1',
       optionItems: [
-        { label: 'select 1', value: '1' },
-        { label: 'select 2', value: '2' },
-        { label: 'select 3', value: '3' }
+        { label: '选项一', value: '1' },
+        { label: '选项二', value: '2' },
+        { label: '选项三', value: '3' }
       ],
       source: 'static', // 数据来源：static静态数据 dynamic动态数据
       action: '', // 动态数据api接口地址
@@ -234,9 +234,9 @@ export const basicFields = [
       width: 100,
       // defaultValue: [],
       optionItems: [
-        { label: 'select 1', value: 1, children: [{ label: 'child 1', value: 11 }] },
-        { label: 'select 2', value: 2 },
-        { label: 'select 3', value: 3 }
+        { label: '部门一', value: '1', children: [{ label: '子部门', value: '11' }] },
+        { label: '部门二', value: '2' },
+        { label: '部门三', value: '3 ' }
       ],
       expandTrigger: 'hover', // 展开方式 click / hover
       placeholder: '',
