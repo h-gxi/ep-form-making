@@ -1,19 +1,19 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <option-items
-        v-if="fieldConfig.optionItems!==undefined && fieldConfig.source!=='dynamic'"
-        :selected="selected"
-        :field-config="fieldConfig"
-        :form-config="formConfig"
-      />
-
       <el-form-item v-if="fieldConfig.source!==undefined && hideOptions('source')" label="数据来源">
         <el-radio-group v-model="fieldConfig.source">
           <el-radio-button label="dynamic" value="dynamic">动态数据</el-radio-button>
           <el-radio-button label="static" value="static">静态数据</el-radio-button>
         </el-radio-group>
       </el-form-item>
+
+      <option-items
+        v-if="fieldConfig.optionItems!==undefined && fieldConfig.source!=='dynamic'"
+        :selected="selected"
+        :field-config="fieldConfig"
+        :form-config="formConfig"
+      />
     </template>
   </base-option>
 </template>

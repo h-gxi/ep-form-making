@@ -35,6 +35,7 @@
         :label="r.value"
         :value="r.value"
         :disabled="r.disabled"
+        @click="clickOption(r)"
       >
         <div class="ep-options__item-label">
           <el-icon><CaretBottom /></el-icon>
@@ -80,6 +81,14 @@ const selectedItem = ref({ label: '', value: '' })
 const optionItemsRef = ref()
 const buttonRef = ref()
 const popoverRef = ref()
+
+const clickOption = (option) => {
+  if (fieldConfig.value.defaultValue === option.value) {
+    setTimeout(() => {
+      fieldConfig.value.defaultValue = ''
+    }, 100)
+  }
+}
 
 const deleteOption = (index) => {
   if (fieldConfig.value.optionItems && fieldConfig.value.optionItems.length <= 2) {
