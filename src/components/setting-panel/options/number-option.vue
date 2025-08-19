@@ -18,7 +18,7 @@
       </el-form-item>
 
       <el-form-item v-if="fieldConfig.append!==undefined && hideOptions('append')" label="后置内容">
-        <el-input v-model="fieldConfig.append" placeholder="请输入后置显示文字" />
+        <el-input v-model="fieldConfig.append" maxlength="3" placeholder="请输入后置显示文字" />
       </el-form-item>
 
       <el-form-item v-if="fieldConfig.maxlength!==undefined && fieldConfig.type!=='number' && hideOptions('maxlength')" label="长度限制">
