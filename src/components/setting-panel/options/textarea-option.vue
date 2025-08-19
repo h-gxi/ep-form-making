@@ -2,11 +2,19 @@
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
       <el-form-item v-if="fieldConfig.defaultValue!==undefined && hideOptions('defaultValue')" label="默认值">
+        <el-select v-model="fieldConfig.defaultValueType" placeholder="">
+          <el-option label="自定义" :value="0" />
+          <el-option label="公式编辑" :value="1" />
+        </el-select>
+      </el-form-item>
+      <el-form-item v-if="fieldConfig.defaultValueType===0">
         <el-input
           v-model="fieldConfig.defaultValue"
           type="textarea"
-          :autosize="{ minRows: 2, maxRows: 7}"
+          :rows="4"
           :maxlength="fieldConfig.maxlength"
+          placeholder="请输入默认值"
+          show-word-limit
         />
       </el-form-item>
 
@@ -35,7 +43,7 @@
       <el-form-item v-if="fieldConfig.retractTips!==undefined && hideOptions('retractTips')" label="收起操作">
         <el-input v-model="fieldConfig.retractTips" placeholder="收起" />
       </el-form-item>
-      <el-form-item v-if="fieldConfig.showWordLimit!==undefined && hideOptions('showWordLimit')" label="显示字数">
+      <el-form-item v-if="fieldConfig.showWordLimit!==undefined && hideOptions('showWordLimit')" label="显示计数器">
         <el-switch v-model="fieldConfig.showWordLimit" size="default" />
       </el-form-item>
       <el-form-item v-if="fieldConfig.hideTips!==undefined && hideOptions('hideTips')" label="隐藏展开提示">

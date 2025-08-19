@@ -11,7 +11,7 @@ export const basicFields = [
       defaultValue: '',
       defaultValueFunc: '', // 公式表达式
       type: 'text',
-      maxlength: '10',
+      maxlength: '20',
       showWordLimit: false,
       placeholder: '可以填写任意文本',
       append: '',

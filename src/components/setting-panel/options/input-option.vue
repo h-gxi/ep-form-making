@@ -10,17 +10,19 @@
       <el-form-item v-if="fieldConfig.defaultValueType===0">
         <el-input
           v-model="fieldConfig.defaultValue"
-          type="text"
+          type="textarea"
+          :rows="2"
           :maxlength="fieldConfig.maxlength"
           placeholder="请输入默认值"
+          show-word-limit
         />
       </el-form-item>
       <el-form-item v-if="fieldConfig.defaultValueType===1">
-        <el-button type="primary" icon="Edit" @click="dialogCode=true">编辑公式</el-button>
+        <el-button style="flex:1" plain @click="dialogCode=true">编辑公式</el-button>
       </el-form-item>
 
       <el-form-item v-if="fieldConfig.append!==undefined && hideOptions('append')" label="后置内容">
-        <el-input v-model="fieldConfig.append" placeholder="请输入后置显示文字" />
+        <el-input v-model="fieldConfig.append" maxlength="3" placeholder="请输入后置显示文字" />
       </el-form-item>
 
       <el-form-item v-if="fieldConfig.maxlength!==undefined && fieldConfig.type!=='number' && hideOptions('maxlength')" label="长度限制">
@@ -42,7 +44,7 @@
           controls-position="right"
         />
       </el-form-item>
-      <el-form-item v-if="fieldConfig.showWordLimit!==undefined && hideOptions('showWordLimit')" label="显示字数">
+      <el-form-item v-if="fieldConfig.showWordLimit!==undefined && hideOptions('showWordLimit')" label="显示计数器">
         <el-switch v-model="fieldConfig.showWordLimit" size="default" />
       </el-form-item>
     </template>
