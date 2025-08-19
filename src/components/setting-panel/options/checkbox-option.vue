@@ -1,6 +1,13 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
+      <el-form-item v-if="fieldConfig.horizontal!==undefined && hideOptions('horizontal')" label="排列方式">
+        <el-radio-group v-model="fieldConfig.horizontal" class="ep-setting-panel-container__radio-group">
+          <el-radio-button label="水平排列" :value="true" />
+          <el-radio-button label="垂直排列" :value="false" />
+        </el-radio-group>
+      </el-form-item>
+
       <option-items
         v-if="fieldConfig.optionItems!==undefined && fieldConfig.source!=='dynamic'"
         :selected="selected"
@@ -8,15 +15,6 @@
         :form-config="formConfig"
         multiple
       />
-
-      <el-form-item v-if="fieldConfig.horizontal!==undefined && hideOptions('horizontal')" label="水平排列">
-        <el-switch v-model="fieldConfig.horizontal" size="default" />
-      </el-form-item>
-      <el-form-item v-if="fieldConfig.styleButton!==undefined && hideOptions('styleButton')" label="按钮样式">
-        <el-tooltip effect="light" content="H5表单中不生效" placement="right">
-          <el-switch v-model="fieldConfig.styleButton" size="default" />
-        </el-tooltip>
-      </el-form-item>
     </template>
   </base-option>
 </template>

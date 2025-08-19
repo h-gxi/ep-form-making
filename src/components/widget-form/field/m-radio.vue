@@ -43,30 +43,16 @@
       v-model="fieldModel"
       :disabled="detail || item.options && item.options.disabled"
     >
-      <template v-if="item.options.styleButton">
-        <el-radio-button
-          v-for="(r, i) in item.options.optionItems"
-          :key="i"
-          :label="r.value"
-          :value="r.value"
-          :disabled="r.disabled"
-          :style="{width: item.options.horizontal ? 'auto':'100%'}"
-        >
-          {{ r.label }}
-        </el-radio-button>
-      </template>
-      <template v-else>
-        <el-radio
-          v-for="(r, i) in item.options.optionItems"
-          :key="i"
-          :label="r.value"
-          :value="r.value"
-          :disabled="r.disabled"
-          :style="{width: item.options.horizontal ? 'auto':'100%'}"
-        >
-          {{ r.label }}
-        </el-radio>
-      </template>
+      <el-radio
+        v-for="(r, i) in item.options.optionItems"
+        :key="i"
+        :label="r.value"
+        :value="r.value"
+        :disabled="r.disabled"
+        :style="{width: item.options.horizontal ? 'auto':'100%'}"
+      >
+        {{ r.label }}
+      </el-radio>
     </el-radio-group>
   </widget-form-item>
 </template>

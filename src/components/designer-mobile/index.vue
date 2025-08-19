@@ -301,7 +301,6 @@ export default {
           optionItems: [{ label: '', value: '1' }, { label: '', value: '2' }],
           placeholder: '请输入单选项名称',
           horizontal: false, // 水平排列
-          styleButton: false, // pc按钮样式
           disabled: false,
           required: true,
           requiredMessage: '不能为空！'
@@ -328,7 +327,6 @@ export default {
           optionItems: [{ label: '', value: '1' }, { label: '', value: '2' }],
           placeholder: '请输入复选项名称',
           horizontal: false, // 水平排列
-          styleButton: false, // pc按钮样式
           disabled: false,
           required: true,
           requiredMessage: '不能为空！'

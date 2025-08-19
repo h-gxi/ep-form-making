@@ -43,30 +43,16 @@
       v-model="fieldModel"
       :disabled="detail || item.options && item.options.disabled"
     >
-      <template v-if="item.options.styleButton">
-        <el-checkbox-button
-          v-for="(r, i) in item.options.optionItems"
-          :key="i"
-          :label="r.value"
-          :value="r.value"
-          :disabled="r.disabled"
-          :style="{width: item.options.horizontal ? 'auto':'100%'}"
-        >
-          {{ r.label }}
-        </el-checkbox-button>
-      </template>
-      <template v-else>
-        <el-checkbox
-          v-for="(r, i) in item.options.optionItems"
-          :key="i"
-          :label="r.value"
-          :value="r.value"
-          :disabled="r.disabled"
-          :style="{width: item.options.horizontal ? 'auto':'100%'}"
-        >
-          {{ r.label }}
-        </el-checkbox>
-      </template>
+      <el-checkbox
+        v-for="(r, i) in item.options.optionItems"
+        :key="i"
+        :label="r.value"
+        :value="r.value"
+        :disabled="r.disabled"
+        :style="{width: item.options.horizontal ? 'auto':'100%'}"
+      >
+        {{ r.label }}
+      </el-checkbox>
     </el-checkbox-group>
   </widget-form-item>
 </template>

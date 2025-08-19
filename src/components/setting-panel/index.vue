@@ -250,5 +250,14 @@ export default {
       height: 22px;
     }
   }
+  .ep-setting-panel-container__radio-group {
+    flex: 1;
+    .el-radio-button {
+      flex: 1;
+    }
+    .el-radio-button__inner {
+      width: 100%;
+    }
+  }
 }
 </style>
