@@ -18,7 +18,7 @@
                   class="widget-panel-fields"
                   :list="basicFieldsFilter"
                   item-key="type"
-                  :group="{name: 'people', pull: 'clone', put: false}"
+                  :group="{name: 'people', pull: 'clone', ghostClass: 'ghost', put: false}"
                   :clone="handleFieldWidgetClone"
                   :sort="false"
                 >
@@ -41,7 +41,7 @@
                   class="widget-panel-fields"
                   :list="complexFieldsFilter"
                   item-key="type"
-                  :group="{name: 'people', pull: 'clone', put: false}"
+                  :group="{name: 'people', pull: 'clone', ghostClass: 'ghost', put: false}"
                   :clone="handleFieldWidgetClone"
                   :sort="false"
                 >
@@ -56,58 +56,6 @@
                 </draggable>
               </div>
             </div>
-
-            <!-- <draggable
-              tag="ul"
-              :list="basicFieldsFilter"
-              item-key="type"
-              :group="{name: 'people', pull: 'clone', put: false}"
-              :clone="handleFieldWidgetClone"
-              :sort="false"
-            >
-              <template #item="{ element: el }">
-                <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
-                  <m-icon :name="el.icon" />
-                  <span>{{ el.name }}</span>
-                </li>
-              </template>
-            </draggable> -->
-
-            <!-- <draggable
-              tag="ul"
-              :list="complexFieldsFilter"
-              item-key="type"
-              :group="{name: 'people', pull: 'clone', put: false}"
-              :clone="handleFieldWidgetClone"
-              :sort="false"
-            >
-              <template #item="{ element: el }">
-                <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
-                  <m-icon :name="el.icon" />
-                  <span>{{ el.name }}</span>
-                </li>
-              </template>
-            </draggable> -->
-            <!-- <el-collapse v-model="activeNames">
-              <el-collapse-item name="1" title="基础组件" />
-              <el-collapse-item v-if="complexFieldsFilter.length>0" name="2" title="高级组件">
-                <draggable
-                  tag="ul"
-                  :list="complexFieldsFilter"
-                  item-key="type"
-                  :group="{name: 'people', pull: 'clone', put: false}"
-                  :clone="handleFieldWidgetClone"
-                  :sort="false"
-                >
-                  <template #item="{ element: el }">
-                    <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
-                      <m-icon :name="el.icon" />
-                      <span>{{ el.name }}</span>
-                    </li>
-                  </template>
-                </draggable>
-              </el-collapse-item>
-            </el-collapse> -->
           </el-tab-pane>
         </el-tabs>
       </el-scrollbar>

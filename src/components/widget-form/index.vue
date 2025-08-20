@@ -207,10 +207,6 @@ export default {
       flex-wrap: wrap;
       align-content: flex-start;
     }
-    /** 拖动组件时ghost占满 */
-    li {
-      flex: 1;
-    }
   }
 
   .form-empty {
@@ -241,6 +237,7 @@ export default {
     outline-width: 0;
     padding: 0;
     overflow: hidden;
+    flex: 1;
   }
 }
 
