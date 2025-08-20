@@ -5,12 +5,17 @@
         <el-tabs v-model="leftTabs" stretch>
           <el-tab-pane name="basic">
             <template #label>
-              <span>组件库</span>
+              <span>基础组件</span>
             </template>
-            <el-collapse v-model="activeNames">
-              <el-collapse-item name="1" title="基础组件">
+
+            <div class="component-description-list">
+              <div class="component-description-list-content">
+                <div class="component-description-list-content-header">
+                  <span class="title">常用</span>
+                </div>
                 <draggable
-                  tag="ul"
+                  tag="div"
+                  class="widget-panel-fields"
                   :list="basicFieldsFilter"
                   item-key="type"
                   :group="{name: 'people', pull: 'clone', put: false}"
@@ -18,13 +23,73 @@
                   :sort="false"
                 >
                   <template #item="{ element: el }">
-                    <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
-                      <m-icon :name="el.icon" />
-                      <span>{{ el.name }}</span>
-                    </li>
+                    <div class="widget-panel-fields-item" :title="el.name" @dblclick="addContainer(el)">
+                      <div class="brief-snippet-inner">
+                        <m-icon :name="el.icon" />
+                        <div class="title">{{ el.name }}</div>
+                      </div>
+                    </div>
                   </template>
                 </draggable>
-              </el-collapse-item>
+              </div>
+              <div class="component-description-list-content">
+                <div class="component-description-list-content-header">
+                  <span class="title">高级</span>
+                </div>
+                <draggable
+                  tag="div"
+                  class="widget-panel-fields"
+                  :list="complexFieldsFilter"
+                  item-key="type"
+                  :group="{name: 'people', pull: 'clone', put: false}"
+                  :clone="handleFieldWidgetClone"
+                  :sort="false"
+                >
+                  <template #item="{ element: el }">
+                    <div class="widget-panel-fields-item" :title="el.name" @dblclick="addContainer(el)">
+                      <div class="brief-snippet-inner">
+                        <m-icon :name="el.icon" />
+                        <div class="title">{{ el.name }}</div>
+                      </div>
+                    </div>
+                  </template>
+                </draggable>
+              </div>
+            </div>
+
+            <!-- <draggable
+              tag="ul"
+              :list="basicFieldsFilter"
+              item-key="type"
+              :group="{name: 'people', pull: 'clone', put: false}"
+              :clone="handleFieldWidgetClone"
+              :sort="false"
+            >
+              <template #item="{ element: el }">
+                <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
+                  <m-icon :name="el.icon" />
+                  <span>{{ el.name }}</span>
+                </li>
+              </template>
+            </draggable> -->
+
+            <!-- <draggable
+              tag="ul"
+              :list="complexFieldsFilter"
+              item-key="type"
+              :group="{name: 'people', pull: 'clone', put: false}"
+              :clone="handleFieldWidgetClone"
+              :sort="false"
+            >
+              <template #item="{ element: el }">
+                <li class="field-widget-item" :title="el.name" @dblclick="addContainer(el)">
+                  <m-icon :name="el.icon" />
+                  <span>{{ el.name }}</span>
+                </li>
+              </template>
+            </draggable> -->
+            <!-- <el-collapse v-model="activeNames">
+              <el-collapse-item name="1" title="基础组件" />
               <el-collapse-item v-if="complexFieldsFilter.length>0" name="2" title="高级组件">
                 <draggable
                   tag="ul"
@@ -42,7 +107,7 @@
                   </template>
                 </draggable>
               </el-collapse-item>
-            </el-collapse>
+            </el-collapse> -->
           </el-tab-pane>
         </el-tabs>
       </el-scrollbar>
@@ -95,7 +160,6 @@ export default {
     const { proxy } = getCurrentInstance()
 
     const leftTabs = ref('basic')
-    const activeNames = ref(['1', '2', '3'])
 
     const panelHeight = computed(() => {
       return props.height + 'px'
@@ -189,7 +253,6 @@ export default {
 
     return {
       leftTabs,
-      activeNames,
       panelHeight,
       basicFieldsFilter,
       complexFieldsFilter,
@@ -204,42 +267,93 @@ export default {
 .ep-widget-panel-container {
   height: 100%;
 
-  .field-widget-item {
-    display: flex;
-    align-items: center;
-    height: 28px;
-    line-height: 28px;
-    width: 48%;
-    float: left;
-    margin: 1%;
-    padding: 0 10px;
-    cursor: move;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    background: #F1F2F3;
-    border: 1px solid #F4F6FC;
-    .svg-icon {
-      margin-right: 8px;
-      font-size: 14px;
+  .component-description-list {
+    padding: 0;
+    &-content {
+      padding-bottom: 24px;
+      &-header {
+        align-items: center;
+        display: flex;
+        justify-content: flex-start;
+        .title {
+          color: rgba(0, 0, 0, .6);
+          font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica, Arial, sans-serif;
+          font-size: 12px;
+          font-weight: 700;
+          line-height: 20px;
+          padding-left: 8px;
+        }
+      }
+      .widget-panel-fields {
+        display: flex;
+        flex-flow: row wrap;
+        &-item {
+          background: #fff;
+          border: 1px solid #e5e6e8;
+          border-radius: 6px;
+          cursor: grab;
+          margin: 8px 0 0 8px;
+          position: relative;
+          &:hover {
+            border-color: #0089ff;
+          }
+          &:hover .title {
+            color: #0089ff;
+          }
+          &:hover svg {
+            fill: #0089ff;
+          }
+        }
+      }
+
+      .brief-snippet-inner {
+        align-items: center;
+        display: flex;
+        height: 36px;
+        padding: 0 8px;
+        width: 117px;
+
+        &>svg {
+        height: 100%;
+        margin-right: 8px;
+        width: 14px;
+        }
+        .title {
+          color: #171a1d;
+          font-size: 12px;
+          letter-spacing: 0;
+          line-height: 18px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+      .field-widget-item {
+        display: flex;
+        align-items: center;
+        height: 28px;
+        line-height: 28px;
+        width: 48%;
+        float: left;
+        margin: 1%;
+        padding: 0 10px;
+        cursor: move;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        background: #F1F2F3;
+        border: 1px solid #F4F6FC;
+        .svg-icon {
+          margin-right: 8px;
+          font-size: 14px;
+        }
+
+        &:hover {
+          background: #F4F6FC;
+          outline: 1px solid #409eff;
+        }
+      }
     }
-
-    &:hover {
-      background: #F4F6FC;
-      outline: 1px solid #409eff;
-    }
-  }
-
-  .el-collapse-item__content {
-    padding-bottom: 6px;
-  }
-
-  .right-button {
-    margin-left: 5px;
-  }
-
-  .ft-card {
-    margin-bottom: 5px !important;
   }
 
 }

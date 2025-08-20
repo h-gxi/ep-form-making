@@ -1,6 +1,6 @@
 <template>
   <svg class="svg-icon" aria-hidden="true">
-    <use :xlink:href="symbolId" :fill="color" />
+    <use :xlink:href="symbolId" />
   </svg>
 </template>
 
@@ -16,10 +16,6 @@ export default {
     name: {
       type: String,
       required: true
-    },
-    color: {
-      type: String,
-      default: '#4A4A4A'
     }
   },
   setup(props) {
