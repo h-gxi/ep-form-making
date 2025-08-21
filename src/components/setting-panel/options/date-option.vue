@@ -29,13 +29,18 @@ import propsDefinition from './props'
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig, formConfig } = toRefs(props)
 
-const dateType = ref('date,YYYY-MM-DD')
+const dateType = ref('')
 
 watch(dateType, (val) => {
   const arr = val.split(',')
   fieldConfig.value.type = arr[0]
   fieldConfig.value.format = arr[1]
 })
+
+watch(selected, () => {
+  const arr = [fieldConfig.value.type || 'date', fieldConfig.value.format || 'YYYY-MM-DD']
+  dateType.value = arr.join(',')
+}, { immediate: true })
 
 const format = computed(() => {
   if (fieldConfig.value.format) {
