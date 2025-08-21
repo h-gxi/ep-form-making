@@ -30,7 +30,7 @@
       ref="fieldRef"
       v-model="fieldModel"
       style="display: inline-flex;"
-      :style="{width: autowidth ? '100%': '220px'}"
+      :style="{width: '100%'}"
       :disabled="item.options && item.options.disabled"
       :readonly="item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
@@ -75,13 +75,6 @@ export default {
     const currentTime = ref(['12', '00', '00'])
     const columnsType = ['hour', 'minute', 'second']
 
-    const autowidth = computed(() => {
-      if (props.item.options.autowidth === undefined) {
-        return true // 默认自动拉伸
-      }
-      return props.item.options.autowidth
-    })
-
     const format = computed(() => {
       if (props.item.options.format) {
         return props.item.options.format
@@ -107,7 +100,6 @@ export default {
       showPicker,
       currentTime,
       columnsType,
-      autowidth,
       format,
       onShowPicker,
       onConfirm,

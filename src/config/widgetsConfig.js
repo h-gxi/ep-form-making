@@ -180,7 +180,6 @@ export const basicFields = [
       defaultValue: '',
       format: '', // 时间格式
       placeholder: '',
-      autowidth: true, // 拉伸宽度
       disabled: false,
       readonly: false,
       clearable: false,
@@ -207,7 +206,6 @@ export const basicFields = [
       type: 'datetime', // 时间类型
       format: '', // 时间格式
       placeholder: '',
-      autowidth: true, // 拉伸宽度
       disabled: false,
       readonly: false,
       clearable: false,
