@@ -66,7 +66,7 @@
         <el-input v-model="selectedItem.value" />
       </el-form-item>
     </div>
-    <el-icon class="popover-close" @click="popoverClose"><Close /></el-icon>
+    <el-icon class="ep-popover-close" @click="popoverClose"><Close /></el-icon>
   </el-popover>
 </template>
 
@@ -163,7 +163,7 @@ const popoverClose = () => {
       }
     }
   }
-  .popover-close {
+  .ep-popover-close {
     position: absolute;
     top: 6px;
     right: 6px;

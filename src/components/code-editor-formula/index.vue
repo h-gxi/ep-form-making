@@ -8,8 +8,8 @@
 import { onMounted, onBeforeUnmount, ref, computed, watch } from 'vue'
 import ace from 'ace-builds'
 import 'ace-builds/src-min-noconflict/mode-text'
-import 'ace-builds/src-noconflict/theme-chrome' // 导入主题
-import 'ace-builds/src-noconflict/ext-language_tools' // 可选，代码提示等功能
+import 'ace-builds/src-min-noconflict/theme-chrome' // 导入主题
+import 'ace-builds/src-min-noconflict/ext-language_tools' // 可选，代码提示等功能
 
 export default {
   name: 'CodeEditorFormula',

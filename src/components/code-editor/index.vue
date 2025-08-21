@@ -7,10 +7,10 @@
 <script>
 import { onMounted, onBeforeUnmount, ref, computed } from 'vue'
 import ace from 'ace-builds'
-import 'ace-builds/src-noconflict/mode-javascript' // 导入JavaScript模式
+import 'ace-builds/src-min-noconflict/mode-javascript' // 导入JavaScript模式
 import 'ace-builds/src-min-noconflict/mode-json5' // 导入JSON模式
-import 'ace-builds/src-noconflict/theme-eclipse' // 导入主题
-import 'ace-builds/src-noconflict/ext-language_tools' // 可选，代码提示等功能
+import 'ace-builds/src-min-noconflict/theme-eclipse' // 导入主题
+import 'ace-builds/src-min-noconflict/ext-language_tools' // 可选，代码提示等功能
 
 export default {
   name: 'CodeEditor',

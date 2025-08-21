@@ -34,6 +34,11 @@ export default defineConfig({
         '@element-plus/icons-vue',
         '@marshallswain/vuedraggable',
         'ace-builds',
+        'ace-builds/src-min-noconflict/mode-javascript',
+        'ace-builds/src-min-noconflict/mode-json5',
+        'ace-builds/src-min-noconflict/mode-text',
+        'ace-builds/src-min-noconflict/theme-chrome',
+        'ace-builds/src-min-noconflict/theme-eclipse',
         'ace-builds/src-min-noconflict/ext-language_tools'
       ]
       // output: {
