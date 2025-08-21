@@ -4,44 +4,43 @@
       <el-form-item v-if="fieldConfig.defaultValue!==undefined && hideOptions('defaultValue')" label="默认值">
         <el-date-picker
           v-model="fieldConfig.defaultValue"
-          :type="fieldConfig.type || 'datetime'"
+          :type="fieldConfig.type"
           :format="format"
           :value-format="format"
         />
       </el-form-item>
-      <el-form-item v-if="fieldConfig.type!==undefined && hideOptions('type')" label="时间类型">
-        <el-select v-model="fieldConfig.type">
-          <el-option label="日期(date)" value="date" />
-          <el-option label="日期时间(datetime)" value="datetime" />
+      <el-form-item v-if="fieldConfig.type!==undefined && hideOptions('type')" label="显示类型">
+        <el-select v-model="dateType">
+          <el-option label="年" value="year,YYYY" />
+          <el-option label="年-月" value="month,YYYY-MM" />
+          <el-option label="年-月-日" value="date,YYYY-MM-DD" />
+          <el-option label="年-月-日 时:分" value="datetime,YYYY-MM-DD HH:mm" />
+          <el-option label="年-月-日 时:分:秒" value="datetime,YYYY-MM-DD HH:mm:ss" />
         </el-select>
-      </el-form-item>
-      <el-form-item v-if="fieldConfig.format!==undefined && hideOptions('format')" label="时间格式">
-        <el-input v-model="fieldConfig.format" :placeholder="formatPlaceholder" />
       </el-form-item>
     </template>
   </base-option>
 </template>
 
 <script setup>
-import { defineProps, toRefs, computed } from 'vue'
+import { ref, defineProps, toRefs, computed, watch } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig, formConfig } = toRefs(props)
 
+const dateType = ref('date,YYYY-MM-DD')
+
+watch(dateType, (val) => {
+  const arr = val.split(',')
+  fieldConfig.value.type = arr[0]
+  fieldConfig.value.format = arr[1]
+})
+
 const format = computed(() => {
   if (fieldConfig.value.format) {
     return fieldConfig.value.format
   }
-  if (fieldConfig.value.type === 'datetime') {
-    return 'YYYY-MM-DD HH:mm:ss'
-  }
   return 'YYYY-MM-DD'
-})
-const formatPlaceholder = computed(() => {
-  if (fieldConfig.value.type === 'date') {
-    return 'YYYY-MM-DD'
-  }
-  return 'YYYY-MM-DD HH:mm:ss'
 })
 </script>

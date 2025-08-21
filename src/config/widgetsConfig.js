@@ -104,7 +104,6 @@ export const basicFields = [
         { label: '选项二', value: '2' },
         { label: '选项三', value: '3' }
       ],
-      placeholder: '请输入单选项名称',
       horizontal: true, // 水平排列
       disabled: false,
       workflow: true,
@@ -129,8 +128,7 @@ export const basicFields = [
         { label: '选项二', value: '2' },
         { label: '选项三', value: '3' }
       ],
-      placeholder: '请输入复选项名称',
-      horizontal: false, // 水平排列
+      horizontal: true, // 水平排列
       disabled: false,
       workflow: true,
       required: false,
@@ -154,9 +152,9 @@ export const basicFields = [
         { label: '选项二', value: '2' },
         { label: '选项三', value: '3' }
       ],
-      source: 'static', // 数据来源：static静态数据 dynamic动态数据
+      source: 'static', // 数据来源：static静态数据 dynamic网关数据
       action: '', // 动态数据api接口地址
-      placeholder: '',
+      placeholder: '请选择',
       disabled: false,
       clearable: false,
       workflow: true,
@@ -179,7 +177,7 @@ export const basicFields = [
       width: 100,
       defaultValue: '',
       format: '', // 时间格式
-      placeholder: '',
+      placeholder: '请选择',
       disabled: false,
       readonly: false,
       clearable: false,
@@ -202,9 +200,9 @@ export const basicFields = [
       label: '',
       width: 100,
       defaultValue: '',
-      type: 'datetime', // 时间类型
-      format: '', // 时间格式
-      placeholder: '',
+      type: 'date',
+      format: 'YYYY-MM-DD',
+      placeholder: '请选择',
       disabled: false,
       readonly: false,
       clearable: false,
