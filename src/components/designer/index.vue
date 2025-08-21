@@ -38,15 +38,6 @@
             </div>
             <div class="right-toolbar">
               <el-button
-                v-if="globalConfig.exportJsonButtonShow"
-                type="primary"
-                link
-                size="default"
-                @click="exportJson"
-              >
-                <span>导出JSON</span>
-              </el-button>
-              <el-button
                 v-if="globalConfig.previewButtonShow"
                 type="primary"
                 link
@@ -91,21 +82,7 @@
       />
     </el-aside>
   </el-container>
-  <el-dialog
-    v-model="dialogJSON"
-    title="导出JSON"
-    :close-on-click-modal="false"
-    :close-on-press-escape="false"
-    destroy-on-close
-  >
-    <code-editor v-model="jsonContent" mode="json" />
-    <template #footer>
-      <span class="dialog-footer">
-        <el-button type="primary" @click="handleCopyJSON">复制JSON</el-button>
-        <el-button type="primary" @click="dialogJSON=false">关闭</el-button>
-      </span>
-    </template>
-  </el-dialog>
+
   <el-dialog
     v-model="dialogPreview"
     :title="dialogTitle"
@@ -206,7 +183,6 @@ export default {
     const globalConfig = {
       clearButtonShow: true, // 显示清空按钮
       previewButtonShow: true, // 显示预览按钮
-      exportJsonButtonShow: true, // 显示导出JSON按钮
       formConfigShow: false // 显示表单设置项
     }
     _.merge(globalConfig, props.options)
@@ -275,21 +251,6 @@ export default {
 
     const changeLayoutType = (newType) => {
       layoutType.value = newType
-    }
-
-    /** 导出JSON */
-    const dialogJSON = ref(false)
-    const jsonContent = ref('')
-    const jsonRawContent = ref('')
-    const exportJson = () => {
-      const { widgetList, formConfig } = state
-      jsonContent.value = JSON.stringify({ widgetList, formConfig }, null, '  ')
-      jsonRawContent.value = JSON.stringify({ widgetList, formConfig })
-      dialogJSON.value = true
-    }
-    /** 复制JSON */
-    const handleCopyJSON = () => {
-      console.log(jsonRawContent.value)
     }
 
     /** 预览 */
@@ -372,11 +333,6 @@ export default {
       layoutType,
       isEmptyData,
       changeLayoutType,
-      dialogJSON,
-      jsonContent,
-      jsonRawContent,
-      exportJson,
-      handleCopyJSON,
       previewRef,
       dialogPreview,
       isH5,
