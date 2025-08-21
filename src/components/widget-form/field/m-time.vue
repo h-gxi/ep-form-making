@@ -37,7 +37,7 @@
       :clearable="item.options && item.options.clearable"
       :format="format"
       :value-format="format"
-      :editable="item.options && item.options.editable"
+      :editable="false"
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
     />

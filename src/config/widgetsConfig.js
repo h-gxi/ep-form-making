@@ -183,7 +183,6 @@ export const basicFields = [
       disabled: false,
       readonly: false,
       clearable: false,
-      editable: true, // 文本框可输入
       required: false,
       requiredMessage: '不能为空！'
     },
@@ -209,7 +208,6 @@ export const basicFields = [
       disabled: false,
       readonly: false,
       clearable: false,
-      editable: true, // 文本框可输入
       required: false,
       requiredMessage: '不能为空！'
     },
