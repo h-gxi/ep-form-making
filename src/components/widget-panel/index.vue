@@ -2,10 +2,10 @@
   <div class="ep-widget-panel-container">
     <div class="left-area">
       <div class="left-area-icon" :class="{ active: leftArea === 0 }">
-        <m-icon name="select-field" @click="leftArea=0" />
+        <m-icon name="line-qrcode" @click="leftArea=0" />
       </div>
       <div class="left-area-icon" :class="{ active: leftArea === 1 }">
-        <m-icon name="select-field" @click="leftArea=1" />
+        <m-icon name="code" @click="leftArea=1" />
       </div>
     </div>
     <div class="left-panel-container">
@@ -278,7 +278,7 @@ export default {
       align-items: center;
       width: 40px;
       height: 40px;
-      font-size: 16px;
+      font-size: 20px;
       color: #878f95;
       cursor: pointer;
       transition: .3s;

@@ -6,6 +6,41 @@
   "description": "表单设计器",
   "glyphs": [
     {
+      "icon_id": "16034956",
+      "name": "arrow-go-back-line",
+      "font_class": "arrow-go-back-line",
+      "unicode": "e6af",
+      "unicode_decimal": 59055
+    },
+    {
+      "icon_id": "16034958",
+      "name": "arrow-go-forward-fill",
+      "font_class": "arrow-go-forward-fill",
+      "unicode": "e6b1",
+      "unicode_decimal": 59057
+    },
+    {
+      "icon_id": "1898648",
+      "name": "code",
+      "font_class": "code",
+      "unicode": "e657",
+      "unicode_decimal": 58967
+    },
+    {
+      "icon_id": "13474423",
+      "name": "code",
+      "font_class": "codebox",
+      "unicode": "e601",
+      "unicode_decimal": 58881
+    },
+    {
+      "icon_id": "16440888",
+      "name": "line-qr code",
+      "font_class": "line-qrcode",
+      "unicode": "e6a3",
+      "unicode_decimal": 59043
+    },
+    {
       "icon_id": "12975237",
       "name": "容器",
       "font_class": "container",
