@@ -7,6 +7,7 @@ import router from './router'
 
 // element plus
 import ElementPlus from 'element-plus'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import 'element-plus/dist/index.css'
 
 // 导入所有图标并进行全局注册
@@ -21,7 +22,9 @@ import './assets/iconfont'
 import './assets/iconfont.css'
 
 const app = createApp(App)
-app.use(ElementPlus)
+app.use(ElementPlus, {
+  locale: zhCn
+})
 app.use(Vant)
 app.use(Lazyload, {
   lazyComponent: true
