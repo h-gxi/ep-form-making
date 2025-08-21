@@ -1,65 +1,86 @@
 <template>
   <div class="ep-widget-panel-container">
-    <el-card shadow="never">
-      <el-scrollbar :style="{height: panelHeight}">
-        <el-tabs v-model="leftTabs" stretch>
-          <el-tab-pane name="basic">
-            <template #label>
-              <span>基础组件</span>
-            </template>
+    <div class="left-area">
+      <div class="left-area-icon" :class="{ active: leftArea === 0 }">
+        <m-icon name="select-field" @click="leftArea=0" />
+      </div>
+      <div class="left-area-icon" :class="{ active: leftArea === 1 }">
+        <m-icon name="select-field" @click="leftArea=1" />
+      </div>
+    </div>
+    <div class="left-panel-container">
+      <el-tabs v-if="leftArea===0" v-model="leftTabs" stretch>
+        <el-tab-pane name="basic">
+          <template #label>
+            <span>基础组件</span>
+          </template>
 
-            <div class="component-description-list">
-              <div class="component-description-list-content">
-                <div class="component-description-list-content-header">
-                  <span class="title">常用</span>
-                </div>
-                <draggable
-                  tag="div"
-                  class="widget-panel-fields"
-                  :list="basicFieldsFilter"
-                  item-key="type"
-                  :group="{name: 'people', pull: 'clone', ghostClass: 'ghost', put: false}"
-                  :clone="handleFieldWidgetClone"
-                  :sort="false"
-                >
-                  <template #item="{ element: el }">
-                    <div class="widget-panel-fields-item" :title="el.name" @dblclick="addContainer(el)">
-                      <div class="brief-snippet-inner">
-                        <m-icon :name="el.icon" />
-                        <div class="title">{{ el.name }}</div>
-                      </div>
-                    </div>
-                  </template>
-                </draggable>
+          <div class="component-description-list">
+            <div class="component-description-list-content">
+              <div class="component-description-list-content-header">
+                <span class="title">常用</span>
               </div>
-              <div class="component-description-list-content">
-                <div class="component-description-list-content-header">
-                  <span class="title">高级</span>
-                </div>
-                <draggable
-                  tag="div"
-                  class="widget-panel-fields"
-                  :list="complexFieldsFilter"
-                  item-key="type"
-                  :group="{name: 'people', pull: 'clone', ghostClass: 'ghost', put: false}"
-                  :clone="handleFieldWidgetClone"
-                  :sort="false"
-                >
-                  <template #item="{ element: el }">
-                    <div class="widget-panel-fields-item" :title="el.name" @dblclick="addContainer(el)">
-                      <div class="brief-snippet-inner">
-                        <m-icon :name="el.icon" />
-                        <div class="title">{{ el.name }}</div>
-                      </div>
+              <draggable
+                tag="div"
+                class="widget-panel-fields"
+                :list="basicFieldsFilter"
+                item-key="type"
+                :group="{name: 'people', pull: 'clone', ghostClass: 'ghost', put: false}"
+                :clone="handleFieldWidgetClone"
+                :sort="false"
+              >
+                <template #item="{ element: el }">
+                  <div class="widget-panel-fields-item" :title="el.name" @dblclick="addContainer(el)">
+                    <div class="brief-snippet-inner">
+                      <m-icon :name="el.icon" />
+                      <div class="title">{{ el.name }}</div>
                     </div>
-                  </template>
-                </draggable>
-              </div>
+                  </div>
+                </template>
+              </draggable>
             </div>
-          </el-tab-pane>
-        </el-tabs>
-      </el-scrollbar>
-    </el-card>
+            <div class="component-description-list-content">
+              <div class="component-description-list-content-header">
+                <span class="title">高级</span>
+              </div>
+              <draggable
+                tag="div"
+                class="widget-panel-fields"
+                :list="complexFieldsFilter"
+                item-key="type"
+                :group="{name: 'people', pull: 'clone', ghostClass: 'ghost', put: false}"
+                :clone="handleFieldWidgetClone"
+                :sort="false"
+              >
+                <template #item="{ element: el }">
+                  <div class="widget-panel-fields-item" :title="el.name" @dblclick="addContainer(el)">
+                    <div class="brief-snippet-inner">
+                      <m-icon :name="el.icon" />
+                      <div class="title">{{ el.name }}</div>
+                    </div>
+                  </div>
+                </template>
+              </draggable>
+            </div>
+          </div>
+        </el-tab-pane>
+      </el-tabs>
+      <el-tabs v-if="leftArea===1" model-value="code" stretch>
+        <el-tab-pane name="code">
+          <template #label>
+            <span>代码</span>
+          </template>
+
+          <div class="component-description-list-content-header">
+            <span class="title">生成JSON</span>
+          </div>
+
+          <div class="component-code-json">
+            <code-editor v-model="jsonContent" mode="json" :show-gutter="false" :max-lines="40" :font-size="12" readonly />
+          </div>
+        </el-tab-pane>
+      </el-tabs>
+    </div>
   </div>
 </template>
 
@@ -108,6 +129,22 @@ export default {
     const { proxy } = getCurrentInstance()
 
     const leftTabs = ref('basic')
+    const leftArea = ref(0)
+
+    const jsonContent = computed({
+      get() {
+        const { widgetList, formConfig } = props
+        return JSON.stringify({ widgetList, formConfig }, null, 2)
+      }
+      // set(value) {
+      //   try {
+      //     const parsed = JSON.parse(value)
+      //     emit('update:widgetList', parsed)
+      //   } catch (error) {
+      //     proxy.$message.error('JSON格式错误，请检查后重试。')
+      //   }
+      // }
+    })
 
     const panelHeight = computed(() => {
       return props.height + 'px'
@@ -201,6 +238,8 @@ export default {
 
     return {
       leftTabs,
+      leftArea,
+      jsonContent,
       panelHeight,
       basicFieldsFilter,
       complexFieldsFilter,
@@ -214,6 +253,54 @@ export default {
 <style lang="scss">
 .ep-widget-panel-container {
   height: 100%;
+  display: flex;
+  background-color: #fff;
+  border: 1px solid #e4e7ed;
+  border-radius: 4px;
+  overflow: hidden;
+  width: 320px;
+
+  .left-area {
+    height: 100%;
+    background: #fff;
+    position: relative;
+    border-right: 1px solid #e4e7ed;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding-top: 20px;
+
+    .left-area-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+      color: #878f95;
+      cursor: pointer;
+      transition: .3s;
+      margin-bottom: 8px;
+
+      &.active {
+        color: #409eff;
+      }
+    }
+  }
+  .left-panel-container {
+    position: relative;
+    padding: 10px;
+  }
+
+  .component-code-json {
+    width: 258px;
+    border: 1px solid #e4e7ed;
+    border-radius: 4px;
+    padding: 4px;
+    margin-top: 8px;
+  }
 
   .component-description-list {
     padding: 0;

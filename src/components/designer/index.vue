@@ -1,6 +1,6 @@
 <template>
   <el-container v-show="show" ref="designerMain" class="ep-designer-container" :class="[layoutType+'-layout']">
-    <el-aside width="280px">
+    <div>
       <widget-panel
         v-model:widget-list="state.widgetList"
         v-model:selected="state.selected"
@@ -8,7 +8,7 @@
         :fields="fields"
         :form-config="state.formConfig"
       />
-    </el-aside>
+    </div>
     <el-container>
       <el-header height="52px">
         <el-card shadow="never">

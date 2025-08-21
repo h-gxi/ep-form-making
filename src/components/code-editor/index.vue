@@ -48,6 +48,11 @@ export default {
     userWorker: {
       type: Boolean,
       default: true
+    },
+    /** 字体大小 */
+    fontSize: {
+      type: Number,
+      default: 14
     }
   },
   emits: ['update:modelValue'],
@@ -59,7 +64,7 @@ export default {
     const options = {
       mode: `ace/mode/${props.mode}`, // 设置语法模式
       theme: 'ace/theme/eclipse', // 设置主题
-      fontSize: 14, // 字体大小
+      fontSize: props.fontSize, // 字体大小
       showPrintMargin: false, // 隐藏边线
       showGutter: props.showGutter, // 显示行号
       enableSnippets: true, // 代码片段功能
