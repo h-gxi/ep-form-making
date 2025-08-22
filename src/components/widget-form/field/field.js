@@ -6,7 +6,7 @@ const init = (props, emit) => {
     if (props.detail) {
       return true
     }
-    return props.item.permission
+    return props.item.permission > 0
   })
 
   /** v-model */
