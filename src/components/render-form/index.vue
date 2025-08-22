@@ -13,33 +13,10 @@
       >
         <div>
           <template
-            v-for="(widget,index) in jsonObject.widgetList"
+            v-for="(widget,index) in widgetList"
             :key="index"
           >
-            <div v-if="widget.type==='card'">
-              <component
-                :is="`m-${widget.type}`"
-                v-slot="{components}"
-                :form-data="formModel"
-                :item="widget"
-                :index="index"
-                :h5="true"
-                :detail="detail"
-              >
-                <div v-for="(row,i) in components" :key="i" style="width: 100%;">
-                  <component
-                    :is="`m-${row.type}`"
-                    v-model="formModel[row.options.name]"
-                    :form-data="formModel"
-                    :item="row"
-                    :index="i"
-                    :h5="true"
-                    :detail="detail"
-                  />
-                </div>
-              </component>
-            </div>
-            <div v-else-if="widget.type==='correlation'">
+            <div v-if="widget.type==='correlation' && widget.permission<2">
               <component
                 :is="`m-${widget.type}`"
                 v-model="formModel[widget.options.name]"
@@ -59,7 +36,7 @@
             </div>
             <component
               :is="`m-${widget.type}`"
-              v-else
+              v-else-if="widget.permission<2"
               v-model="formModel[widget.options.name]"
               :form-data="formModel"
               :item="widget"
@@ -85,39 +62,16 @@
       :size="size"
     >
       <div
-        v-for="(widget,index) in jsonObject.widgetList"
+        v-for="(widget,index) in widgetList"
         :key="index"
         :style="itemStype(widget.options.width)"
       >
-        <div v-if="widget.type==='card'">
-          <component
-            :is="`m-${widget.type}`"
-            v-slot="{components}"
-            :form-data="formModel"
-            :list="jsonObject.widgetList"
-            :item="widget"
-            :index="index"
-            :detail="detail"
-          >
-            <div v-for="(row,i) in components" :key="i" style="width: 100%;">
-              <component
-                :is="`m-${row.type}`"
-                v-model="formModel[row.options.name]"
-                :form-data="formModel"
-                :list="jsonObject.widgetList"
-                :item="row"
-                :index="i"
-                :detail="detail"
-              />
-            </div>
-          </component>
-        </div>
-        <div v-else-if="widget.type==='correlation'">
+        <div v-if="widget.type==='correlation' && widget.permission<2">
           <component
             :is="`m-${widget.type}`"
             v-model="formModel[widget.options.name]"
             :form-data="formModel"
-            :list="jsonObject.widgetList"
+            :list="widgetList"
             :item="widget"
             :index="index"
             :detail="detail"
@@ -132,10 +86,10 @@
         </div>
         <component
           :is="`m-${widget.type}`"
-          v-else
+          v-else-if="widget.permission<2"
           v-model="formModel[widget.options.name]"
           :form-data="formModel"
-          :list="jsonObject.widgetList"
+          :list="widgetList"
           :item="widget"
           :index="index"
           :detail="detail"
@@ -166,6 +120,14 @@ export default {
     },
     /** 表单数据 */
     formData: {
+      type: Object,
+      default: null
+    },
+    /**
+     * 组件权限 0可编辑 1只读 2隐藏
+     * key value
+     */
+    permissions: {
       type: Object,
       default: null
     },
@@ -206,6 +168,27 @@ export default {
         return 'left'
       }
       return 'right'
+    })
+
+    const _filterWidget = (list, permissions) => {
+      const widgetList = []
+      for (let index = 0; index < list.length; index++) {
+        const item = _.cloneDeep(list[index])
+        if (item.type === 'card' && item.components) {
+          widgetList.push(..._filterWidget(item.components, permissions))
+        } else {
+          item.permission = 0 // 组件权限 0可编辑 1只读 2隐藏
+          if (permissions && permissions[item.id] !== undefined) {
+            item.permission = permissions[item.id]
+          }
+          widgetList.push(item)
+        }
+      }
+      return widgetList
+    }
+    const widgetList = computed(() => {
+      const list = _filterWidget(props.jsonObject.widgetList, props.permissions)
+      return list
     })
 
     const widgetFormRef = ref(null)
@@ -275,6 +258,7 @@ export default {
       inputPosition,
       widgetFormRef,
       formModel,
+      widgetList,
       getFormModel,
       clearFormModel
     }
