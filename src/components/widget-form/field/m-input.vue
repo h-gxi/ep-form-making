@@ -35,6 +35,7 @@
     :item="item"
     :rules="isDetail? []:rules"
     :index="index"
+    :show-message="!isDetail"
   >
     <el-input
       v-if="!isDetail"

@@ -58,6 +58,7 @@
     :item="item"
     :rules="isDetail? []:rules"
     :index="index"
+    :show-message="!isDetail"
   >
     <transition-group
       tag="ul"

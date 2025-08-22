@@ -27,6 +27,7 @@
     :item="item"
     :rules="isDetail? []:rules"
     :index="index"
+    :show-message="!isDetail"
   >
     <el-select
       v-if="!isDetail"

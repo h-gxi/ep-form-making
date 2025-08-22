@@ -37,6 +37,7 @@
     :item="item"
     :rules="isDetail? []:rules"
     :index="index"
+    :show-message="!isDetail"
   >
     <el-radio-group
       ref="fieldRef"

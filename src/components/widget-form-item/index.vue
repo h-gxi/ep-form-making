@@ -12,6 +12,7 @@
         :label="item.options.label"
         :rules="rules"
         :prop="item.options.name"
+        :show-message="showMessage"
         :class="{'selected': designerSelected, 'deep-select': designer}"
       >
         <slot />
@@ -59,6 +60,11 @@ export default {
     index: {
       type: Number,
       default: 0
+    },
+    /** 是否显示校验错误信息 */
+    showMessage: {
+      type: Boolean,
+      default: true
     }
   },
   setup(props) {

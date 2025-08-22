@@ -60,6 +60,7 @@
     :item="item"
     :rules="(item.options.camera||isDetail)?[]:rules"
     :index="index"
+    :show-message="!isDetail"
   >
     <el-upload
       ref="fieldRef"

@@ -25,6 +25,7 @@
     :item="item"
     :rules="isDetail? []:rules"
     :index="index"
+    :show-message="!isDetail"
   >
     <el-date-picker
       v-if="!isDetail"

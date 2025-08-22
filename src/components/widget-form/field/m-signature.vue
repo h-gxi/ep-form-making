@@ -30,6 +30,7 @@
     :item="item"
     :rules="isDetail? []:rules"
     :index="index"
+    :show-message="!isDetail"
   >
     <div v-if="fieldModel" class="signature-image">
       <el-image class="image" :src="fieldModel" />

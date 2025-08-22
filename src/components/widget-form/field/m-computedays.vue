@@ -26,6 +26,7 @@
     :list="list"
     :item="item"
     :index="index"
+    :show-message="!isDetail"
   >
     <el-input
       v-if="!isDetail"
