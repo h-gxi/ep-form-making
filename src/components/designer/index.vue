@@ -79,6 +79,7 @@
         :widget-list="state.widgetList"
         :layout-type="layoutType"
         :height="panelHeight"
+        @on-permission="onPermission"
       />
     </el-aside>
   </el-container>
@@ -93,7 +94,7 @@
     destroy-on-close
   >
     <el-scrollbar>
-      <render-form ref="previewRef" :json-object="state" :h5="isH5" :detail="isDetail" @change="renderChange">
+      <render-form ref="previewRef" :json-object="state" :h5="isH5" :detail="isDetail" :permissions="permissions" @change="renderChange">
         <!-- 已选关联审批列表 -->
         <!-- <template #correlation="{ item, remove }">
             {{ item }}
@@ -183,7 +184,7 @@ export default {
     const globalConfig = {
       clearButtonShow: true, // 显示清空按钮
       previewButtonShow: true, // 显示预览按钮
-      formConfigShow: false // 显示表单设置项
+      formConfigShow: true // 显示表单设置项
     }
     _.merge(globalConfig, props.options)
     console.log('globalConfig :>> ', globalConfig)
@@ -311,6 +312,12 @@ export default {
       })
     }
 
+    // 组件权限设置，本地使用
+    const permissions = ref(null)
+    const onPermission = (value) => {
+      permissions.value = value
+    }
+
     onMounted(async() => {
       setDesignerHeight()
 
@@ -341,7 +348,9 @@ export default {
       submitPreview,
       resetPreview,
       clear,
-      renderChange
+      renderChange,
+      permissions,
+      onPermission
     }
   }
 }

@@ -119,6 +119,30 @@
                 </el-radio-group>
               </el-form-item>
             </el-form>
+            <el-table :data="tableData" class="custom-border">
+              <el-table-column prop="name" label="字段" />
+              <el-table-column label="显示" width="60" :align="'center'">
+                <template #default="scope">
+                  <el-radio-group v-model="scope.row.permission" size="large" @change="changePermission">
+                    <el-radio :value="0" />
+                  </el-radio-group>
+                </template>
+              </el-table-column>
+              <el-table-column label="只读" width="60" :align="'center'">
+                <template #default="scope">
+                  <el-radio-group v-model="scope.row.permission" size="large" @change="changePermission">
+                    <el-radio :value="1" />
+                  </el-radio-group>
+                </template>
+              </el-table-column>
+              <el-table-column label="隐藏" width="60" :align="'center'">
+                <template #default="scope">
+                  <el-radio-group v-model="scope.row.permission" size="large" @change="changePermission">
+                    <el-radio :value="2" />
+                  </el-radio-group>
+                </template>
+              </el-table-column>
+            </el-table>
           </el-tab-pane>
         </el-tabs>
       </el-scrollbar>
@@ -160,7 +184,8 @@ export default {
       default: null
     }
   },
-  setup(props) {
+  emits: ['onPermission'],
+  setup(props, { emit }) {
     const { proxy } = getCurrentInstance()
 
     const globalConfig = inject('globalConfig', {})
@@ -191,6 +216,32 @@ export default {
       }
     })
 
+    const tableData = computed(() => {
+      const list = props.widgetList.filter((m) => m.options && m.type !== 'card')
+      const cards = props.widgetList.filter((m) => m.type === 'card')
+      cards.forEach((e) => {
+        const items = e.components.filter((m) => m.options)
+        list.push(...items)
+      })
+
+      return list.map((item) => {
+        return {
+          id: item.id || '',
+          name: item.options.label || '',
+          type: item.type,
+          permission: 0
+        }
+      })
+    })
+
+    const changePermission = () => {
+      const value = tableData.value.reduce((acc, item) => {
+        acc[item.id] = item.permission
+        return acc
+      }, {})
+      emit('onPermission', value)
+    }
+
     return {
       globalConfig,
       panelHeight,
@@ -198,7 +249,9 @@ export default {
       fieldConfig,
       fieldEvents,
       settingConfig,
-      handleChange
+      tableData,
+      handleChange,
+      changePermission
     }
   }
 }
@@ -257,6 +310,12 @@ export default {
     .el-radio-button__inner {
       width: 100%;
     }
+  }
+
+  .custom-border {
+    width: 100%;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
   }
 }
 </style>
