@@ -3,9 +3,9 @@
     v-if="h5"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
-    :required="item.options && !detail && item.options.required"
+    :required="item.options && !isDetail && item.options.required"
     :rules="rules"
-    :border="!detail"
+    :border="!isDetail"
     :label-width="item.options?.labelPosition==='top'?'100%':undefined"
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
@@ -15,7 +15,7 @@
       <van-radio-group
         ref="fieldRef"
         v-model="fieldModel"
-        :disabled="detail || item.options && item.options.disabled"
+        :disabled="isDetail || item.options && item.options.disabled"
         :direction="item.options && item.options.horizontal? 'horizontal':'vertical'"
       >
         <van-radio
@@ -35,13 +35,13 @@
     :designer="designer"
     :list="list"
     :item="item"
-    :rules="detail? []:rules"
+    :rules="isDetail? []:rules"
     :index="index"
   >
     <el-radio-group
       ref="fieldRef"
       v-model="fieldModel"
-      :disabled="detail || item.options && item.options.disabled"
+      :disabled="isDetail || item.options && item.options.disabled"
     >
       <el-radio
         v-for="(r, i) in item.options.optionItems"

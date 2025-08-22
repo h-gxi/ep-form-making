@@ -1,9 +1,25 @@
 import { ref, reactive, computed, watch } from 'vue'
 
 const init = (props, emit) => {
+  /** 组件权限 */
+  const isDetail = computed(() => {
+    if (props.detail) {
+      return true
+    }
+    return props.item.permission
+  })
+
   /** v-model */
   const fieldModel = computed({
     get() {
+      if (isDetail.value && !props.modelValue) {
+        if (props.item.type === 'number' || props.item.type === 'computedays') {
+          return '0'
+        }
+        if (!props.item.options.append) {
+          return '--'
+        }
+      }
       return props.modelValue
     },
     set(val) {
@@ -131,6 +147,7 @@ const init = (props, emit) => {
   }
 
   return {
+    isDetail,
     fieldModel,
     rules,
     labelText,

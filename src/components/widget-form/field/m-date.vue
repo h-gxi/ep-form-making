@@ -2,14 +2,14 @@
   <van-field
     v-if="h5"
     v-model="fieldModel"
-    :is-link="!detail"
-    :border="!detail"
+    :is-link="!isDetail"
+    :border="!isDetail"
     readonly
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
-    :placeholder="detail ? '' : item.options && item.options.placeholder"
-    :required="item.options && !detail && item.options.required"
+    :placeholder="isDetail ? '' : item.options && item.options.placeholder"
+    :required="item.options && !isDetail && item.options.required"
     :rules="rules"
     :label-width="item.options?.labelPosition==='top'?'100%':undefined"
     :label-align="item.options && item.options.labelPosition || undefined"
@@ -23,11 +23,11 @@
     :designer="designer"
     :list="list"
     :item="item"
-    :rules="detail? []:rules"
+    :rules="isDetail? []:rules"
     :index="index"
   >
     <el-date-picker
-      v-if="!detail"
+      v-if="!isDetail"
       ref="fieldRef"
       v-model="fieldModel"
       :type="type"
@@ -120,8 +120,9 @@ export default {
     }
 
     const onShowPicker = () => {
+      const { isDetail } = field(props, emit)
       if (!props.item.options.readonly &&
-      !props.item.options.disabled && !props.detail) {
+      !props.item.options.disabled && !isDetail) {
         // H5 datetime 仿企业微信
         if (type.value === 'datetime') {
           initDate(props.item.options.defaultValue)

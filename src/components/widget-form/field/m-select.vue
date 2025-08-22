@@ -3,15 +3,15 @@
     v-if="h5"
     ref="fieldRef"
     v-model="valueTxt"
-    :is-link="!detail"
-    :border="!detail"
+    :is-link="!isDetail"
+    :border="!isDetail"
     readonly
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
-    :placeholder="detail ? '' : item.options && item.options.placeholder"
+    :placeholder="isDetail ? '' : item.options && item.options.placeholder"
     :clearable="item.options && item.options.clearable"
-    :required="item.options && !detail && item.options.required"
+    :required="item.options && !isDetail && item.options.required"
     :rules="rules"
     :label-width="item.options?.labelPosition==='top'?'100%':undefined"
     :label-align="item.options && item.options.labelPosition || undefined"
@@ -25,11 +25,11 @@
     :designer="designer"
     :list="list"
     :item="item"
-    :rules="detail? []:rules"
+    :rules="isDetail? []:rules"
     :index="index"
   >
     <el-select
-      v-if="!detail"
+      v-if="!isDetail"
       ref="fieldRef"
       v-model="fieldModel"
       value-key="value"
@@ -114,8 +114,9 @@ export default {
     }
 
     const onShowPicker = () => {
+      const { isDetail } = field(props, emit)
       if (!options.value.readonly &&
-      !options.value.disabled && !props.detail) {
+      !options.value.disabled && !isDetail) {
         showPicker.value = true
       }
     }

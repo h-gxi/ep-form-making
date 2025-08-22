@@ -8,8 +8,8 @@
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :readonly="true"
-    :placeholder="detail ? '' : item.options && item.options.placeholder"
-    :border="!detail"
+    :placeholder="isDetail ? '' : item.options && item.options.placeholder"
+    :border="!isDetail"
     :label-width="item.options?.labelPosition==='top'?'100%':undefined"
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
@@ -28,7 +28,7 @@
     :index="index"
   >
     <el-input
-      v-if="!detail"
+      v-if="!isDetail"
       ref="fieldRef"
       :key="item.options.type"
       v-model="fieldModel"

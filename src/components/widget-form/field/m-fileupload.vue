@@ -1,13 +1,13 @@
 <template>
   <div v-if="h5">
     <van-field
-      v-if="fileList.length > 0 || !detail"
+      v-if="fileList.length > 0 || !isDetail"
       class="m-van-cell"
       :name="item.options && item.options.name"
       :label="labelText"
-      :required="item.options && !detail && item.options.required"
+      :required="item.options && !isDetail && item.options.required"
       :rules="rules"
-      :border="!detail"
+      :border="!isDetail"
       :label-width="item.options?.labelPosition==='top'?'100%':undefined"
       :label-align="item.options && item.options.labelPosition || undefined"
       :input-align="item.options && item.options.inputAlign || undefined"
@@ -18,14 +18,14 @@
         <van-uploader
           ref="fieldRef"
           v-model="fileList"
-          :max-count="detail? 0 : item.options && item.options.limit"
+          :max-count="isDetail? 0 : item.options && item.options.limit"
           :max-size="fileMaxSize"
           :accept="accept"
           :capture="item.options.camera ? 'camera':undefined"
           :before-read="handleBeforeUpload"
           :after-read="afterRead"
           :before-delete="handleRemove"
-          :deletable="!detail"
+          :deletable="!isDetail"
           :disabled="item.options && item.options.disabled"
           :preview-options="{closeable: true, showIndex: false}"
           :class="[item.options.listType]"
@@ -58,7 +58,7 @@
     :designer="designer"
     :list="list"
     :item="item"
-    :rules="(item.options.camera||detail)?[]:rules"
+    :rules="(item.options.camera||isDetail)?[]:rules"
     :index="index"
   >
     <el-upload
@@ -77,8 +77,8 @@
       :on-exceed="handleOnExceed"
       :http-request="handleHttpRequest"
     >
-      <el-icon v-if="item.options.listType==='picture-card' && !detail && !hiddenUploadBtn"><Plus /></el-icon>
-      <el-button v-if="item.options.listType!=='picture-card' && !detail && !hiddenUploadBtn" type="default">{{ item.options.btn || '添加' }}</el-button>
+      <el-icon v-if="item.options.listType==='picture-card' && !isDetail && !hiddenUploadBtn"><Plus /></el-icon>
+      <el-button v-if="item.options.listType!=='picture-card' && !isDetail && !hiddenUploadBtn" type="default">{{ item.options.btn || '添加' }}</el-button>
       <template v-if="item.options.listType!=='text'" #file="{ file }">
         <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
           <img v-if="isImageType(file)" class="el-upload-list__item-thumbnail" :src="file.url" alt="">
@@ -100,17 +100,17 @@
               style="margin-top: 0.5rem"
             />
           </div>
-          <label v-if="!detail" class="el-upload-list__item-status-label">
+          <label v-if="!isDetail" class="el-upload-list__item-status-label">
             <el-icon class="el-icon--upload-success el-icon--check"><Check /></el-icon>
           </label>
-          <el-icon v-if="!detail" class="el-icon--upload-success el-icon--close"><Close @click="handleRemove(file)" /></el-icon>
-          <i v-if="!detail" class="el-icon--close-tip">按 delete 键可删除</i>
+          <el-icon v-if="!isDetail" class="el-icon--upload-success el-icon--close"><Close @click="handleRemove(file)" /></el-icon>
+          <i v-if="!isDetail" class="el-icon--close-tip">按 delete 键可删除</i>
         </div>
         <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
           <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
             <el-icon v-show="getFileType(file).includes('image/')"><ZoomIn /></el-icon>
           </span>
-          <span v-if="detail" class="el-upload-list__item-action">
+          <span v-if="isDetail" class="el-upload-list__item-action">
             <el-icon class="action-icon" @click="downloadFile(file)"><Download /></el-icon>
           </span>
         </div>
@@ -136,14 +136,14 @@
               <el-icon><ZoomIn /></el-icon>
             </span>
             <span
-              v-if="detail"
+              v-if="isDetail"
               class="el-upload-list__item-download"
               @click="downloadFile(file)"
             >
               <el-icon><Download /></el-icon>
             </span>
             <span
-              v-if="!detail"
+              v-if="!isDetail"
               class="el-upload-list__item-delete"
               @click="handleRemove(file)"
             >
@@ -153,7 +153,7 @@
         </div>
       </template>
       <template #tip>
-        <div v-if="item.options.tip && !detail" class="el-upload__tip">
+        <div v-if="item.options.tip && !isDetail" class="el-upload__tip">
           {{ item.options.tip }}
         </div>
       </template>
@@ -297,7 +297,8 @@ export default {
 
     /** 移除图片 */
     const handleRemove = (file) => {
-      if (props.detail) {
+      const { isDetail } = field(props, emit)
+      if (isDetail) {
         return false
       }
       fileList.value.splice(fileList.value.indexOf(file), 1)

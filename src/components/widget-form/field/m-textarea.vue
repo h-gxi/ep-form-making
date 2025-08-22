@@ -2,21 +2,21 @@
   <van-field
     v-if="h5"
     ref="fieldRef"
-    :key="detail"
+    :key="isDetail"
     v-model="fieldModel"
     type="textarea"
     :name="item.options && item.options.name"
     :label="labelText"
     :disabled="item.options && item.options.disabled"
-    :readonly="detail || designer || item.options && item.options.readonly"
-    :placeholder="detail ? '' : item.options && item.options.placeholder"
+    :readonly="isDetail || designer || item.options && item.options.readonly"
+    :placeholder="isDetail ? '' : item.options && item.options.placeholder"
     :maxlength="item.options && item.options.maxlength || null"
-    :rows="detail ? 1 : item.options && item.options.rows"
-    :show-word-limit="item.options && !detail && item.options.showWordLimit"
+    :rows="isDetail ? 1 : item.options && item.options.rows"
+    :show-word-limit="item.options && !isDetail && item.options.showWordLimit"
     :autosize="autosize"
-    :required="item.options && !detail && item.options.required"
+    :required="item.options && !isDetail && item.options.required"
     :rules="rules"
-    :border="!detail"
+    :border="!isDetail"
     :label-width="item.options?.labelPosition==='top'?'100%':undefined"
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
@@ -25,7 +25,7 @@
     @focus="handleFocusEvent"
     @blur="handleBlurEvent"
   >
-    <template v-if="detail" #input>
+    <template v-if="isDetail" #input>
       <van-text-ellipsis v-if="fieldModel" :content="fieldModel" :rows="item.options.ellipsis||3" :expand-text="item.options.expandTips||'展开'" :collapse-text="item.options.retractTips||'收起'" />
     </template>
   </van-field>
@@ -34,11 +34,11 @@
     :designer="designer"
     :list="list"
     :item="item"
-    :rules="detail? []:rules"
+    :rules="isDetail? []:rules"
     :index="index"
   >
     <el-input
-      v-if="!detail"
+      v-if="!isDetail"
       ref="fieldRef"
       v-model="fieldModel"
       type="textarea"
@@ -57,8 +57,7 @@
 </template>
 
 <script>
-import { ref, computed, watch, nextTick, onMounted } from 'vue'
-import { raf, doubleRaf } from '@vant/use'
+import { ref, computed } from 'vue'
 import props from './props'
 import field from './field'
 

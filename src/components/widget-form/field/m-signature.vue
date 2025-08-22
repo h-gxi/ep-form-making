@@ -6,9 +6,9 @@
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
-    :required="item.options && !detail && item.options.required"
+    :required="item.options && !isDetail && item.options.required"
     :rules="rules"
-    :border="!detail"
+    :border="!isDetail"
     :label-width="item.options?.labelPosition==='top'?'100%':undefined"
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
@@ -16,11 +16,11 @@
     <template #input>
       <div v-if="fieldModel" class="signature-image">
         <van-image class="image" :src="fieldModel" />
-        <div v-if="!detail" class="signature-input" @click="onClick">
+        <div v-if="!isDetail" class="signature-input" @click="onClick">
           <van-icon name="edit" class="icon" /><span>{{ item.options.reSignText || '重新签名' }}</span>
         </div>
       </div>
-      <div v-else-if="!detail" class="signature-input" @click="onClick"><van-icon name="edit" class="icon" /><span>{{ item.options.signText || '点击去签名' }}</span></div>
+      <div v-else-if="!isDetail" class="signature-input" @click="onClick"><van-icon name="edit" class="icon" /><span>{{ item.options.signText || '点击去签名' }}</span></div>
     </template>
   </van-field>
   <widget-form-item
@@ -28,18 +28,18 @@
     :designer="designer"
     :list="list"
     :item="item"
-    :rules="detail? []:rules"
+    :rules="isDetail? []:rules"
     :index="index"
   >
     <div v-if="fieldModel" class="signature-image">
       <el-image class="image" :src="fieldModel" />
-      <div v-if="!detail" class="signature-input" @click="onClick">
+      <div v-if="!isDetail" class="signature-input" @click="onClick">
         <el-icon class="icon"><EditPen /></el-icon><span>{{ item.options.reSignText || '重新签名' }}</span>
       </div>
     </div>
-    <div v-else-if="!detail" class="signature-input" @click="onClick"><el-icon class="icon"><EditPen /></el-icon><span>{{ item.options.signText || '点击去签名' }}</span></div>
+    <div v-else-if="!isDetail" class="signature-input" @click="onClick"><el-icon class="icon"><EditPen /></el-icon><span>{{ item.options.signText || '点击去签名' }}</span></div>
   </widget-form-item>
-  <div v-if="show && !detail" class="signature-content">
+  <div v-if="show && !isDetail" class="signature-content">
     <van-signature :line-width="item.options.lineWidth" :background-color="item.options.backgroundColor" :pen-color="item.options.penColor" @submit="onSubmit" />
     <div v-if="showOverlay" class="overlay" @click="showOverlay = false">请在此空白处签名</div>
   </div>

@@ -5,9 +5,9 @@
     class="m-van-cell"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
-    :required="item.options && !detail && item.options.required"
+    :required="item.options && !isDetail && item.options.required"
     :rules="vantRules"
-    :border="!detail"
+    :border="!isDetail"
     :label-width="item.options?.labelPosition==='top'?'100%':undefined"
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
@@ -35,7 +35,7 @@
           </slot>
         </li>
       </transition-group>
-      <div v-if="!detail" class="footer">
+      <div v-if="!isDetail" class="footer">
         <slot name="btn">
           <van-button
             plain
@@ -56,7 +56,7 @@
     :designer="designer"
     :list="list"
     :item="item"
-    :rules="detail? []:rules"
+    :rules="isDetail? []:rules"
     :index="index"
   >
     <transition-group
@@ -75,7 +75,7 @@
         </slot>
       </li>
     </transition-group>
-    <div v-if="!detail" class="ep-footer">
+    <div v-if="!isDetail" class="ep-footer">
       <slot name="btn">
         <el-button plain @click="dialogVisible=true">
           <template #icon>
