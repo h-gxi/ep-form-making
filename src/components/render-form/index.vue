@@ -172,16 +172,18 @@ export default {
 
     const _filterWidget = (list, permissions) => {
       const widgetList = []
-      for (let index = 0; index < list.length; index++) {
-        const item = _.cloneDeep(list[index])
-        if (item.type === 'card' && item.components) {
-          widgetList.push(..._filterWidget(item.components, permissions))
-        } else {
-          item.permission = 0 // 组件权限 0可编辑 1只读 2隐藏
-          if (permissions && permissions[item.id] !== undefined) {
-            item.permission = permissions[item.id]
+      if (list && Array.isArray(list)) {
+        for (let index = 0; index < list.length; index++) {
+          const item = _.cloneDeep(list[index])
+          if (item.type === 'card' && item.components) {
+            widgetList.push(..._filterWidget(item.components, permissions))
+          } else {
+            item.permission = 0 // 组件权限 0可编辑 1只读 2隐藏
+            if (permissions && permissions[item.id] !== undefined) {
+              item.permission = permissions[item.id]
+            }
+            widgetList.push(item)
           }
-          widgetList.push(item)
         }
       }
       return widgetList

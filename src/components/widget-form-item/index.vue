@@ -69,7 +69,7 @@ export default {
   },
   setup(props) {
     const { proxy } = getCurrentInstance()
-    const selected = inject('selected')
+    const selected = inject('selected', null)
     const designerSelected = computed(() => {
       if (props.designer && selected.value.id === props.item.id) {
         return true
@@ -77,7 +77,7 @@ export default {
       return false
     })
     const setSelected = inject('setSelected', null)
-    const usedConditionIds = inject('usedConditionIds')
+    const usedConditionIds = inject('usedConditionIds', null)
     const usedConditionIdsList = computed(() => {
       return usedConditionIds.value || []
     })
