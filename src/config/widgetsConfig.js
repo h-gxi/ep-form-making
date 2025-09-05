@@ -127,19 +127,12 @@ export const basicFields = [
         { label: '选项二', value: '2' },
         { label: '选项三', value: '3' }
       ],
-      source: 'static', // 数据来源：static静态数据 dynamic网关数据
-      action: '', // 动态数据api接口地址
       placeholder: '请选择',
       disabled: false,
       clearable: false,
       workflow: true,
       required: false,
       requiredMessage: '不能为空！'
-    },
-    events: {
-      onChange: '',
-      onFocus: '',
-      onBlur: ''
     }
   },
   {
@@ -482,8 +475,6 @@ export const complexFields = [
           label: '请假类型',
           defaultValue: '',
           optionItems: [{ label: '年假', value: '1' }, { label: '事假', value: '2' }, { label: '病假', value: '3' }, { label: '调休假', value: '4' }, { label: '婚假', value: '5' }, { label: '丧假', value: '6' }, { label: '产假', value: '7' }, { label: '陪产假', value: '8' }, { label: '产检假', value: '9' }, { label: '哺乳假', value: '10' }, { label: '陪考假', value: '11' }, { label: '其他', value: '12' }],
-          source: 'static',
-          action: '/api/basic/approval/leave-types',
           placeholder: '请选择',
           workflow: true,
           required: true,

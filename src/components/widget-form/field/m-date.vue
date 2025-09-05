@@ -123,7 +123,7 @@ export default {
     const onShowPicker = () => {
       const { isDetail } = field(props, emit)
       if (!props.item.options.readonly &&
-      !props.item.options.disabled && !isDetail) {
+      !props.item.options.disabled && !isDetail.value) {
         // H5 datetime 仿企业微信
         if (type.value === 'datetime') {
           initDate(props.item.options.defaultValue)

@@ -9,7 +9,7 @@
       </el-form-item>
 
       <option-items
-        v-if="fieldConfig.optionItems!==undefined && fieldConfig.source!=='dynamic'"
+        v-if="fieldConfig.optionItems!==undefined"
         :selected="selected"
         :field-config="fieldConfig"
         :form-config="formConfig"

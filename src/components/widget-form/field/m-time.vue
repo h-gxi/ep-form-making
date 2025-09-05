@@ -86,7 +86,7 @@ export default {
     const onShowPicker = () => {
       const { isDetail } = field(props, emit)
       if (!props.item.options.readonly &&
-      !props.item.options.disabled && !isDetail) {
+      !props.item.options.disabled && !isDetail.value) {
         showPicker.value = true
       }
     }

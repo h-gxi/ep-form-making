@@ -42,7 +42,7 @@
       @blur="handleBlurEvent"
     >
       <el-option
-        v-for="(r, i) in optionItems"
+        v-for="(r, i) in item.options.optionItems"
         :key="i"
         :label="r.label"
         :value="r.value"
@@ -52,7 +52,7 @@
   </widget-form-item>
   <van-popup v-model:show="showPicker" round position="bottom">
     <van-picker
-      :columns="optionItems"
+      :columns="item.options.optionItems"
       :columns-field-names="customFieldName"
       :title="item.options.label"
       @confirm="onConfirm"
@@ -62,7 +62,7 @@
 </template>
 
 <script>
-import { ref, computed, watch, getCurrentInstance } from 'vue'
+import { ref, computed, watch } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -71,8 +71,6 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const { proxy } = getCurrentInstance()
-
     const fieldRef = ref(null)
     const showPicker = ref(false)
     const valueTxt = ref('')
@@ -96,16 +94,6 @@ export default {
       }
     }, { immediate: true })
 
-    /** 切换动态数据设置默认值空 */
-    watch(() => options.value.source, (val) => {
-      if (val === 'dynamic') {
-        emit('update:modelValue', null)
-        options.value.defaultValue = null
-      } else {
-        options.value.defaultValue = '1'
-      }
-    })
-
     const onConfirm = ({ selectedOptions }) => {
       if (selectedOptions) {
         emit('update:modelValue', selectedOptions[0].value)
@@ -116,38 +104,8 @@ export default {
 
     const onShowPicker = () => {
       const { isDetail } = field(props, emit)
-      if (!options.value.readonly &&
-      !options.value.disabled && !isDetail) {
+      if (!options.value.readonly && !options.value.disabled && !isDetail.value) {
         showPicker.value = true
-      }
-    }
-
-    const items = ref([])
-
-    const optionItems = computed(() => {
-      if (options.value.source === 'static') {
-        return options.value.optionItems
-      }
-      return items.value
-    })
-
-    /** 动态数据调用 */
-    if (options.value.source === 'dynamic') {
-      if (options.value.action) {
-        proxy.$axios.get(options.value.action)
-          .then(function(res) {
-            console.log('res :>> ', res)
-            items.value = res
-            const first = items.value[0] || { value: '' }
-            emit('update:modelValue', first.value)
-          })
-          .catch(function(error) {
-            items.value = []
-            emit('update:modelValue', null)
-            console.log('error :>> ', error)
-          })
-      } else {
-        emit('update:modelValue', null)
       }
     }
 
@@ -158,7 +116,6 @@ export default {
       customFieldName,
       onConfirm,
       onShowPicker,
-      optionItems,
       ...field(props, emit)
     }
   }
