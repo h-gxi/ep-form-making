@@ -29,53 +29,6 @@
               label-position="left"
               size="small"
             >
-              <event-editor
-                v-if="fieldEvents.onChange!==undefined"
-                v-model="fieldEvents.onChange"
-                :name="fieldConfig.name"
-                event-name="onChange"
-                :event-params="['value', 'formData']"
-              />
-              <event-editor
-                v-if="fieldEvents.onFocus!==undefined"
-                v-model="fieldEvents.onFocus"
-                :name="fieldConfig.name"
-                event-name="onFocus"
-                :event-params="['event']"
-              />
-              <event-editor
-                v-if="fieldEvents.onBlur!==undefined"
-                v-model="fieldEvents.onBlur"
-                :name="fieldConfig.name"
-                event-name="onBlur"
-                :event-params="['event']"
-              />
-              <event-editor
-                v-if="fieldEvents.onValidate!==undefined"
-                v-model="fieldEvents.onValidate"
-                :name="fieldConfig.name"
-                event-name="onValidate"
-                :event-params="['value', 'formData', 'callback']"
-              />
-            </el-form>
-          </el-tab-pane>
-          <el-tab-pane name="layout" label="布局">
-            <el-form
-              v-if="selected.id"
-              :model="fieldConfig"
-              style="padding: 10px;"
-              label-width="90px"
-              label-position="left"
-              size="small"
-            >
-              <el-form-item label="组件宽度">
-                <el-slider
-                  v-model="fieldConfig.width"
-                  :style="{padding: '0 5px'}"
-                  :step="2"
-                  :marks="{50: ''}"
-                />
-              </el-form-item>
               <el-form-item v-if="selected.type!=='card'" label="H5标签位置">
                 <el-select v-model="fieldConfig.labelPosition" placeholder="继承">
                   <el-option label="继承" value />
@@ -93,6 +46,7 @@
               </el-form-item>
             </el-form>
           </el-tab-pane>
+
           <el-tab-pane v-if="globalConfig.formConfigShow" name="form" label="全局">
             <el-form
               :model="settingConfig"
@@ -152,11 +106,10 @@
 
 <script>
 import { ref, computed, watch, getCurrentInstance, inject } from 'vue'
-import EventEditor from './event-editor.vue'
 import options from './options/index'
 
 export default {
-  components: { EventEditor, ...options },
+  components: { ...options },
   props: {
   /** 平台类型 PC/Pad/H5 */
     layoutType: {

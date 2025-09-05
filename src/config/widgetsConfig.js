@@ -6,7 +6,6 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       defaultValueType: 0, // 0自定义 1公式编辑
       defaultValue: '',
       defaultValueFunc: '', // 公式表达式
@@ -29,7 +28,6 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       defaultValue: '',
       maxlength: '3000',
       rows: 3,
@@ -57,7 +55,6 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       defaultValue: 0,
       min: 0,
       max: 9999,
@@ -78,7 +75,6 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       defaultValue: '1',
       optionItems: [
         { label: '选项一', value: '1' },
@@ -102,7 +98,6 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       defaultValue: [],
       optionItems: [
         { label: '选项一', value: '1' },
@@ -126,7 +121,6 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       defaultValue: '1',
       optionItems: [
         { label: '选项一', value: '1' },
@@ -155,7 +149,6 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       defaultValue: '',
       format: '', // 时间格式
       placeholder: '请选择',
@@ -179,7 +172,6 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       defaultValue: '',
       type: 'date',
       format: 'YYYY-MM-DD',
@@ -204,8 +196,7 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
-      // defaultValue: [],
+      defaultValue: [],
       optionItems: [
         { label: '部门一', value: '1', children: [{ label: '子部门', value: '11' }] },
         { label: '部门二', value: '2' },
@@ -231,7 +222,6 @@ export const basicFields = [
     icon: 'text-field',
     notFormItem: true, // 非表单项
     options: {
-      width: 100,
       defaultValue: 'This is a text',
       size: '', // 文字大小
       color: '', // 文字颜色
@@ -248,7 +238,6 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       inputAlign: 'left', // 输入框位置
       defaultValue: [],
       btn: '添加',
@@ -276,7 +265,6 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       type: 'png',
       penColor: '#000',
       lineWidth: 3,
@@ -300,7 +288,6 @@ export const complexFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       defaultValue: '',
       type: 'number',
       placeholder: '',
@@ -359,8 +346,7 @@ export const complexFields = [
     name: '请假组件',
     icon: 'leave',
     options: {
-      name: 'leave',
-      width: 100
+      name: 'leave'
     },
     // 公共变量
     publicVars: {
@@ -494,7 +480,6 @@ export const complexFields = [
         options: {
           name: 'Type',
           label: '请假类型',
-          width: 100,
           defaultValue: '',
           optionItems: [{ label: '年假', value: '1' }, { label: '事假', value: '2' }, { label: '病假', value: '3' }, { label: '调休假', value: '4' }, { label: '婚假', value: '5' }, { label: '丧假', value: '6' }, { label: '产假', value: '7' }, { label: '陪产假', value: '8' }, { label: '产检假', value: '9' }, { label: '哺乳假', value: '10' }, { label: '陪考假', value: '11' }, { label: '其他', value: '12' }],
           source: 'static',
@@ -513,7 +498,6 @@ export const complexFields = [
         options: {
           name: 'BTime',
           label: '开始时间',
-          width: 100,
           defaultValue: '',
           type: 'datetime',
           format: '',
@@ -533,7 +517,6 @@ export const complexFields = [
         options: {
           name: 'ETime',
           label: '结束时间',
-          width: 100,
           defaultValue: '',
           type: 'datetime',
           format: '',
@@ -550,7 +533,6 @@ export const complexFields = [
         options: {
           name: 'leaveDays',
           label: '请假时长',
-          width: 100,
           defaultValue: '',
           type: 'number',
           placeholder: '',
@@ -609,7 +591,6 @@ export const complexFields = [
         options: {
           name: 'remark',
           label: '请假事由',
-          width: 100,
           labelPosition: 'top',
           inputAlign: 'left',
           defaultValue: '',
@@ -628,7 +609,6 @@ export const complexFields = [
         options: {
           name: 'fileupload103853',
           label: '附件',
-          width: 100,
           labelPosition: 'top',
           inputAlign: 'left',
           defaultValue: [],
@@ -655,8 +635,7 @@ export const complexFields = [
     name: '自定义组件',
     icon: 'card-field',
     options: {
-      name: '',
-      width: 100
+      name: ''
     },
     // 公共变量
     publicVars: {},
@@ -670,7 +649,6 @@ export const complexFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       defaultValue: [],
       selectType: false, // 可选范围 默认全部
       selectRange: [], // 选择审批
@@ -687,7 +665,6 @@ export const complexFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       type: 'number',
       min: 0,
       max: 999999999999999,
@@ -707,7 +684,6 @@ export const complexFields = [
     options: {
       name: '',
       label: '',
-      width: 100,
       defaultValue: '',
       maxlength: '20',
       selectSumName: '', // 关联金额

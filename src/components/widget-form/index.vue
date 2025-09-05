@@ -25,7 +25,7 @@
             @update="onDragUpdate"
           >
             <template #item="{ element: widget, index }">
-              <div v-if="widget.type==='card'" :style="itemStype(widget.options.width)">
+              <div v-if="widget.type==='card'" style="width: 100%;">
                 <component
                   :is="`m-${widget.type}`"
                   v-slot="{components}"
@@ -65,7 +65,7 @@
                   </draggable>
                 </component>
               </div>
-              <div v-else :style="itemStype(widget.options.width)">
+              <div v-else style="width: 100%;">
                 <component
                   :is="`m-${widget.type}`"
                   v-model="formModel[widget.options.name]"
@@ -129,12 +129,6 @@ export default {
       return {}
     })
 
-    const itemStype = (width) => {
-      return {
-        width: width + '%'
-      }
-    }
-
     const labelWidth = computed(() => props.formConfig && props.formConfig.labelWidth || '100px')
     const size = computed(() => props.formConfig && props.formConfig.size || 'default')
     const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'left')
@@ -179,7 +173,6 @@ export default {
     return {
       panelHeight,
       cardStyle,
-      itemStype,
       labelWidth,
       labelPosition,
       size,

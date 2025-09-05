@@ -64,7 +64,7 @@
       <div
         v-for="(widget,index) in widgetList"
         :key="index"
-        :style="itemStype(widget.options.width)"
+        style="width: 100%;"
       >
         <div v-if="widget.type==='correlation' && widget.permission<2">
           <component
@@ -139,12 +139,6 @@ export default {
   },
   emits: ['change'],
   setup(props, { emit }) {
-    const itemStype = (width) => {
-      return {
-        width: width + '%'
-      }
-    }
-
     /** H5 标签对齐方式，只允许上和左对齐方式 */
     const labelPosition = computed(() => {
       const position = props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition || 'left'
@@ -253,7 +247,6 @@ export default {
     }
 
     return {
-      itemStype,
       labelPosition,
       labelWidth,
       size,
