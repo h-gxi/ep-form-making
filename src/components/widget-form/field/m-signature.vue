@@ -1,7 +1,6 @@
 <template>
   <van-field
     v-if="h5"
-    ref="fieldRef"
     v-model="fieldModel"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
@@ -56,7 +55,6 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
     const { proxy } = getCurrentInstance()
     const show = ref(false)
     const showOverlay = ref(false)
@@ -76,7 +74,6 @@ export default {
     }
 
     return {
-      fieldRef,
       show,
       showOverlay,
       onClick,

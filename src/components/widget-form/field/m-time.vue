@@ -28,7 +28,6 @@
   >
     <el-time-picker
       v-if="!isDetail"
-      ref="fieldRef"
       v-model="fieldModel"
       style="display: inline-flex;"
       :style="{width: '100%'}"
@@ -48,7 +47,6 @@
   </widget-form-item>
   <van-popup v-model:show="showPicker" round position="bottom">
     <van-time-picker
-      ref="fieldRef"
       v-model="currentTime"
       :title="item.options.label"
       :columns-type="columnsType"
@@ -71,7 +69,6 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
     const showPicker = ref(false)
     const currentTime = ref(['12', '00', '00'])
     const columnsType = ['hour', 'minute', 'second']
@@ -98,7 +95,6 @@ export default {
     }
 
     return {
-      fieldRef,
       showPicker,
       currentTime,
       columnsType,

@@ -2,7 +2,6 @@
   <van-field
     v-if="h5"
     v-show="designer || item.options && !item.options.hidden"
-    ref="fieldRef"
     v-model="fieldModel"
     type="text"
     :name="item.options && item.options.name"
@@ -30,7 +29,6 @@
   >
     <el-input
       v-if="!isDetail"
-      ref="fieldRef"
       v-model="fieldModel"
       :readonly="designer || item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
@@ -52,8 +50,6 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
-
     let timeout
     watch(() => props.formData, data => {
       const { selectSumName } = props.item.options
@@ -163,7 +159,6 @@ export default {
     }
 
     return {
-      fieldRef,
       ...field(props, emit)
     }
   }

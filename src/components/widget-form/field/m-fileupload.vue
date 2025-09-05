@@ -16,7 +16,6 @@
     >
       <template #input>
         <van-uploader
-          ref="fieldRef"
           v-model="fileList"
           :max-count="isDetail? 0 : item.options && item.options.limit"
           :max-size="fileMaxSize"
@@ -63,7 +62,6 @@
     :show-message="!isDetail"
   >
     <el-upload
-      ref="fieldRef"
       v-model:file-list="fileList"
       :style="{width: '100%'}"
       :class="[{hiddenUploadBtn}]"
@@ -174,10 +172,10 @@
 <script>
 import _ from 'lodash'
 import Compressor from 'compressorjs'
-import { ref, computed, watch, getCurrentInstance, onMounted } from 'vue'
+import { ref, computed, watch, getCurrentInstance } from 'vue'
 import props from './props'
 import field from './field'
-import { getFileType, downloadByBlob, isImageType, getIconByFileType, savePicture } from '../../../utils'
+import { getFileType, isImageType, getIconByFileType, savePicture } from '../../../utils'
 import { showToast } from 'vant'
 
 export default {
@@ -186,8 +184,6 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const { proxy } = getCurrentInstance()
-
-    const fieldRef = ref(null)
     const showViewer = ref(false)
 
     /** 预览图片 */
@@ -485,7 +481,6 @@ export default {
     }
 
     return {
-      fieldRef,
       preview,
       imageIndex,
       showViewer,

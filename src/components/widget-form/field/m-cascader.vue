@@ -26,7 +26,6 @@
     :show-message="!isDetail"
   >
     <el-cascader
-      ref="fieldRef"
       v-model="fieldModel"
       style="flex:1"
       :options="item.options.optionItems"
@@ -40,7 +39,6 @@
   </widget-form-item>
   <van-popup v-model:show="showPicker" round position="bottom">
     <van-cascader
-      ref="fieldRef"
       v-model="cascaderValue"
       title="请选择所在地区"
       :options="item.options.optionItems"
@@ -61,7 +59,6 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
     const showPicker = ref(false)
     const valueTxt = ref('')
     const cascaderValue = ref('')
@@ -95,7 +92,6 @@ export default {
     }
 
     return {
-      fieldRef,
       showPicker,
       valueTxt,
       cascaderValue,

@@ -1,7 +1,6 @@
 <template>
   <van-field
     v-if="h5"
-    ref="fieldRef"
     v-model="valueTxt"
     :is-link="!isDetail"
     :border="!isDetail"
@@ -29,7 +28,6 @@
   >
     <el-select
       v-if="!isDetail"
-      ref="fieldRef"
       v-model="fieldModel"
       value-key="value"
       style="flex:1"
@@ -67,7 +65,6 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
     const showPicker = ref(false)
     const valueTxt = ref('')
 
@@ -106,7 +103,6 @@ export default {
     }
 
     return {
-      fieldRef,
       showPicker,
       valueTxt,
       customFieldName,

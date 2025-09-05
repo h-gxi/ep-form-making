@@ -13,7 +13,6 @@
   >
     <template #input>
       <van-checkbox-group
-        ref="fieldRef"
         v-model="fieldModel"
         :disabled="isDetail || item.options && item.options.disabled"
         :direction="item.options && item.options.inline? 'horizontal':'vertical'"
@@ -40,7 +39,6 @@
     :show-message="!isDetail"
   >
     <el-checkbox-group
-      ref="fieldRef"
       v-model="fieldModel"
       :disabled="isDetail || item.options && item.options.disabled"
     >
@@ -75,10 +73,7 @@ export default {
   props: checkboxProps,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
-
     return {
-      fieldRef,
       ...field(props, emit)
     }
   }

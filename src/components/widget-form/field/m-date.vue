@@ -29,7 +29,6 @@
   >
     <el-date-picker
       v-if="!isDetail"
-      ref="fieldRef"
       v-model="fieldModel"
       :type="type"
       style="display: inline-flex;"
@@ -51,7 +50,6 @@
   <van-popup v-model:show="showPicker" round position="bottom">
     <van-picker
       v-if="type==='datetime'"
-      ref="fieldRef"
       v-model="currentDate"
       :title="item.options.label"
       :columns="columns"
@@ -61,7 +59,6 @@
     />
     <van-date-picker
       v-else
-      ref="fieldRef"
       v-model="currentDate1"
       :title="item.options.label"
       @confirm="onConfirm"
@@ -90,7 +87,6 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
     const showPicker = ref(false)
     const day = moment().toObject()
     const currentDate1 = ref([day.years, day.months + 1, day.date])
@@ -147,7 +143,6 @@ export default {
     }
 
     return {
-      fieldRef,
       showPicker,
       currentDate,
       currentDate1,

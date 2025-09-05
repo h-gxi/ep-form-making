@@ -13,7 +13,6 @@
   >
     <template #input>
       <van-radio-group
-        ref="fieldRef"
         v-model="fieldModel"
         :disabled="isDetail || item.options && item.options.disabled"
         :direction="item.options && item.options.inline? 'horizontal':'vertical'"
@@ -40,7 +39,6 @@
     :show-message="!isDetail"
   >
     <el-radio-group
-      ref="fieldRef"
       v-model="fieldModel"
       :disabled="isDetail || item.options && item.options.disabled"
     >
@@ -68,10 +66,7 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
-
     return {
-      fieldRef,
       ...field(props, emit)
     }
   }

@@ -2,7 +2,6 @@
   <van-field
     v-if="h5"
     v-show="designer || item.options && !item.options.hidden"
-    ref="fieldRef"
     v-model="fieldModel"
     type="number"
     :name="item.options && item.options.name"
@@ -30,7 +29,6 @@
   >
     <el-input
       v-if="!isDetail"
-      ref="fieldRef"
       :key="item.options.type"
       v-model="fieldModel"
       type="text"
@@ -58,8 +56,6 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
-
     const append = computed(() => {
       if (props.item.options.append) {
         return props.item.options.append
@@ -177,7 +173,6 @@ export default {
     }, { deep: true })
 
     return {
-      fieldRef,
       append,
       ...field(props, emit)
     }

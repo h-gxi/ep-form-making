@@ -1,7 +1,6 @@
 <template>
   <van-field
     v-if="h5"
-    ref="fieldRef"
     :key="isDetail"
     v-model="fieldModel"
     type="textarea"
@@ -38,7 +37,6 @@
   >
     <el-input
       v-if="!isDetail"
-      ref="fieldRef"
       v-model="fieldModel"
       type="textarea"
       :disabled="item.options && item.options.disabled"
@@ -63,8 +61,6 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
-
     const autosize = computed(() => {
       if (props.h5) {
         return props.item.options.autosize
@@ -76,7 +72,6 @@ export default {
     })
 
     return {
-      fieldRef,
       autosize,
       ...field(props, emit)
     }

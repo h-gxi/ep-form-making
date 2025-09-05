@@ -1,7 +1,6 @@
 <template>
   <van-field
     v-if="h5"
-    ref="fieldRef"
     class="m-van-cell"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
