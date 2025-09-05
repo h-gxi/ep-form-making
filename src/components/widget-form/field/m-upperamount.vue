@@ -21,7 +21,7 @@
     v-else
     v-show="designer || item.options && !item.options.hidden"
     :designer="designer"
-    :widget-list="list"
+    :widget-list="widgetList"
     :item="item"
     :rules="isDetail? []:rules"
     :index="index"

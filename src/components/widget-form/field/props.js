@@ -5,7 +5,7 @@ export default {
     default: false
   },
   /** 组件列表 */
-  list: {
+  widgetList: {
     type: Array,
     default: []
   },

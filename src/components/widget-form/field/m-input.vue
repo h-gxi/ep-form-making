@@ -28,7 +28,7 @@
     v-else
     v-show="designer || item.options && !item.options.hidden"
     :designer="designer"
-    :widget-list="list"
+    :widget-list="widgetList"
     :item="item"
     :rules="isDetail? []:rules"
     :index="index"
@@ -74,8 +74,8 @@ export default {
     })
 
     const formFields = computed(() => {
-      const arr = props.list.filter(x => ExcelFields.includes(x.type) && x.id !== props.item.id)
-      const card = props.list.find(x => x.type === 'card')
+      const arr = props.widgetList.filter(x => ExcelFields.includes(x.type) && x.id !== props.item.id)
+      const card = props.widgetList.find(x => x.type === 'card')
       if (card && Array.isArray(card.components)) {
         const components = card.components.filter(x => ExcelFields.includes(x.type) && x.id !== props.item.id)
         arr.push(...components)
@@ -84,7 +84,7 @@ export default {
     })
 
     // 创建服务实例
-    const card = props.list.find(x => x.type === 'card')
+    const card = props.widgetList.find(x => x.type === 'card')
     const CONFIG = {
       publicVars: card?.options.publicVars || {},
       formula: props.item.options.defaultValueFunc
