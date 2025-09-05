@@ -23,9 +23,10 @@
           </el-tab-pane>
           <el-tab-pane name="advanced" label="高级">
             <el-form
-              v-if="fieldEvents!==undefined"
-              :model="fieldEvents"
-              label-width="80px"
+              v-if="selected.id"
+              :model="fieldConfig"
+              style="padding: 10px;"
+              label-width="90px"
               label-position="left"
               size="small"
             >
@@ -150,7 +151,6 @@ export default {
     const rightTabs = ref('form')
 
     const fieldConfig = computed(() => props.selected.options || {})
-    const fieldEvents = computed(() => props.selected.events)
     const settingConfig = computed(() => props.formConfig)
 
     const handleChange = () => {
@@ -200,7 +200,6 @@ export default {
       panelHeight,
       rightTabs,
       fieldConfig,
-      fieldEvents,
       settingConfig,
       tableData,
       handleChange,
