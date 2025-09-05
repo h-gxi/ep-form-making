@@ -144,17 +144,17 @@ function isFunctionString(str) {
 }
 
 const treeData = computed(() => {
-  if (!selected.value.publicVars) return []
-  return objToTree(selected.value.publicVars)
+  if (!selected.value.options.publicVars) return []
+  return objToTree(selected.value.options.publicVars)
 })
 
 const selectedValue = ref('')
 const handleNodeClick = (data) => {
-  selectedValue.value = selected.value.publicVars[data.label]
+  selectedValue.value = selected.value.options.publicVars[data.label]
 }
 const remove = (node, data) => {
-  if (selected.value && selected.value.publicVars && data && data.label) {
-    delete selected.value.publicVars[data.label]
+  if (selected.value && selected.value.options.publicVars && data && data.label) {
+    delete selected.value.options.publicVars[data.label]
   }
 }
 const edit = (node, data) => {
@@ -181,17 +181,17 @@ const handleSave = () => {
     return
   }
   // 判断变量名称是否重复
-  if (!isEdit.value && selected.value.publicVars && selected.value.publicVars[variableName.value.trim()]) {
+  if (!isEdit.value && selected.value.options.publicVars && selected.value.options.publicVars[variableName.value.trim()]) {
     proxy.$message.error('变量名称已存在，请更换一个.')
     return
   }
   try {
-    selected.value.publicVars[variableName.value.trim()] = JSON.parse(variableCode.value)
+    selected.value.options.publicVars[variableName.value.trim()] = JSON.parse(variableCode.value)
   } catch (e) {
-    selected.value.publicVars[variableName.value.trim()] = variableCode.value
+    selected.value.options.publicVars[variableName.value.trim()] = variableCode.value
   }
 
-  console.log('selected.value.publicVars :>> ', selected.value.publicVars)
+  // console.log('selected.value.options.publicVars :>> ', selected.value.options.publicVars)
   dialogCode.value = false
 }
 </script>

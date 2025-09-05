@@ -131,7 +131,7 @@
 import { ref, defineProps, toRefs, computed, watch } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
-import { ExcelFields, FastCodes, strTofunc } from '../../widget-form/field/excelFormulaParser'
+import { ExcelFields, FastCodes, FastPublicVars, strTofunc } from '../../widget-form/field/excelFormulaParser'
 
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig, formConfig, widgetList } = toRefs(props)
@@ -549,8 +549,8 @@ const formFields = computed(() => {
     })
     arr.push(...names)
   }
-  if (config && config.publicVars) {
-    const copypublicVars = JSON.parse(JSON.stringify(config.publicVars))
+  if (config && config.options.publicVars) {
+    const copypublicVars = JSON.parse(JSON.stringify(config.options.publicVars))
     strTofunc(copypublicVars)
     arr.push(...objToList(copypublicVars))
   }
@@ -592,6 +592,10 @@ const showFastCodeLinks = computed(() => {
 // 使用快速公式
 const onFastCode = (n) => {
   editorRef.value.setValue(FastCodes[n])
+  const config = widgetList.value.find(x => x.type === 'card')
+  if (config && config.options.publicVars) {
+    config.options.publicVars = FastPublicVars[n]
+  }
 }
 
 watch(dialogCode, val => {

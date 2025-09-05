@@ -86,7 +86,7 @@ export default {
     // 创建服务实例
     const card = props.list.find(x => x.type === 'card')
     const CONFIG = {
-      publicVars: card?.publicVars || {},
+      publicVars: card?.options.publicVars || {},
       formula: props.item.options.defaultValueFunc
     }
     // console.log('CONFIG :>> ', CONFIG)
