@@ -25,25 +25,10 @@
         <el-input v-model="fieldConfig.append" maxlength="3" placeholder="请输入后置显示文字" />
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.maxlength!==undefined && fieldConfig.type!=='number' && hideOptions('maxlength')" label="长度限制">
+      <el-form-item v-if="fieldConfig.maxlength!==undefined && hideOptions('maxlength')" label="长度限制">
         <el-input v-model="fieldConfig.maxlength" type="number" min="1" max="20" placeholder="最大字符长度" @blur="limitInput" />
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.type==='number' && hideOptions('min')" label="最小值">
-        <el-input-number
-          v-model="fieldConfig.min"
-          :min="0"
-          :max="fieldConfig.max"
-          controls-position="right"
-        />
-      </el-form-item>
-      <el-form-item v-if="fieldConfig.type==='number' && hideOptions('max')" label="最大值">
-        <el-input-number
-          v-model="fieldConfig.max"
-          :min="fieldConfig.min"
-          controls-position="right"
-        />
-      </el-form-item>
       <el-form-item v-if="fieldConfig.showWordLimit!==undefined && hideOptions('showWordLimit')" label="显示计数器">
         <el-switch v-model="fieldConfig.showWordLimit" size="default" />
       </el-form-item>

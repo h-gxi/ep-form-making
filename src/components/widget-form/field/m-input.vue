@@ -2,9 +2,8 @@
   <van-field
     v-if="h5"
     v-show="designer || item.options && !item.options.hidden"
-    ref="fieldRef"
     v-model="fieldModel"
-    :type="item.options && item.options.type"
+    type="text"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
@@ -21,7 +20,7 @@
     :input-align="item.options && item.options.inputAlign || undefined"
     autocomplete="off"
     @focus="handleFocusEvent"
-    @blur="limitInput(fieldModel) && handleBlurEvent"
+    @blur="handleBlurEvent"
   >
     <template v-if="append" #button>
       {{ append }}
@@ -39,20 +38,16 @@
   >
     <el-input
       v-if="!isDetail"
-      ref="fieldRef"
-      :key="item.options.type"
       v-model="fieldModel"
-      :type="item.options && item.options.type"
+      type="text"
       :disabled="item.options && item.options.disabled"
       :readonly="designer || item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
       :maxlength="item.options && item.options.maxlength"
       :show-word-limit="item.options && item.options.showWordLimit"
-      :min="item.options && item.options.min"
-      :max="item.options && item.options.max"
       @focus="handleFocusEvent"
-      @blur="limitInput(fieldModel) && handleBlurEvent"
+      @blur="handleBlurEvent"
     >
       <template v-if="append" #append>{{ append }}</template>
     </el-input>
@@ -75,31 +70,12 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
-
     const append = computed(() => {
       if (props.item.options.append) {
         return props.item.options.append
       }
       return ''
     })
-
-    /** 当number类型时限制输入大小范围 */
-    const limitInput = (val) => {
-      if (props.item.options.type === 'number') {
-        const limitMin = props.item.options.min || 0
-        const limitMax = props.item.options.max || 9
-        if (val > limitMax) {
-          emit('update:modelValue', String(limitMax))
-          return false
-        }
-        if (val < limitMin) {
-          emit('update:modelValue', String(limitMin))
-          return false
-        }
-      }
-      return true
-    }
 
     const formFields = computed(() => {
       const arr = props.list.filter(x => ExcelFields.includes(x.type) && x.id !== props.item.id)
@@ -134,9 +110,7 @@ export default {
     }, { deep: true })
 
     return {
-      fieldRef,
       append,
-      limitInput,
       ...field(props, emit)
     }
   }

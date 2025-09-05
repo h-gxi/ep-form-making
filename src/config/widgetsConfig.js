@@ -10,7 +10,6 @@ export const basicFields = [
       defaultValueType: 0, // 0自定义 1公式编辑
       defaultValue: '',
       defaultValueFunc: '', // 公式表达式
-      type: 'text',
       maxlength: '20',
       showWordLimit: false,
       placeholder: '可以填写任意文本',
@@ -21,12 +20,6 @@ export const basicFields = [
       workflow: true, // 加入审批流程条件使用
       required: false,
       requiredMessage: '不能为空！'
-    },
-    events: {
-      onChange: '',
-      onFocus: '',
-      onBlur: '',
-      onValidate: ''
     }
   },
   {
@@ -55,11 +48,6 @@ export const basicFields = [
     details: {
       hideLabel: false, // 是否隐藏标签名称
       extraClass: '' // 额外样式
-    },
-    events: {
-      onChange: '',
-      onFocus: '',
-      onBlur: ''
     }
   },
   {
@@ -70,8 +58,7 @@ export const basicFields = [
       name: '',
       label: '',
       width: 100,
-      defaultValue: '',
-      type: 'number',
+      defaultValue: 0,
       min: 0,
       max: 9999,
       placeholder: '只能填写数字',
@@ -82,12 +69,6 @@ export const basicFields = [
       workflow: true,
       required: false,
       requiredMessage: '不能为空！'
-    },
-    events: {
-      onChange: '',
-      onFocus: '',
-      onBlur: '',
-      onValidate: ''
     }
   },
   {

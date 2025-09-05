@@ -2,9 +2,8 @@
   <van-field
     v-if="h5"
     v-show="designer || item.options && !item.options.hidden"
-    ref="fieldRef"
     v-model="fieldModel"
-    :type="item.options && item.options.type"
+    type="number"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
@@ -39,10 +38,8 @@
   >
     <el-input
       v-if="!isDetail"
-      ref="fieldRef"
-      :key="item.options.type"
       v-model="fieldModel"
-      :type="item.options && item.options.type"
+      type="number"
       :disabled="item.options && item.options.disabled"
       :readonly="designer || item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
@@ -73,8 +70,6 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const fieldRef = ref(null)
-
     const append = computed(() => {
       if (props.item.options.append) {
         return props.item.options.append
@@ -84,23 +79,20 @@ export default {
 
     /** 当number类型时限制输入大小范围 */
     const limitInput = (val) => {
-      if (props.item.options.type === 'number') {
-        const limitMin = props.item.options.min || 0
-        const limitMax = props.item.options.max || 9
-        if (val > limitMax) {
-          emit('update:modelValue', String(limitMax))
-          return false
-        }
-        if (val < limitMin) {
-          emit('update:modelValue', String(limitMin))
-          return false
-        }
+      const limitMin = props.item.options.min || 0
+      const limitMax = props.item.options.max || 9
+      if (val > limitMax) {
+        emit('update:modelValue', limitMax)
+        return false
+      }
+      if (val < limitMin) {
+        emit('update:modelValue', limitMin)
+        return false
       }
       return true
     }
 
     return {
-      fieldRef,
       append,
       limitInput,
       ...field(props, emit)

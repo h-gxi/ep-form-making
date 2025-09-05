@@ -197,24 +197,19 @@ export default {
           name: id,
           label: '',
           width: 100,
+          defaultValueType: 0, // 0自定义 1公式编辑
           defaultValue: '',
-          type: 'text',
-          min: 0, // number类型限制
-          max: 9,
-          maxlength: '', // 仅text类型时限制
+          defaultValueFunc: '', // 公式表达式
+          maxlength: '20',
+          showWordLimit: false,
           placeholder: '可以填写任意文本',
           append: '',
           disabled: false,
           readonly: false,
           clearable: false,
-          required: true,
+          workflow: true, // 加入审批流程条件使用
+          required: false,
           requiredMessage: '不能为空！'
-        },
-        events: {
-          onChange: '',
-          onFocus: '',
-          onBlur: '',
-          onValidate: ''
         }
       })
       showAdd.value = false
@@ -231,23 +226,18 @@ export default {
           name: id,
           label: '',
           width: 100,
-          defaultValue: '',
-          type: 'number', // number 只允许输入数字
-          min: 0, // number类型限制
-          max: 99999999999,
+          defaultValue: 0,
+          type: 'number',
+          min: 0,
+          max: 9999,
           placeholder: '只能填写数字',
           append: '',
           disabled: false,
           readonly: false,
           clearable: false,
-          required: true,
+          workflow: true,
+          required: false,
           requiredMessage: '不能为空！'
-        },
-        events: {
-          onChange: '',
-          onFocus: '',
-          onBlur: '',
-          onValidate: ''
         }
       })
       showAdd.value = false
@@ -265,7 +255,7 @@ export default {
           label: '',
           width: 100,
           defaultValue: '',
-          maxlength: '200',
+          maxlength: '3000',
           rows: 3,
           autosize: true,
           showWordLimit: true,
@@ -275,13 +265,9 @@ export default {
           placeholder: '可以填写任意文本',
           disabled: false,
           readonly: false,
-          required: true,
+          workflow: false,
+          required: false,
           requiredMessage: '不能为空！'
-        },
-        events: {
-          onChange: '',
-          onFocus: '',
-          onBlur: ''
         }
       })
       showAdd.value = false
