@@ -1,8 +1,8 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item v-if="fieldConfig.horizontal!==undefined && hideOptions('horizontal')" label="排列方式">
-        <el-radio-group v-model="fieldConfig.horizontal" class="ep-setting-panel-container__radio-group">
+      <el-form-item v-if="fieldConfig.inline!==undefined && hideOptions('inline')" label="排列方式">
+        <el-radio-group v-model="fieldConfig.inline" class="ep-setting-panel-container__radio-group">
           <el-radio-button label="水平排列" :value="true" />
           <el-radio-button label="垂直排列" :value="false" />
         </el-radio-group>

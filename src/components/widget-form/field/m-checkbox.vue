@@ -16,14 +16,14 @@
         ref="fieldRef"
         v-model="fieldModel"
         :disabled="isDetail || item.options && item.options.disabled"
-        :direction="item.options && item.options.horizontal? 'horizontal':'vertical'"
+        :direction="item.options && item.options.inline? 'horizontal':'vertical'"
       >
         <van-checkbox
           v-for="(r, i) in item.options.optionItems"
           :key="i"
           :name="r.value"
           :disabled="r.disabled"
-          :style="{marginBottom: item.options && item.options.horizontal? '0':'8px'}"
+          :style="{marginBottom: item.options && item.options.inline? '0':'8px'}"
         >
           {{ r.label }}
         </van-checkbox>
@@ -50,7 +50,7 @@
         :label="r.value"
         :value="r.value"
         :disabled="r.disabled"
-        :style="{width: item.options.horizontal ? 'auto':'100%'}"
+        :style="{width: item.options.inline ? 'auto':'100%'}"
       >
         {{ r.label }}
       </el-checkbox>

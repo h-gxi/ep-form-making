@@ -288,7 +288,7 @@ export default {
             { label: '选项二', value: '2' },
             { label: '选项三', value: '3' }
           ],
-          horizontal: true, // 水平排列
+          inline: true, // 是否显示为一行
           disabled: false,
           workflow: true,
           required: false,
@@ -314,7 +314,7 @@ export default {
             { label: '选项二', value: '2' },
             { label: '选项三', value: '3' }
           ],
-          horizontal: true, // 水平排列
+          inline: true, // 是否显示为一行
           disabled: false,
           workflow: true,
           required: false,
