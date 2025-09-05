@@ -17,11 +17,11 @@
             item-key="id"
             v-bind="dragOptions"
             :component-data="componentData"
-            :list="list"
+            :list="widgetList"
             :move="checkMove"
             @start="dragging = true"
             @end="dragging = false"
-            @add="(evt) => onDragAdd(evt, list)"
+            @add="(evt) => onDragAdd(evt, widgetList)"
             @update="onDragUpdate"
           >
             <template #item="{ element: widget, index }">
@@ -31,7 +31,7 @@
                   v-slot="{components}"
                   v-model="formModel[widget.options.name]"
                   :form-data="formModel"
-                  :list="list"
+                  :list="widgetList"
                   :item="widget"
                   :index="index"
                   :designer="true"
@@ -70,7 +70,7 @@
                   :is="`m-${widget.type}`"
                   v-model="formModel[widget.options.name]"
                   :form-data="formModel"
-                  :list="list"
+                  :list="widgetList"
                   :item="widget"
                   :index="index"
                   :designer="true"
@@ -79,7 +79,7 @@
             </template>
           </draggable>
         </el-form>
-        <div v-if="list.length === 0" class="form-empty">从左侧拖拽或点击来添加字段</div>
+        <div v-if="widgetList.length === 0" class="form-empty">从左侧拖拽或点击来添加字段</div>
       </el-scrollbar>
     </el-card>
   </div>
@@ -103,8 +103,8 @@ export default {
       type: Number,
       default: 0
     },
-    /** Json表单 */
-    list: {
+    /** 组件列表 */
+    widgetList: {
       type: Array,
       default: null
     },
@@ -154,10 +154,10 @@ export default {
     const setSelected = inject('setSelected', null)
 
     /** 拖拽组件进入表单时触发 */
-    const onDragAdd = (evt, list) => {
+    const onDragAdd = (evt, widgetList) => {
       const newIndex = evt.newIndex
-      if (list[newIndex]) {
-        setSelected(list[newIndex])
+      if (widgetList[newIndex]) {
+        setSelected(widgetList[newIndex])
       }
     }
 

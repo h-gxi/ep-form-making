@@ -25,7 +25,7 @@
     <div v-if="designerSelected" class="drag-action">
       <el-button-group>
         <el-button :disabled="index==0" type="primary" icon="Top" size="small" @click.stop="moveup" />
-        <el-button :disabled="index==list.length-1" type="primary" icon="Bottom" size="small" @click.stop="movedown" />
+        <el-button :disabled="index==widgetList.length-1" type="primary" icon="Bottom" size="small" @click.stop="movedown" />
         <el-button :disabled="removeDisabled" type="primary" icon="Delete" size="small" @click.stop="remove" />
       </el-button-group>
     </div>
@@ -42,7 +42,7 @@ export default {
       default: false
     },
     /** 组件列表 */
-    list: {
+    widgetList: {
       type: Array,
       default: () => []
     },
@@ -92,7 +92,7 @@ export default {
       return false
     })
 
-    const list = computed(() => props.list)
+    const list = computed(() => props.widgetList)
 
     const moveup = () => {
       if (Array.isArray(list.value)) {

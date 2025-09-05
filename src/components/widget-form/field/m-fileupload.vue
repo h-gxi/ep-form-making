@@ -55,7 +55,7 @@
     v-show="!item.options.camera||designer"
     class="ep-fileupload"
     :designer="designer"
-    :list="list"
+    :widget-list="list"
     :item="item"
     :rules="(item.options.camera||isDetail)?[]:rules"
     :index="index"

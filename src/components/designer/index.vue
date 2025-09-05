@@ -65,7 +65,7 @@
       </el-header>
       <el-main>
         <widget-form
-          :list="state.widgetList"
+          :widget-list="state.widgetList"
           :form-config="state.formConfig"
           :layout-type="layoutType"
           :height="formHeight"
