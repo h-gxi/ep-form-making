@@ -86,7 +86,7 @@
 
   <el-dialog
     v-model="dialogPreview"
-    :title="dialogTitle"
+    title="预览"
     :width="isH5 ? '375px':'50%'"
     :close-on-click-modal="false"
     :close-on-press-escape="false"

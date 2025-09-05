@@ -299,7 +299,7 @@ export default {
     /** 移除图片 */
     const handleRemove = (file) => {
       const { isDetail } = field(props, emit)
-      if (isDetail) {
+      if (isDetail.value) {
         return false
       }
       fileList.value.splice(fileList.value.indexOf(file), 1)
