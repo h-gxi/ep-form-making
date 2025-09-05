@@ -13,6 +13,7 @@
   >
     <template #input>
       <van-radio-group
+        v-if="!isDetail"
         v-model="fieldModel"
         :disabled="isDetail || item.options && item.options.disabled"
         :direction="item.options && item.options.inline? 'horizontal':'vertical'"
@@ -27,6 +28,9 @@
           {{ r.label }}
         </van-radio>
       </van-radio-group>
+      <div v-else>
+        {{ fieldModelText }}
+      </div>
     </template>
   </van-field>
   <widget-form-item
@@ -39,6 +43,7 @@
     :show-message="!isDetail"
   >
     <el-radio-group
+      v-if="!isDetail"
       v-model="fieldModel"
       :disabled="isDetail || item.options && item.options.disabled"
     >
@@ -53,11 +58,14 @@
         {{ r.label }}
       </el-radio>
     </el-radio-group>
+    <div v-else>
+      {{ fieldModelText }}
+    </div>
   </widget-form-item>
 </template>
 
 <script>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -66,8 +74,28 @@ export default {
   props,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
+    const fieldModel = computed({
+      get() {
+        return props.modelValue
+      },
+      set(val) {
+        emit('update:modelValue', val)
+      }
+    })
+
+    const fieldModelText = computed(() => {
+      if (Array.isArray(props.item.options.optionItems)) {
+        const option = props.item.options.optionItems.find((x) => x.value === fieldModel.value)
+        if (option) {
+          return option.label
+        }
+      }
+      return '--'
+    })
+
     return {
-      ...field(props, emit)
+      ...field(props, emit),
+      fieldModelText
     }
   }
 }
