@@ -62,7 +62,6 @@ export const basicFields = [
       append: '',
       disabled: false,
       readonly: false,
-      clearable: false,
       workflow: true,
       required: false,
       requiredMessage: '不能为空！'
@@ -86,9 +85,6 @@ export const basicFields = [
       workflow: true,
       required: false,
       requiredMessage: '不能为空！'
-    },
-    events: {
-      onChange: ''
     }
   },
   {
@@ -109,9 +105,6 @@ export const basicFields = [
       workflow: true,
       required: false,
       requiredMessage: '不能为空！'
-    },
-    events: {
-      onChange: ''
     }
   },
   {
@@ -210,23 +203,31 @@ export const basicFields = [
     }
   },
   {
-    type: 'text',
-    name: '文字描述',
-    icon: 'text-field',
-    notFormItem: true, // 非表单项
+    type: 'fileupload',
+    name: '图片',
+    icon: 'picture',
     options: {
-      defaultValue: 'This is a text',
-      size: '', // 文字大小
-      color: '', // 文字颜色
-      left: '', // 左边距
-      right: '', // 右边距
-      top: '', // 上边距
-      bottom: '18px' // 下边距
+      name: '',
+      label: '',
+      defaultValue: [],
+      btn: '添加',
+      camera: false, // 手机端仅拍照上传
+      action: '/api/basic/image-manage/upload', // 上传接口
+      actionBlob: '/api/basic/image-manage', // 服务器地址
+      reduce: 1, // 使用压缩图片上传 0原图 1高清无损 2高质量
+      limit: 10, // 最大数量
+      fileMaxSize: 10, // 文件大小MB
+      listType: 'picture-card', // 文件列表类型
+      fileTypes: ['jpg'],
+      tip: '最多上传10个图片', // 提示
+      disabled: false,
+      required: true,
+      requiredMessage: '不能为空！'
     }
   },
   {
     type: 'fileupload',
-    name: '附件上传',
+    name: '附件',
     icon: 'fileupload',
     options: {
       name: '',

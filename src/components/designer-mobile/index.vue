@@ -94,6 +94,10 @@
             <m-icon name="checkbox-field" />
             <div>多选</div>
           </div>
+          <div class="item" @click="addSelect">
+            <m-icon name="select-field" />
+            <div>选择列表</div>
+          </div>
           <div class="item" @click="addTextarea">
             <m-icon name="textarea-field" />
             <div>文本填空</div>
@@ -196,7 +200,6 @@ export default {
         options: {
           name: id,
           label: '',
-          width: 100,
           defaultValueType: 0, // 0自定义 1公式编辑
           defaultValue: '',
           defaultValueFunc: '', // 公式表达式
@@ -214,34 +217,6 @@ export default {
       })
       showAdd.value = false
     }
-    /** 添加数字输入组件 */
-    const addNumber = () => {
-      const id = 'number' + generateId()
-      designerCardList.value.push({
-        id,
-        type: 'number',
-        name: '数字输入',
-        icon: 'number-field',
-        options: {
-          name: id,
-          label: '',
-          width: 100,
-          defaultValue: 0,
-          type: 'number',
-          min: 0,
-          max: 9999,
-          placeholder: '只能填写数字',
-          append: '',
-          disabled: false,
-          readonly: false,
-          clearable: false,
-          workflow: true,
-          required: false,
-          requiredMessage: '不能为空！'
-        }
-      })
-      showAdd.value = false
-    }
     /** 添加多行输入组件 */
     const addTextarea = () => {
       const id = 'textarea' + generateId()
@@ -253,7 +228,6 @@ export default {
         options: {
           name: id,
           label: '',
-          width: 100,
           defaultValue: '',
           maxlength: '3000',
           rows: 3,
@@ -272,6 +246,32 @@ export default {
       })
       showAdd.value = false
     }
+    /** 添加数字输入组件 */
+    const addNumber = () => {
+      const id = 'number' + generateId()
+      designerCardList.value.push({
+        id,
+        type: 'number',
+        name: '数字输入',
+        icon: 'number-field',
+        options: {
+          name: id,
+          label: '',
+          defaultValue: 0,
+          min: 0,
+          max: 9999,
+          placeholder: '只能填写数字',
+          append: '',
+          disabled: false,
+          readonly: false,
+          workflow: true,
+          required: false,
+          requiredMessage: '不能为空！'
+        }
+      })
+      showAdd.value = false
+    }
+
     /** 添加单项选择组件 */
     const addRadio = () => {
       const id = 'radio' + generateId()
@@ -282,17 +282,17 @@ export default {
         options: {
           name: id,
           label: '',
-          width: 100,
-          defaultValue: '',
-          optionItems: [{ label: '', value: '1' }, { label: '', value: '2' }],
-          placeholder: '请输入单选项名称',
-          horizontal: false, // 水平排列
+          defaultValue: '1',
+          optionItems: [
+            { label: '选项一', value: '1' },
+            { label: '选项二', value: '2' },
+            { label: '选项三', value: '3' }
+          ],
+          horizontal: true, // 水平排列
           disabled: false,
-          required: true,
+          workflow: true,
+          required: false,
           requiredMessage: '不能为空！'
-        },
-        events: {
-          onChange: ''
         }
       })
       showAdd.value = false
@@ -308,20 +308,46 @@ export default {
         options: {
           name: id,
           label: '',
-          width: 100,
           defaultValue: [],
-          optionItems: [{ label: '', value: '1' }, { label: '', value: '2' }],
-          placeholder: '请输入复选项名称',
-          horizontal: false, // 水平排列
+          optionItems: [
+            { label: '选项一', value: '1' },
+            { label: '选项二', value: '2' },
+            { label: '选项三', value: '3' }
+          ],
+          horizontal: true, // 水平排列
           disabled: false,
-          required: true,
+          workflow: true,
+          required: false,
           requiredMessage: '不能为空！'
-        },
-        events: {
-          onChange: ''
         }
       })
       showAdd.value = false
+    }
+    /** 添加下拉框选择 */
+    const addSelect = () => {
+      const id = 'select' + generateId()
+      designerCardList.value.push({
+        id,
+        type: 'select',
+        name: '选择列表',
+        icon: 'select-field',
+        options: {
+          name: id,
+          label: '',
+          defaultValue: '1',
+          optionItems: [
+            { label: '选项一', value: '1' },
+            { label: '选项二', value: '2' },
+            { label: '选项三', value: '3' }
+          ],
+          placeholder: '请选择',
+          disabled: false,
+          clearable: false,
+          workflow: true,
+          required: false,
+          requiredMessage: '不能为空！'
+        }
+      })
     }
     /** 添加图片组件 */
     const addPicture = () => {
@@ -329,12 +355,11 @@ export default {
       designerCardList.value.push({
         id,
         type: 'fileupload',
-        name: '图片上传',
+        name: '图片',
         icon: 'picture',
         options: {
           name: id,
           label: '',
-          width: 100,
           defaultValue: [],
           btn: '添加',
           camera: false, // 手机端仅拍照上传
@@ -347,24 +372,23 @@ export default {
           fileTypes: ['jpg'],
           tip: '最多上传10个图片', // 提示
           disabled: false,
-          required: true,
+          required: false,
           requiredMessage: '不能为空！'
         }
       })
       showAdd.value = false
     }
-    /** 添加文件组件 */
+    /** 添加附件组件 */
     const addFileupload = () => {
       const id = 'fileupload' + generateId()
       designerCardList.value.push({
         id,
         type: 'fileupload',
-        name: '文件上传',
+        name: '附件',
         icon: 'fileupload',
         options: {
           name: id,
           label: '',
-          width: 100,
           defaultValue: [],
           btn: '添加',
           camera: false, // 手机端仅拍照上传
@@ -377,7 +401,7 @@ export default {
           fileTypes: ['jpg', 'doc', 'xls', 'zip'],
           tip: '最多上传10个文件', // 提示
           disabled: false,
-          required: true,
+          required: false,
           requiredMessage: '不能为空！'
         }
       })
@@ -393,7 +417,6 @@ export default {
         options: {
           name: id,
           label: '',
-          width: 100,
           type: 'png',
           penColor: '#000',
           lineWidth: 3,
@@ -403,7 +426,7 @@ export default {
           signText: '点击去签名',
           reSignText: '重新签名',
           disabled: false,
-          required: true,
+          required: false,
           requiredMessage: '不能为空！'
         }
       })
@@ -559,6 +582,7 @@ export default {
       addTextarea,
       addRadio,
       addCheckbox,
+      addSelect,
       addPicture,
       addFileupload,
       addSignature,

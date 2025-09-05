@@ -19,8 +19,6 @@
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
     autocomplete="off"
-    @focus="handleFocusEvent"
-    @blur="handleBlurEvent"
   >
     <template v-if="append" #button>
       {{ append }}
@@ -46,8 +44,6 @@
       :clearable="item.options && item.options.clearable"
       :maxlength="item.options && item.options.maxlength"
       :show-word-limit="item.options && item.options.showWordLimit"
-      @focus="handleFocusEvent"
-      @blur="handleBlurEvent"
     >
       <template v-if="append" #append>{{ append }}</template>
     </el-input>
@@ -103,7 +99,7 @@ export default {
         const isEqual = _.isEqual(cleanedObj1, cleanedObj2)
         if (!isEqual) {
           const result = refundService.parse(formFields.value, newValue)
-          console.log('result :>> ', result)
+          // console.log('result :>> ', result)
           emit('update:modelValue', String(result))
         }
       }

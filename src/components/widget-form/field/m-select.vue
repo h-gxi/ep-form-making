@@ -17,8 +17,6 @@
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
     @click="onShowPicker"
-    @focus="handleFocusEvent"
-    @blur="handleBlurEvent"
   />
   <widget-form-item
     v-else
@@ -38,8 +36,6 @@
       :disabled="item.options && item.options.disabled"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
-      @focus="handleFocusEvent"
-      @blur="handleBlurEvent"
     >
       <el-option
         v-for="(r, i) in item.options.optionItems"

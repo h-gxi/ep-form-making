@@ -22,8 +22,6 @@
     :input-align="item.options && item.options.inputAlign || undefined"
     :class="extraClass"
     autocomplete="off"
-    @focus="handleFocusEvent"
-    @blur="handleBlurEvent"
   >
     <template v-if="isDetail" #input>
       <van-text-ellipsis v-if="fieldModel" :content="fieldModel" :rows="item.options.ellipsis||3" :expand-text="item.options.expandTips||'展开'" :collapse-text="item.options.retractTips||'收起'" />
@@ -50,8 +48,6 @@
       :rows="item.options && item.options.rows"
       :show-word-limit="item.options && item.options.showWordLimit || true"
       :autosize="autosize"
-      @focus="handleFocusEvent"
-      @blur="handleBlurEvent"
     />
     <div v-else>{{ fieldModel }}</div>
   </widget-form-item>

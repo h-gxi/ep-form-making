@@ -9,9 +9,6 @@
     :disabled="item.options && item.options.disabled"
     :readonly="isDetail || designer || item.options && item.options.readonly"
     :placeholder="isDetail ? '' : item.options && item.options.placeholder"
-    :clearable="item.options && item.options.clearable"
-    :maxlength="item.options && item.options.maxlength || undefined"
-    :show-word-limit="item.options && !isDetail && item.options.showWordLimit"
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
     :border="!isDetail"
@@ -19,8 +16,7 @@
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
     autocomplete="off"
-    @focus="handleFocusEvent"
-    @blur="limitInput(fieldModel) && handleBlurEvent"
+    @blur="limitInput(fieldModel)"
   >
     <template v-if="append" #button>
       {{ append }}
@@ -43,13 +39,9 @@
       :disabled="item.options && item.options.disabled"
       :readonly="designer || item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
-      :clearable="item.options && item.options.clearable"
-      :maxlength="item.options && item.options.maxlength"
-      :show-word-limit="item.options && item.options.showWordLimit"
       :min="item.options && item.options.min"
       :max="item.options && item.options.max"
-      @focus="handleFocusEvent"
-      @blur="limitInput(fieldModel) && handleBlurEvent"
+      @blur="limitInput(fieldModel)"
     >
       <template v-if="append" #append>{{ append }}</template>
     </el-input>
