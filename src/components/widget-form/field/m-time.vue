@@ -1,7 +1,7 @@
 <template>
   <van-field
     v-if="h5"
-    v-model="fieldModel"
+    v-model="fieldModelText"
     :is-link="!isDetail"
     :border="!isDetail"
     readonly
@@ -35,8 +35,8 @@
       :readonly="item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
-      :format="format"
-      :value-format="format"
+      :format="item.options && item.options.format || 'HH:mm:ss'"
+      value-format="HH:mm:ss"
       :editable="false"
       @focus="handleFocusEvent"
       @blur="handleBlurEvent"
@@ -47,7 +47,7 @@
   </widget-form-item>
   <van-popup v-model:show="showPicker" round position="bottom">
     <van-time-picker
-      v-model="currentTime"
+      :model-value="currentTime"
       :title="item.options.label"
       :columns-type="columnsType"
       @confirm="onConfirm"
@@ -70,14 +70,31 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const showPicker = ref(false)
-    const currentTime = ref(['12', '00', '00'])
-    const columnsType = ['hour', 'minute', 'second']
 
-    const format = computed(() => {
+    const currentTime = computed(() => {
       if (props.item.options.format) {
-        return props.item.options.format
+        if (props.item.options.format.indexOf('ss') === -1) {
+          return ['00', '00']
+        }
       }
-      return 'HH:mm:ss'
+      return ['00', '00', '00']
+    })
+    const columnsType = computed(() => {
+      if (props.item.options.format) {
+        if (props.item.options.format.indexOf('ss') === -1) {
+          return ['hour', 'minute']
+        }
+      }
+      return ['hour', 'minute', 'second']
+    })
+
+    const fieldModelText = computed(() => {
+      if (props.modelValue) {
+        const times = props.modelValue.split(':')
+        const time = { hour: times[0], minute: times[1], seconds: times[2] }
+        return moment(time).format(props.item.options.format || 'HH:mm:ss')
+      }
+      return ''
     })
 
     const onShowPicker = () => {
@@ -90,7 +107,7 @@ export default {
 
     const onConfirm = ({ selectedValues }) => {
       const time = { hour: selectedValues[0], minute: selectedValues[1], seconds: selectedValues[2] }
-      emit('update:modelValue', moment(time).format(format.value))
+      emit('update:modelValue', moment(time).format('HH:mm:ss'))
       showPicker.value = false
     }
 
@@ -98,7 +115,7 @@ export default {
       showPicker,
       currentTime,
       columnsType,
-      format,
+      fieldModelText,
       onShowPicker,
       onConfirm,
       ...field(props, emit)

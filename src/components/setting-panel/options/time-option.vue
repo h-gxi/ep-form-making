@@ -5,11 +5,11 @@
         <el-time-picker
           v-model="fieldConfig.defaultValue"
           :format="fieldConfig.format || 'HH:mm:ss'"
-          :value-format="fieldConfig.format || 'HH:mm:ss'"
+          value-format="HH:mm:ss"
         />
       </el-form-item>
       <el-form-item v-if="fieldConfig.format!==undefined && hideOptions('format')" label="时间格式">
-        <el-input v-model="fieldConfig.format" placeholder="HH:mm:ss" />
+        <el-input v-model="fieldConfig.format" placeholder="如：HH时mm分" />
       </el-form-item>
     </template>
   </base-option>
