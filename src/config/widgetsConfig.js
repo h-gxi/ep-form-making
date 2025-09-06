@@ -369,7 +369,7 @@ export const complexFields = [
           label: '开始时间',
           defaultValue: '',
           type: 'datetime',
-          format: '',
+          format: 'YYYY-MM-DD HH:mm',
           placeholder: '请选择',
           required: true,
           requiredMessage: '请选择开始时间'
@@ -388,7 +388,7 @@ export const complexFields = [
           label: '结束时间',
           defaultValue: '',
           type: 'datetime',
-          format: '',
+          format: 'YYYY-MM-DD HH:mm',
           placeholder: '请选择',
           required: true,
           requiredMessage: '请选择结束时间'
