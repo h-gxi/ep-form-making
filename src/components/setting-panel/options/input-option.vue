@@ -128,6 +128,7 @@
 </template>
 
 <script setup>
+import _ from 'lodash'
 import { ref, defineProps, toRefs, computed, watch } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
@@ -139,6 +140,7 @@ const { selected, fieldConfig, formConfig, widgetList } = toRefs(props)
 const editorRef = ref(null)
 const dialogCode = ref(false)
 const formulaCode = ref('')
+const formulaVars = ref(null)
 const selectedFunKey = ref(null)
 const tipRedmer = computed(() => functions[selectedFunKey.value] || '')
 
@@ -549,12 +551,18 @@ const formFields = computed(() => {
     })
     arr.push(...names)
   }
-  if (config && config.options.publicVars) {
+  if (config && typeof config.options.publicVars === 'object') {
     const copypublicVars = JSON.parse(JSON.stringify(config.options.publicVars))
     strTofunc(copypublicVars)
     arr.push(...objToList(copypublicVars))
   }
 
+  // 临时使用变量
+  if (formulaVars.value) {
+    const copyformulaVars = JSON.parse(JSON.stringify(formulaVars.value))
+    strTofunc(copyformulaVars)
+    arr.push(...objToList(copyformulaVars))
+  }
   return arr
 })
 
@@ -562,6 +570,10 @@ const formFields = computed(() => {
 const handleSave = () => {
   fieldConfig.value.defaultValue = ''
   fieldConfig.value.defaultValueFunc = formulaCode.value
+  const config = widgetList.value.find(x => x.type === 'card')
+  if (config && config.options.publicVars) {
+    _.merge(config.options.publicVars, formulaVars.value || {})
+  }
   dialogCode.value = false
 }
 
@@ -592,16 +604,14 @@ const showFastCodeLinks = computed(() => {
 // 使用快速公式
 const onFastCode = (n) => {
   editorRef.value.setValue(FastCodes[n])
-  const config = widgetList.value.find(x => x.type === 'card')
-  if (config && config.options.publicVars) {
-    config.options.publicVars = FastPublicVars[n]
-  }
+  formulaVars.value = FastPublicVars[n]
 }
 
 watch(dialogCode, val => {
   if (val) {
     selectedFunKey.value = null
     formulaCode.value = fieldConfig.value.defaultValueFunc || ''
+    formulaVars.value = null
   }
 })
 
