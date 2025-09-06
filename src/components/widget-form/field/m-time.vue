@@ -37,9 +37,8 @@
       :clearable="item.options && item.options.clearable"
       :format="item.options && item.options.format || 'HH:mm:ss'"
       value-format="HH:mm:ss"
+      :default-value="new Date(2016, 1, 1, 0, 0)"
       :editable="false"
-      @focus="handleFocusEvent"
-      @blur="handleBlurEvent"
     />
     <div v-else>
       {{ fieldModel }}
@@ -52,8 +51,6 @@
       :columns-type="columnsType"
       @confirm="onConfirm"
       @cancel="showPicker = false"
-      @focus="handleFocusEvent"
-      @blur="handleBlurEvent"
     />
   </van-popup>
 </template>

@@ -26,6 +26,7 @@
     :show-message="!isDetail"
   >
     <el-cascader
+      v-if="!isDetail"
       v-model="fieldModel"
       style="flex:1"
       :options="item.options.optionItems"
@@ -33,9 +34,10 @@
       :disabled="item.options && item.options.disabled"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
-      @focus="handleFocusEvent"
-      @blur="handleBlurEvent"
     />
+    <div v-else>
+      {{ modelValueText }}
+    </div>
   </widget-form-item>
   <van-popup v-model:show="showPicker" round position="bottom">
     <van-cascader
@@ -50,7 +52,7 @@
 </template>
 
 <script>
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import props from './props'
 import field from './field'
 
@@ -102,7 +104,6 @@ export default {
 
     // H5选中子节点后保存
     const onFinish = ({ selectedOptions }) => {
-      console.log('selectedOptions :>> ', selectedOptions)
       emit('update:modelValue', selectedOptions.map(x => x.value))
       showPicker.value = false
     }

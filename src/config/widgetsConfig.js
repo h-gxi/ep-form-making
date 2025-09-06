@@ -143,12 +143,6 @@ export const basicFields = [
       clearable: false,
       required: false,
       requiredMessage: '不能为空！'
-    },
-    events: {
-      onChange: '',
-      onFocus: '',
-      onBlur: '',
-      onValidate: ''
     }
   },
   {
@@ -167,12 +161,6 @@ export const basicFields = [
       clearable: false,
       required: false,
       requiredMessage: '不能为空！'
-    },
-    events: {
-      onChange: '',
-      onFocus: '',
-      onBlur: '',
-      onValidate: ''
     }
   },
   {
@@ -194,11 +182,6 @@ export const basicFields = [
       clearable: false,
       required: false,
       requiredMessage: '不能为空！'
-    },
-    events: {
-      onChange: '',
-      onFocus: '',
-      onBlur: ''
     }
   },
   {

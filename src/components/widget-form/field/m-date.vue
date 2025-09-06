@@ -15,8 +15,6 @@
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
     @click="onShowPicker"
-    @focus="handleFocusEvent"
-    @blur="handleBlurEvent"
   />
   <widget-form-item
     v-else
@@ -40,8 +38,6 @@
       :format="format"
       :value-format="format"
       :editable="false"
-      @focus="handleFocusEvent"
-      @blur="handleBlurEvent"
     />
     <div v-else>
       {{ fieldModel }}
