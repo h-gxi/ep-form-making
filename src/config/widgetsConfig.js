@@ -188,7 +188,6 @@ export const basicFields = [
         { label: '部门二', value: '2' },
         { label: '部门三', value: '3 ' }
       ],
-      expandTrigger: 'hover', // 展开方式 click / hover
       placeholder: '',
       disabled: false,
       readonly: false,

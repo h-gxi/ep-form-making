@@ -1,7 +1,7 @@
 <template>
   <van-field
     v-if="h5"
-    v-model="valueTxt"
+    :model-value="modelValueText"
     :is-link="!isDetail"
     :border="!isDetail"
     readonly
@@ -29,7 +29,7 @@
       v-model="fieldModel"
       style="flex:1"
       :options="item.options.optionItems"
-      :props="{expandTrigger: item.options.expandTrigger}"
+      :props="{expandTrigger: 'hover'}"
       :disabled="item.options && item.options.disabled"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
@@ -40,7 +40,7 @@
   <van-popup v-model:show="showPicker" round position="bottom">
     <van-cascader
       v-model="cascaderValue"
-      title="请选择所在地区"
+      :title="item.options.label"
       :options="item.options.optionItems"
       :field-names="fieldNames"
       @close="showPicker = false"
@@ -60,7 +60,6 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const showPicker = ref(false)
-    const valueTxt = ref('')
     const cascaderValue = ref('')
 
     const fieldNames = {
@@ -69,31 +68,48 @@ export default {
       children: 'children'
     }
 
-    const modelValue = computed(() => props.modelValue)
-    watch(modelValue, (val) => {
-      if (!val) {
-        valueTxt.value = ''
+    // 递归查找部门路径函数
+    const findDepartmentPath = (items, values) => {
+      for (const item of items) {
+        if (item.value === values[0]) {
+          if (values.length === 1) {
+            return item.label
+          } else if (item.children) {
+            const childPath = findDepartmentPath(item.children, values.slice(1))
+            if (childPath) {
+              return `${item.label} / ${childPath}`
+            }
+          }
+        }
       }
-    })
-
-    // 全部选项选择完毕后，会触发 finish 事件
-    const onFinish = ({ selectedOptions }) => {
-      showPicker.value = false
-      valueTxt.value = selectedOptions.map((option) => option.label).join('/')
-      emit('update:modelValue', cascaderValue.value)
+      return ''
     }
+
+    // H5 选中值展示
+    const modelValueText = computed(() => {
+      if (props.modelValue) {
+        return findDepartmentPath(props.item.options.optionItems, props.modelValue)
+      }
+      return ''
+    })
 
     const onShowPicker = () => {
       const { isDetail } = field(props, emit)
-      if (!props.item.options.readonly &&
-      !props.item.options.disabled && !isDetail.value) {
+      if (!props.item.options.readonly && !props.item.options.disabled && !isDetail.value) {
         showPicker.value = true
       }
     }
 
+    // H5选中子节点后保存
+    const onFinish = ({ selectedOptions }) => {
+      console.log('selectedOptions :>> ', selectedOptions)
+      emit('update:modelValue', selectedOptions.map(x => x.value))
+      showPicker.value = false
+    }
+
     return {
       showPicker,
-      valueTxt,
+      modelValueText,
       cascaderValue,
       fieldNames,
       onFinish,
