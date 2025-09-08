@@ -8,7 +8,7 @@ import SelectOption from './select-option.vue'
 import TimeOption from './time-option.vue'
 import DateOption from './date-option.vue'
 import CascaderOption from './cascader-option.vue'
-import TextOption from './text-option.vue'
+import DividerOption from './divider-option.vue'
 import FileuploadOption from './fileupload-option.vue'
 import pictureOption from './picture-option.vue'
 import CorrelationOption from './correlation-option.vue'
@@ -28,7 +28,7 @@ export default {
   TimeOption,
   DateOption,
   CascaderOption,
-  TextOption,
+  DividerOption,
   FileuploadOption,
   pictureOption,
   CorrelationOption,

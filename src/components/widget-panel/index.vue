@@ -93,7 +93,7 @@
 
 <script>
 import { ref, computed, getCurrentInstance } from 'vue'
-import _, { clone } from 'lodash'
+import _ from 'lodash'
 import draggable from '@marshallswain/vuedraggable'
 import { basicFields, complexFields } from '@/config/widgetsConfig'
 
@@ -206,7 +206,10 @@ export default {
         }
         newWidget.components.forEach((item) => {
           item.id = item.type.replace(/-/g, '') + generateId()
-          item.options.label = item.options.label || item.name || item.type.toLowerCase()
+          if (item.options.label === '') {
+            item.options.label = item.name || item.type.toLowerCase()
+          }
+
           if (!item.options.name) {
             item.options.name = item.id
           }
@@ -218,8 +221,9 @@ export default {
           if (!newWidget.options.name) {
             newWidget.options.name = newWidget.id
           }
-          newWidget.options.label = newWidget.options.label || newWidget.name || newWidget.type.toLowerCase()
-          newWidget.options.detailLabel = newWidget.options.label
+          if (newWidget.options.label === '') {
+            newWidget.options.label = newWidget.name || newWidget.type.toLowerCase()
+          }
         }
       }
       return newWidget

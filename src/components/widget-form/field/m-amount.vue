@@ -60,10 +60,7 @@ export default {
         return props.modelValue
       },
       set(val) {
-        /** notFormItem非表单项字段不提交后台
-         * designer 设计器中禁止修改
-         */
-        if (!props.designer && !props.item.notFormItem) {
+        if (!props.designer) {
           emit('update:modelValue', val)
         }
       }

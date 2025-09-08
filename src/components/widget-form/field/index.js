@@ -10,7 +10,7 @@ import MInput from './m-input.vue'
 import MNumber from './m-number.vue'
 import MRadio from './m-radio.vue'
 import MSelect from './m-select.vue'
-import MText from './m-text.vue'
+import MDivider from './m-divider.vue'
 import MTextarea from './m-textarea.vue'
 import MTime from './m-time.vue'
 import MSignature from './m-signature.vue'
@@ -30,7 +30,7 @@ export default {
   MNumber,
   MRadio,
   MSelect,
-  MText,
+  MDivider,
   MTextarea,
   MTime,
   MSignature,

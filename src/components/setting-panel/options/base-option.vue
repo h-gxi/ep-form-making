@@ -1,5 +1,5 @@
 <template>
-  <el-form-item v-if="selected.type !== 'card' && hideOptions('name')" label="唯一标识" prop="name">
+  <el-form-item v-if="fieldConfig.name !== undefined && hideOptions('name')" label="唯一标识" prop="name">
     <el-input v-model="fieldConfig.name" :readonly="true" />
   </el-form-item>
 

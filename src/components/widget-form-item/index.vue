@@ -1,8 +1,15 @@
 <template>
   <div class="ep-widget-form-item-container">
     <div
-      v-if="item.type === 'card' || item.type === 'text'"
+      v-if="item.type === 'card'"
       :class="[{ selected: designerSelected, card: designer }, 'form-item']"
+      @click="designer && setSelected && setSelected(item)"
+    >
+      <slot />
+    </div>
+    <div
+      v-else-if="item.type === 'divider'"
+      :class="[{ selected: designerSelected }, 'form-divider']"
       @click="designer && setSelected && setSelected(item)"
     >
       <slot />
@@ -190,6 +197,11 @@ export default {
   .form-item {
     min-height: 32px;
     margin-bottom: 18px;
+  }
+  .form-divider {
+    min-height: 32px;
+    margin-bottom: 10px;
+    overflow: hidden;
   }
   .card {
     outline: 1px dashed #999;
