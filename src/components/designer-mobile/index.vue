@@ -18,7 +18,15 @@
           <van-icon name="jiantoushang" class-prefix="m-icon" :color="iconColor(i, 0)" @click="moveUp(i)" />
           <van-icon name="jiantouxia" class-prefix="m-icon" :color="iconColor(i, 1)" @click="moveDown(i)" />
         </div>
-        <div v-if="item.type === 'fileupload'">
+        <div v-if="item.type === 'picture'">
+          <div class="uploader-card">
+            <van-icon name="photograph" />
+            <div>
+              <span>{{ item.options.tip }}</span>
+            </div>
+          </div>
+        </div>
+        <div v-else-if="item.type === 'fileupload'">
           <div v-if="item.options.listType === 'picture-card'" class="uploader-card">
             <van-icon name="photograph" />
             <div>
@@ -75,19 +83,11 @@
             <div v-if="item.options.optionItems">
               <span class="primary" @click="addOptionItem(item)"><van-icon name="add-o" />选项</span>
             </div>
-            <div v-if="item.icon === 'fileupload'">
-              <van-checkbox-group
-                v-model="item.options.fileTypes"
-                direction="horizontal"
-                :disabled="disabled"
-                style="align-items: center"
-              >
-                <span>类型：</span>
-                <van-checkbox name="jpg">jpeg</van-checkbox>
-                <van-checkbox name="doc">docx</van-checkbox>
-                <van-checkbox name="xls">xlsx</van-checkbox>
-                <van-checkbox name="zip">zip</van-checkbox>
-              </van-checkbox-group>
+            <div v-if="item.type === 'picture'" class="input">
+              <van-field v-model="item.options.accept" maxlength="100" placeholder="限制图片类型 如：.jpg,.jpeg,.png" />
+            </div>
+            <div v-if="item.type === 'fileupload'" class="input">
+              <van-field v-model="item.options.accept" maxlength="100" placeholder="限制文件类型 如：.doc,.docx,.pdf" />
             </div>
           </div>
           <div class="right">
@@ -102,6 +102,14 @@
       <div class="m-designer-create">
         <div class="m-designer-create-header">添加表单项类型</div>
         <div class="m-designer-create-wrapper">
+          <div class="item" @click="addTextarea">
+            <m-icon name="textarea-field" />
+            <div>文本填空</div>
+          </div>
+          <div class="item" @click="addNumber">
+            <m-icon name="number-field" />
+            <div>数字填空</div>
+          </div>
           <div class="item" @click="addRadio">
             <m-icon name="radio-field" />
             <div>单选</div>
@@ -114,21 +122,13 @@
             <m-icon name="select-field" />
             <div>选择列表</div>
           </div>
-          <div class="item" @click="addTextarea">
-            <m-icon name="textarea-field" />
-            <div>文本填空</div>
-          </div>
-          <div class="item" @click="addNumber">
-            <m-icon name="number-field" />
-            <div>数字填空</div>
-          </div>
           <div class="item" @click="addPicture">
             <m-icon name="picture" />
             <div>图片</div>
           </div>
           <div class="item" @click="addFileupload">
             <m-icon name="fileupload" />
-            <div>文件</div>
+            <div>附件</div>
           </div>
           <div class="item" @click="addSignature">
             <m-icon name="signature-field" />
@@ -385,29 +385,29 @@ export default {
           requiredMessage: '不能为空！'
         }
       })
+      showAdd.value = false
     }
     /** 添加图片组件 */
     const addPicture = () => {
       const id = 'picture' + generateId()
       designerCardList.value.push({
         id,
-        type: 'fileupload',
+        type: 'picture',
         name: '图片',
         icon: 'picture',
         options: {
           name: id,
           label: '',
+          inputAlign: 'left',
           defaultValue: [],
-          btn: '添加',
+          action: '/api/basic/image-manage/upload',
+          actionBlob: '/api/basic/image-manage',
           camera: false, // 手机端仅拍照上传
-          action: '/api/basic/image-manage/upload', // 上传接口
-          actionBlob: '/api/basic/image-manage', // 服务器地址
           reduce: 1, // 使用压缩图片上传 0原图 1高清无损 2高质量
-          limit: 10, // 最大数量
-          fileMaxSize: 10, // 文件大小MB
-          listType: 'picture-card', // 文件列表类型
-          fileTypes: ['jpg'],
-          tip: '最多上传10个图片', // 提示
+          limit: 10,
+          fileMaxSize: 10,
+          accept: '',
+          tip: '最多上传10个图片',
           disabled: false,
           required: false,
           requiredMessage: '不能为空！'
@@ -426,17 +426,15 @@ export default {
         options: {
           name: id,
           label: '',
+          inputAlign: 'left',
           defaultValue: [],
-          btn: '添加',
-          camera: false, // 手机端仅拍照上传
-          action: '/api/basic/image-manage/upload', // 上传接口
-          actionBlob: '/api/basic/image-manage', // 服务器地址
-          reduce: 1, // 使用压缩图片上传 0原图 1高清无损 2高质量
-          limit: 10, // 最大数量
-          fileMaxSize: 10, // 文件大小MB
-          listType: 'picture', // 文件列表类型
-          fileTypes: ['jpg', 'doc', 'xls', 'zip'],
-          tip: '最多上传10个文件', // 提示
+          action: '/api/basic/image-manage/upload',
+          actionBlob: '/api/basic/image-manage',
+          limit: 5,
+          fileMaxSize: 20,
+          listType: 'picture',
+          accept: '',
+          tip: '最多上传5个附件',
           disabled: false,
           required: false,
           requiredMessage: '不能为空！'
@@ -746,6 +744,13 @@ export default {
           color: #999999;
           .primary {
             color: var(--van-primary-color);
+          }
+          .input {
+            margin-right: 8px;
+            .van-field {
+              padding: 2px 8px;
+              border-radius: 8px;
+            }
           }
         }
 
