@@ -34,7 +34,6 @@
 import props from './props'
 import field from './field'
 import { computed } from 'vue'
-import { template } from 'lodash'
 
 export default {
   name: 'MDivider',
