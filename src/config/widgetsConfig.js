@@ -187,17 +187,18 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
+      inputAlign: 'left',
       defaultValue: [],
       btn: '添加',
       camera: false, // 手机端仅拍照上传
-      action: '/api/basic/image-manage/upload', // 上传接口
-      actionBlob: '/api/basic/image-manage', // 服务器地址
+      action: '/api/basic/image-manage/upload',
+      actionBlob: '/api/basic/image-manage',
       reduce: 1, // 使用压缩图片上传 0原图 1高清无损 2高质量
-      limit: 10, // 最大数量
-      fileMaxSize: 10, // 文件大小MB
-      listType: 'picture-card', // 文件列表类型
+      limit: 10,
+      fileMaxSize: 10,
+      listType: 'picture-card',
       fileTypes: ['jpg'],
-      tip: '最多上传10个图片', // 提示
+      tip: '最多上传10个图片',
       disabled: false,
       required: true,
       requiredMessage: '不能为空！'
@@ -210,16 +211,16 @@ export const basicFields = [
     options: {
       name: '',
       label: '',
-      inputAlign: 'left', // 输入框位置
+      inputAlign: 'left',
       defaultValue: [],
       btn: '添加',
-      action: '/api/basic/image-manage/upload', // 上传接口
-      actionBlob: '/api/basic/image-manage', // 服务器地址
-      limit: 10, // 最大数量
-      fileMaxSize: 10, // 文件大小MB
-      listType: 'picture-card', // 文件列表类型
-      fileTypes: ['jpg', 'xls'], // ['jpg', 'doc', 'xls', 'zip']
-      tip: '最多上传10个附件', // 提示
+      action: '/api/basic/image-manage/upload',
+      actionBlob: '/api/basic/image-manage',
+      limit: 5,
+      fileMaxSize: 20,
+      listType: 'picture',
+      accept: '*',
+      tip: '最多上传10个附件',
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'

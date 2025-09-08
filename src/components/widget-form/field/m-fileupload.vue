@@ -20,7 +20,6 @@
           :max-count="isDetail? 0 : item.options && item.options.limit"
           :max-size="fileMaxSize"
           :accept="accept"
-          :capture="item.options.camera ? 'camera':undefined"
           :before-read="handleBeforeUpload"
           :after-read="afterRead"
           :before-delete="handleRemove"
@@ -52,12 +51,11 @@
 
   <widget-form-item
     v-else
-    v-show="!item.options.camera||designer"
     class="ep-fileupload"
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
-    :rules="(item.options.camera||isDetail)?[]:rules"
+    :rules="isDetail?[]:rules"
     :index="index"
     :show-message="!isDetail"
   >
@@ -67,7 +65,7 @@
       :class="[{hiddenUploadBtn}]"
       :accept="accept"
       :action="item.options && item.options.action"
-      :disabled="item.options && item.options.disabled || item.options.camera"
+      :disabled="item.options && item.options.disabled"
       :limit="item.options && item.options.limit"
       :list-type="item.options && item.options.listType"
       :before-upload="handleBeforeUpload"
@@ -171,7 +169,6 @@
 
 <script>
 import _ from 'lodash'
-import Compressor from 'compressorjs'
 import { ref, computed, watch, getCurrentInstance } from 'vue'
 import props from './props'
 import field from './field'
@@ -317,16 +314,16 @@ export default {
     /** 上传文件之前的钩子 */
     const handleBeforeUpload = (file) =>
       new Promise((resolve, reject) => {
-        /** 判断照片格式 */
-        const fileTypes = props.item.options.fileTypes || []
-        if (fileTypes.length > 0) {
-          const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
-          console.log('fileTypes :>> ', fileTypes, getIconByFileType(file))
-          if (!fileTypes.some(ext => getIconByFileType(file) === ext)) {
+        /** 限制文件类型 */
+        const accept = props.item.options.accept || '*'
+        if (accept !== '*') {
+          const extArrs = accept.replace('，', ',').split(',')
+          const extFileName = file.name.substring(file.name.lastIndexOf('.'))
+          if (!extArrs.includes(extFileName)) {
             if (props.h5) {
-              showToast(`不支持格式：${extFileName || file.type}`)
+              showToast(`不支持格式：${extFileName}`)
             } else {
-              proxy.$message.error(`不支持格式：${extFileName || file.type}`)
+              proxy.$message.error(`不支持格式：${extFileName}`)
             }
             reject()
           }
@@ -342,26 +339,7 @@ export default {
           }
           reject()
         }
-        if (props.item.options.reduce && file.type.includes('image')) {
-          // 会将图片修正为正确方向
-          new Compressor(file, {
-            convertSize: 2000000, // 超出大小压缩
-            maxWidth: props.item.options.reduce === 2 ? 1440 : 3024, // 输出图像最大宽度
-            quality: props.item.options.reduce === 2 ? 0.8 : 0.9, // 压缩质量
-            success: resolve,
-            error(err) {
-              console.log(err.message)
-              if (props.h5) {
-                showToast('图片压缩错误！')
-              } else {
-                proxy.$message.error('图片压缩错误！')
-              }
-              reject()
-            }
-          })
-        } else {
-          resolve()
-        }
+        resolve()
       })
 
     /** 文件上传成功时的钩子 */
