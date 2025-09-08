@@ -6,6 +6,13 @@
   "description": "表单设计器",
   "glyphs": [
     {
+      "icon_id": "10354235",
+      "name": "分割线",
+      "font_class": "divider-field",
+      "unicode": "e603",
+      "unicode_decimal": 58883
+    },
+    {
       "icon_id": "16034956",
       "name": "arrow-go-back-line",
       "font_class": "arrow-go-back-line",

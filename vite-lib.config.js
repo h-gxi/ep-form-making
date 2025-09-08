@@ -55,5 +55,13 @@ export default defineConfig({
       emitFile: true,
       filename: 'stats.html'
     })
-  ]
+  ],
+  css: {
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler',
+        silenceDeprecations: ['legacy-js-api'] // 重点：解决sass警告问题
+      }
+    }
+  }
 })
