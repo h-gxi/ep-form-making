@@ -7,7 +7,7 @@
             <el-form
               v-if="selected.id"
               :model="fieldConfig"
-              label-width="80px"
+              label-width="90px"
               label-position="left"
               size="small"
               @change="handleChange"
@@ -234,24 +234,18 @@ export default {
     align-items: normal;
   }
 
-  .el-form-item--small {
-    margin: 12px 2px;
-  }
   .el-form-item {
     display: flex;
     align-items: center;
 
-    .el-input,.el-select {
-      height: 28px !important;
-    }
+    /** 开关图标大小 */
     .el-switch {
       height: 22px !important;
     }
-    .el-select--small .el-select__wrapper {
-      height: 28px;
-    }
-    .el-select--small .el-select__input {
-      height: 22px;
+    // 标题超出一行时高度问题
+    .el-form-item__label
+    {
+        height: auto !important;
     }
   }
   .ep-setting-panel-container__radio-group {

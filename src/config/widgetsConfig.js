@@ -219,7 +219,7 @@ export const basicFields = [
       limit: 5,
       fileMaxSize: 20,
       listType: 'picture',
-      accept: '*',
+      accept: '',
       tip: '最多上传10个附件',
       disabled: false,
       required: false,
@@ -450,26 +450,24 @@ export const complexFields = [
         name: '附件',
         icon: 'fileupload',
         options: {
-          name: 'fileupload103853',
+          name: 'file',
           label: '附件',
           labelPosition: 'top',
           inputAlign: 'left',
           defaultValue: [],
           btn: '添加',
-          camera: false,
           action: '/api/basic/image-manage/upload',
           actionBlob: '/api/basic/image-manage',
-          reduce: 1,
-          limit: 10,
-          fileMaxSize: 10,
-          listType: 'picture-card',
-          fileTypes: ['jpg', 'doc', 'xls', 'zip'],
+          limit: 5,
+          fileMaxSize: 20,
+          listType: 'picture',
+          accept: '',
           tip: '最多上传10个附件',
           disabled: false,
           required: false,
           requiredMessage: '不能为空！'
         },
-        hideOptions: ['defaultValue', 'action', 'actionBlob', 'disabled', 'required', 'requiredMessage']
+        hideOptions: ['disabled']
       }
     ]
   },
