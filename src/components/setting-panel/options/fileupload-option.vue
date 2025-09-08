@@ -20,7 +20,13 @@
       </el-form-item>
 
       <el-form-item v-if="hideOptions('accept')" label="限制文件类型(多个类型，逗号分隔)">
-        <el-input v-model="fieldConfig.accept" placeholder="如：.doc,.docx,.pdf" />
+        <el-input
+          v-model="fieldConfig.accept"
+          type="textarea"
+          maxlength="100"
+          placeholder="如：.doc,.docx,.pdf"
+          autosize
+        />
       </el-form-item>
     </template>
   </base-option>

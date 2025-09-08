@@ -1,9 +1,6 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <!-- <el-form-item v-if="fieldConfig.btn!==undefined && hideOptions('btn')" label="按钮名称">
-        <el-input v-model="fieldConfig.btn" placeholder="上传按钮显示名称" />
-      </el-form-item> -->
       <el-form-item v-if="fieldConfig.limit !== undefined && hideOptions('limit')" label="附件数量">
         <el-input-number v-model="fieldConfig.limit" :min="1" :max="20" controls-position="right" />
       </el-form-item>
@@ -15,7 +12,13 @@
       </el-form-item>
 
       <el-form-item v-if="hideOptions('accept')" label="限制图片类型(多个类型，逗号分隔)">
-        <el-input v-model="fieldConfig.accept" placeholder="如：.jpg,.jpeg,.png" />
+        <el-input
+          v-model="fieldConfig.accept"
+          type="textarea"
+          maxlength="100"
+          placeholder="如：.jpg,.jpeg,.png"
+          autosize
+        />
       </el-form-item>
 
       <el-form-item v-if="fieldConfig.reduce !== undefined && hideOptions('reduce')" label="照片压缩">
@@ -34,7 +37,7 @@
 </template>
 
 <script setup>
-import { defineProps, toRefs, computed } from 'vue'
+import { defineProps, toRefs } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
