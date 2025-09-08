@@ -181,6 +181,18 @@ export const basicFields = [
     }
   },
   {
+    type: 'divider',
+    name: '分割线',
+    icon: 'divider-field',
+    options: {
+      name: '',
+      direction: 'horizontal', // 分割线的方向，支持horizontal和vertical
+      title: '', // 标题
+      titlePosition: 'center', // 分割线的标题位置，支持left、center和right
+      lineStyle: 'solid' // 分割线的样式，支持dashed和solid
+    }
+  },
+  {
     type: 'picture',
     name: '图片',
     icon: 'picture',
@@ -241,18 +253,6 @@ export const basicFields = [
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'
-    }
-  },
-  {
-    type: 'divider',
-    name: '分割线',
-    icon: 'divider-field',
-    options: {
-      name: '',
-      direction: 'horizontal', // 分割线的方向，支持horizontal和vertical
-      title: '', // 标题
-      titlePosition: 'center', // 分割线的标题位置，支持left、center和right
-      lineStyle: 'solid' // 分割线的样式，支持dashed和solid
     }
   }
 ]
