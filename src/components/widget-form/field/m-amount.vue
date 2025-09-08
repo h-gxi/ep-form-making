@@ -47,7 +47,7 @@
 </template>
 
 <script>
-import { ref, reactive, computed, watch } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import props from './props'
 
 export default {
@@ -67,6 +67,14 @@ export default {
           emit('update:modelValue', val)
         }
       }
+    })
+
+    /** 组件权限 */
+    const isDetail = computed(() => {
+      if (props.detail) {
+        return true
+      }
+      return props.item.permission > 0
     })
 
     const rules = reactive([{
@@ -119,6 +127,7 @@ export default {
 
     return {
       fieldModel,
+      isDetail,
       rules,
       handleInput,
       handleBlurEvent
