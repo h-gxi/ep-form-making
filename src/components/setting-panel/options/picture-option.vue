@@ -24,28 +24,8 @@
         <el-input v-model="fieldConfig.tip" placeholder="" style="font-size: 13px;" />
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.listType!==undefined && hideOptions('listType')" label="展示样式">
-        <el-select v-model="fieldConfig.listType" placeholder="">
-          <el-option label="text" value="text" />
-          <el-option label="picture" value="picture" />
-          <el-option label="picture-card" value="picture-card" />
-        </el-select>
-      </el-form-item>
-
-      <el-form-item v-if="fieldConfig.fileTypes!==undefined && hideOptions('fileTypes')" label="文件类型">
-        <el-select
-          v-model="fieldConfig.fileTypes"
-          multiple
-          collapse-tags
-          collapse-tags-tooltip
-          :max-collapse-tags="4"
-          placeholder=""
-        >
-          <el-option label="jpeg" value="jpg" />
-          <el-option label="docx" value="doc" />
-          <el-option label="xlsx" value="xls" />
-          <el-option label="zip" value="zip" />
-        </el-select>
+      <el-form-item v-if="hideOptions('accept')" label="限制图片类型(多个类型，逗号分隔)">
+        <el-input v-model="fieldConfig.accept" placeholder="如：.jpg,.jpeg,.png" />
       </el-form-item>
 
       <el-form-item v-if="fieldConfig.reduce!==undefined && hideOptions('reduce')" label="照片压缩">

@@ -189,18 +189,16 @@ export const basicFields = [
       label: '',
       inputAlign: 'left',
       defaultValue: [],
-      btn: '添加',
-      camera: false, // 手机端仅拍照上传
       action: '/api/basic/image-manage/upload',
       actionBlob: '/api/basic/image-manage',
+      camera: false, // 手机端仅拍照上传
       reduce: 1, // 使用压缩图片上传 0原图 1高清无损 2高质量
       limit: 10,
       fileMaxSize: 10,
-      listType: 'picture-card',
-      fileTypes: ['jpg'],
+      accept: '',
       tip: '最多上传10个图片',
       disabled: false,
-      required: true,
+      required: false,
       requiredMessage: '不能为空！'
     }
   },
@@ -213,14 +211,13 @@ export const basicFields = [
       label: '',
       inputAlign: 'left',
       defaultValue: [],
-      btn: '添加',
       action: '/api/basic/image-manage/upload',
       actionBlob: '/api/basic/image-manage',
       limit: 5,
       fileMaxSize: 20,
       listType: 'picture',
       accept: '',
-      tip: '最多上传10个附件',
+      tip: '最多上传5个附件',
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'
@@ -455,14 +452,13 @@ export const complexFields = [
           labelPosition: 'top',
           inputAlign: 'left',
           defaultValue: [],
-          btn: '添加',
           action: '/api/basic/image-manage/upload',
           actionBlob: '/api/basic/image-manage',
           limit: 5,
           fileMaxSize: 20,
           listType: 'picture',
           accept: '',
-          tip: '最多上传10个附件',
+          tip: '最多上传5个附件',
           disabled: false,
           required: false,
           requiredMessage: '不能为空！'

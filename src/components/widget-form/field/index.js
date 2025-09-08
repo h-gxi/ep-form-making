@@ -5,6 +5,7 @@ import MCheckbox from './m-checkbox.vue'
 import MCorrelation from './m-correlation.vue'
 import MDate from './m-date.vue'
 import MFileupload from './m-fileupload.vue'
+import MPicture from './m-picture.vue'
 import MInput from './m-input.vue'
 import MNumber from './m-number.vue'
 import MRadio from './m-radio.vue'
@@ -24,6 +25,7 @@ export default {
   MCorrelation,
   MDate,
   MFileupload,
+  MPicture,
   MInput,
   MNumber,
   MRadio,

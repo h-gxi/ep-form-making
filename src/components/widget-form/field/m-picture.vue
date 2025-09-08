@@ -27,16 +27,12 @@
           :deletable="!isDetail"
           :disabled="item.options && item.options.disabled"
           :preview-options="{closeable: true, showIndex: false}"
-          :class="[item.options.listType]"
+          class="picture-card"
           result-type="dataUrl"
           @click-preview="onClickPreview"
         >
-          <div v-if="item.options.listType==='picture-card'" class="van-uploader__upload">
+          <div class="van-uploader__upload">
             <van-icon name="photograph" class="van-uploader__upload-icon" />
-            <div class="van-uploader__tip">{{ item.options.tip }}</div>
-          </div>
-          <div v-else class="file-btn">
-            <van-button icon="plus" type="primary" size="small">上传文件</van-button>
             <div class="van-uploader__tip">{{ item.options.tip }}</div>
           </div>
 
@@ -52,7 +48,6 @@
 
   <widget-form-item
     v-else
-    v-show="!item.options.camera||designer"
     class="ep-fileupload"
     :designer="designer"
     :widget-list="widgetList"
@@ -69,51 +64,16 @@
       :action="item.options && item.options.action"
       :disabled="item.options && item.options.disabled || item.options.camera"
       :limit="item.options && item.options.limit"
-      :list-type="item.options && item.options.listType"
+      list-type="picture-card"
       :before-upload="handleBeforeUpload"
       :on-success="handleOnSuccess"
       :on-error="handleOnError"
       :on-exceed="handleOnExceed"
       :http-request="handleHttpRequest"
     >
-      <el-icon v-if="item.options.listType==='picture-card' && !isDetail && !hiddenUploadBtn"><Plus /></el-icon>
-      <el-button v-if="item.options.listType!=='picture-card' && !isDetail && !hiddenUploadBtn" type="default">{{ item.options.btn || '添加' }}</el-button>
-      <template v-if="item.options.listType!=='text'" #file="{ file }">
-        <div v-if="item.options.listType==='picture'" style="display: flex; width: 100%;">
-          <img v-if="isImageType(file)" class="el-upload-list__item-thumbnail" :src="file.url" alt="">
-          <div v-else class="ep-preview-cover-file-icon">
-            <m-icon :name="getIconByFileType(file)" />
-          </div>
-          <div class="el-upload-list__item-info">
-            <a class="el-upload-list__item-name">
-              <span class="el-upload-list__item-file-name">{{ file.name }}</span>
-            </a>
-            <a class="el-upload-list__item-name">
-              <span style="color: #a8abb2;">{{ Number(file.size / 1024 / 1024).toFixed(2) + ' MB' }}</span>
-            </a>
-            <el-progress
-              v-if="file.status === 'uploading'"
-              type="line"
-              :stroke-width="2"
-              :percentage="Number(file.percentage || 0)"
-              style="margin-top: 0.5rem"
-            />
-          </div>
-          <label v-if="!isDetail" class="el-upload-list__item-status-label">
-            <el-icon class="el-icon--upload-success el-icon--check"><Check /></el-icon>
-          </label>
-          <el-icon v-if="!isDetail" class="el-icon--upload-success el-icon--close"><Close @click="handleRemove(file)" /></el-icon>
-          <i v-if="!isDetail" class="el-icon--close-tip">按 delete 键可删除</i>
-        </div>
-        <div v-if="item.options.listType==='picture'" class="el-upload-list__item-actions">
-          <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
-            <el-icon v-show="getFileType(file).includes('image/')"><ZoomIn /></el-icon>
-          </span>
-          <span v-if="isDetail" class="el-upload-list__item-action">
-            <el-icon class="action-icon" @click="downloadFile(file)"><Download /></el-icon>
-          </span>
-        </div>
-        <div v-if="item.options.listType==='picture-card'" class="flex-center">
+      <el-icon v-if="!isDetail && !hiddenUploadBtn"><Plus /></el-icon>
+      <template #file="{ file }">
+        <div class="flex-center">
           <img v-if="isImageType(file)" class="el-upload-list__item-thumbnail" :src="file.url" alt="">
           <div v-else class="ep-preview-cover-file-icon">
             <m-icon :name="getIconByFileType(file)" />
@@ -251,12 +211,8 @@ export default {
 
     /** PC端下载文件，照片采用downloadByBlob原下载方式 */
     const downloadFile = (file) => {
-      // if (getFileType(file).includes('image/')) {
-      //   downloadByBlob(file.url, file.name)
-      // } else {
       const { actionBlob } = props.item.options
       proxy.$axios.download(actionBlob + '/' + file.id)
-      // }
     }
 
     watch(() => props.modelValue, (files) => {
@@ -268,11 +224,6 @@ export default {
     // setTimeout(() => {
     //   emit('update:modelValue', [
     //     {
-    //       id: '00098cf4-60f5-4630-b1f6-d3d567bd1a7d',
-    //       name: 'food1.doc',
-    //       type: 'application/msword',
-    //       size: 400960
-    //     }, {
     //       id: '3a0f8daf-7273-da67-b8cc-056ad1c562e9',
     //       name: 'food2.jpeg',
     //       type: 'image/jpeg',
@@ -282,12 +233,6 @@ export default {
     //       name: 'food3.jpeg',
     //       type: 'image/jpeg',
     //       size: 400960
-    //     },
-    //     {
-    //       id: '3a16a1e4-5a44-c1f2-edb8-7cb4ec0fcdd2',
-    //       name: '成绩模板.xlsx',
-    //       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    //       size: 9581
     //     }
     //   ])
     // }, 3000)
@@ -317,16 +262,16 @@ export default {
     /** 上传文件之前的钩子 */
     const handleBeforeUpload = (file) =>
       new Promise((resolve, reject) => {
-        /** 判断照片格式 */
-        const fileTypes = props.item.options.fileTypes || []
-        if (fileTypes.length > 0) {
-          const extFileName = file.name.substring(file.name.lastIndexOf('.') + 1)
-          console.log('fileTypes :>> ', fileTypes, getIconByFileType(file))
-          if (!fileTypes.some(ext => getIconByFileType(file) === ext)) {
+        /** 限制文件类型 */
+        const accept = props.item.options.accept || '*'
+        if (accept !== '*') {
+          const extArrs = accept.replace('，', ',').split(',')
+          const extFileName = file.name.substring(file.name.lastIndexOf('.'))
+          if (!extArrs.includes(extFileName)) {
             if (props.h5) {
-              showToast(`不支持格式：${extFileName || file.type}`)
+              showToast(`不支持格式：${extFileName}`)
             } else {
-              proxy.$message.error(`不支持格式：${extFileName || file.type}`)
+              proxy.$message.error(`不支持格式：${extFileName}`)
             }
             reject()
           }
@@ -458,6 +403,9 @@ export default {
 
     /** 超出上传文件数量时，隐藏上传按钮 */
     const hiddenUploadBtn = computed(() => {
+      if (props.item.options.camera) {
+        return true
+      }
       return fileList.value.length >= props.item.options.limit
     })
 
