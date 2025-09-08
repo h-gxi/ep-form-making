@@ -5,7 +5,7 @@
     v-model="fieldModel"
     type="textarea"
     :name="item.options && item.options.name"
-    :label="labelText"
+    :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
     :readonly="isDetail || designer || item.options && item.options.readonly"
     :placeholder="isDetail ? '' : item.options && item.options.placeholder"

@@ -4,7 +4,7 @@
       v-if="fileList.length > 0 || !isDetail"
       class="m-van-cell"
       :name="item.options && item.options.name"
-      :label="labelText"
+      :label="item.options && item.options.label"
       :required="item.options && !isDetail && item.options.required"
       :rules="rules"
       :border="!isDetail"

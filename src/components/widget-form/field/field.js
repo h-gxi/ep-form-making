@@ -53,16 +53,6 @@ const init = (props, emit) => {
     trigger: 'change'
   }])
 
-  /** 详情中是否隐藏标签显示 */
-  const labelText = computed(() => {
-    if (props.detail) {
-      if (props.item.details && props.item.details.hideLabel) {
-        return ''
-      }
-    }
-    return props.item.options && props.item.options.label
-  })
-
   /** 额外样式 */
   const extraClass = computed(() => {
     if (props.detail) {
@@ -150,7 +140,6 @@ const init = (props, emit) => {
     isDetail,
     fieldModel,
     rules,
-    labelText,
     extraClass,
     handleBlurEvent,
     handleFocusEvent

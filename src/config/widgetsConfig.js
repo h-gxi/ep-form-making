@@ -44,7 +44,6 @@ export const basicFields = [
       requiredMessage: '不能为空！'
     },
     details: {
-      hideLabel: false, // 是否隐藏标签名称
       extraClass: '' // 额外样式
     }
   },
@@ -185,7 +184,7 @@ export const basicFields = [
     }
   },
   {
-    type: 'fileupload',
+    type: 'picture',
     name: '图片',
     icon: 'picture',
     options: {
@@ -217,10 +216,8 @@ export const basicFields = [
       inputAlign: 'left', // 输入框位置
       defaultValue: [],
       btn: '添加',
-      camera: false, // 手机端仅拍照上传
       action: '/api/basic/image-manage/upload', // 上传接口
       actionBlob: '/api/basic/image-manage', // 服务器地址
-      reduce: 1, // 使用压缩图片上传 0原图 1无损高清 2高质量
       limit: 10, // 最大数量
       fileMaxSize: 10, // 文件大小MB
       listType: 'picture-card', // 文件列表类型
@@ -229,9 +226,6 @@ export const basicFields = [
       disabled: false,
       required: false,
       requiredMessage: '不能为空！'
-    },
-    details: {
-      hideLabel: false // 是否隐藏标签名称
     }
   },
   {
