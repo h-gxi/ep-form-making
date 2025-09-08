@@ -3,7 +3,6 @@
     v-if="h5"
     v-model="fieldModel"
     :is-link="!isDetail"
-    :border="!isDetail"
     readonly
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
@@ -11,6 +10,7 @@
     :placeholder="isDetail ? '' : item.options && item.options.placeholder"
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
+    :border="false"
     :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
     :label-align="(item.options && item.options.labelPosition) || undefined"
     :input-align="(item.options && item.options.inputAlign) || undefined"

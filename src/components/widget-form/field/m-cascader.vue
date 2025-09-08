@@ -3,7 +3,6 @@
     v-if="h5"
     :model-value="modelValueText"
     :is-link="!isDetail"
-    :border="!isDetail"
     readonly
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
@@ -12,6 +11,7 @@
     :clearable="item.options && item.options.clearable"
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
+    :border="false"
     :label-align="(item.options && item.options.labelPosition) || undefined"
     :input-align="(item.options && item.options.inputAlign) || undefined"
     @click="onShowPicker"

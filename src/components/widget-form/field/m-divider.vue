@@ -1,7 +1,21 @@
 <template>
   <div v-if="h5">
-    <van-divider :content-position="item.options.titlePosition" :dashed="isDashed" :vertical="vertical">
+    <van-divider
+      v-if="item.options.title"
+      :content-position="item.options.titlePosition"
+      :dashed="isDashed"
+      :vertical="vertical"
+      :hairline="false"
+    >
       {{ item.options.title }}
+    </van-divider>
+    <van-divider
+      v-else
+      :content-position="item.options.titlePosition"
+      :dashed="isDashed"
+      :vertical="vertical"
+      :hairline="false"
+    >
     </van-divider>
   </div>
   <widget-form-item v-else :designer="designer" :widget-list="widgetList" :item="item" :index="index">
@@ -20,6 +34,7 @@
 import props from './props'
 import field from './field'
 import { computed } from 'vue'
+import { template } from 'lodash'
 
 export default {
   name: 'MDivider',

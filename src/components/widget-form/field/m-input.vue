@@ -14,7 +14,7 @@
     :show-word-limit="item.options && !isDetail && item.options.showWordLimit"
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
-    :border="!isDetail"
+    :border="false"
     :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
     :label-align="(item.options && item.options.labelPosition) || undefined"
     :input-align="(item.options && item.options.inputAlign) || undefined"
