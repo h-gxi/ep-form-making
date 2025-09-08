@@ -42,9 +42,6 @@ export const basicFields = [
       workflow: false,
       required: false,
       requiredMessage: '不能为空！'
-    },
-    details: {
-      extraClass: '' // 额外样式
     }
   },
   {

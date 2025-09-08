@@ -19,7 +19,6 @@
     :label-width="item.options?.labelPosition==='top'?'100%':undefined"
     :label-align="item.options && item.options.labelPosition || undefined"
     :input-align="item.options && item.options.inputAlign || undefined"
-    :class="extraClass"
     autocomplete="off"
   >
     <template v-if="isDetail" #input>

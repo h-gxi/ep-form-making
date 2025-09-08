@@ -53,16 +53,6 @@ const init = (props, emit) => {
     trigger: 'change'
   }])
 
-  /** 额外样式 */
-  const extraClass = computed(() => {
-    if (props.detail) {
-      if (props.item.details) {
-        return props.item.details.extraClass
-      }
-    }
-    return ''
-  })
-
   /**
    * 表单组件事件处理
    */
@@ -140,7 +130,6 @@ const init = (props, emit) => {
     isDetail,
     fieldModel,
     rules,
-    extraClass,
     handleBlurEvent,
     handleFocusEvent
   }
