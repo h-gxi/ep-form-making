@@ -10,54 +10,54 @@ class ExcelFormulaParser {
     this.publicVars = publicVars
     this.functions = {
       // 逻辑函数
-      'IF': this._parseIf,
-      'AND': this._parseAnd,
-      'OR': this._parseOr,
-      'NOT': this._parseNot,
-      'XOR': this._parseXor,
+      IF: this._parseIf,
+      AND: this._parseAnd,
+      OR: this._parseOr,
+      NOT: this._parseNot,
+      XOR: this._parseXor,
 
       // 比较函数
-      'EQ': this._parseEq,
-      'NE': this._parseNe,
-      'GT': this._parseGt,
-      'GE': this._parseGe,
-      'LT': this._parseLt,
-      'LE': this._parseLe,
+      EQ: this._parseEq,
+      NE: this._parseNe,
+      GT: this._parseGt,
+      GE: this._parseGe,
+      LT: this._parseLt,
+      LE: this._parseLe,
 
       // 数学函数
-      'ADD': this._parseAdd,
-      'SUB': this._parseSub,
-      'MUL': this._parseMul,
-      'DIV': this._parseDiv,
-      'MOD': this._parseMod,
-      'POW': this._parsePow,
+      ADD: this._parseAdd,
+      SUB: this._parseSub,
+      MUL: this._parseMul,
+      DIV: this._parseDiv,
+      MOD: this._parseMod,
+      POW: this._parsePow,
 
       // 循环函数
-      'SUM': this._parseSum,
-      'PRODUCT': this._parseProduct,
-      'COUNT': this._parseCount,
-      'AVERAGE': this._parseAverage,
-      'MIN': this._parseMin,
-      'MAX': this._parseMax,
+      SUM: this._parseSum,
+      PRODUCT: this._parseProduct,
+      COUNT: this._parseCount,
+      AVERAGE: this._parseAverage,
+      MIN: this._parseMin,
+      MAX: this._parseMax,
 
       // 日期函数
-      'DATE': this._parseDate,
-      'DATEDIFF': this._parseDateDiff,
-      'DAY': this._parseDay,
-      'MONTH': this._parseMonth,
-      'YEAR': this._parseYear,
+      DATE: this._parseDate,
+      DATEDIFF: this._parseDateDiff,
+      DAY: this._parseDay,
+      MONTH: this._parseMonth,
+      YEAR: this._parseYear,
 
       // 文本函数
-      'CONCAT': this._parseConcat,
-      'LEN': this._parseLen,
-      'LEFT': this._parseLeft,
-      'RIGHT': this._parseRight,
+      CONCAT: this._parseConcat,
+      LEN: this._parseLen,
+      LEFT: this._parseLeft,
+      RIGHT: this._parseRight,
 
       // 数组函数
-      'MAP': this._parseMap,
-      'FILTER': this._parseFilter,
-      'REDUCE': this._parseReduce,
-      'ARRAY': this._parseArray
+      MAP: this._parseMap,
+      FILTER: this._parseFilter,
+      REDUCE: this._parseReduce,
+      ARRAY: this._parseArray
     }
   }
 
@@ -78,10 +78,7 @@ class ExcelFormulaParser {
       if (!(fieldName in this.publicVars)) {
         throw new Error(`未定义变量: ${fieldName}`)
       }
-      jsCode = jsCode.replace(
-        new RegExp(`{${fieldName}}`, 'g'),
-        `this.publicVars['${fieldName}']`
-      )
+      jsCode = jsCode.replace(new RegExp(`{${fieldName}}`, 'g'), `this.publicVars['${fieldName}']`)
     }
 
     // 解析Excel函数
@@ -159,7 +156,7 @@ class ExcelFormulaParser {
           const nextChar = nextCharIndex < n ? expression[nextCharIndex] : ''
 
           if (
-            (!/[A-Za-z0-9_]/.test(prevChar)) && // 确保不是子字符串
+            !/[A-Za-z0-9_]/.test(prevChar) && // 确保不是子字符串
             (nextChar === '(' || /[\s]/.test(nextChar)) // 允许函数名后接空格
           ) {
             // 跳过函数名后的空格
@@ -173,9 +170,7 @@ class ExcelFormulaParser {
               // 提取函数参数部分
               const [argsStr, newIndex] = this._extractArguments(expression, parenIndex)
               // 递归解析参数
-              const parsedArgs = this._parseArguments(argsStr).map(arg =>
-                this._parseFunctions(arg.trim())
-              )
+              const parsedArgs = this._parseArguments(argsStr).map((arg) => this._parseFunctions(arg.trim()))
               // 生成函数代码并添加到输出
               output += this.functions[funcName](parsedArgs)
               index = newIndex // 更新解析位置
@@ -228,10 +223,7 @@ class ExcelFormulaParser {
     }
 
     // 返回参数内容(不含外层括号)和结束位置
-    return [
-      expression.substring(startIndex + 1, i - 1),
-      i
-    ]
+    return [expression.substring(startIndex + 1, i - 1), i]
   }
 
   /**
@@ -342,7 +334,7 @@ class ExcelFormulaParser {
             ${args[0]}.reduce((a, b) => a + b, 0) : 
             ${args[0]})`
     } else {
-    // 多个参数时保持原逻辑
+      // 多个参数时保持原逻辑
       return `([${args.join(',')}].reduce((a, b) => a + b, 0))`
     }
   }
@@ -435,8 +427,7 @@ class ExcelFormulaParser {
   }
 
   _parseRight(args) {
-    return `(() => { const str = String(${args[0]}); ` +
-           `return str.substring(str.length - ${args[1]})) })()`
+    return `(() => { const str = String(${args[0]}); ` + `return str.substring(str.length - ${args[1]})) })()`
   }
 
   /**
@@ -447,12 +438,12 @@ class ExcelFormulaParser {
   }
 
   /**
- * 改进的FILTER函数解析
- */
+   * 改进的FILTER函数解析
+   */
   _parseFilter(args) {
-  // 支持两种调用方式:
-  // 1. FILTER(数组, 条件表达式)
-  // 2. FILTER(数组, (item) => 条件表达式)
+    // 支持两种调用方式:
+    // 1. FILTER(数组, 条件表达式)
+    // 2. FILTER(数组, (item) => 条件表达式)
 
     if (args.length !== 2) {
       throw new Error(`FILTER函数需要2个参数，但收到了${args.length}个`)
@@ -460,10 +451,10 @@ class ExcelFormulaParser {
 
     // 检查第二个参数是否是箭头函数形式
     if (args[1].includes('=>')) {
-    // 直接使用提供的箭头函数
+      // 直接使用提供的箭头函数
       return `(${args[0]}.filter(${args[1]}))`
     } else {
-    // 自动包装为箭头函数
+      // 自动包装为箭头函数
       return `(${args[0]}.filter(item => ${args[1]}))`
     }
   }
@@ -508,7 +499,7 @@ const ExcelFields = ['input', 'number', 'textarea', 'date', 'select', 'computeda
  */
 function hasEmptyValue(obj) {
   // 遍历对象的所有值
-  return Object.values(obj).some(value => {
+  return Object.values(obj).some((value) => {
     // 检查值是否为 null 或 undefined
     if (value == null) return true
 
@@ -540,18 +531,22 @@ class ExcelFormulaParserService {
    */
   parse(widgetList, formData) {
     if (Array.isArray(widgetList)) {
-      const widget = widgetList.filter(x => ExcelFields.includes(x.type)).map(x => {
-        return {
-          label: 'DATA.' + x.options.label,
-          value: x.options.name
-        }
-      })
+      const widget = widgetList
+        .filter((x) => ExcelFields.includes(x.type))
+        .map((x) => {
+          return {
+            label: 'DATA.' + x.options.label,
+            value: x.options.name
+          }
+        })
 
       // 使用 reduce 方法转换数组
-      const fieldVars = widget.filter(x => this.formula.includes(x.label)).reduce((obj, item) => {
-        obj[item.label] = formData[item.value] // 动态设置键值对
-        return obj
-      }, {})
+      const fieldVars = widget
+        .filter((x) => this.formula.includes(x.label))
+        .reduce((obj, item) => {
+          obj[item.label] = formData[item.value] // 动态设置键值对
+          return obj
+        }, {})
       this.parser.setPublicVars(fieldVars)
       if (!hasEmptyValue(fieldVars)) {
         return this.parser.parse(this.formula)
@@ -577,8 +572,8 @@ const strTofunc = (publicVars) => {
       // 函数字符串
       if (typeof value === 'string') {
         const trimmedValue = value.trim()
-        const isArrowFunction = (trimmedValue.startsWith('(') && trimmedValue.includes('=>'))
-        const isTraditionalFunction = (trimmedValue.startsWith('function') || trimmedValue.startsWith('async function'))
+        const isArrowFunction = trimmedValue.startsWith('(') && trimmedValue.includes('=>')
+        const isTraditionalFunction = trimmedValue.startsWith('function') || trimmedValue.startsWith('async function')
 
         if (isArrowFunction || isTraditionalFunction) {
           try {
@@ -626,24 +621,26 @@ const FastCodes = [
       )
     )
   )
-)`]
+)`
+]
 
 /** 快速代码公共变量 */
-const FastPublicVars = [{
-  // 餐段配置
-  '早餐时段': ['7:00', '9:00'],
-  '午餐时段': ['11:00', '12:30'],
-  '晚餐时段': ['17:00', '19:00'],
-  '早餐价格': 5.00,
-  '午餐价格': 10.00,
-  '晚餐价格': 15.00,
-  // 是否为工作日
-  '是否为工作日': `(date) => {
+const FastPublicVars = [
+  {
+    // 餐段配置
+    早餐时段: ['7:00', '9:00'],
+    午餐时段: ['11:00', '12:30'],
+    晚餐时段: ['17:00', '19:00'],
+    早餐价格: 5.0,
+    午餐价格: 10.0,
+    晚餐价格: 15.0,
+    // 是否为工作日
+    是否为工作日: `(date) => {
         const day = date.getDay()
         return day !== 0 && day !== 6 // 0=周日, 6=周六
       }`,
-  // 餐段退款判断函数
-  '应退早餐': `(mealDate, startDate, endDate, period) => {
+    // 餐段退款判断函数
+    应退早餐: `(mealDate, startDate, endDate, period) => {
         // 解析餐段时间
         const parseTime = (time) => {
           if (typeof time === 'string') {
@@ -683,7 +680,7 @@ const FastPublicVars = [{
         return true
       }`,
 
-  '应退午餐': `(mealDate, startDate, endDate, period) => {
+    应退午餐: `(mealDate, startDate, endDate, period) => {
         const parseTime = (time) => {
           if (typeof time === 'string') {
             const [hours, minutes] = time.split(':').map(Number)
@@ -717,7 +714,7 @@ const FastPublicVars = [{
         return true
       }`,
 
-  '应退晚餐': `(mealDate, startDate, endDate, period) => {
+    应退晚餐: `(mealDate, startDate, endDate, period) => {
         const parseTime = (time) => {
           if (typeof time === 'string') {
             const [hours, minutes] = time.split(':').map(Number)
@@ -750,7 +747,7 @@ const FastPublicVars = [{
 
         return true
       }`
-}]
+  }
+]
 
 export { ExcelFormulaParserService, ExcelFields, FastCodes, FastPublicVars, strTofunc }
-

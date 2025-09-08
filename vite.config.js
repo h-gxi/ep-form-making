@@ -14,7 +14,5 @@ export default defineConfig({
   build: {
     sourcemap: false
   },
-  plugins: [
-    vue()
-  ]
+  plugins: [vue()]
 })

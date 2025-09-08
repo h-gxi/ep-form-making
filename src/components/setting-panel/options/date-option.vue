@@ -1,7 +1,7 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item v-if="fieldConfig.defaultValue!==undefined && hideOptions('defaultValue')" label="默认值">
+      <el-form-item v-if="fieldConfig.defaultValue !== undefined && hideOptions('defaultValue')" label="默认值">
         <el-date-picker
           v-model="fieldConfig.defaultValue"
           :type="fieldConfig.type"
@@ -9,7 +9,7 @@
           :value-format="format"
         />
       </el-form-item>
-      <el-form-item v-if="fieldConfig.type!==undefined && hideOptions('type')" label="显示类型">
+      <el-form-item v-if="fieldConfig.type !== undefined && hideOptions('type')" label="显示类型">
         <el-select v-model="dateType">
           <el-option label="年" value="year,YYYY" />
           <el-option label="年-月" value="month,YYYY-MM" />
@@ -37,10 +37,14 @@ watch(dateType, (val) => {
   fieldConfig.value.format = arr[1]
 })
 
-watch(selected, () => {
-  const arr = [fieldConfig.value.type || 'date', fieldConfig.value.format || 'YYYY-MM-DD']
-  dateType.value = arr.join(',')
-}, { immediate: true })
+watch(
+  selected,
+  () => {
+    const arr = [fieldConfig.value.type || 'date', fieldConfig.value.format || 'YYYY-MM-DD']
+    dateType.value = arr.join(',')
+  },
+  { immediate: true }
+)
 
 const format = computed(() => {
   if (fieldConfig.value.format) {

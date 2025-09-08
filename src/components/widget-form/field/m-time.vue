@@ -12,9 +12,9 @@
     :clearable="item.options && item.options.clearable"
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
-    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
-    :label-align="item.options && item.options.labelPosition || undefined"
-    :input-align="item.options && item.options.inputAlign || undefined"
+    :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
+    :label-align="(item.options && item.options.labelPosition) || undefined"
+    :input-align="(item.options && item.options.inputAlign) || undefined"
     @click="onShowPicker"
   />
   <widget-form-item
@@ -22,20 +22,20 @@
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
-    :rules="isDetail? []:rules"
+    :rules="isDetail ? [] : rules"
     :index="index"
     :show-message="!isDetail"
   >
     <el-time-picker
       v-if="!isDetail"
       v-model="fieldModel"
-      style="display: inline-flex;"
-      :style="{width: '100%'}"
+      style="display: inline-flex"
+      :style="{ width: '100%' }"
       :disabled="item.options && item.options.disabled"
       :readonly="item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
-      :format="item.options && item.options.format || 'HH:mm:ss'"
+      :format="(item.options && item.options.format) || 'HH:mm:ss'"
       value-format="HH:mm:ss"
       :default-value="new Date(2016, 1, 1, 0, 0)"
       :editable="false"
@@ -96,8 +96,7 @@ export default {
 
     const onShowPicker = () => {
       const { isDetail } = field(props, emit)
-      if (!props.item.options.readonly &&
-      !props.item.options.disabled && !isDetail.value) {
+      if (!props.item.options.readonly && !props.item.options.disabled && !isDetail.value) {
         showPicker.value = true
       }
     }
@@ -120,4 +119,3 @@ export default {
   }
 }
 </script>
-

@@ -6,24 +6,24 @@
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
     :border="!isDetail"
-    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
-    :label-align="item.options && item.options.labelPosition || undefined"
-    :input-align="item.options && item.options.inputAlign || undefined"
+    :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
+    :label-align="(item.options && item.options.labelPosition) || undefined"
+    :input-align="(item.options && item.options.inputAlign) || undefined"
     autocomplete="off"
   >
     <template #input>
       <van-radio-group
         v-if="!isDetail"
         v-model="fieldModel"
-        :disabled="isDetail || item.options && item.options.disabled"
-        :direction="item.options && item.options.inline? 'horizontal':'vertical'"
+        :disabled="isDetail || (item.options && item.options.disabled)"
+        :direction="item.options && item.options.inline ? 'horizontal' : 'vertical'"
       >
         <van-radio
           v-for="(r, i) in item.options.optionItems"
           :key="i"
           :name="r.value"
           :disabled="r.disabled"
-          :style="{marginBottom: item.options && item.options.inline? '0':'8px'}"
+          :style="{ marginBottom: item.options && item.options.inline ? '0' : '8px' }"
         >
           {{ r.label }}
         </van-radio>
@@ -38,14 +38,14 @@
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
-    :rules="isDetail? []:rules"
+    :rules="isDetail ? [] : rules"
     :index="index"
     :show-message="!isDetail"
   >
     <el-radio-group
       v-if="!isDetail"
       v-model="fieldModel"
-      :disabled="isDetail || item.options && item.options.disabled"
+      :disabled="isDetail || (item.options && item.options.disabled)"
     >
       <el-radio
         v-for="(r, i) in item.options.optionItems"
@@ -53,7 +53,7 @@
         :label="r.value"
         :value="r.value"
         :disabled="r.disabled"
-        :style="{width: item.options.inline ? 'auto':'100%'}"
+        :style="{ width: item.options.inline ? 'auto' : '100%' }"
       >
         {{ r.label }}
       </el-radio>
@@ -100,4 +100,3 @@ export default {
   }
 }
 </script>
-

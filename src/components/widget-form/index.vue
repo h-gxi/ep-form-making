@@ -1,10 +1,10 @@
 <template>
   <div class="ep-widget-form-container">
     <el-card shadow="never" :style="cardStyle">
-      <el-scrollbar :style="{height: panelHeight}">
+      <el-scrollbar :style="{ height: panelHeight }">
         <el-form
           :model="formModel"
-          :style="{height: panelHeight}"
+          :style="{ height: panelHeight }"
           :validate-on-rule-change="false"
           :hide-required-asterisk="false"
           :label-position="labelPosition"
@@ -25,10 +25,10 @@
             @update="onDragUpdate"
           >
             <template #item="{ element: widget, index }">
-              <div v-if="widget.type==='card'" style="width: 100%;">
+              <div v-if="widget.type === 'card'" style="width: 100%">
                 <component
                   :is="`m-${widget.type}`"
-                  v-slot="{components}"
+                  v-slot="{ components }"
                   v-model="formModel[widget.options.name]"
                   :form-data="formModel"
                   :widget-list="widgetList"
@@ -50,7 +50,7 @@
                     @update="onDragUpdate"
                   >
                     <template #item="{ element: colWidget, index: colIndex }">
-                      <div style="width: 100%;">
+                      <div style="width: 100%">
                         <component
                           :is="`m-${colWidget.type}`"
                           v-model="formModel[colWidget.options.name]"
@@ -65,7 +65,7 @@
                   </draggable>
                 </component>
               </div>
-              <div v-else style="width: 100%;">
+              <div v-else style="width: 100%">
                 <component
                   :is="`m-${widget.type}`"
                   v-model="formModel[widget.options.name]"
@@ -129,9 +129,9 @@ export default {
       return {}
     })
 
-    const labelWidth = computed(() => props.formConfig && props.formConfig.labelWidth || '100px')
-    const size = computed(() => props.formConfig && props.formConfig.size || 'default')
-    const labelPosition = computed(() => props.formConfig && props.formConfig.labelPosition || 'left')
+    const labelWidth = computed(() => (props.formConfig && props.formConfig.labelWidth) || '100px')
+    const size = computed(() => (props.formConfig && props.formConfig.size) || 'default')
+    const labelPosition = computed(() => (props.formConfig && props.formConfig.labelPosition) || 'left')
 
     const drag = reactive({
       dragging: false,
@@ -215,12 +215,13 @@ export default {
   }
 
   .el-scrollbar {
-    :deep(.el-scrollbar__wrap), :deep(.el-scrollbar__view) {
+    :deep(.el-scrollbar__wrap),
+    :deep(.el-scrollbar__view) {
       overflow-x: hidden;
     }
   }
 
-  .ghost{
+  .ghost {
     content: '';
     font-size: 0;
     height: 3px;
@@ -233,5 +234,4 @@ export default {
     flex: 1;
   }
 }
-
 </style>

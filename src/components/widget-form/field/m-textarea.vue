@@ -7,22 +7,28 @@
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
-    :readonly="isDetail || designer || item.options && item.options.readonly"
+    :readonly="isDetail || designer || (item.options && item.options.readonly)"
     :placeholder="isDetail ? '' : item.options && item.options.placeholder"
-    :maxlength="item.options && item.options.maxlength || null"
+    :maxlength="(item.options && item.options.maxlength) || null"
     :rows="isDetail ? 1 : item.options && item.options.rows"
     :show-word-limit="item.options && !isDetail && item.options.showWordLimit"
     :autosize="autosize"
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
     :border="!isDetail"
-    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
-    :label-align="item.options && item.options.labelPosition || undefined"
-    :input-align="item.options && item.options.inputAlign || undefined"
+    :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
+    :label-align="(item.options && item.options.labelPosition) || undefined"
+    :input-align="(item.options && item.options.inputAlign) || undefined"
     autocomplete="off"
   >
     <template v-if="isDetail" #input>
-      <van-text-ellipsis v-if="fieldModel" :content="fieldModel" :rows="item.options.ellipsis||3" :expand-text="item.options.expandTips||'展开'" :collapse-text="item.options.retractTips||'收起'" />
+      <van-text-ellipsis
+        v-if="fieldModel"
+        :content="fieldModel"
+        :rows="item.options.ellipsis || 3"
+        :expand-text="item.options.expandTips || '展开'"
+        :collapse-text="item.options.retractTips || '收起'"
+      />
     </template>
   </van-field>
   <widget-form-item
@@ -30,7 +36,7 @@
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
-    :rules="isDetail? []:rules"
+    :rules="isDetail ? [] : rules"
     :index="index"
     :show-message="!isDetail"
   >
@@ -39,11 +45,11 @@
       v-model="fieldModel"
       type="textarea"
       :disabled="item.options && item.options.disabled"
-      :readonly="designer || item.options && item.options.readonly"
+      :readonly="designer || (item.options && item.options.readonly)"
       :placeholder="item.options && item.options.placeholder"
       :maxlength="item.options && item.options.maxlength"
       :rows="item.options && item.options.rows"
-      :show-word-limit="item.options && item.options.showWordLimit || true"
+      :show-word-limit="(item.options && item.options.showWordLimit) || true"
       :autosize="autosize"
     />
     <div v-else>{{ fieldModel }}</div>

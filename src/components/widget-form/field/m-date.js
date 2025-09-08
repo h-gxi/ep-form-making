@@ -81,7 +81,7 @@ function getchooseDay(begin, end) {
   var unixDb = beginDay.getTime()
   var unixDe = endDay.getTime()
   const arrDate = []
-  for (var k = unixDb; k <= unixDe;) {
+  for (var k = unixDb; k <= unixDe; k++) {
     // arrDate.push((new Date(parseInt(k))).format())
     arrDate.push(moment(parseInt(k)).format('YYYY-MM-DD'))
     k = k + 24 * 60 * 60 * 1000
@@ -138,7 +138,7 @@ const getdaytext = (weekNum) => {
 const getcolumnsDate = () => {
   // 当前日期
   arrdate = getchooseDay(getYear('s', -1), getYear('e', 1)) // 去年/今年/明年所有日期
-  formatArr = arrdate.map(it => {
+  formatArr = arrdate.map((it) => {
     return dateFormat(it) // 将日期的数组 item 加 周几
   })
   // 今天不显示周几 显示今天
@@ -147,30 +147,30 @@ const getcolumnsDate = () => {
   formatArr[index] = formatArr[index].toString().split('周')[0] + '今天'
   // 小时
   for (let i = 0; i < 24; i++) {
-    hourarr.push(i > 9 ? (i.toString() + '时') : '0' + i + '时')
+    hourarr.push(i > 9 ? i.toString() + '时' : '0' + i + '时')
   }
 
   // 分钟
   for (let i = 0; i < 60; i++) {
-    minarr.push(i > 9 ? (i.toString() + '分') : '0' + i + '分')
+    minarr.push(i > 9 ? i.toString() + '分' : '0' + i + '分')
   }
   // 三列数据及默认选择
-  const columnsDate = [{
-    values: formatArr,
-    className: 'dateTime',
-    defaultIndex: currentIndexs(1, formatAllDate.value)
-  },
-  {
-    values: hourarr,
-    className: 'hourarr',
-    defaultIndex: currentIndexs(2, formatAllDate.value)
-
-  },
-  {
-    values: minarr,
-    className: 'minarr',
-    defaultIndex: currentIndexs(3, formatAllDate.value)
-  }
+  const columnsDate = [
+    {
+      values: formatArr,
+      className: 'dateTime',
+      defaultIndex: currentIndexs(1, formatAllDate.value)
+    },
+    {
+      values: hourarr,
+      className: 'hourarr',
+      defaultIndex: currentIndexs(2, formatAllDate.value)
+    },
+    {
+      values: minarr,
+      className: 'minarr',
+      defaultIndex: currentIndexs(3, formatAllDate.value)
+    }
   ]
   return columnsDate
 }
@@ -180,11 +180,11 @@ const currentIndexs = (column, value) => {
   let index = 0
   const timeArr = value.replace(' ', ':').split(':')
   if (column === 1) {
-    index = arrdate.map(item => item).indexOf(timeArr[0])
+    index = arrdate.map((item) => item).indexOf(timeArr[0])
   } else if (column === 2) {
-    index = hourarr.map(item => item).indexOf(timeArr[1] + '时')
+    index = hourarr.map((item) => item).indexOf(timeArr[1] + '时')
   } else {
-    index = minarr.map(item => item).indexOf(timeArr[2] + '分')
+    index = minarr.map((item) => item).indexOf(timeArr[2] + '分')
   }
 
   return index
@@ -198,19 +198,19 @@ const onChangeDate = ({ selectedValues }) => {
   const currenthour = selectedValues[1].replace('时', '') // 获取 月份 天 小时 也是为了判断下一级如何变化
   const cirremtminutes = selectedValues[2].replace('分', '')
   const type = isNaN(selectedValues[0].substr(0, 4))
-  if (type) { // 当格式为xx月xx日
+  if (type) {
+    // 当格式为xx月xx日
     currentyear = new Date().getFullYear()
     currentmonth = selectedValues[0].substr(0, 2)
     currentday = selectedValues[0].substr(3, 2)
-  } else { // 当格式为xxxx年xx月xx日
+  } else {
+    // 当格式为xxxx年xx月xx日
     currentyear = selectedValues[0].substr(0, 4)
     currentmonth = selectedValues[0].substr(5, 2)
     currentday = selectedValues[0].substr(8, 2)
   }
   // 日期变化转换
-  const currentminhou = currentyear + '-' + currentmonth + '-' + currentday +
-    ' ' + currenthour +
-    ':' + cirremtminutes
+  const currentminhou = currentyear + '-' + currentmonth + '-' + currentday + ' ' + currenthour + ':' + cirremtminutes
   formatAllDatechange.value = currentminhou
 }
 

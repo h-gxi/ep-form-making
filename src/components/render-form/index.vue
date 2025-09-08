@@ -3,7 +3,7 @@
     <van-config-provider v-if="h5" :z-index="3000">
       <van-form
         ref="widgetFormRef"
-        :class="[{detail}]"
+        :class="[{ detail }]"
         :label-align="labelPosition"
         :input-align="inputPosition"
         :label-width="labelWidth"
@@ -12,11 +12,8 @@
         show-error
       >
         <div>
-          <template
-            v-for="(widget,index) in widgetList"
-            :key="index"
-          >
-            <div v-if="widget.type==='correlation' && widget.permission<2">
+          <template v-for="(widget, index) in widgetList" :key="index">
+            <div v-if="widget.type === 'correlation' && widget.permission < 2">
               <component
                 :is="`m-${widget.type}`"
                 v-model="formModel[widget.options.name]"
@@ -37,7 +34,7 @@
             </div>
             <component
               :is="`m-${widget.type}`"
-              v-else-if="widget.permission<2"
+              v-else-if="widget.permission < 2"
               v-model="formModel[widget.options.name]"
               :form-data="formModel"
               :widget-list="jsonObject.widgetList"
@@ -55,7 +52,7 @@
       v-else
       ref="widgetFormRef"
       class="ep-form-widget-list flex"
-      :class="[{detail}]"
+      :class="[{ detail }]"
       :model="formModel"
       :validate-on-rule-change="false"
       :hide-required-asterisk="false"
@@ -63,12 +60,8 @@
       :label-width="labelWidth"
       :size="size"
     >
-      <div
-        v-for="(widget,index) in widgetList"
-        :key="index"
-        style="width: 100%;"
-      >
-        <div v-if="widget.type==='correlation' && widget.permission<2">
+      <div v-for="(widget, index) in widgetList" :key="index" style="width: 100%">
+        <div v-if="widget.type === 'correlation' && widget.permission < 2">
           <component
             :is="`m-${widget.type}`"
             v-model="formModel[widget.options.name]"
@@ -88,7 +81,7 @@
         </div>
         <component
           :is="`m-${widget.type}`"
-          v-else-if="widget.permission<2"
+          v-else-if="widget.permission < 2"
           v-model="formModel[widget.options.name]"
           :form-data="formModel"
           :widget-list="jsonObject.widgetList"
@@ -143,7 +136,7 @@ export default {
   setup(props, { emit }) {
     /** H5 标签对齐方式，只允许上和左对齐方式 */
     const labelPosition = computed(() => {
-      const position = props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition || 'left'
+      const position = (props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition) || 'left'
       if (props.h5 && position === 'right') {
         return 'left'
       }
@@ -156,7 +149,7 @@ export default {
       }
       return props.jsonObject.formConfig && props.jsonObject.formConfig.labelWidth
     })
-    const size = computed(() => props.jsonObject.formConfig && props.jsonObject.formConfig.size || 'default')
+    const size = computed(() => (props.jsonObject.formConfig && props.jsonObject.formConfig.size) || 'default')
 
     /** H5 输入框对齐方式，label对齐方式为top时左对齐 */
     const inputPosition = computed(() => {
@@ -196,11 +189,15 @@ export default {
 
     /** 表单数据对象 */
     const formModel = ref({})
-    watch(() => props.formData, val => {
-      if (val) {
-        formModel.value = _.cloneDeep(val)
-      }
-    }, { immediate: true })
+    watch(
+      () => props.formData,
+      (val) => {
+        if (val) {
+          formModel.value = _.cloneDeep(val)
+        }
+      },
+      { immediate: true }
+    )
 
     /**
      * vue3监听对象时无法获取oldVal修改之前的值
@@ -209,32 +206,42 @@ export default {
      * 如果使用了card组件，单独处理内部组件的值变化
      * 监听表单数据变化，触发change事件
      */
-    watch(() => _.cloneDeep(formModel.value), (val, oldVal) => {
-      const { widgetList } = props.jsonObject
-      if (widgetList) {
-        const filter = widgetList.filter(m => widgetTypes.includes(m.type) && m.options && m.options.workflow)
-        const names = filter.map(p => p.options.name)
-        const cardFilter = widgetList.filter(m => m.type === 'card')
-        if (cardFilter.length > 0) {
-          const cardNames = cardFilter.map(c => c.components).flat().filter(m => widgetTypes.includes(m.type) && m.options && m.options.workflow).map(c => c.options.name)
-          names.push(...cardNames)
-        }
+    watch(
+      () => _.cloneDeep(formModel.value),
+      (val, oldVal) => {
+        const { widgetList } = props.jsonObject
+        if (widgetList) {
+          const filter = widgetList.filter((m) => widgetTypes.includes(m.type) && m.options && m.options.workflow)
+          const names = filter.map((p) => p.options.name)
+          const cardFilter = widgetList.filter((m) => m.type === 'card')
+          if (cardFilter.length > 0) {
+            const cardNames = cardFilter
+              .map((c) => c.components)
+              .flat()
+              .filter((m) => widgetTypes.includes(m.type) && m.options && m.options.workflow)
+              .map((c) => c.options.name)
+            names.push(...cardNames)
+          }
 
-        const change = Object.keys(val).some(k => names.includes(k) && val[k] !== oldVal[k])
-        if (change) {
-          emit('change', val)
+          const change = Object.keys(val).some((k) => names.includes(k) && val[k] !== oldVal[k])
+          if (change) {
+            emit('change', val)
+          }
         }
       }
-    })
+    )
 
     /** 获取表单数据 */
     const getFormModel = () => {
       return new Promise((resolve, reject) => {
-        widgetFormRef.value.validate().then(() => {
-          resolve(formModel.value)
-        }).catch((error) => {
-          reject(error)
-        })
+        widgetFormRef.value
+          .validate()
+          .then(() => {
+            resolve(formModel.value)
+          })
+          .catch((error) => {
+            reject(error)
+          })
       })
     }
     /** 清空表单数据 */
@@ -289,14 +296,14 @@ export default {
   // vant 星号显示标签右侧
   .van-field__label--required:before {
     margin-right: 0 !important;
-    content: "";
+    content: '';
   }
   .van-field__label--required {
     label {
       position: relative;
       padding-right: 10px;
       &::before {
-        content: "*";
+        content: '*';
         color: var(--van-field-required-mark-color);
         position: absolute;
         right: 0;
@@ -304,5 +311,4 @@ export default {
     }
   }
 }
-
 </style>

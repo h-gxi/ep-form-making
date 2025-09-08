@@ -1,12 +1,6 @@
 <template>
-  <div class="detail-form" :class="h5? 'h5-container':'ep-container'">
-    <div
-      v-for="(item, index) in detailCells"
-      :key="index"
-      class="detail-cell"
-      :class="cellClass"
-      :style="cellStype"
-    >
+  <div class="detail-form" :class="h5 ? 'h5-container' : 'ep-container'">
+    <div v-for="(item, index) in detailCells" :key="index" class="detail-cell" :class="cellClass" :style="cellStype">
       <div v-if="item.widget" class="detail-cell__filelist">
         <m-fileupload
           v-if="item.widget.type === 'fileupload'"
@@ -136,10 +130,10 @@ export default {
 
     const detailCells = computed(() => {
       const list = []
-      props.widgetList.forEach(item => {
+      props.widgetList.forEach((item) => {
         // 处理card
         if (item.type === 'card') {
-          item.components.forEach(e => {
+          item.components.forEach((e) => {
             list.push(addItem(e))
           })
         } else {
@@ -147,7 +141,7 @@ export default {
         }
       })
       if (props.hideElform) {
-        return list.filter(x => !x.widget)
+        return list.filter((x) => !x.widget)
       }
       return list
     })
@@ -167,12 +161,12 @@ export default {
       if (item.type === 'select') {
         const { optionItems, _optionItems } = item.options
         if (_optionItems) {
-          const first = _optionItems.find(m => String(m.value) === String(obj.value))
+          const first = _optionItems.find((m) => String(m.value) === String(obj.value))
           if (first) {
             obj.value = first.label
           }
         } else {
-          const first = optionItems.find(m => String(m.value) === String(obj.value))
+          const first = optionItems.find((m) => String(m.value) === String(obj.value))
           if (first) {
             obj.value = first.label
           }
@@ -186,16 +180,17 @@ export default {
     }
 
     onMounted(() => {
-      props.widgetList.forEach(item => {
+      props.widgetList.forEach((item) => {
         if (item.type === 'select') {
           const { source, action } = item.options
           if (source === 'dynamic') {
-            axios.get(action)
-              .then(function(res) {
+            axios
+              .get(action)
+              .then((res) => {
                 console.log('res :>> ', res)
                 item.options['_optionItems'] = res.data.result || res.data
               })
-              .catch(function(error) {
+              .catch((error) => {
                 console.log('error :>> ', error)
               })
           }

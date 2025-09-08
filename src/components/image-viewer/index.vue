@@ -1,12 +1,7 @@
 <template>
   <teleport to="body" :disabled="!teleported">
     <transition name="viewer-fade" appear>
-      <div
-        ref="wrapper"
-        :tabindex="-1"
-        class="el-image-viewer__wrapper"
-        :style="{ zIndex: computedZIndex }"
-      >
+      <div ref="wrapper" :tabindex="-1" class="el-image-viewer__wrapper" :style="{ zIndex: computedZIndex }">
         <div class="el-image-viewer__mask" @click.self="hideOnClickModal && hide()" />
         <!-- CLOSE -->
         <span class="el-image-viewer__btn el-image-viewer__close" @click="hide">
@@ -19,7 +14,7 @@
             :class="[
               'el-image-viewer__btn',
               'el-image-viewer__prev',
-              {'el-image-viewer__disabled': !infinite && isFirst}
+              { 'el-image-viewer__disabled': !infinite && isFirst }
             ]"
             @click="prev"
           >
@@ -29,7 +24,7 @@
             :class="[
               'el-image-viewer__btn',
               'el-image-viewer__next',
-              {'el-image-viewer__disabled': !infinite && isLast}
+              { 'el-image-viewer__disabled': !infinite && isLast }
             ]"
             @click="next"
           >
@@ -47,8 +42,8 @@
             </el-icon>
             <i class="el-image-viewer__actions__divider" />
             <el-icon @click="toggleMode">
-              <FullScreen v-show="mode.name==='contain'" />
-              <ScaleToOriginal v-show="mode.name==='original'" />
+              <FullScreen v-show="mode.name === 'contain'" />
+              <ScaleToOriginal v-show="mode.name === 'original'" />
             </el-icon>
             <el-icon @click="handleActions('download')">
               <Download />
@@ -75,7 +70,7 @@
             @load="handleImgLoad"
             @error="handleImgError"
             @mousedown="handleMouseDown"
-          >
+          ></img>
         </div>
       </div>
     </transition>
@@ -200,15 +195,15 @@ const imgStyle = computed(() => {
   switch (deg % 360) {
     case 90:
     case -270:
-      [translateX, translateY] = [translateY, -translateX]
+      ;[translateX, translateY] = [translateY, -translateX]
       break
     case 180:
     case -180:
-      [translateX, translateY] = [-translateX, -translateY]
+      ;[translateX, translateY] = [-translateX, -translateY]
       break
     case 270:
     case -90:
-      [translateX, translateY] = [-translateY, translateX]
+      ;[translateX, translateY] = [-translateY, translateX]
       break
   }
 
@@ -358,16 +353,12 @@ function handleActions(action, options = {}) {
   switch (action) {
     case 'zoomOut':
       if (transform.value.scale > 0.2) {
-        transform.value.scale = Number.parseFloat(
-          (transform.value.scale / zoomRate).toFixed(3)
-        )
+        transform.value.scale = Number.parseFloat((transform.value.scale / zoomRate).toFixed(3))
       }
       break
     case 'zoomIn':
       if (transform.value.scale < 7) {
-        transform.value.scale = Number.parseFloat(
-          (transform.value.scale * zoomRate).toFixed(3)
-        )
+        transform.value.scale = Number.parseFloat((transform.value.scale * zoomRate).toFixed(3))
       }
       break
     case 'clockwise':
@@ -403,7 +394,6 @@ onMounted(() => {
   // focus wrapper so arrow key can't cause inner scroll behavior underneath
   wrapper.value?.focus?.()
 })
-
 </script>
 
 <style lang="scss" scoped>

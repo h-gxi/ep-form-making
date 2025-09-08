@@ -45,23 +45,52 @@ export default {
       const oop = ace.require('ace/lib/oop')
       const TextHighlightRules = ace.require('ace/mode/text_highlight_rules').TextHighlightRules
 
-      const CustomHighlightRules = function() {
+      const CustomHighlightRules = () => {
         // 定义所有函数名（关键字）
         this.functionKeywords = [
           // 逻辑函数
-          'IF', 'AND', 'OR', 'NOT', 'XOR',
+          'IF',
+          'AND',
+          'OR',
+          'NOT',
+          'XOR',
           // 比较函数
-          'EQ', 'NE', 'GT', 'GE', 'LT', 'LE',
+          'EQ',
+          'NE',
+          'GT',
+          'GE',
+          'LT',
+          'LE',
           // 数学函数
-          'ADD', 'SUB', 'MUL', 'DIV', 'MOD', 'POW',
+          'ADD',
+          'SUB',
+          'MUL',
+          'DIV',
+          'MOD',
+          'POW',
           // 循环函数
-          'SUM', 'PRODUCT', 'COUNT', 'AVERAGE', 'MIN', 'MAX',
+          'SUM',
+          'PRODUCT',
+          'COUNT',
+          'AVERAGE',
+          'MIN',
+          'MAX',
           // 日期函数
-          'DATE', 'DATEDIFF', 'DAY', 'MONTH', 'YEAR',
+          'DATE',
+          'DATEDIFF',
+          'DAY',
+          'MONTH',
+          'YEAR',
           // 文本函数
-          'CONCAT', 'LEN', 'LEFT', 'RIGHT',
+          'CONCAT',
+          'LEN',
+          'LEFT',
+          'RIGHT',
           // 数组函数
-          'MAP', 'FILTER', 'REDUCE', 'ARRAY'
+          'MAP',
+          'FILTER',
+          'REDUCE',
+          'ARRAY'
         ]
 
         // 构建函数名的正则表达式
@@ -69,7 +98,7 @@ export default {
 
         // 定义高亮规则
         this.$rules = {
-          'start': [
+          start: [
             {
               token: 'entity.name.function', // 表单属性（变量）
               regex: '\\{[^{}]+\\}'
@@ -134,7 +163,7 @@ export default {
       const oop = ace.require('ace/lib/oop')
       const TextMode = ace.require('ace/mode/text').Mode
 
-      const Mode = function() {
+      const Mode = () => {
         this.HighlightRules = CustomHighlightRules
       }
 
@@ -149,10 +178,7 @@ export default {
     })
 
     onMounted(() => {
-      ace.config.set(
-        'basePath',
-        'https://fastly.jsdelivr.net/npm/ace-builds@1.32.3/src-noconflict/'
-      )
+      ace.config.set('basePath', 'https://fastly.jsdelivr.net/npm/ace-builds@1.32.3/src-noconflict/')
       editor = window.ace.edit(editorRef.value, options)
 
       // 2. 创建自定义语法
@@ -196,4 +222,3 @@ export default {
   }
 }
 </script>
-

@@ -26,7 +26,7 @@ const components = [
   { name: 'MIcon', component: SvgIcon }
 ]
 
-export default App => {
+export default (App) => {
   components.forEach((m) => {
     App.component(m.name, m.component)
   })

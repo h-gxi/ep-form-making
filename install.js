@@ -8,7 +8,7 @@ import axios from '@/http'
  * @param {App<Element>} app Vue3实例
  * @param {Axios} request axios实例
  */
-const install = function(app, request = axios, message = useMessage) {
+const install = (app, request = axios, message = useMessage) => {
   app.use(components)
   app.config.globalProperties.$message = message()
   app.config.globalProperties.$axios = request

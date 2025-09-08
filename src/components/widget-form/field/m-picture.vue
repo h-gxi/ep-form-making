@@ -8,25 +8,25 @@
       :required="item.options && !isDetail && item.options.required"
       :rules="rules"
       :border="!isDetail"
-      :label-width="item.options?.labelPosition==='top'?'100%':undefined"
-      :label-align="item.options && item.options.labelPosition || undefined"
-      :input-align="item.options && item.options.inputAlign || undefined"
+      :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
+      :label-align="(item.options && item.options.labelPosition) || undefined"
+      :input-align="(item.options && item.options.inputAlign) || undefined"
       readonly
       autocomplete="off"
     >
       <template #input>
         <van-uploader
           v-model="fileList"
-          :max-count="isDetail? 0 : item.options && item.options.limit"
+          :max-count="isDetail ? 0 : item.options && item.options.limit"
           :max-size="fileMaxSize"
           :accept="accept"
-          :capture="item.options.camera ? 'camera':undefined"
+          :capture="item.options.camera ? 'camera' : undefined"
           :before-read="handleBeforeUpload"
           :after-read="afterRead"
           :before-delete="handleRemove"
           :deletable="!isDetail"
           :disabled="item.options && item.options.disabled"
-          :preview-options="{closeable: true, showIndex: false}"
+          :preview-options="{ closeable: true, showIndex: false }"
           class="picture-card"
           result-type="dataUrl"
           @click-preview="onClickPreview"
@@ -37,8 +37,8 @@
           </div>
 
           <template #preview-cover="{ type }">
-            <div v-if="!isImageType({type})" class="preview-cover-file-icon">
-              <m-icon :name="getIconByFileType({type})" />
+            <div v-if="!isImageType({ type })" class="preview-cover-file-icon">
+              <m-icon :name="getIconByFileType({ type })" />
             </div>
           </template>
         </van-uploader>
@@ -52,17 +52,17 @@
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
-    :rules="(item.options.camera||isDetail)?[]:rules"
+    :rules="item.options.camera || isDetail ? [] : rules"
     :index="index"
     :show-message="!isDetail"
   >
     <el-upload
       v-model:file-list="fileList"
-      :style="{width: '100%'}"
-      :class="[{hiddenUploadBtn}]"
+      :style="{ width: '100%' }"
+      :class="[{ hiddenUploadBtn }]"
       :accept="accept"
       :action="item.options && item.options.action"
-      :disabled="item.options && item.options.disabled || item.options.camera"
+      :disabled="(item.options && item.options.disabled) || item.options.camera"
       :limit="item.options && item.options.limit"
       list-type="picture-card"
       :before-upload="handleBeforeUpload"
@@ -74,7 +74,7 @@
       <el-icon v-if="!isDetail && !hiddenUploadBtn"><Plus /></el-icon>
       <template #file="{ file }">
         <div class="flex-center">
-          <img v-if="isImageType(file)" class="el-upload-list__item-thumbnail" :src="file.url" alt="">
+          <img v-if="isImageType(file)" class="el-upload-list__item-thumbnail" :src="file.url" alt="" />
           <div v-else class="ep-preview-cover-file-icon">
             <m-icon :name="getIconByFileType(file)" />
           </div>
@@ -84,7 +84,7 @@
             :width="90"
             :stroke-width="5"
             :percentage="Number(file.percentage || 0)"
-            style="display: flex;justify-content: center;align-items: center;"
+            style="display: flex; justify-content: center; align-items: center"
           />
           <span class="el-upload-list__item-actions">
             <span
@@ -94,18 +94,10 @@
             >
               <el-icon><ZoomIn /></el-icon>
             </span>
-            <span
-              v-if="isDetail"
-              class="el-upload-list__item-download"
-              @click="downloadFile(file)"
-            >
+            <span v-if="isDetail" class="el-upload-list__item-download" @click="downloadFile(file)">
               <el-icon><Download /></el-icon>
             </span>
-            <span
-              v-if="!isDetail"
-              class="el-upload-list__item-delete"
-              @click="handleRemove(file)"
-            >
+            <span v-if="!isDetail" class="el-upload-list__item-delete" @click="handleRemove(file)">
               <el-icon><Delete /></el-icon>
             </span>
           </span>
@@ -161,7 +153,7 @@ export default {
     })
     /** 预览图片列表 */
     const previewSrcList = computed(() => {
-      return fileList.value.map(s => s.url)
+      return fileList.value.map((s) => s.url)
     })
     const prevOverflow = ''
 
@@ -185,7 +177,7 @@ export default {
 
     /** 格式化文件列表存储对象 */
     const getFileList = computed(() => {
-      const list = fileList.value.map(m => {
+      const list = fileList.value.map((m) => {
         const { id, name, type, size } = m
         return { id, name, type, size }
       })
@@ -195,10 +187,10 @@ export default {
 
     /** 设置上传文件列表 */
     const setFileList = (files) => {
-      const addfiles = _.cloneDeep(files.filter(m => !fileList.value.find(x => x.id === m.id)))
+      const addfiles = _.cloneDeep(files.filter((m) => !fileList.value.find((x) => x.id === m.id)))
       const { actionBlob } = props.item.options
       if (actionBlob) {
-        addfiles.forEach(file => {
+        addfiles.forEach((file) => {
           if (file.id && file.type.includes('image/')) {
             file.url = proxy.$axios.getUrl(actionBlob + '/' + file.id)
             file.isImage = true
@@ -215,11 +207,15 @@ export default {
       proxy.$axios.download(actionBlob + '/' + file.id)
     }
 
-    watch(() => props.modelValue, (files) => {
-      if (files) {
-        setFileList(files)
-      }
-    }, { immediate: true })
+    watch(
+      () => props.modelValue,
+      (files) => {
+        if (files) {
+          setFileList(files)
+        }
+      },
+      { immediate: true }
+    )
 
     // setTimeout(() => {
     //   emit('update:modelValue', [
@@ -249,7 +245,7 @@ export default {
     /** PC预览图片 */
     const handlePictureCardPreview = (file) => {
       if (!preview.value) return
-      const index = fileList.value.findIndex(x => x === file)
+      const index = fileList.value.findIndex((x) => x === file)
       previewIndex.value = index
       document.body.style.overflow = 'hidden'
       showViewer.value = true
@@ -317,7 +313,7 @@ export default {
       uploadFile.type = uploadFile.raw.type
       console.log('uploadFile :>> ', uploadFile)
 
-      const list = uploadFiles.map(m => {
+      const list = uploadFiles.map((m) => {
         const { id, name, type, size } = m
         return { id, name, type, size }
       })
@@ -334,7 +330,7 @@ export default {
     /** 覆盖默认的 Xhr 行为 */
     const handleHttpRequest = (options) => {
       console.log('options :>> ', options, fileList)
-      const file = fileList.value.find(m => m.uid === options.file.uid)
+      const file = fileList.value.find((m) => m.uid === options.file.uid)
       file.status = 'uploading'
       file.size = options.file.size
 
@@ -345,20 +341,21 @@ export default {
         },
         'Content-Type': 'multipart/form-data',
         timeout: 999999,
-        onUploadProgress: progressEvent => {
-          file.percentage = Number((progressEvent.loaded / progressEvent.total * 100).toFixed(2))
+        onUploadProgress: (progressEvent) => {
+          file.percentage = Number(((progressEvent.loaded / progressEvent.total) * 100).toFixed(2))
         }
       }
 
       const formdata = new FormData()
       formdata.append('file', options.file)
 
-      proxy.$axios.post(options.action, formdata, config)
-        .then(res => {
+      proxy.$axios
+        .post(options.action, formdata, config)
+        .then((res) => {
           file.progress = 'success'
           options.onSuccess(res)
         })
-        .catch(error => {
+        .catch((error) => {
           console.log('error :>> ', error)
           file.progress = 'warning'
           options.onError(error)
@@ -366,7 +363,7 @@ export default {
     }
 
     /** 移动端文件读取完成后的回调函数 */
-    const afterRead = async(content) => {
+    const afterRead = (content) => {
       console.log('content :>> ', content)
       // content.uid = new Date().getTime()
       content.name = content.file.name
@@ -387,14 +384,15 @@ export default {
       const formdata = new FormData()
       formdata.append('file', content.file)
 
-      proxy.$axios.post(props.item.options.action, formdata, config)
-        .then(res => {
+      proxy.$axios
+        .post(props.item.options.action, formdata, config)
+        .then((res) => {
           content.id = res.id
           content.status = 'done'
           content.message = ''
           emit('update:modelValue', getFileList.value)
         })
-        .catch(error => {
+        .catch((error) => {
           console.log('error :>> ', error)
           handleRemove(content)
           showToast('上传失败！')
@@ -459,233 +457,230 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+}
 
-  .flex-center {
+.ep-fileupload {
+  .ep-preview-cover-file-icon {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-grow: 1;
+    height: 100%;
+    font-size: 45px;
   }
-
-  .ep-fileupload {
+  .el-upload-list--picture {
     .ep-preview-cover-file-icon {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100%;
-      font-size: 45px;
+      font-size: 30px;
     }
-    .el-upload-list--picture {
-      .ep-preview-cover-file-icon {
-        font-size: 30px;
+    .el-upload-list__item-actions {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      cursor: default;
+      display: inline-flex;
+      justify-content: flex-start;
+      align-items: center;
+      color: #fff;
+      opacity: 0;
+      font-size: 20px;
+      background-color: rgba(0, 0, 0, 0.04);
+      transition: opacity var(--el-transition-duration);
+
+      &:hover {
+        opacity: 1;
       }
-      .el-upload-list__item-actions {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        left: 0;
-        top: 0;
-        cursor: default;
-        display: inline-flex;
-        justify-content: flex-start;
-        align-items: center;
-        color: #fff;
-        opacity: 0;
-        font-size: 20px;
-        background-color: rgba(0, 0, 0, 0.04);
-        transition: opacity var(--el-transition-duration);
+    }
+    .el-upload-list__item-actions:hover span {
+      display: inline-flex;
+    }
+
+    .el-upload-list__item-name {
+      line-height: 16px;
+    }
+
+    .el-upload-list__item-thumbnail {
+      margin: 0;
+      width: 30px;
+      height: 30px;
+      z-index: auto;
+    }
+
+    .el-upload-list__item-actions span {
+      display: none;
+      cursor: pointer;
+      &.el-upload-list__item-preview {
+        width: 50%;
+        padding-left: 16px;
+      }
+
+      &.el-upload-list__item-action {
+        color: var(--el-text-color-regular);
+        border-radius: 2px;
 
         &:hover {
-          opacity: 1;
-        }
-      }
-      .el-upload-list__item-actions:hover span {
-        display: inline-flex;
-      }
-
-      .el-upload-list__item-name {
-        line-height: 16px;
-      }
-
-      .el-upload-list__item-thumbnail {
-        margin: 0;
-        width: 30px;
-        height: 30px;
-        z-index: auto;
-      }
-
-      .el-upload-list__item-actions span {
-        display: none;
-        cursor: pointer;
-        &.el-upload-list__item-preview{
-          width: 50%;
-          padding-left: 16px;
-        }
-
-        &.el-upload-list__item-action{
-          color: var(--el-text-color-regular);
-          border-radius: 2px;
-
-          &:hover {
-            background-color: rgba(0, 0, 0, 0.05);
-          }
-        }
-
-        .action-icon {
-          margin: 5px;
+          background-color: rgba(0, 0, 0, 0.05);
         }
       }
 
-      .el-icon--close {
-        z-index: 1;
+      .action-icon {
+        margin: 5px;
       }
     }
 
-    .el-upload__tip {
-      font-size: 12px;
-      color: var(--el-color-info);
-      margin-top: 7px;
-    }
-
-    :deep(.hiddenUploadBtn .el-upload-list .el-upload--picture-card) {
-      display: none !important;
-    }
-
-    :deep(.el-upload-list--picture-card) {
-      .el-upload-list__item {
-        width: 100px !important;
-        height: 100px !important;
-      }
-      .el-upload--picture-card {
-        width: 100px !important;
-        height: 100px !important;
-      }
-
-      .el-upload-list__item-thumbnail {
-        height: auto !important;
-      }
-    }
-
-    :deep(.el-progress__text) {
-      color: #fff;
+    .el-icon--close {
+      z-index: 1;
     }
   }
 
-  .van-uploader {
-    &.picture {
-      .van-uploader__upload {
-        width: 78px;
-        height: 78px;
-        border-radius: 10px;
-      }
-      :deep(.van-uploader__file) {
-        width: 78px;
-        height: 78px;
-        border-radius: 10px;
-      }
-      :deep(.van-uploader__preview-image) {
-        width: 78px;
-        height: 78px;
-        border-radius: 10px;
-      }
-      :deep(.van-uploader__preview:nth-child(4n)) {
-        margin-right: 0;
-      }
-      :deep(.van-uploader__preview-delete--shadow) {
-        border-radius: 0 10px 0 8px;
-        width: 18px;
-        height: 16px;
-        background: rgba(0, 0, 0, .5);
-      }
-      :deep(.van-uploader__preview-delete-icon) {
-        top: 1px;
-        right: 3px;
-      }
+  .el-upload__tip {
+    font-size: 12px;
+    color: var(--el-color-info);
+    margin-top: 7px;
+  }
+
+  :deep(.hiddenUploadBtn .el-upload-list .el-upload--picture-card) {
+    display: none !important;
+  }
+
+  :deep(.el-upload-list--picture-card) {
+    .el-upload-list__item {
+      width: 100px !important;
+      height: 100px !important;
+    }
+    .el-upload--picture-card {
+      width: 100px !important;
+      height: 100px !important;
     }
 
-    &.picture-card {
-      position: relative;
-      .van-uploader__upload {
-        width: 101px;
-        height: 101px;
-        border-radius: 10px;
-      }
-      :deep(.van-uploader__file) {
-        width: 101px;
-        height: 101px;
-        border-radius: 10px;
-      }
-      :deep(.van-uploader__preview-image) {
-        width: 101px;
-        height: 101px;
-        border-radius: 10px;
-      }
+    .el-upload-list__item-thumbnail {
+      height: auto !important;
+    }
+  }
+
+  :deep(.el-progress__text) {
+    color: #fff;
+  }
+}
+
+.van-uploader {
+  &.picture {
+    .van-uploader__upload {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+    }
+    :deep(.van-uploader__file) {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+    }
+    :deep(.van-uploader__preview-image) {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+    }
+    :deep(.van-uploader__preview:nth-child(4n)) {
+      margin-right: 0;
+    }
+    :deep(.van-uploader__preview-delete--shadow) {
+      border-radius: 0 10px 0 8px;
+      width: 18px;
+      height: 16px;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    :deep(.van-uploader__preview-delete-icon) {
+      top: 1px;
+      right: 3px;
+    }
+  }
+
+  &.picture-card {
+    position: relative;
+    .van-uploader__upload {
+      width: 101px;
+      height: 101px;
+      border-radius: 10px;
+    }
+    :deep(.van-uploader__file) {
+      width: 101px;
+      height: 101px;
+      border-radius: 10px;
+    }
+    :deep(.van-uploader__preview-image) {
+      width: 101px;
+      height: 101px;
+      border-radius: 10px;
+    }
+    :deep(.van-uploader__preview:nth-child(3n)) {
+      margin-right: 0;
+    }
+    :deep(.van-uploader__preview-delete--shadow) {
+      border-radius: 0 10px 0 8px;
+      width: 20px;
+      height: 16px;
+    }
+    :deep(.van-uploader__preview-delete-icon) {
+      top: 1px;
+      right: 4px;
+    }
+  }
+  .file-btn {
+    min-width: 300px;
+  }
+  .van-uploader__tip {
+    font-size: var(--van-font-size-xs);
+    color: var(--van-gray-6);
+  }
+  .preview-cover-file-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    background: var(--van-uploader-file-background);
+    font-size: 45px;
+  }
+}
+
+/** 处理左侧文本对齐方式 */
+.van-field--label-left {
+  .van-uploader .file-btn {
+    min-width: 200px;
+  }
+  .van-uploader {
+    &.picture {
       :deep(.van-uploader__preview:nth-child(3n)) {
         margin-right: 0;
       }
-      :deep(.van-uploader__preview-delete--shadow) {
-        border-radius: 0 10px 0 8px;
-        width: 20px;
-        height: 16px;
-      }
-      :deep(.van-uploader__preview-delete-icon) {
-        top: 1px;
-        right: 4px;
+      :deep(.van-uploader__preview:nth-child(4n)) {
+        margin-right: var(--van-padding-xs);
       }
     }
-    .file-btn {
-      min-width: 300px;
-    }
-    .van-uploader__tip {
-      font-size: var(--van-font-size-xs);
-      color: var(--van-gray-6);
-    }
-    .preview-cover-file-icon {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100%;
-      background: var(--van-uploader-file-background);
-      font-size: 45px;
-    }
-  }
-
-  /** 处理左侧文本对齐方式 */
-  .van-field--label-left {
-    .van-uploader .file-btn {
-      min-width: 200px;
-    }
-    .van-uploader {
-      &.picture {
-        :deep(.van-uploader__preview:nth-child(3n)) {
-          margin-right: 0;
-        }
-        :deep(.van-uploader__preview:nth-child(4n)) {
-          margin-right: var(--van-padding-xs);
-        }
+    &.picture-card {
+      :deep(.van-uploader__preview:nth-child(2n)) {
+        margin-right: 0;
       }
-      &.picture-card {
-        :deep(.van-uploader__preview:nth-child(2n)) {
-          margin-right: 0;
-        }
-        :deep(.van-uploader__preview:nth-child(3n)) {
-          margin-right: var(--van-padding-xs);
-        }
+      :deep(.van-uploader__preview:nth-child(3n)) {
+        margin-right: var(--van-padding-xs);
       }
     }
   }
-
+}
 </style>
 
 <style lang="scss">
-  /** 详情样式处理 */
-  .render-form-container .detail {
-    .el-upload--picture-card {
-      display: none !important;
-    }
-    .el-upload--picture {
-      display: none !important;
-    }
+/** 详情样式处理 */
+.render-form-container .detail {
+  .el-upload--picture-card {
+    display: none !important;
   }
+  .el-upload--picture {
+    display: none !important;
+  }
+}
 </style>
-

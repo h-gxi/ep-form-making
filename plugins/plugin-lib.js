@@ -2,13 +2,11 @@ import path from 'path'
 import fs from 'fs'
 import fse from 'fs-extra'
 
-export default function() {
+export default () => {
   return {
     name: 'vite-load-assets',
     enforce: 'post',
-    buildStart() {
-
-    },
+    buildStart() {},
     writeBundle(bundle) {
       // 需要在打包结束后复制资源目录到输出目录
       const assetsPath = path.resolve('src/assets')

@@ -1,7 +1,7 @@
 <template>
   <div class="ep-setting-panel-container">
     <el-card shadow="never">
-      <el-scrollbar :style="{height: panelHeight}">
+      <el-scrollbar :style="{ height: panelHeight }">
         <el-tabs v-model="rightTabs" stretch>
           <el-tab-pane name="field" label="属性">
             <el-form
@@ -25,12 +25,12 @@
             <el-form
               v-if="selected.id"
               :model="fieldConfig"
-              style="padding: 10px;"
+              style="padding: 10px"
               label-width="90px"
               label-position="left"
               size="small"
             >
-              <el-form-item v-if="selected.type!=='card'" label="H5标签位置">
+              <el-form-item v-if="selected.type !== 'card'" label="H5标签位置">
                 <el-select v-model="fieldConfig.labelPosition" placeholder="继承">
                   <el-option label="继承" value />
                   <el-option label="左侧对齐" value="left" />
@@ -38,7 +38,7 @@
                   <el-option label="顶部对齐" value="top" />
                 </el-select>
               </el-form-item>
-              <el-form-item v-if="selected.type!=='card'" label="H5输入框位置">
+              <el-form-item v-if="selected.type !== 'card'" label="H5输入框位置">
                 <el-select v-model="fieldConfig.inputAlign" placeholder="继承">
                   <el-option label="继承" value />
                   <el-option label="左侧对齐" value="left" />
@@ -49,13 +49,7 @@
           </el-tab-pane>
 
           <el-tab-pane v-if="globalConfig.formConfigShow" name="form" label="全局">
-            <el-form
-              :model="settingConfig"
-              style="padding: 10px;"
-              label-width="80px"
-              label-position="left"
-              size="small"
-            >
+            <el-form :model="settingConfig" style="padding: 10px" label-width="80px" label-position="left" size="small">
               <el-form-item label="组件尺寸">
                 <el-radio-group v-model="settingConfig.size">
                   <el-radio-button label="large" value="large">large</el-radio-button>
@@ -112,7 +106,7 @@ import options from './options/index'
 export default {
   components: { ...options },
   props: {
-  /** 平台类型 PC/Pad/H5 */
+    /** 平台类型 PC/Pad/H5 */
     layoutType: {
       type: String,
       required: true
@@ -215,7 +209,7 @@ export default {
 
   .drag-option {
     color: #777;
-    font-size:22px;
+    font-size: 22px;
     cursor: move;
   }
 
@@ -243,12 +237,11 @@ export default {
       height: 22px !important;
     }
 
-    .el-form-item__label
-    {
-        // 标题超出一行时高度问题
-        height: auto !important;
-        // 禁用点击label触发
-        pointer-events: none;
+    .el-form-item__label {
+      // 标题超出一行时高度问题
+      height: auto !important;
+      // 禁用点击label触发
+      pointer-events: none;
     }
   }
   .ep-setting-panel-container__radio-group {

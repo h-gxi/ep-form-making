@@ -323,7 +323,20 @@ export const complexFields = [
           name: 'Type',
           label: '请假类型',
           defaultValue: '',
-          optionItems: [{ label: '年假', value: '1' }, { label: '事假', value: '2' }, { label: '病假', value: '3' }, { label: '调休假', value: '4' }, { label: '婚假', value: '5' }, { label: '丧假', value: '6' }, { label: '产假', value: '7' }, { label: '陪产假', value: '8' }, { label: '产检假', value: '9' }, { label: '哺乳假', value: '10' }, { label: '陪考假', value: '11' }, { label: '其他', value: '12' }],
+          optionItems: [
+            { label: '年假', value: '1' },
+            { label: '事假', value: '2' },
+            { label: '病假', value: '3' },
+            { label: '调休假', value: '4' },
+            { label: '婚假', value: '5' },
+            { label: '丧假', value: '6' },
+            { label: '产假', value: '7' },
+            { label: '陪产假', value: '8' },
+            { label: '产检假', value: '9' },
+            { label: '哺乳假', value: '10' },
+            { label: '陪考假', value: '11' },
+            { label: '其他', value: '12' }
+          ],
           placeholder: '请选择',
           workflow: true,
           required: true,
@@ -347,7 +360,8 @@ export const complexFields = [
         },
         hideOptions: ['defaultValue', 'required', 'requiredMessage'],
         events: {
-          onValidate: "const { BTime, ETime } = formData;\r\nif(BTime && ETime) {\r\n  const startTime = new Date(BTime.replace(/\\s/, \"T\")); // 开始时间\r\n  const endTime = new Date(ETime.replace(/\\s/, \"T\")); // 结束时间\r\n  if(startTime >= endTime) {\r\n    callback('开始时间不能大于结束时间')\r\n  }\r\n}\r\ncallback()"
+          onValidate:
+            'const { BTime, ETime } = formData;\r\nif(BTime && ETime) {\r\n  const startTime = new Date(BTime.replace(/\\s/, "T")); // 开始时间\r\n  const endTime = new Date(ETime.replace(/\\s/, "T")); // 结束时间\r\n  if(startTime >= endTime) {\r\n    callback(\'开始时间不能大于结束时间\')\r\n  }\r\n}\r\ncallback()'
         }
       },
       {
@@ -408,14 +422,7 @@ export const complexFields = [
             '2025-10-06',
             '2025-10-07'
           ],
-          workdays: [
-            '2025-02-08',
-            '2025-02-09',
-            '2025-04-27',
-            '2025-05-04',
-            '2025-09-28',
-            '2025-10-11'
-          ],
+          workdays: ['2025-02-08', '2025-02-09', '2025-04-27', '2025-05-04', '2025-09-28', '2025-10-11'],
           workTime: [
             { start: '09:00', end: '12:00' },
             { start: '13:00', end: '18:00' }
@@ -443,7 +450,8 @@ export const complexFields = [
         },
         hideOptions: ['defaultValue', 'required', 'requiredMessage']
       },
-      { type: 'fileupload',
+      {
+        type: 'fileupload',
         name: '附件',
         icon: 'fileupload',
         options: {
@@ -456,7 +464,7 @@ export const complexFields = [
           actionBlob: '/api/basic/image-manage',
           limit: 5,
           fileMaxSize: 20,
-          listType: 'picture',
+          listType: 'picture-card',
           accept: '',
           tip: '最多上传5个附件',
           disabled: false,

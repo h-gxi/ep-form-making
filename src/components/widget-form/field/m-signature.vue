@@ -8,9 +8,9 @@
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
     :border="!isDetail"
-    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
-    :label-align="item.options && item.options.labelPosition || undefined"
-    :input-align="item.options && item.options.inputAlign || undefined"
+    :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
+    :label-align="(item.options && item.options.labelPosition) || undefined"
+    :input-align="(item.options && item.options.inputAlign) || undefined"
   >
     <template #input>
       <div v-if="fieldModel" class="signature-image">
@@ -19,7 +19,9 @@
           <van-icon name="edit" class="icon" /><span>{{ item.options.reSignText || '重新签名' }}</span>
         </div>
       </div>
-      <div v-else-if="!isDetail" class="signature-input" @click="onClick"><van-icon name="edit" class="icon" /><span>{{ item.options.signText || '点击去签名' }}</span></div>
+      <div v-else-if="!isDetail" class="signature-input" @click="onClick">
+        <van-icon name="edit" class="icon" /><span>{{ item.options.signText || '点击去签名' }}</span>
+      </div>
     </template>
   </van-field>
   <widget-form-item
@@ -27,7 +29,7 @@
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
-    :rules="isDetail? []:rules"
+    :rules="isDetail ? [] : rules"
     :index="index"
     :show-message="!isDetail"
   >
@@ -37,10 +39,17 @@
         <el-icon class="icon"><EditPen /></el-icon><span>{{ item.options.reSignText || '重新签名' }}</span>
       </div>
     </div>
-    <div v-else-if="!isDetail" class="signature-input" @click="onClick"><el-icon class="icon"><EditPen /></el-icon><span>{{ item.options.signText || '点击去签名' }}</span></div>
+    <div v-else-if="!isDetail" class="signature-input" @click="onClick">
+      <el-icon class="icon"><EditPen /></el-icon><span>{{ item.options.signText || '点击去签名' }}</span>
+    </div>
   </widget-form-item>
   <div v-if="show && !isDetail" class="signature-content">
-    <van-signature :line-width="item.options.lineWidth" :background-color="item.options.backgroundColor" :pen-color="item.options.penColor" @submit="onSubmit" />
+    <van-signature
+      :line-width="item.options.lineWidth"
+      :background-color="item.options.backgroundColor"
+      :pen-color="item.options.penColor"
+      @submit="onSubmit"
+    />
     <div v-if="showOverlay" class="overlay" @click="showOverlay = false">请在此空白处签名</div>
   </div>
 </template>
@@ -121,7 +130,7 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #c8c9cc;;
+    color: #c8c9cc;
     font-size: 18px;
     font-family: none;
   }

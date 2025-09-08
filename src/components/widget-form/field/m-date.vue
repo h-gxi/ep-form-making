@@ -11,9 +11,9 @@
     :placeholder="isDetail ? '' : item.options && item.options.placeholder"
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
-    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
-    :label-align="item.options && item.options.labelPosition || undefined"
-    :input-align="item.options && item.options.inputAlign || undefined"
+    :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
+    :label-align="(item.options && item.options.labelPosition) || undefined"
+    :input-align="(item.options && item.options.inputAlign) || undefined"
     @click="onShowPicker"
   />
   <widget-form-item
@@ -21,7 +21,7 @@
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
-    :rules="isDetail? []:rules"
+    :rules="isDetail ? [] : rules"
     :index="index"
     :show-message="!isDetail"
   >
@@ -29,8 +29,8 @@
       v-if="!isDetail"
       v-model="fieldModel"
       :type="type"
-      style="display: inline-flex;"
-      :style="{width: '100%'}"
+      style="display: inline-flex"
+      :style="{ width: '100%' }"
       :disabled="item.options && item.options.disabled"
       :readonly="item.options && item.options.readonly"
       :placeholder="item.options && item.options.placeholder"
@@ -45,7 +45,7 @@
   </widget-form-item>
   <van-popup v-model:show="showPicker" round position="bottom">
     <van-picker
-      v-if="type==='datetime'"
+      v-if="type === 'datetime'"
       v-model="currentDate"
       :title="item.options.label"
       :columns="columns"
@@ -114,12 +114,15 @@ export default {
 
     const onShowPicker = () => {
       const { isDetail } = field(props, emit)
-      if (!props.item.options.readonly &&
-      !props.item.options.disabled && !isDetail.value) {
+      if (!props.item.options.readonly && !props.item.options.disabled && !isDetail.value) {
         // H5 datetime 仿企业微信
         if (type.value === 'datetime') {
           initDate(props.item.options.defaultValue)
-          const values = getcolumnsDate().map(g => g.values.map(m => { return { text: m, value: m } }))
+          const values = getcolumnsDate().map((g) =>
+            g.values.map((m) => {
+              return { text: m, value: m }
+            })
+          )
           columns.value = values
         }
         showPicker.value = true
@@ -156,4 +159,3 @@ export default {
   }
 }
 </script>
-

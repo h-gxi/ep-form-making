@@ -3,39 +3,20 @@
     <template #default="">
       <el-card style="width: 300px" shadow="never">
         <template #header>
-          <div style="display: flex;justify-content: space-between;">
-            <span style="font-size: 14px;">公共变量</span>
-            <el-button
-              style="margin-left: 24px"
-              type="primary"
-              link
-              @click="addVars"
-            >
-              添加
-            </el-button>
+          <div style="display: flex; justify-content: space-between">
+            <span style="font-size: 14px">公共变量</span>
+            <el-button style="margin-left: 24px" type="primary" link @click="addVars"> 添加 </el-button>
           </div>
         </template>
         <el-scrollbar height="260px">
-          <el-tree
-            style="max-width: 300px"
-            :data="treeData"
-            empty-text="无数据"
-            @node-click="handleNodeClick"
-          >
+          <el-tree style="max-width: 300px" :data="treeData" empty-text="无数据" @node-click="handleNodeClick">
             <template #default="{ node, data }">
-              <div style="flex:1;display: flex;justify-content: space-between;font-size: 12px;">
+              <div style="flex: 1; display: flex; justify-content: space-between; font-size: 12px">
                 <span>{{ node.label }}</span>
 
                 <div>
-                  <span style="color: #a8abb2;">{{ data.type }}</span>
-                  <el-button
-                    style="margin-left: 20px"
-                    type="primary"
-                    link
-                    @click="edit(node, data)"
-                  >
-                    编辑
-                  </el-button>
+                  <span style="color: #a8abb2">{{ data.type }}</span>
+                  <el-button style="margin-left: 20px" type="primary" link @click="edit(node, data)"> 编辑 </el-button>
                   <el-button
                     style="margin-left: 10px"
                     type="danger"
@@ -52,7 +33,7 @@
         </el-scrollbar>
         <template #footer>
           <el-scrollbar max-height="350px">
-            <div style="color: #909090;">
+            <div style="color: #909090">
               {{ selectedValue }}
             </div>
           </el-scrollbar>
@@ -67,9 +48,9 @@
     :close-on-press-escape="false"
     destroy-on-close
   >
-    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+    <div style="display: flex; align-items: center; margin-bottom: 10px">
       <span>变量名称</span>
-      <el-input v-model="variableName" :disabled="isEdit" size="default" style="width: 240px;margin-left: 10px;" />
+      <el-input v-model="variableName" :disabled="isEdit" size="default" style="width: 240px; margin-left: 10px" />
     </div>
 
     <code-editor v-model="variableCode" mode="javascript" :user-worker="false" />
@@ -77,7 +58,7 @@
     <template #footer>
       <span class="dialog-footer">
         <el-button type="primary" @click="handleSave">确定</el-button>
-        <el-button @click="dialogCode=false">关闭</el-button>
+        <el-button @click="dialogCode = false">关闭</el-button>
       </span>
     </template>
   </el-dialog>
@@ -100,8 +81,19 @@ const isEdit = ref(false)
  * 初始化内置变量
  */
 const initVars = computed(() => {
-  if (widgetList.value.find(x => x.type === 'card' && x.options.name === 'leave')) {
-    return ['早餐时段', '午餐时段', '晚餐时段', '早餐价格', '午餐价格', '晚餐价格', '是否为工作日', '应退早餐', '应退午餐', '应退晚餐']
+  if (widgetList.value.find((x) => x.type === 'card' && x.options.name === 'leave')) {
+    return [
+      '早餐时段',
+      '午餐时段',
+      '晚餐时段',
+      '早餐价格',
+      '午餐价格',
+      '晚餐价格',
+      '是否为工作日',
+      '应退早餐',
+      '应退午餐',
+      '应退晚餐'
+    ]
   }
   return []
 })
@@ -112,14 +104,11 @@ function objToTree(obj) {
     let type = 'Object'
     if (Array.isArray(value)) {
       type = 'Array'
-    } else
-    if (typeof value === 'number') {
+    } else if (typeof value === 'number') {
       type = 'Number'
-    } else
-    if (typeof value === 'function') {
+    } else if (typeof value === 'function') {
       type = 'Function'
-    } else
-    if (isFunctionString(value)) {
+    } else if (isFunctionString(value)) {
       type = 'Function'
     } else {
       type = 'String'
@@ -181,7 +170,11 @@ const handleSave = () => {
     return
   }
   // 判断变量名称是否重复
-  if (!isEdit.value && selected.value.options.publicVars && selected.value.options.publicVars[variableName.value.trim()]) {
+  if (
+    !isEdit.value &&
+    selected.value.options.publicVars &&
+    selected.value.options.publicVars[variableName.value.trim()]
+  ) {
     proxy.$message.error('变量名称已存在，请更换一个.')
     return
   }

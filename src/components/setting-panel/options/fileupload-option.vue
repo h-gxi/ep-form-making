@@ -2,23 +2,13 @@
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
       <el-form-item v-if="hideOptions('limit')" label="附件数量">
-        <el-input-number
-          v-model="fieldConfig.limit"
-          :min="1"
-          :max="10"
-          controls-position="right"
-        />
+        <el-input-number v-model="fieldConfig.limit" :min="1" :max="10" controls-position="right" />
       </el-form-item>
       <el-form-item v-if="hideOptions('fileMaxSize')" label="附件大小">
-        <el-input-number
-          v-model="fieldConfig.fileMaxSize"
-          :min="1"
-          :max="50"
-          controls-position="right"
-        />
+        <el-input-number v-model="fieldConfig.fileMaxSize" :min="1" :max="50" controls-position="right" />
       </el-form-item>
       <el-form-item v-if="hideOptions('tip')" label="上传提示">
-        <el-input v-model="fieldConfig.tip" placeholder="" style="font-size: 13px;" />
+        <el-input v-model="fieldConfig.tip" placeholder="" style="font-size: 13px" />
       </el-form-item>
 
       <el-form-item v-if="hideOptions('listType')" label="展示风格">
@@ -43,4 +33,3 @@ import propsDefinition from './props'
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig, formConfig } = toRefs(props)
 </script>
-

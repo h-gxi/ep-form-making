@@ -88,18 +88,21 @@ const savePicture = (picurl) => {
     duration: 0,
     loadingType: 'spinner'
   })
-  // eslint-disable-next-line no-undef
-  const dtask = plus.downloader.createDownload(picurl, {}, function(d, status) {
+
+  const dtask = plus.downloader.createDownload(picurl, {}, (d, status) => {
     console.log('下载结果', d, status)
     // 下载完成
     if (status === 200) {
-      // eslint-disable-next-line no-undef
-      plus.gallery.save(picurl, function() {
-        showToast('保存成功')
-      }, function(e) {
-        console.log('保存失败，请重试！', e)
-        showToast('保存失败，请重试！')
-      })
+      plus.gallery.save(
+        picurl,
+        () => {
+          showToast('保存成功')
+        },
+        (e) => {
+          console.log('保存失败，请重试！', e)
+          showToast('保存失败，请重试！')
+        }
+      )
     } else {
       showToast('Download failed: ' + status)
     }

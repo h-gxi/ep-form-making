@@ -3,7 +3,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 // 显示时长
 const duration = 2500
 
-export default function() {
+export default () => {
   const message = (message, type, onClose) => {
     return ElMessage({
       message,

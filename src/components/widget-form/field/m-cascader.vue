@@ -12,8 +12,8 @@
     :clearable="item.options && item.options.clearable"
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
-    :label-align="item.options && item.options.labelPosition || undefined"
-    :input-align="item.options && item.options.inputAlign || undefined"
+    :label-align="(item.options && item.options.labelPosition) || undefined"
+    :input-align="(item.options && item.options.inputAlign) || undefined"
     @click="onShowPicker"
   />
   <widget-form-item
@@ -21,16 +21,16 @@
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
-    :rules="isDetail? []:rules"
+    :rules="isDetail ? [] : rules"
     :index="index"
     :show-message="!isDetail"
   >
     <el-cascader
       v-if="!isDetail"
       v-model="fieldModel"
-      style="flex:1"
+      style="flex: 1"
       :options="item.options.optionItems"
-      :props="{expandTrigger: 'hover'}"
+      :props="{ expandTrigger: 'hover' }"
       :disabled="item.options && item.options.disabled"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
@@ -104,7 +104,10 @@ export default {
 
     // H5选中子节点后保存
     const onFinish = ({ selectedOptions }) => {
-      emit('update:modelValue', selectedOptions.map(x => x.value))
+      emit(
+        'update:modelValue',
+        selectedOptions.map((x) => x.value)
+      )
       showPicker.value = false
     }
 
@@ -120,4 +123,3 @@ export default {
   }
 }
 </script>
-

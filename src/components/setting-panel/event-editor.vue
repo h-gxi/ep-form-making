@@ -1,6 +1,6 @@
 <template>
   <el-form-item :label="eventNameText">
-    <el-button style="flex:1" plain @click="dialogCode=true">编辑事件</el-button>
+    <el-button style="flex: 1" plain @click="dialogCode = true">编辑事件</el-button>
   </el-form-item>
 
   <el-dialog
@@ -16,7 +16,7 @@
     <template #footer>
       <span class="dialog-footer">
         <el-button type="primary" @click="handleSave">确定</el-button>
-        <el-button @click="dialogCode=false">关闭</el-button>
+        <el-button @click="dialogCode = false">关闭</el-button>
       </span>
     </template>
   </el-dialog>
@@ -49,9 +49,13 @@ export default {
     const dialogCode = ref(false)
     const eventCode = ref('')
 
-    watch(() => props.modelValue, (value) => {
-      eventCode.value = value
-    }, { immediate: true })
+    watch(
+      () => props.modelValue,
+      (value) => {
+        eventCode.value = value
+      },
+      { immediate: true }
+    )
 
     const eventHeader = computed(() => {
       let parms = ''

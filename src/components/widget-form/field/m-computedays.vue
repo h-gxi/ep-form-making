@@ -1,7 +1,7 @@
 <template>
   <van-field
     v-if="h5"
-    v-show="designer || item.options && !item.options.hidden"
+    v-show="designer || (item.options && !item.options.hidden)"
     v-model="fieldModel"
     type="number"
     :name="item.options && item.options.name"
@@ -9,9 +9,9 @@
     :readonly="true"
     :placeholder="isDetail ? '' : item.options && item.options.placeholder"
     :border="!isDetail"
-    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
-    :label-align="item.options && item.options.labelPosition || undefined"
-    :input-align="item.options && item.options.inputAlign || undefined"
+    :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
+    :label-align="(item.options && item.options.labelPosition) || undefined"
+    :input-align="(item.options && item.options.inputAlign) || undefined"
     autocomplete="off"
   >
     <template v-if="append" #button>
@@ -20,7 +20,7 @@
   </van-field>
   <widget-form-item
     v-else
-    v-show="designer || item.options && !item.options.hidden"
+    v-show="designer || (item.options && !item.options.hidden)"
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
@@ -94,7 +94,6 @@ export default {
       const current = new Date(startDateTime)
       current.setHours(0, 0, 0, 0) // 从开始日期的0点开始遍历
 
-      // eslint-disable-next-line no-unmodified-loop-condition
       while (current <= endDateTime) {
         if (isWorkday(current, holidays, workdays)) {
           const dayStart = new Date(current)
@@ -104,11 +103,7 @@ export default {
           const effectiveStart = startDateTime > dayStart ? startDateTime : dayStart
           const effectiveEnd = endDateTime < dayEnd ? endDateTime : dayEnd
 
-          totalHours += calculateDailyHours(
-            effectiveStart,
-            effectiveEnd,
-            workTime
-          )
+          totalHours += calculateDailyHours(effectiveStart, effectiveEnd, workTime)
         }
         current.setDate(current.getDate() + 1)
       }
@@ -155,22 +150,32 @@ export default {
       return Math.round(num * 2) / 2
     }
 
-    watch(() => props.formData, data => {
-      const { selectStart, selectEnd, workdayMode, holidays, workdays, workTime, append } = props.item.options
-      const returnHours = append === '小时'
-      if (selectStart && selectEnd) {
-        if (data[selectStart] && data[selectEnd]) {
-          const start = new Date(data[selectStart].replace(/\s/, 'T'))
-          const end = new Date(data[selectEnd].replace(/\s/, 'T'))
-          if (start < end) {
-            const value = calculateLeaveDuration(start, end, { workdayMode, holidays, workdays, workTime, returnHours })
-            emit('update:modelValue', String(value))
-          } else {
-            emit('update:modelValue', '0')
+    watch(
+      () => props.formData,
+      (data) => {
+        const { selectStart, selectEnd, workdayMode, holidays, workdays, workTime, append } = props.item.options
+        const returnHours = append === '小时'
+        if (selectStart && selectEnd) {
+          if (data[selectStart] && data[selectEnd]) {
+            const start = new Date(data[selectStart].replace(/\s/, 'T'))
+            const end = new Date(data[selectEnd].replace(/\s/, 'T'))
+            if (start < end) {
+              const value = calculateLeaveDuration(start, end, {
+                workdayMode,
+                holidays,
+                workdays,
+                workTime,
+                returnHours
+              })
+              emit('update:modelValue', String(value))
+            } else {
+              emit('update:modelValue', '0')
+            }
           }
         }
-      }
-    }, { deep: true })
+      },
+      { deep: true }
+    )
 
     return {
       append,
@@ -179,4 +184,3 @@ export default {
   }
 }
 </script>
-

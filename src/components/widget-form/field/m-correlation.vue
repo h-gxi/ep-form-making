@@ -7,9 +7,9 @@
     :required="item.options && !isDetail && item.options.required"
     :rules="vantRules"
     :border="!isDetail"
-    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
-    :label-align="item.options && item.options.labelPosition || undefined"
-    :input-align="item.options && item.options.inputAlign || undefined"
+    :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
+    :label-align="(item.options && item.options.labelPosition) || undefined"
+    :input-align="(item.options && item.options.inputAlign) || undefined"
     :error="false"
   >
     <template #input>
@@ -18,32 +18,16 @@
           {{ item.options.tip }}
         </div>
       </slot>
-      <transition-group
-        tag="ul"
-        class="correlation-list"
-        name="list"
-      >
-        <li
-          v-for="(obj,i) in fieldModel"
-          :key="i"
-          class="correlation-item"
-          :tabindex="i"
-        >
-          <slot :item="obj" :remove="()=> fieldModel.splice(i, 1)">
+      <transition-group tag="ul" class="correlation-list" name="list">
+        <li v-for="(obj, i) in fieldModel" :key="i" class="correlation-item" :tabindex="i">
+          <slot :item="obj" :remove="() => fieldModel.splice(i, 1)">
             <span v-show="!designer">请在表单组件中使用correlation插槽</span>
           </slot>
         </li>
       </transition-group>
       <div v-if="!isDetail" class="footer">
         <slot name="btn">
-          <van-button
-            plain
-            hairline
-            type="primary"
-            icon="add-o"
-            size="small"
-            @click="popupVisible=true"
-          >
+          <van-button plain hairline type="primary" icon="add-o" size="small" @click="popupVisible = true">
             添加审批
           </van-button>
         </slot>
@@ -55,29 +39,20 @@
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
-    :rules="isDetail? []:rules"
+    :rules="isDetail ? [] : rules"
     :index="index"
     :show-message="!isDetail"
   >
-    <transition-group
-      tag="ul"
-      class="correlation-list"
-      name="list"
-    >
-      <li
-        v-for="(obj,i) in fieldModel"
-        :key="i"
-        class="correlation-item"
-        :tabindex="i"
-      >
-        <slot :item="obj" :remove="()=> fieldModel.splice(i, 1)">
+    <transition-group tag="ul" class="correlation-list" name="list">
+      <li v-for="(obj, i) in fieldModel" :key="i" class="correlation-item" :tabindex="i">
+        <slot :item="obj" :remove="() => fieldModel.splice(i, 1)">
           <span v-show="!designer">请在表单组件中使用correlation插槽</span>
         </slot>
       </li>
     </transition-group>
     <div v-if="!isDetail" class="ep-footer">
       <slot name="btn">
-        <el-button plain @click="dialogVisible=true">
+        <el-button plain @click="dialogVisible = true">
           <template #icon>
             <Plus />
           </template>
@@ -91,13 +66,7 @@
       </slot>
     </div>
   </widget-form-item>
-  <el-dialog
-    :key="showIndex"
-    v-model="dialogVisible"
-    title="选择关联审批"
-    class="correlation-dialog"
-    append-to-body
-  >
+  <el-dialog :key="showIndex" v-model="dialogVisible" title="选择关联审批" class="correlation-dialog" append-to-body>
     <slot name="dialog" :options="item.options" :callback="onCallback">
       <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
     </slot>
@@ -105,9 +74,7 @@
     <template #footer>
       <span class="dialog-footer">
         <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="onSave">
-          确定
-        </el-button>
+        <el-button type="primary" @click="onSave"> 确定 </el-button>
       </span>
     </template>
   </el-dialog>
@@ -115,11 +82,11 @@
     :key="showIndex"
     v-model:show="popupVisible"
     position="right"
-    :style="{ width: '100%', height:'100%' }"
+    :style="{ width: '100%', height: '100%' }"
     safe-area-inset-top
     safe-area-inset-bottom
   >
-    <van-nav-bar title="选择审批" left-arrow="" z-index="99" placeholder @click-left="popupVisible=false" />
+    <van-nav-bar title="选择审批" left-arrow="" z-index="99" placeholder @click-left="popupVisible = false" />
     <slot name="dialog" :options="item.options" :callback="onCallback" :save="onSave">
       <span v-show="!designer">请在表单组件中使用correlation-dialog插槽</span>
     </slot>
@@ -158,7 +125,7 @@ export default {
     }
 
     const selectIds = computed(() => {
-      return list.map(m => m.id)
+      return list.map((m) => m.id)
     })
 
     const onSave = () => {
@@ -180,10 +147,14 @@ export default {
       emit('update:modelValue', list)
     }
 
-    const vantRules = [{ validator: () =>
-      new Promise((resolve) => {
-        resolve(!props.item.options.required || list.length > 0)
-      }) }]
+    const vantRules = [
+      {
+        validator: () =>
+          new Promise((resolve) => {
+            resolve(!props.item.options.required || list.length > 0)
+          })
+      }
+    ]
 
     return {
       ...field(props, emit),
@@ -201,42 +172,42 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  .m-van-cell {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .correlation-list {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-  }
-  .ep-footer {
-    display: flex;
-    flex-direction: column;
-    padding-top: 5px;
-  }
-  .footer {
-    display: flex;
-    flex-direction: column;
-    padding-top: 10px;
-    width: 100%;
-    align-items: center;
-  }
-  .ep-correlation__tip {
-    font-size: 12px;
-    color: var(--el-color-info);
-    margin-top: 7px;
-  }
-  .van-correlation__tip {
-    color: var(--el-color-info);
-    margin-top: 7px;
-  }
-  :deep .van-field__control--custom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  :deep .van-cell__value {
-    width: 100%;
-  }
+.m-van-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.correlation-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.ep-footer {
+  display: flex;
+  flex-direction: column;
+  padding-top: 5px;
+}
+.footer {
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+  width: 100%;
+  align-items: center;
+}
+.ep-correlation__tip {
+  font-size: 12px;
+  color: var(--el-color-info);
+  margin-top: 7px;
+}
+.van-correlation__tip {
+  color: var(--el-color-info);
+  margin-top: 7px;
+}
+:deep .van-field__control--custom {
+  flex-direction: column;
+  align-items: flex-start;
+}
+:deep .van-cell__value {
+  width: 100%;
+}
 </style>

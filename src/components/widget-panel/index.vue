@@ -2,14 +2,14 @@
   <div class="ep-widget-panel-container">
     <div class="left-area">
       <div class="left-area-icon" :class="{ active: leftArea === 0 }">
-        <m-icon name="line-qrcode" @click="leftArea=0" />
+        <m-icon name="line-qrcode" @click="leftArea = 0" />
       </div>
       <div class="left-area-icon" :class="{ active: leftArea === 1 }">
-        <m-icon name="code" @click="leftArea=1" />
+        <m-icon name="code" @click="leftArea = 1" />
       </div>
     </div>
     <div class="left-panel-container">
-      <el-tabs v-if="leftArea===0" v-model="leftTabs" stretch>
+      <el-tabs v-if="leftArea === 0" v-model="leftTabs" stretch>
         <el-tab-pane name="basic">
           <template #label>
             <span>基础组件</span>
@@ -25,7 +25,7 @@
                 class="widget-panel-fields"
                 :list="basicFieldsFilter"
                 item-key="type"
-                :group="{name: 'people', pull: 'clone', ghostClass: 'ghost', put: false}"
+                :group="{ name: 'people', pull: 'clone', ghostClass: 'ghost', put: false }"
                 :clone="handleFieldWidgetClone"
                 :sort="false"
               >
@@ -48,7 +48,7 @@
                 class="widget-panel-fields"
                 :list="complexFieldsFilter"
                 item-key="type"
-                :group="{name: 'people', pull: 'clone', ghostClass: 'ghost', put: false}"
+                :group="{ name: 'people', pull: 'clone', ghostClass: 'ghost', put: false }"
                 :clone="handleFieldWidgetClone"
                 :sort="false"
               >
@@ -65,7 +65,7 @@
           </div>
         </el-tab-pane>
       </el-tabs>
-      <el-tabs v-if="leftArea===1" model-value="code" stretch>
+      <el-tabs v-if="leftArea === 1" model-value="code" stretch>
         <el-tab-pane name="code">
           <template #label>
             <span>代码</span>
@@ -76,7 +76,14 @@
           </div>
 
           <div class="component-code-json">
-            <code-editor v-model="jsonContent" mode="json" :show-gutter="false" :max-lines="40" :font-size="12" readonly />
+            <code-editor
+              v-model="jsonContent"
+              mode="json"
+              :show-gutter="false"
+              :max-lines="40"
+              :font-size="12"
+              readonly
+            />
           </div>
         </el-tab-pane>
       </el-tabs>
@@ -154,26 +161,30 @@ export default {
       if (origin.type !== 'card') {
         return false
       }
-      return props.widgetList.some(v => v.type === 'card')
+      return props.widgetList.some((v) => v.type === 'card')
     }
 
-    const basicFieldsFilter = computed(() => basicFields.filter(m => {
-      if (props.fields) {
-        return props.fields.includes(m.type)
-      }
-      return true
-    }))
-
-    const complexFieldsFilter = computed(() => complexFields.filter(m => {
-      if (props.fields) {
-        // 过滤请假组件
-        if (m.type === 'card' && m.options && m.options.name === 'leave') {
-          return props.fields.includes(m.options.name)
+    const basicFieldsFilter = computed(() =>
+      basicFields.filter((m) => {
+        if (props.fields) {
+          return props.fields.includes(m.type)
         }
-        return props.fields.includes(m.type)
-      }
-      return true
-    }))
+        return true
+      })
+    )
+
+    const complexFieldsFilter = computed(() =>
+      complexFields.filter((m) => {
+        if (props.fields) {
+          // 过滤请假组件
+          if (m.type === 'card' && m.options && m.options.name === 'leave') {
+            return props.fields.includes(m.options.name)
+          }
+          return props.fields.includes(m.type)
+        }
+        return true
+      })
+    )
 
     const generateId = () => {
       return Math.floor(Math.random() * 100000 + Math.random() * 20000 + Math.random() * 5000)
@@ -188,11 +199,12 @@ export default {
 
       const newWidget = _.cloneDeep(origin)
       newWidget.id = newWidget.type.replace(/-/g, '') + generateId()
-      if (newWidget.type === 'card') { // 自定义组件
+      if (newWidget.type === 'card') {
+        // 自定义组件
         if (!newWidget.options.name) {
           newWidget.options.name = newWidget.id
         }
-        newWidget.components.forEach(item => {
+        newWidget.components.forEach((item) => {
           item.id = item.type.replace(/-/g, '') + generateId()
           item.options.label = item.options.label || item.name || item.type.toLowerCase()
           if (!item.options.name) {
@@ -218,9 +230,9 @@ export default {
       if (newWidget) {
         // console.log('newWidget :>> ', newWidget)
         console.log('props.selected :>> ', props.selected)
-        const list = props.widgetList.filter(x => x.id)
+        const list = props.widgetList.filter((x) => x.id)
         if (props.selected && props.selected.type === 'card') {
-          const cardIndex = list.findIndex(x => x.id === props.selected.id)
+          const cardIndex = list.findIndex((x) => x.id === props.selected.id)
           if (cardIndex !== -1) {
             list[cardIndex].components.push(newWidget)
           } else {
@@ -281,7 +293,7 @@ export default {
       font-size: 20px;
       color: #878f95;
       cursor: pointer;
-      transition: .3s;
+      transition: 0.3s;
       margin-bottom: 8px;
 
       &.active {
@@ -311,7 +323,7 @@ export default {
         display: flex;
         justify-content: flex-start;
         .title {
-          color: rgba(0, 0, 0, .6);
+          color: rgba(0, 0, 0, 0.6);
           font-family: PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica, Arial, sans-serif;
           font-size: 12px;
           font-weight: 700;
@@ -348,10 +360,10 @@ export default {
         padding: 0 8px;
         width: 117px;
 
-        &>svg {
-        height: 100%;
-        margin-right: 8px;
-        width: 14px;
+        & > svg {
+          height: 100%;
+          margin-right: 8px;
+          width: 14px;
         }
         .title {
           color: #171a1d;
@@ -376,20 +388,19 @@ export default {
         white-space: nowrap;
         text-overflow: ellipsis;
         overflow: hidden;
-        background: #F1F2F3;
-        border: 1px solid #F4F6FC;
+        background: #f1f2f3;
+        border: 1px solid #f4f6fc;
         .svg-icon {
           margin-right: 8px;
           font-size: 14px;
         }
 
         &:hover {
-          background: #F4F6FC;
+          background: #f4f6fc;
           outline: 1px solid #409eff;
         }
       }
     }
   }
-
 }
 </style>

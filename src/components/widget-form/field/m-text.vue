@@ -7,19 +7,13 @@
         marginLeft: item.options.left,
         marginRight: item.options.right,
         marginTop: item.options.top,
-        marginBottom: item.options.bottom,
+        marginBottom: item.options.bottom
       }"
     >
       {{ item.options.defaultValue }}
     </div>
   </div>
-  <widget-form-item
-    v-else
-    :designer="designer"
-    :widget-list="widgetList"
-    :item="item"
-    :index="index"
-  >
+  <widget-form-item v-else :designer="designer" :widget-list="widgetList" :item="item" :index="index">
     <div
       :style="{
         size: item.options.size,
@@ -27,7 +21,7 @@
         marginLeft: item.options.left,
         marginRight: item.options.right,
         marginTop: item.options.top,
-        marginBottom: item.options.bottom,
+        marginBottom: item.options.bottom
       }"
     >
       {{ item.options.defaultValue }}
@@ -48,4 +42,3 @@ export default {
   }
 }
 </script>
-

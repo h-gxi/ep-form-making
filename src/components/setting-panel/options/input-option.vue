@@ -1,13 +1,13 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item v-if="fieldConfig.defaultValue!==undefined && hideOptions('defaultValue')" label="默认值">
+      <el-form-item v-if="fieldConfig.defaultValue !== undefined && hideOptions('defaultValue')" label="默认值">
         <el-select v-model="fieldConfig.defaultValueType" placeholder="">
           <el-option label="自定义" :value="0" />
           <el-option label="公式编辑" :value="1" />
         </el-select>
       </el-form-item>
-      <el-form-item v-if="fieldConfig.defaultValueType===0">
+      <el-form-item v-if="fieldConfig.defaultValueType === 0">
         <el-input
           v-model="fieldConfig.defaultValue"
           type="textarea"
@@ -17,19 +17,26 @@
           show-word-limit
         />
       </el-form-item>
-      <el-form-item v-if="fieldConfig.defaultValueType===1">
-        <el-button style="flex:1" plain @click="dialogCode=true">编辑公式</el-button>
+      <el-form-item v-if="fieldConfig.defaultValueType === 1">
+        <el-button style="flex: 1" plain @click="dialogCode = true">编辑公式</el-button>
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.append!==undefined && hideOptions('append')" label="后置内容">
+      <el-form-item v-if="fieldConfig.append !== undefined && hideOptions('append')" label="后置内容">
         <el-input v-model="fieldConfig.append" maxlength="3" placeholder="请输入后置显示文字" />
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.maxlength!==undefined && hideOptions('maxlength')" label="长度限制">
-        <el-input v-model="fieldConfig.maxlength" type="number" min="1" max="20" placeholder="最大字符长度" @blur="limitInput" />
+      <el-form-item v-if="fieldConfig.maxlength !== undefined && hideOptions('maxlength')" label="长度限制">
+        <el-input
+          v-model="fieldConfig.maxlength"
+          type="number"
+          min="1"
+          max="20"
+          placeholder="最大字符长度"
+          @blur="limitInput"
+        />
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.showWordLimit!==undefined && hideOptions('showWordLimit')" label="显示计数器">
+      <el-form-item v-if="fieldConfig.showWordLimit !== undefined && hideOptions('showWordLimit')" label="显示计数器">
         <el-switch v-model="fieldConfig.showWordLimit" size="default" />
       </el-form-item>
     </template>
@@ -45,18 +52,24 @@
       <code-editor-formula ref="editorRef" v-model="formulaCode" />
     </el-card>
 
-    <el-row :gutter="20" style="margin-top: 20px;height: 230px;">
+    <el-row :gutter="20" style="margin-top: 20px; height: 230px">
       <el-col :span="7">
-        <el-card shadow="never" :body-style="{'padding-right': '0px'}">
+        <el-card shadow="never" :body-style="{ 'padding-right': '0px' }">
           <template #header>
             <div class="card-header">
-              <span style="font-size: 12px;">当前表单字段与公共变量</span>
+              <span style="font-size: 12px">当前表单字段与公共变量</span>
             </div>
           </template>
           <el-scrollbar height="170px">
-            <ul style="color: #606266;line-height: 2;padding-right: 12px;">
-              <li v-for="(item,i) in formFields" :key="i" style="display: flex;justify-content: space-between;align-items: center;">
-                <el-link underline="never" style="font-size: 12px;" @click="handleInsertVar(item)">{{ item.label }}</el-link>
+            <ul style="color: #606266; line-height: 2; padding-right: 12px">
+              <li
+                v-for="(item, i) in formFields"
+                :key="i"
+                style="display: flex; justify-content: space-between; align-items: center"
+              >
+                <el-link underline="never" style="font-size: 12px" @click="handleInsertVar(item)">{{
+                  item.label
+                }}</el-link>
                 <el-tag v-if="item.label.includes('DATA.')" type="primary" size="small">{{ item.type }}</el-tag>
                 <el-tag v-else type="warning" size="small">{{ item.type }}</el-tag>
               </li>
@@ -65,23 +78,18 @@
         </el-card>
       </el-col>
       <el-col :span="6">
-        <el-card shadow="never" :body-style="{'padding': '0px'}">
+        <el-card shadow="never" :body-style="{ padding: '0px' }">
           <template #header>
             <div class="card-header">
-              <span style="font-size: 12px;">函数列表</span>
+              <span style="font-size: 12px">函数列表</span>
             </div>
           </template>
           <el-scrollbar height="170px">
-            <el-tree
-              :data="functionsList"
-              accordion
-              @node-click="handleNodeClick"
-              @node-collapse="handleNodeCollapse"
-            >
+            <el-tree :data="functionsList" accordion @node-click="handleNodeClick" @node-collapse="handleNodeCollapse">
               <template #default="{ node, data }">
                 <div
-                  style="font-size: 12px;flex:1;display: flex;justify-content: space-between;align-items: center;"
-                  :style="{'margin': data.value?'0 12px 0 -18px':''}"
+                  style="font-size: 12px; flex: 1; display: flex; justify-content: space-between; align-items: center"
+                  :style="{ margin: data.value ? '0 12px 0 -18px' : '' }"
                   @mouseover="handleNodeMouseover(data)"
                 >
                   <span>{{ data.value || node.label }}</span>
@@ -93,11 +101,11 @@
         </el-card>
       </el-col>
       <el-col :span="11">
-        <el-card shadow="never" style="color: #606266;line-height: 2;font-size: 12px;">
+        <el-card shadow="never" style="color: #606266; line-height: 2; font-size: 12px">
           <el-scrollbar height="210px">
             <div v-if="tipRedmer" v-html="tipRedmer" />
-            <div v-else style="display: flex;flex-wrap: wrap;">
-              <ul style="list-style: disc;padding-left: 20px;">
+            <div v-else style="display: flex; flex-wrap: wrap">
+              <ul style="list-style: disc; padding-left: 20px">
                 <li>请从左侧面板选择字段名和函数，或输入函数</li>
                 <li>支持50+常用Excel函数，支持多层嵌套函数调用</li>
                 <li>配合自定义组件使用，支持公共变量</li>
@@ -107,7 +115,7 @@
                 v-if="showFastCodeLinks.includes(0)"
                 type="primary"
                 underline="never"
-                style="padding-left: 20px;font-size: 12px;"
+                style="padding-left: 20px; font-size: 12px"
                 @click="onFastCode(0)"
               >
                 [请假组件-退餐统计]
@@ -121,7 +129,7 @@
     <template #footer>
       <span class="dialog-footer">
         <el-button type="primary" @click="handleSave">确定</el-button>
-        <el-button @click="dialogCode=false">关闭</el-button>
+        <el-button @click="dialogCode = false">关闭</el-button>
       </span>
     </template>
   </el-dialog>
@@ -145,172 +153,223 @@ const selectedFunKey = ref(null)
 const tipRedmer = computed(() => functions[selectedFunKey.value] || '')
 
 // 函数分类列表
-const functionsList = ref([{
-  label: '逻辑函数',
-  children: [{
-    label: '布尔',
-    value: 'IF',
-    type: 'warning'
-  }, {
-    label: '布尔',
-    value: 'AND',
-    type: 'warning'
-  }, {
-    label: '布尔',
-    value: 'OR',
-    type: 'warning'
-  }, {
-    label: '布尔',
-    value: 'NOT',
-    type: 'warning'
-  }, {
-    label: '布尔',
-    value: 'XOR',
-    type: 'warning'
-  }]
-}, {
-  label: '比较函数',
-  children: [{
-    label: '布尔',
-    value: 'EQ',
-    type: 'warning'
-  }, {
-    label: '布尔',
-    value: 'NE',
-    type: 'warning'
-  }, {
-    label: '布尔',
-    value: 'GT',
-    type: 'warning'
-  }, {
-    label: '布尔',
-    value: 'GE',
-    type: 'warning'
-  }, {
-    label: '布尔',
-    value: 'LT',
-    type: 'warning'
-  }, {
-    label: '布尔',
-    value: 'LE',
-    type: 'warning'
-  }]
-}, {
-  label: '数学函数',
-  children: [{
-    label: '数字',
-    value: 'ADD',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'SUB',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'MUL',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'DIV',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'MOD',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'POW',
-    type: 'primary'
-  }]
-}, {
-  label: '循环函数',
-  children: [{
-    label: '数字',
-    value: 'SUM',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'PRODUCT',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'COUNT',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'AVERAGE',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'MIN',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'MAX',
-    type: 'primary'
-  }]
-}, {
-  label: '日期函数',
-  children: [{
-    label: '日期',
-    value: 'DATE',
-    type: 'success'
-  }, {
-    label: '数字',
-    value: 'DATEDIFF',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'DAY',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'MONTH',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'YEAR',
-    type: 'primary'
-  }]
-}, {
-  label: '文本函数',
-  children: [{
-    label: '文本',
-    value: 'CONCAT',
-    type: 'warning'
-  }, {
-    label: '数字',
-    value: 'LEN',
-    type: 'primary'
-  }, {
-    label: '文本',
-    value: 'LEFT',
-    type: 'warning'
-  }, {
-    label: '文本',
-    value: 'RIGHT',
-    type: 'warning'
-  }]
-}, {
-  label: '数组函数',
-  children: [{
-    label: '数组',
-    value: 'MAP',
-    type: 'danger'
-  }, {
-    label: '数组',
-    value: 'FILTER',
-    type: 'danger'
-  }, {
-    label: '数字',
-    value: 'REDUCE',
-    type: 'primary'
-  }, {
-    label: '数字',
-    value: 'ARRAY',
-    type: 'primary'
-  }]
-}])
+const functionsList = ref([
+  {
+    label: '逻辑函数',
+    children: [
+      {
+        label: '布尔',
+        value: 'IF',
+        type: 'warning'
+      },
+      {
+        label: '布尔',
+        value: 'AND',
+        type: 'warning'
+      },
+      {
+        label: '布尔',
+        value: 'OR',
+        type: 'warning'
+      },
+      {
+        label: '布尔',
+        value: 'NOT',
+        type: 'warning'
+      },
+      {
+        label: '布尔',
+        value: 'XOR',
+        type: 'warning'
+      }
+    ]
+  },
+  {
+    label: '比较函数',
+    children: [
+      {
+        label: '布尔',
+        value: 'EQ',
+        type: 'warning'
+      },
+      {
+        label: '布尔',
+        value: 'NE',
+        type: 'warning'
+      },
+      {
+        label: '布尔',
+        value: 'GT',
+        type: 'warning'
+      },
+      {
+        label: '布尔',
+        value: 'GE',
+        type: 'warning'
+      },
+      {
+        label: '布尔',
+        value: 'LT',
+        type: 'warning'
+      },
+      {
+        label: '布尔',
+        value: 'LE',
+        type: 'warning'
+      }
+    ]
+  },
+  {
+    label: '数学函数',
+    children: [
+      {
+        label: '数字',
+        value: 'ADD',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'SUB',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'MUL',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'DIV',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'MOD',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'POW',
+        type: 'primary'
+      }
+    ]
+  },
+  {
+    label: '循环函数',
+    children: [
+      {
+        label: '数字',
+        value: 'SUM',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'PRODUCT',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'COUNT',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'AVERAGE',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'MIN',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'MAX',
+        type: 'primary'
+      }
+    ]
+  },
+  {
+    label: '日期函数',
+    children: [
+      {
+        label: '日期',
+        value: 'DATE',
+        type: 'success'
+      },
+      {
+        label: '数字',
+        value: 'DATEDIFF',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'DAY',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'MONTH',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'YEAR',
+        type: 'primary'
+      }
+    ]
+  },
+  {
+    label: '文本函数',
+    children: [
+      {
+        label: '文本',
+        value: 'CONCAT',
+        type: 'warning'
+      },
+      {
+        label: '数字',
+        value: 'LEN',
+        type: 'primary'
+      },
+      {
+        label: '文本',
+        value: 'LEFT',
+        type: 'warning'
+      },
+      {
+        label: '文本',
+        value: 'RIGHT',
+        type: 'warning'
+      }
+    ]
+  },
+  {
+    label: '数组函数',
+    children: [
+      {
+        label: '数组',
+        value: 'MAP',
+        type: 'danger'
+      },
+      {
+        label: '数组',
+        value: 'FILTER',
+        type: 'danger'
+      },
+      {
+        label: '数字',
+        value: 'REDUCE',
+        type: 'primary'
+      },
+      {
+        label: '数字',
+        value: 'ARRAY',
+        type: 'primary'
+      }
+    ]
+  }
+])
 // 函数说明
 const functions = {
   IF: `<font color="#930f80">IF</font>函数用于条件判断，如果满足条件则返回一个值，如果不满足，则返回另外一个值。<br>
@@ -520,7 +579,7 @@ function objToList(obj) {
       try {
         value = JSON.stringify(value)
       } catch (e) {
-      // 如果转换失败，保留原始值
+        // 如果转换失败，保留原始值
       }
     }
     return {
@@ -533,22 +592,26 @@ function objToList(obj) {
 
 // 表单内字段和全局变量列表，必须使用自定义组件内表单和全局变量，并且排除自身文本框
 const formFields = computed(() => {
-  const arr = widgetList.value.filter(x => ExcelFields.includes(x.type) && x.id !== selected.value.id).map(x => {
-    return {
-      label: 'DATA.' + x.options.label,
-      value: '表单组件',
-      type: x.name
-    }
-  })
-  const config = widgetList.value.find(x => x.type === 'card')
-  if (config && Array.isArray(config.components)) {
-    const names = config.components.filter(x => ExcelFields.includes(x.type) && x.id !== selected.value.id).map(x => {
+  const arr = widgetList.value
+    .filter((x) => ExcelFields.includes(x.type) && x.id !== selected.value.id)
+    .map((x) => {
       return {
         label: 'DATA.' + x.options.label,
         value: '表单组件',
         type: x.name
       }
     })
+  const config = widgetList.value.find((x) => x.type === 'card')
+  if (config && Array.isArray(config.components)) {
+    const names = config.components
+      .filter((x) => ExcelFields.includes(x.type) && x.id !== selected.value.id)
+      .map((x) => {
+        return {
+          label: 'DATA.' + x.options.label,
+          value: '表单组件',
+          type: x.name
+        }
+      })
     arr.push(...names)
   }
   if (config && typeof config.options.publicVars === 'object') {
@@ -570,7 +633,7 @@ const formFields = computed(() => {
 const handleSave = () => {
   fieldConfig.value.defaultValue = ''
   fieldConfig.value.defaultValueFunc = formulaCode.value
-  const config = widgetList.value.find(x => x.type === 'card')
+  const config = widgetList.value.find((x) => x.type === 'card')
   if (config && config.options.publicVars) {
     _.merge(config.options.publicVars, formulaVars.value || {})
   }
@@ -595,7 +658,7 @@ const handleInsertVar = (item) => {
 // 检查表单中自定义组件，显示对于的快速公式按钮
 const showFastCodeLinks = computed(() => {
   const links = []
-  if (widgetList.value.find(x => x.type === 'card' && x.options.name === 'leave')) {
+  if (widgetList.value.find((x) => x.type === 'card' && x.options.name === 'leave')) {
     links.push(0)
   }
   return links
@@ -607,7 +670,7 @@ const onFastCode = (n) => {
   formulaVars.value = FastPublicVars[n]
 }
 
-watch(dialogCode, val => {
+watch(dialogCode, (val) => {
   if (val) {
     selectedFunKey.value = null
     formulaCode.value = fieldConfig.value.defaultValueFunc || ''
@@ -624,4 +687,3 @@ const limitInput = () => {
   }
 }
 </script>
-

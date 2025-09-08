@@ -6,7 +6,8 @@
 import { reactive, toRefs, onMounted } from 'vue'
 
 const state = reactive({
-  formMaking: { // 表单设计器
+  formMaking: {
+    // 表单设计器
     widgetList: [], // 表单数据
     formConfig: {}
   },
@@ -14,6 +15,5 @@ const state = reactive({
 })
 const { formMaking, usedConditionIds } = toRefs(state)
 
-onMounted(() => {
-})
+onMounted(() => {})
 </script>

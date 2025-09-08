@@ -1,8 +1,8 @@
 <template>
   <div class="ep-widget-form-item-container">
     <div
-      v-if="item.type==='card' || item.type==='text'"
-      :class="[{'selected': designerSelected, 'card':designer}, 'form-item']"
+      v-if="item.type === 'card' || item.type === 'text'"
+      :class="[{ selected: designerSelected, card: designer }, 'form-item']"
       @click="designer && setSelected && setSelected(item)"
     >
       <slot />
@@ -13,7 +13,7 @@
         :rules="rules"
         :prop="item.options.name"
         :show-message="showMessage"
-        :class="{'selected': designerSelected, 'deep-select': designer}"
+        :class="{ selected: designerSelected, 'deep-select': designer }"
       >
         <slot />
       </el-form-item>
@@ -24,8 +24,14 @@
     </div>
     <div v-if="designerSelected" class="drag-action">
       <el-button-group>
-        <el-button :disabled="index==0" type="primary" icon="Top" size="small" @click.stop="moveup" />
-        <el-button :disabled="index==widgetList.length-1" type="primary" icon="Bottom" size="small" @click.stop="movedown" />
+        <el-button :disabled="index == 0" type="primary" icon="Top" size="small" @click.stop="moveup" />
+        <el-button
+          :disabled="index == widgetList.length - 1"
+          type="primary"
+          icon="Bottom"
+          size="small"
+          @click.stop="movedown"
+        />
         <el-button :disabled="removeDisabled" type="primary" icon="Delete" size="small" @click.stop="remove" />
       </el-button-group>
     </div>
@@ -120,7 +126,7 @@ export default {
         return false
       }
       if (props.item.type === 'card') {
-        if (props.item.components.some(m => usedConditionIdsList.value.includes(m.id))) {
+        if (props.item.components.some((m) => usedConditionIdsList.value.includes(m.id))) {
           proxy.$message.error('该组件已作为流程判断条件，无法删除.')
           return false
         }

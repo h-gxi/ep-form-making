@@ -33,25 +33,31 @@ const init = (props, emit) => {
   })
 
   /** 更新默认值，初始化默认值 */
-  watch(() => props.item.options.defaultValue, (val) => {
-    if (!props.modelValue) {
-      fieldModel.value = val
-    }
-    if (Array.isArray(props.modelValue) && props.modelValue.length === 0) {
-      fieldModel.value = val
-    }
-    // 设计器中修改默认值显示
-    if (props.designer) {
-      emit('update:modelValue', val)
-    }
-  }, { immediate: true })
+  watch(
+    () => props.item.options.defaultValue,
+    (val) => {
+      if (!props.modelValue) {
+        fieldModel.value = val
+      }
+      if (Array.isArray(props.modelValue) && props.modelValue.length === 0) {
+        fieldModel.value = val
+      }
+      // 设计器中修改默认值显示
+      if (props.designer) {
+        emit('update:modelValue', val)
+      }
+    },
+    { immediate: true }
+  )
 
   /** 校验规则, 隐藏组件、只读组件不校验 */
-  let rules = reactive([{
-    required: !props.item.options.hidden && !props.item.options.readonly && props.item.options.required,
-    message: props.h5 ? '' : props.item.options.requiredMessage,
-    trigger: 'change'
-  }])
+  let rules = reactive([
+    {
+      required: !props.item.options.hidden && !props.item.options.readonly && props.item.options.required,
+      message: props.h5 ? '' : props.item.options.requiredMessage,
+      trigger: 'change'
+    }
+  ])
 
   /**
    * 表单组件事件处理
@@ -115,9 +121,12 @@ const init = (props, emit) => {
   }
 
   /** 手动处理change事件, 为了兼容H5端  */
-  watch(() => props.modelValue, (val) => {
-    handleChangeEvent(val)
-  })
+  watch(
+    () => props.modelValue,
+    (val) => {
+      handleChangeEvent(val)
+    }
+  )
 
   /**
    * 设计器中取消表单验证

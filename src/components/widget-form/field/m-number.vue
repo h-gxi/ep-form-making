@@ -1,20 +1,20 @@
 <template>
   <van-field
     v-if="h5"
-    v-show="designer || item.options && !item.options.hidden"
+    v-show="designer || (item.options && !item.options.hidden)"
     v-model="fieldModel"
     type="number"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :disabled="item.options && item.options.disabled"
-    :readonly="isDetail || designer || item.options && item.options.readonly"
+    :readonly="isDetail || designer || (item.options && item.options.readonly)"
     :placeholder="isDetail ? '' : item.options && item.options.placeholder"
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
     :border="!isDetail"
-    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
-    :label-align="item.options && item.options.labelPosition || undefined"
-    :input-align="item.options && item.options.inputAlign || undefined"
+    :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
+    :label-align="(item.options && item.options.labelPosition) || undefined"
+    :input-align="(item.options && item.options.inputAlign) || undefined"
     autocomplete="off"
     @blur="limitInput(fieldModel)"
   >
@@ -24,11 +24,11 @@
   </van-field>
   <widget-form-item
     v-else
-    v-show="designer || item.options && !item.options.hidden"
+    v-show="designer || (item.options && !item.options.hidden)"
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
-    :rules="isDetail? []:rules"
+    :rules="isDetail ? [] : rules"
     :index="index"
     :show-message="!isDetail"
   >
@@ -37,7 +37,7 @@
       v-model="fieldModel"
       type="number"
       :disabled="item.options && item.options.disabled"
-      :readonly="designer || item.options && item.options.readonly"
+      :readonly="designer || (item.options && item.options.readonly)"
       :placeholder="item.options && item.options.placeholder"
       :min="item.options && item.options.min"
       :max="item.options && item.options.max"
@@ -92,4 +92,3 @@ export default {
   }
 }
 </script>
-

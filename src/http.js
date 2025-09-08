@@ -11,13 +11,13 @@ function Http(options) {
 
   // 请求前拦截器，附加令牌
   _axios.interceptors.request.use(
-    config => {
+    (config) => {
       config.headers['grant_type'] = 'service_code'
       config.headers['appCode'] = 'workflow'
       config.headers['schoolId'] = '3a0481ab-9313-a3a2-6d48-835e78b0327a'
       return config
     },
-    error => {
+    (error) => {
       console.error(error)
       return Promise.reject(error)
     }
@@ -25,10 +25,8 @@ function Http(options) {
 
   // 响应前拦截器
   _axios.interceptors.response.use(
-    response => {
-      const {
-        config
-      } = response
+    (response) => {
+      const { config } = response
       if (config.responseType && config.responseType === 'blob') {
         const url = window.URL.createObjectURL(response.data)
         // 预览模式直接返回
@@ -59,7 +57,7 @@ function Http(options) {
         return response.data
       }
     },
-    error => {
+    (error) => {
       if (error && error.response) {
         return Promise.reject(error)
       }
@@ -77,7 +75,7 @@ function Http(options) {
  * @param {*} config 自定义配置
  * @returns
  */
-Http.prototype.post = function(url, params, config) {
+Http.prototype.post = function (url, params, config) {
   return this._axios.post(url, params, config)
 }
 
@@ -88,12 +86,12 @@ Http.prototype.post = function(url, params, config) {
  * @param {*} config 自定义配置
  * @returns
  */
-Http.prototype.get = function(url, params, config) {
+Http.prototype.get = function (url, params, config) {
   const config_ = Object.assign({}, config, {
     // 参数
     params,
     // 修改参数序列化方法
-    paramsSerializer: p => {
+    paramsSerializer: (p) => {
       // 使用逗号分隔参数
       return qs.stringify(p, {
         allowDots: true
@@ -110,12 +108,12 @@ Http.prototype.get = function(url, params, config) {
  * @param {*} config 自定义配置
  * @returns
  */
-Http.prototype.download = function(url, params, config) {
+Http.prototype.download = function (url, params, config) {
   const config_ = Object.assign({ responseType: 'blob' }, config, {
     // 参数
     params,
     // 修改参数序列化方法
-    paramsSerializer: p => {
+    paramsSerializer: (p) => {
       // 使用逗号分隔参数
       return qs.stringify(p, {
         allowDots: true
@@ -132,12 +130,12 @@ Http.prototype.download = function(url, params, config) {
  * @param {*} config 自定义配置
  * @returns
  */
-Http.prototype.preview = function(url, params, config) {
-  const config_ = Object.assign({ responseType: 'blob', headers: { xzx_preview: true }}, config, {
+Http.prototype.preview = function (url, params, config) {
+  const config_ = Object.assign({ responseType: 'blob', headers: { xzx_preview: true } }, config, {
     // 参数
     params,
     // 修改参数序列化方法
-    paramsSerializer: p => {
+    paramsSerializer: (p) => {
       // 使用逗号分隔参数
       return qs.stringify(p, {
         allowDots: true
@@ -152,7 +150,7 @@ Http.prototype.preview = function(url, params, config) {
  * @param {*} url 相对路径
  * @returns
  */
-Http.prototype.getUrl = function(url) {
+Http.prototype.getUrl = function (url) {
   return combineURLs(this._axios.defaults.baseURL, url)
 }
 

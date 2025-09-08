@@ -1,5 +1,5 @@
 <template>
-  <el-container v-show="show" ref="designerMain" class="ep-designer-container" :class="[layoutType+'-layout']">
+  <el-container v-show="show" ref="designerMain" class="ep-designer-container" :class="[layoutType + '-layout']">
     <div>
       <widget-panel
         v-model:widget-list="state.widgetList"
@@ -15,21 +15,16 @@
           <el-row justify="space-between">
             <div class="left-toolbar">
               <el-button-group>
-                <el-button :type="layoutType === 'PC' ? 'info': ''" @click="changeLayoutType('PC')">
+                <el-button :type="layoutType === 'PC' ? 'info' : ''" @click="changeLayoutType('PC')">
                   <el-icon><Monitor /></el-icon>
                   <span>PC</span>
                 </el-button>
-                <el-button :type="layoutType === 'Pad' ? 'info': ''" @click="changeLayoutType('Pad')">
+                <el-button :type="layoutType === 'Pad' ? 'info' : ''" @click="changeLayoutType('Pad')">
                   <el-icon><Cellphone /></el-icon>
                   <span>Pad</span>
                 </el-button>
-                <el-tooltip
-                  class="box-item"
-                  effect="light"
-                  content="H5移动端UI组件预览中查看"
-                  placement="bottom-start"
-                >
-                  <el-button :type="layoutType === 'H5' ? 'info': ''" @click="changeLayoutType('H5')">
+                <el-tooltip class="box-item" effect="light" content="H5移动端UI组件预览中查看" placement="bottom-start">
+                  <el-button :type="layoutType === 'H5' ? 'info' : ''" @click="changeLayoutType('H5')">
                     <el-icon><Iphone /></el-icon>
                     <span>H5</span>
                   </el-button>
@@ -87,14 +82,21 @@
   <el-dialog
     v-model="dialogPreview"
     title="预览"
-    :width="isH5 ? '375px':'50%'"
+    :width="isH5 ? '375px' : '50%'"
     :close-on-click-modal="false"
     :close-on-press-escape="false"
-    :class="isH5 ? 'ep-dialog-H5':'ep-dialog-PC'"
+    :class="isH5 ? 'ep-dialog-H5' : 'ep-dialog-PC'"
     destroy-on-close
   >
     <el-scrollbar>
-      <render-form ref="previewRef" :json-object="state" :h5="isH5" :detail="isDetail" :permissions="permissions" @change="renderChange">
+      <render-form
+        ref="previewRef"
+        :json-object="state"
+        :h5="isH5"
+        :detail="isDetail"
+        :permissions="permissions"
+        @change="renderChange"
+      >
         <!-- 已选关联审批列表 -->
         <!-- <template #correlation="{ item, remove }">
             {{ item }}
@@ -129,8 +131,8 @@
     </el-scrollbar>
     <template #footer>
       <span class="dialog-footer">
-        <el-switch v-model="isDetail" inactive-text="Detail" style="margin-right: 20px;" />
-        <el-switch v-model="isH5" inactive-text="H5" style="margin-right: 20px;" />
+        <el-switch v-model="isDetail" inactive-text="Detail" style="margin-right: 20px" />
+        <el-switch v-model="isH5" inactive-text="H5" style="margin-right: 20px" />
         <el-button @click="resetPreview">重置</el-button>
         <el-button type="primary" @click="submitPreview">提交</el-button>
       </span>
@@ -199,9 +201,18 @@ export default {
     })
 
     provide('globalConfig', globalConfig)
-    provide('usedConditionIds', computed(() => props.usedConditionIds || []))
-    provide('correlationOptions', computed(() => props.correlationOptions || []))
-    provide('selected', computed(() => state.selected))
+    provide(
+      'usedConditionIds',
+      computed(() => props.usedConditionIds || [])
+    )
+    provide(
+      'correlationOptions',
+      computed(() => props.correlationOptions || [])
+    )
+    provide(
+      'selected',
+      computed(() => state.selected)
+    )
     provide('setSelected', (item) => {
       state.selected = item
     })
@@ -211,11 +222,15 @@ export default {
     }
 
     // init
-    watch(() => props.modelValue, (val) => {
-      if (val) {
-        _.assign(state, props.modelValue)
-      }
-    }, { deep: true })
+    watch(
+      () => props.modelValue,
+      (val) => {
+        if (val) {
+          _.assign(state, props.modelValue)
+        }
+      },
+      { deep: true }
+    )
 
     /** 更新绑定值 */
     watch(state, () => {
@@ -241,7 +256,9 @@ export default {
 
     watch(isShow, (val) => {
       if (val) {
-        nextTick(() => { setDesignerHeight() })
+        nextTick(() => {
+          setDesignerHeight()
+        })
       }
     })
 
@@ -258,20 +275,23 @@ export default {
     const previewRef = ref(null)
     const dialogPreview = ref(false)
     const isH5 = ref(false)
-    const dialogTitle = computed(() => isH5.value ? '预览 (Vant 4组件)' : '预览 (Element Plus组件)')
+    const dialogTitle = computed(() => (isH5.value ? '预览 (Vant 4组件)' : '预览 (Element Plus组件)'))
     const isDetail = ref(false)
 
     /** 预览提交 */
     const submitPreview = () => {
-      previewRef.value.getFormModel().then(formData => {
-        const formDataJson = JSON.stringify(formData, null, '  ')
-        const formDataRawJson = JSON.stringify(formData)
-        console.log('formDataJson :>> ', formDataJson)
-        console.log('formDataRawJson :>> ', formDataRawJson)
-        proxy.$message.success('请在控制台中查看提交数据.')
-      }).catch(error => {
-        console.log('error :>> ', error)
-      })
+      previewRef.value
+        .getFormModel()
+        .then((formData) => {
+          const formDataJson = JSON.stringify(formData, null, '  ')
+          const formDataRawJson = JSON.stringify(formData)
+          console.log('formDataJson :>> ', formDataJson)
+          console.log('formDataRawJson :>> ', formDataRawJson)
+          proxy.$message.success('请在控制台中查看提交数据.')
+        })
+        .catch((error) => {
+          console.log('error :>> ', error)
+        })
     }
 
     /** 预览重置 */
@@ -281,35 +301,40 @@ export default {
 
     /** 清空 */
     const clear = () => {
-      proxy.$message.confirm('清空后无法恢复，是否清空当前表单？',
-        '提示', {
+      proxy.$message
+        .confirm('清空后无法恢复，是否清空当前表单？', '提示', {
           confirmButtonText: '确认',
           cancelButtonText: '取消',
           type: 'warning'
-        }).then(() => {
-        if (props.usedConditionIds && state.widgetList.length > 0) {
-          if (props.usedConditionIds.some((id) => state.widgetList.find(m => m.id === id))) {
-            proxy.$message.error('尚有组件已作为流程判断条件，无法删除.')
-            return false
-          }
-          const cards = state.widgetList.filter(m => m.type === 'card')
-          if (cards.length > 0 && cards.some(s => s.components.some(m => props.usedConditionIds.includes(m.id)))) {
-            proxy.$message.error('尚有组件已作为流程判断条件，无法删除.')
-            return false
-          }
-        }
-        // 恢复全局设置
-        _.assign(state, {
-          widgetList: [],
-          formConfig: { ...defaultFormConfig },
-          selected: {}
         })
-        proxy.$message.success('已清空.')
-      }).catch((error) => {
-        if (error !== 'cancel') {
-          console.log('error :>> ', error)
-        }
-      })
+        .then(() => {
+          if (props.usedConditionIds && state.widgetList.length > 0) {
+            if (props.usedConditionIds.some((id) => state.widgetList.find((m) => m.id === id))) {
+              proxy.$message.error('尚有组件已作为流程判断条件，无法删除.')
+              return false
+            }
+            const cards = state.widgetList.filter((m) => m.type === 'card')
+            if (
+              cards.length > 0 &&
+              cards.some((s) => s.components.some((m) => props.usedConditionIds.includes(m.id)))
+            ) {
+              proxy.$message.error('尚有组件已作为流程判断条件，无法删除.')
+              return false
+            }
+          }
+          // 恢复全局设置
+          _.assign(state, {
+            widgetList: [],
+            formConfig: { ...defaultFormConfig },
+            selected: {}
+          })
+          proxy.$message.success('已清空.')
+        })
+        .catch((error) => {
+          if (error !== 'cancel') {
+            console.log('error :>> ', error)
+          }
+        })
     }
 
     // 组件权限设置，本地使用
@@ -318,7 +343,7 @@ export default {
       permissions.value = value
     }
 
-    onMounted(async() => {
+    onMounted(() => {
       setDesignerHeight()
 
       window.onresize = () => {
@@ -367,7 +392,8 @@ export default {
     margin: auto;
     height: 100%;
 
-    .el-card__header, .el-card__body {
+    .el-card__header,
+    .el-card__body {
       padding: 10px;
     }
     .card-header {
@@ -416,16 +442,17 @@ export default {
         border-radius: 10px !important;
       }
       .van-correlation__tip {
-        margin-top: 7px !important
+        margin-top: 7px !important;
       }
       .footer {
-        padding-top: 10px !important
+        padding-top: 10px !important;
       }
     }
     .van-cell__right-icon {
       margin-left: 4px !important;
     }
-    .van-cell__left-icon, .van-cell__right-icon {
+    .van-cell__left-icon,
+    .van-cell__right-icon {
       height: 24px !important;
       font-size: 16px !important;
       line-height: 24px !important;
@@ -437,7 +464,7 @@ export default {
       right: 16px !important;
       left: 16px !important;
       border-bottom: 1px solid var(--van-cell-border-color);
-      transform: scaleY(.5);
+      transform: scaleY(0.5);
     }
     .van-button--small {
       height: 32px !important;

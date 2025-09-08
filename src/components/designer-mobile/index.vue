@@ -1,6 +1,6 @@
 <template>
   <div class="m-designer">
-    <div v-for="(item,i) in designerCardList" :key="i" class="m-designer-card">
+    <div v-for="(item, i) in designerCardList" :key="i" class="m-designer-card">
       <div class="m-designer-card-wrapper">
         <div class="title">
           <van-field
@@ -9,32 +9,38 @@
             rows="1"
             autosize
             maxlength="200"
-            :label="labelNum(i+1)"
+            :label="labelNum(i + 1)"
             placeholder="请输入标题"
             :required="item.options.required"
             :border="false"
             :readonly="disabled"
           />
-          <van-icon name="jiantoushang" class-prefix="m-icon" :color="iconColor(i,0)" @click="moveUp(i)" />
-          <van-icon name="jiantouxia" class-prefix="m-icon" :color="iconColor(i,1)" @click="moveDown(i)" />
+          <van-icon name="jiantoushang" class-prefix="m-icon" :color="iconColor(i, 0)" @click="moveUp(i)" />
+          <van-icon name="jiantouxia" class-prefix="m-icon" :color="iconColor(i, 1)" @click="moveDown(i)" />
         </div>
-        <div v-if="item.type==='fileupload'">
-          <div v-if="item.options.listType==='picture-card'" class="uploader-card">
+        <div v-if="item.type === 'fileupload'">
+          <div v-if="item.options.listType === 'picture-card'" class="uploader-card">
             <van-icon name="photograph" />
-            <div><span>{{ item.options.tip }}</span></div>
+            <div>
+              <span>{{ item.options.tip }}</span>
+            </div>
           </div>
           <div v-else class="uploader-file">
             <van-button icon="plus" type="primary" size="small" disabled>上传文件</van-button>
-            <div class="tip"><span>{{ item.options.tip }}</span></div>
+            <div class="tip">
+              <span>{{ item.options.tip }}</span>
+            </div>
           </div>
         </div>
-        <div v-else-if="item.type==='signature'" class="signature">
+        <div v-else-if="item.type === 'signature'" class="signature">
           <van-icon name="edit" class="icon" />
-          <div><span>{{ item.options.signText }}</span></div>
+          <div>
+            <span>{{ item.options.signText }}</span>
+          </div>
         </div>
         <div v-else class="value">
           <van-field
-            v-if="item.type==='textarea'"
+            v-if="item.type === 'textarea'"
             type="textarea"
             rows="1"
             autosize
@@ -45,13 +51,24 @@
             @click-input.stop="onShowTextareaSetting(item)"
           />
           <template v-else-if="item.options.optionItems">
-            <van-field v-for="(opt,n) in item.options.optionItems" :key="n" v-model="opt.label" :placeholder="item.options.placeholder" :readonly="disabled">
+            <van-field
+              v-for="(opt, n) in item.options.optionItems"
+              :key="n"
+              v-model="opt.label"
+              :placeholder="item.options.placeholder"
+              :readonly="disabled"
+            >
               <template #left-icon>
-                <van-icon name="remove" class-prefix="m-icon" color="#FF4848" @click="delOptionItem(item,n)" />
+                <van-icon name="remove" class-prefix="m-icon" color="#FF4848" @click="delOptionItem(item, n)" />
               </template>
             </van-field>
           </template>
-          <van-field v-else readonly :placeholder="item.options.placeholder" @click-input.stop="onShowTextareaSetting(item)" />
+          <van-field
+            v-else
+            readonly
+            :placeholder="item.options.placeholder"
+            @click-input.stop="onShowTextareaSetting(item)"
+          />
         </div>
         <div class="footer">
           <div class="left">
@@ -59,7 +76,12 @@
               <span class="primary" @click="addOptionItem(item)"><van-icon name="add-o" />选项</span>
             </div>
             <div v-if="item.icon === 'fileupload'">
-              <van-checkbox-group v-model="item.options.fileTypes" direction="horizontal" :disabled="disabled" style="align-items: center;">
+              <van-checkbox-group
+                v-model="item.options.fileTypes"
+                direction="horizontal"
+                :disabled="disabled"
+                style="align-items: center"
+              >
                 <span>类型：</span>
                 <van-checkbox name="jpg">jpeg</van-checkbox>
                 <van-checkbox name="doc">docx</van-checkbox>
@@ -75,14 +97,8 @@
         </div>
       </div>
     </div>
-    <div class="m-designer-btn-add" @click="onShowAdd">
-      <van-icon name="plus" />{{ addBtn }}
-    </div>
-    <van-popup
-      v-model:show="showAdd"
-      round
-      position="bottom"
-    >
+    <div class="m-designer-btn-add" @click="onShowAdd"><van-icon name="plus" />{{ addBtn }}</div>
+    <van-popup v-model:show="showAdd" round position="bottom">
       <div class="m-designer-create">
         <div class="m-designer-create-header">添加表单项类型</div>
         <div class="m-designer-create-wrapper">
@@ -129,12 +145,33 @@
       @select="onActionSelect"
     />
     <van-dialog v-model:show="showDialog" title="选项设置" width="280" show-cancel-button>
-      <div v-if="selected.type==='textarea'" class="dialog-content">
-        <van-field v-model="selected.options.maxlength" type="digit" :min="10" :max="3000" label="最大字符数" placeholder="请输入整数" />
+      <div v-if="selected.type === 'textarea'" class="dialog-content">
+        <van-field
+          v-model="selected.options.maxlength"
+          type="digit"
+          :min="10"
+          :max="3000"
+          label="最大字符数"
+          placeholder="请输入整数"
+        />
       </div>
-      <div v-if="selected.type==='input' && selected.options.type==='number'" class="dialog-content">
-        <van-field v-model="selected.options.min" type="digit" :min="0" :max="selected.options.max" label="最小值" placeholder="请输入整数" />
-        <van-field v-model="selected.options.max" type="digit" :min="selected.options.min" :max="999999999" label="最大值" placeholder="请输入整数" />
+      <div v-if="selected.type === 'input' && selected.options.type === 'number'" class="dialog-content">
+        <van-field
+          v-model="selected.options.min"
+          type="digit"
+          :min="0"
+          :max="selected.options.max"
+          label="最小值"
+          placeholder="请输入整数"
+        />
+        <van-field
+          v-model="selected.options.max"
+          type="digit"
+          :min="selected.options.min"
+          :max="999999999"
+          label="最大值"
+          placeholder="请输入整数"
+        />
       </div>
     </van-dialog>
   </div>
@@ -434,7 +471,7 @@ export default {
     }
 
     /** 组件序号排序显示 */
-    const labelNum = (index) => index < 10 ? `0${index}.` : `${index}.`
+    const labelNum = (index) => (index < 10 ? `0${index}.` : `${index}.`)
 
     /** 上下按钮颜色 */
     const iconColor = (index, last) => {
@@ -479,7 +516,11 @@ export default {
       if (index === 0) {
         return false
       }
-      designerCardList.value.splice(index, 1, ...designerCardList.value.splice(index - 1, 1, designerCardList.value[index]))
+      designerCardList.value.splice(
+        index,
+        1,
+        ...designerCardList.value.splice(index - 1, 1, designerCardList.value[index])
+      )
     }
 
     /** 向下移动排序 */
@@ -488,7 +529,11 @@ export default {
       if (index === designerCardList.value.length - 1) {
         return false
       }
-      designerCardList.value.splice(index, 1, ...designerCardList.value.splice(index + 1, 1, designerCardList.value[index]))
+      designerCardList.value.splice(
+        index,
+        1,
+        ...designerCardList.value.splice(index + 1, 1, designerCardList.value[index])
+      )
     }
 
     /** 弹窗修改配置项 */
@@ -503,9 +548,7 @@ export default {
     /** 弹窗更多操作面板 */
     const showAction = ref(false)
     const selected = ref(null)
-    const actions = [
-      { name: '删除' }
-    ]
+    const actions = [{ name: '删除' }]
     /** 打开操作面板 */
     const onShowAction = (item) => {
       if (props.disabled) return false
@@ -516,7 +559,7 @@ export default {
     const onActionSelect = (action, index) => {
       if (props.disabled) return false
       if (selected.value) {
-        const n = designerCardList.value.findIndex(m => m === selected.value)
+        const n = designerCardList.value.findIndex((m) => m === selected.value)
         designerCardList.value.splice(n, 1)
       }
     }
@@ -540,7 +583,7 @@ export default {
         // 选项不能为空
         designerCardList.value.forEach((e, index) => {
           if (e.options.optionItems) {
-            const option = e.options.optionItems.some(v => !v.label)
+            const option = e.options.optionItems.some((v) => !v.label)
             if (option) {
               checked.push(index + 1)
             }
@@ -599,7 +642,7 @@ export default {
   font-size: 14px;
 
   &-card {
-    background: #F4F5F9;
+    background: #f4f5f9;
     border-radius: 8px;
     padding: 8px 16px;
     margin-bottom: 10px;
@@ -614,7 +657,7 @@ export default {
           background: transparent;
           font-weight: 500;
           font-size: 14px;
-          color: #4A4A4A;
+          color: #4a4a4a;
         }
         .van-field__label {
           width: auto;
@@ -699,7 +742,7 @@ export default {
         font-weight: 500;
 
         .left {
-          flex:1;
+          flex: 1;
           color: #999999;
           .primary {
             color: var(--van-primary-color);
@@ -738,11 +781,10 @@ export default {
         }
       }
     }
-
   }
 
   &-btn-add {
-    background: #F4F5F9;
+    background: #f4f5f9;
     border-radius: 8px;
     font-weight: 500;
     font-size: 14px;
@@ -772,7 +814,7 @@ export default {
         left: 0;
         bottom: 0;
         border-bottom: 1px solid var(--van-cell-border-color);
-        transform: scaleY(.5);
+        transform: scaleY(0.5);
       }
     }
     &-wrapper {
@@ -788,7 +830,7 @@ export default {
         width: 75px;
         height: 75px;
         border-radius: 8px;
-        background: #F4F5F9;
+        background: #f4f5f9;
         margin-right: 15px;
         margin-bottom: 15px;
         display: flex;

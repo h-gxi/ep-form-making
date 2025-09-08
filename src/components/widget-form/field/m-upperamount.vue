@@ -1,36 +1,36 @@
 <template>
   <van-field
     v-if="h5"
-    v-show="designer || item.options && !item.options.hidden"
+    v-show="designer || (item.options && !item.options.hidden)"
     v-model="fieldModel"
     type="text"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
-    :readonly="isDetail || designer || item.options && item.options.readonly"
+    :readonly="isDetail || designer || (item.options && item.options.readonly)"
     :placeholder="isDetail ? '' : item.options && item.options.placeholder"
-    :maxlength="item.options && item.options.maxlength || undefined"
+    :maxlength="(item.options && item.options.maxlength) || undefined"
     :required="item.options && !isDetail && item.options.required"
     :rules="rules"
     :border="!isDetail"
-    :label-width="item.options?.labelPosition==='top'?'100%':undefined"
-    :label-align="item.options && item.options.labelPosition || undefined"
-    :input-align="item.options && item.options.inputAlign || undefined"
+    :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
+    :label-align="(item.options && item.options.labelPosition) || undefined"
+    :input-align="(item.options && item.options.inputAlign) || undefined"
     autocomplete="off"
   />
   <widget-form-item
     v-else
-    v-show="designer || item.options && !item.options.hidden"
+    v-show="designer || (item.options && !item.options.hidden)"
     :designer="designer"
     :widget-list="widgetList"
     :item="item"
-    :rules="isDetail? []:rules"
+    :rules="isDetail ? [] : rules"
     :index="index"
     :show-message="!isDetail"
   >
     <el-input
       v-if="!isDetail"
       v-model="fieldModel"
-      :readonly="designer || item.options && item.options.readonly"
+      :readonly="designer || (item.options && item.options.readonly)"
       :placeholder="item.options && item.options.placeholder"
       :maxlength="item.options && item.options.maxlength"
     />
@@ -51,20 +51,24 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     let timeout
-    watch(() => props.formData, data => {
-      const { selectSumName } = props.item.options
-      if (selectSumName) {
-        clearTimeout(timeout)
-        timeout = setTimeout(() => {
-          if (data[selectSumName]) {
-            const num = amountToChinese(data[selectSumName])
-            emit('update:modelValue', num)
-          } else {
-            emit('update:modelValue', '')
-          }
-        }, 50)
-      }
-    }, { deep: true })
+    watch(
+      () => props.formData,
+      (data) => {
+        const { selectSumName } = props.item.options
+        if (selectSumName) {
+          clearTimeout(timeout)
+          timeout = setTimeout(() => {
+            if (data[selectSumName]) {
+              const num = amountToChinese(data[selectSumName])
+              emit('update:modelValue', num)
+            } else {
+              emit('update:modelValue', '')
+            }
+          }, 50)
+        }
+      },
+      { deep: true }
+    )
 
     /** 大写金额转换 */
     function amountToChinese(amount) {
@@ -84,7 +88,9 @@ export default {
         amount = amount.toString()
       }
 
-      if (amount === '') { return '' }
+      if (amount === '') {
+        return ''
+      }
 
       // 处理负数
       let isNegative = false
@@ -164,4 +170,3 @@ export default {
   }
 }
 </script>
-

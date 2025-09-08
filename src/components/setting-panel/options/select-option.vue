@@ -2,7 +2,7 @@
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="">
       <option-items
-        v-if="fieldConfig.optionItems!==undefined"
+        v-if="fieldConfig.optionItems !== undefined"
         :selected="selected"
         :field-config="fieldConfig"
         :form-config="formConfig"
