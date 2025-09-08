@@ -52,7 +52,7 @@
 </template>
 
 <script setup>
-import { ref, defineProps, toRefs, getCurrentInstance } from 'vue'
+import { ref, toRefs, getCurrentInstance } from 'vue'
 import propsDefinition from './options/props'
 const props = defineProps({
   ...propsDefinition,

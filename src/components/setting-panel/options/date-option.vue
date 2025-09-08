@@ -23,7 +23,7 @@
 </template>
 
 <script setup>
-import { ref, defineProps, toRefs, computed, watch } from 'vue'
+import { ref, toRefs, computed, watch } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)

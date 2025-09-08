@@ -78,7 +78,7 @@
 </template>
 
 <script setup>
-import { ref, shallowRef, defineProps, computed, defineEmits, effectScope, watch, nextTick, onMounted } from 'vue'
+import { ref, shallowRef, computed, effectScope, watch, nextTick, onMounted } from 'vue'
 import { throttle } from 'lodash-unified'
 import { useEventListener } from '@vueuse/core'
 import { downloadByBlob } from '../../utils'

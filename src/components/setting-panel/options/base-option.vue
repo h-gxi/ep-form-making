@@ -38,7 +38,7 @@
 </template>
 
 <script setup>
-import { defineProps, toRefs, inject } from 'vue'
+import { toRefs, inject } from 'vue'
 import propsDefinition from './props'
 const props = defineProps(propsDefinition)
 const { selected, fieldConfig } = toRefs(props)

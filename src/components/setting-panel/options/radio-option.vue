@@ -19,7 +19,7 @@
 </template>
 
 <script setup>
-import { defineProps, toRefs } from 'vue'
+import { toRefs } from 'vue'
 import baseOption from './base-option.vue'
 import optionItems from '../option-items.vue'
 import propsDefinition from './props'

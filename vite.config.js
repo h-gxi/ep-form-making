@@ -14,5 +14,13 @@ export default defineConfig({
   build: {
     sourcemap: false
   },
-  plugins: [vue()]
+  plugins: [vue()],
+  css: {
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler',
+        silenceDeprecations: ['legacy-js-api'] // 重点：解决sass警告问题
+      }
+    }
+  }
 })

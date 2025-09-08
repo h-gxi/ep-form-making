@@ -29,7 +29,7 @@
 </template>
 
 <script setup>
-import { defineProps, toRefs, inject, computed } from 'vue'
+import { toRefs, inject, computed } from 'vue'
 import baseOption from './base-option.vue'
 const correlationOptions = inject('correlationOptions')
 import propsDefinition from './props'

@@ -137,7 +137,7 @@
 
 <script setup>
 import _ from 'lodash'
-import { ref, defineProps, toRefs, computed, watch } from 'vue'
+import { ref, toRefs, computed, watch } from 'vue'
 import baseOption from './base-option.vue'
 import propsDefinition from './props'
 import { ExcelFields, FastCodes, FastPublicVars, strTofunc } from '../../widget-form/field/excelFormulaParser'
