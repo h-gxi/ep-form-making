@@ -3,8 +3,9 @@
     v-if="h5"
     v-show="designer || (item.options && !item.options.hidden)"
     v-model="fieldModel"
-    type="number"
+    type="tel"
     maxlength="11"
+    :formatter="formatter"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :readonly="isDetail || designer || (item.options && item.options.readonly)"
@@ -16,7 +17,6 @@
     :label-align="(item.options && item.options.labelPosition) || undefined"
     :input-align="(item.options && item.options.inputAlign) || undefined"
     autocomplete="off"
-    @update:model-value="handleInput"
   />
   <widget-form-item
     v-else
@@ -80,6 +80,9 @@ export default {
       { pattern: /^1[3456789]\d{9}$/, message: props.item.options.pattern || '', trigger: 'blur' }
     ])
 
+    // 过滤输入的数字
+    const formatter = (value) => value.replace(/\D/g, '')
+
     const handleInput = (value) => {
       let filtered = value.replace(/\D/g, '')
 
@@ -92,6 +95,7 @@ export default {
       fieldModel,
       isDetail,
       rules,
+      formatter,
       handleInput
     }
   }

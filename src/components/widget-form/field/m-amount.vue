@@ -4,6 +4,7 @@
     v-show="designer || (item.options && !item.options.hidden)"
     v-model="fieldModel"
     type="number"
+    :formatter="formatter"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :readonly="isDetail || designer || (item.options && item.options.readonly)"
@@ -15,7 +16,6 @@
     :label-align="(item.options && item.options.labelPosition) || undefined"
     :input-align="(item.options && item.options.inputAlign) || undefined"
     autocomplete="off"
-    @update:model-value="handleInput"
     @blur="handleBlurEvent(fieldModel)"
   />
   <widget-form-item
@@ -101,6 +101,22 @@ export default {
       }
     }
 
+    // 过滤输入的数字
+    const formatter = (value) => {
+      let filtered = value
+        .replace(/[^\d.]/g, '') // 只允许数字和小数点
+        .replace(/^0+(\d)/, '$1') // 禁止0开头
+        .replace(/(\..*)\./g, '$1') // 禁止多个小数点
+
+      // 保留小数位数处理
+      if (props.item.options.decimalPlaces === 2) {
+        filtered = filtered.replace(/(\.\d{2})\d+/g, '$1')
+      } else {
+        filtered = filtered.replace(/(\.\d)\d+/g, '$1')
+      }
+      return filtered
+    }
+
     const handleInput = (value) => {
       let filtered = value
         .replace(/[^\d.]/g, '') // 只允许数字和小数点
@@ -123,6 +139,7 @@ export default {
       fieldModel,
       isDetail,
       rules,
+      formatter,
       handleInput,
       handleBlurEvent
     }
