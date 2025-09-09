@@ -30,7 +30,6 @@
   >
     <el-input
       v-if="!isDetail"
-      :key="item.options.type"
       v-model="fieldModel"
       type="text"
       :readonly="designer || (item.options && item.options.readonly)"
@@ -82,10 +81,10 @@ export default {
       }
     ])
 
-    /** 当number类型时限制输入大小范围 */
+    /** 限制输入大小范围 */
     const handleBlurEvent = (value) => {
       const limitMin = props.item.options.min || 0
-      const limitMax = props.item.options.max || 9
+      const limitMax = props.item.options.max || 999999999999999
       if (value > limitMax) {
         emit('update:modelValue', limitMax)
       }
@@ -103,11 +102,6 @@ export default {
     }
 
     const handleInput = (value) => {
-      // 基础过滤：允许数字、负号、单个小数点
-      // value.replace(/[^-\d.]/g, '')
-      //   .replace(/(\..*)\./g, '$1') // 禁止多个小数点
-      //   .replace(/(^-+)|(-+)/g, '$1') // 负号只能在开头
-
       let filtered = value
         .replace(/[^\d.]/g, '') // 只允许数字和小数点
         .replace(/^0+(\d)/, '$1') // 禁止0开头
