@@ -1,8 +1,8 @@
 @font-face {
   font-family: "m-icon"; /* Project id 3815510 */
-  src: url('iconfont.woff2?t=1757319470853') format('woff2'),
-       url('iconfont.ttf?t=1757319470853') format('truetype'),
-       url('iconfont.svg?t=1757319470853#m-icon') format('svg');
+  src: url('iconfont.woff2?t=1757403828037') format('woff2'),
+       url('iconfont.ttf?t=1757403828037') format('truetype'),
+       url('iconfont.svg?t=1757403828037#m-icon') format('svg');
 }
 
 .m-icon {
@@ -13,7 +13,23 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.m-icon-divider-field:before {
+.m-icon-input-select:before {
+  content: "\e625";
+}
+
+.m-icon-divider:before {
+  content: "\e6fb";
+}
+
+.m-icon-input-subform:before {
+  content: "\e649";
+}
+
+.m-icon-input-phone:before {
+  content: "\e651";
+}
+
+.m-icon-divider-line:before {
   content: "\e603";
 }
 
@@ -41,15 +57,15 @@
   content: "\e650";
 }
 
-.m-icon-card-field:before {
+.m-icon-card:before {
   content: "\e7a2";
 }
 
-.m-icon-upperamount:before {
+.m-icon-input-upperamount:before {
   content: "\e610";
 }
 
-.m-icon-amount:before {
+.m-icon-input-amount:before {
   content: "\e687";
 }
 
@@ -61,7 +77,7 @@
   content: "\e64a";
 }
 
-.m-icon-picture:before {
+.m-icon-input-picture:before {
   content: "\e640";
 }
 
@@ -81,15 +97,15 @@
   content: "\e6ca";
 }
 
-.m-icon-input-field:before {
+.m-icon-input-text:before {
   content: "\e611";
 }
 
-.m-icon-number-field:before {
+.m-icon-input-number:before {
   content: "\e600";
 }
 
-.m-icon-signature-field:before {
+.m-icon-input-signature:before {
   content: "\e7d9";
 }
 
@@ -105,47 +121,43 @@
   content: "\e6d5";
 }
 
-.m-icon-leave:before {
+.m-icon-card-leave:before {
   content: "\e623";
 }
 
-.m-icon-fileupload:before {
+.m-icon-input-fileupload:before {
   content: "\e639";
 }
 
-.m-icon-select-field:before {
+.m-icon-input-checkboxlist:before {
   content: "\e64f";
 }
 
-.m-icon-time-field:before {
+.m-icon-input-time:before {
   content: "\e6e7";
 }
 
-.m-icon-text-field:before {
-  content: "\e6b2";
-}
-
-.m-icon-checkbox-field:before {
+.m-icon-input-checkbox:before {
   content: "\e62e";
 }
 
-.m-icon-radio-field:before {
+.m-icon-input-radio:before {
   content: "\e7bc";
 }
 
-.m-icon-textarea-field:before {
+.m-icon-input-textarea:before {
   content: "\e61f";
 }
 
-.m-icon-cascader-field:before {
+.m-icon-input-cascader:before {
   content: "\e61e";
 }
 
-.m-icon-correlation:before {
+.m-icon-input-correlation:before {
   content: "\e615";
 }
 
-.m-icon-date-field:before {
+.m-icon-input-date:before {
   content: "\e60f";
 }
 

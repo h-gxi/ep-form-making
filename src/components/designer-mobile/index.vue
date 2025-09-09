@@ -103,35 +103,35 @@
         <div class="m-designer-create-header">添加表单项类型</div>
         <div class="m-designer-create-wrapper">
           <div class="item" @click="addTextarea">
-            <m-icon name="textarea-field" />
+            <m-icon name="input-textarea" />
             <div>文本填空</div>
           </div>
           <div class="item" @click="addNumber">
-            <m-icon name="number-field" />
+            <m-icon name="input-number" />
             <div>数字填空</div>
           </div>
           <div class="item" @click="addRadio">
-            <m-icon name="radio-field" />
+            <m-icon name="input-radio" />
             <div>单选</div>
           </div>
           <div class="item" @click="addCheckbox">
-            <m-icon name="checkbox-field" />
+            <m-icon name="input-checkbox" />
             <div>多选</div>
           </div>
           <div class="item" @click="addSelect">
-            <m-icon name="select-field" />
+            <m-icon name="input-select" />
             <div>选择列表</div>
           </div>
           <div class="item" @click="addPicture">
-            <m-icon name="picture" />
+            <m-icon name="input-picture" />
             <div>图片</div>
           </div>
           <div class="item" @click="addFileupload">
-            <m-icon name="fileupload" />
+            <m-icon name="input-fileupload" />
             <div>附件</div>
           </div>
           <div class="item" @click="addSignature">
-            <m-icon name="signature-field" />
+            <m-icon name="input-signature" />
             <div>签名</div>
           </div>
         </div>
@@ -233,7 +233,7 @@ export default {
         id,
         type: 'input',
         name: '文本输入',
-        icon: 'input-field',
+        icon: 'input-text',
         options: {
           name: id,
           label: '',
@@ -261,7 +261,7 @@ export default {
         id,
         type: 'textarea',
         name: '多行输入',
-        icon: 'textarea-field',
+        icon: 'input-textarea',
         options: {
           name: id,
           label: '',
@@ -290,7 +290,7 @@ export default {
         id,
         type: 'number',
         name: '数字输入',
-        icon: 'number-field',
+        icon: 'input-number',
         options: {
           name: id,
           label: '',
@@ -315,7 +315,7 @@ export default {
       designerCardList.value.push({
         type: 'radio',
         name: '单项选择',
-        icon: 'radio-field',
+        icon: 'input-radio',
         options: {
           name: id,
           label: '',
@@ -341,7 +341,7 @@ export default {
         id,
         type: 'checkbox',
         name: '多项选择',
-        icon: 'checkbox-field',
+        icon: 'input-checkbox',
         options: {
           name: id,
           label: '',
@@ -367,7 +367,7 @@ export default {
         id,
         type: 'select',
         name: '选择列表',
-        icon: 'select-field',
+        icon: 'input-select',
         options: {
           name: id,
           label: '',
@@ -394,7 +394,7 @@ export default {
         id,
         type: 'picture',
         name: '图片',
-        icon: 'picture',
+        icon: 'input-picture',
         options: {
           name: id,
           label: '',
@@ -422,7 +422,7 @@ export default {
         id,
         type: 'fileupload',
         name: '附件',
-        icon: 'fileupload',
+        icon: 'input-fileupload',
         options: {
           name: id,
           label: '',
@@ -448,7 +448,7 @@ export default {
         id,
         type: 'signature',
         name: '签名',
-        icon: 'signature-field',
+        icon: 'input-signature',
         options: {
           name: id,
           label: '',

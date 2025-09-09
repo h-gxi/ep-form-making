@@ -2,7 +2,7 @@ export const basicFields = [
   {
     type: 'input',
     name: '文本输入',
-    icon: 'input-field',
+    icon: 'input-text',
     options: {
       name: '',
       label: '',
@@ -24,7 +24,7 @@ export const basicFields = [
   {
     type: 'textarea',
     name: '多行输入',
-    icon: 'textarea-field',
+    icon: 'input-textarea',
     options: {
       name: '',
       label: '',
@@ -47,7 +47,7 @@ export const basicFields = [
   {
     type: 'number',
     name: '数字输入',
-    icon: 'number-field',
+    icon: 'input-number',
     options: {
       name: '',
       label: '',
@@ -66,7 +66,7 @@ export const basicFields = [
   {
     type: 'radio',
     name: '单项选择',
-    icon: 'radio-field',
+    icon: 'input-radio',
     options: {
       name: '',
       label: '',
@@ -86,7 +86,7 @@ export const basicFields = [
   {
     type: 'checkbox',
     name: '多项选择',
-    icon: 'checkbox-field',
+    icon: 'input-checkbox',
     options: {
       name: '',
       label: '',
@@ -106,7 +106,7 @@ export const basicFields = [
   {
     type: 'select',
     name: '选择列表',
-    icon: 'select-field',
+    icon: 'input-select',
     options: {
       name: '',
       label: '',
@@ -127,7 +127,7 @@ export const basicFields = [
   {
     type: 'time',
     name: '时间选择',
-    icon: 'time-field',
+    icon: 'input-time',
     options: {
       name: '',
       label: '',
@@ -144,7 +144,7 @@ export const basicFields = [
   {
     type: 'date',
     name: '日期选择',
-    icon: 'date-field',
+    icon: 'input-date',
     options: {
       name: '',
       label: '',
@@ -162,7 +162,7 @@ export const basicFields = [
   {
     type: 'cascader',
     name: '级联选择',
-    icon: 'cascader-field',
+    icon: 'input-cascader',
     options: {
       name: '',
       label: '',
@@ -183,7 +183,7 @@ export const basicFields = [
   {
     type: 'divider',
     name: '分割线',
-    icon: 'divider-field',
+    icon: 'divider',
     options: {
       name: '',
       direction: 'horizontal', // 分割线的方向，支持horizontal和vertical
@@ -195,7 +195,7 @@ export const basicFields = [
   {
     type: 'picture',
     name: '图片',
-    icon: 'picture',
+    icon: 'input-picture',
     options: {
       name: '',
       label: '',
@@ -217,7 +217,7 @@ export const basicFields = [
   {
     type: 'fileupload',
     name: '附件',
-    icon: 'fileupload',
+    icon: 'input-fileupload',
     options: {
       name: '',
       label: '',
@@ -238,7 +238,7 @@ export const basicFields = [
   {
     type: 'signature',
     name: '签名',
-    icon: 'signature-field',
+    icon: 'input-signature',
     options: {
       name: '',
       label: '',
@@ -261,7 +261,7 @@ export const complexFields = [
   {
     type: 'computedays',
     name: '计算时长',
-    icon: 'number-field',
+    icon: 'input-number',
     options: {
       name: '',
       label: '',
@@ -321,7 +321,7 @@ export const complexFields = [
   {
     type: 'card',
     name: '请假组件',
-    icon: 'leave',
+    icon: 'card-leave',
     options: {
       name: 'leave',
       publicVars: {}
@@ -330,7 +330,7 @@ export const complexFields = [
       {
         type: 'select',
         name: '选择器',
-        icon: 'select-field',
+        icon: 'input-select',
         options: {
           name: 'Type',
           label: '请假类型',
@@ -359,7 +359,7 @@ export const complexFields = [
       {
         type: 'date',
         name: '日期选择',
-        icon: 'date-field',
+        icon: 'input-date',
         options: {
           name: 'BTime',
           label: '开始时间',
@@ -379,7 +379,7 @@ export const complexFields = [
       {
         type: 'date',
         name: '日期选择',
-        icon: 'date-field',
+        icon: 'input-date',
         options: {
           name: 'ETime',
           label: '结束时间',
@@ -395,7 +395,7 @@ export const complexFields = [
       {
         type: 'computedays',
         name: '计算时长',
-        icon: 'number-field',
+        icon: 'input-number',
         options: {
           name: 'leaveDays',
           label: '请假时长',
@@ -446,7 +446,7 @@ export const complexFields = [
       {
         type: 'textarea',
         name: '多行输入',
-        icon: 'textarea-field',
+        icon: 'input-textarea',
         options: {
           name: 'remark',
           label: '请假事由',
@@ -465,7 +465,7 @@ export const complexFields = [
       {
         type: 'fileupload',
         name: '附件',
-        icon: 'fileupload',
+        icon: 'input-fileupload',
         options: {
           name: 'file',
           label: '附件',
@@ -490,7 +490,7 @@ export const complexFields = [
   {
     type: 'card',
     name: '自定义组件',
-    icon: 'card-field',
+    icon: 'card',
     options: {
       name: '',
       publicVars: {}
@@ -500,7 +500,7 @@ export const complexFields = [
   {
     type: 'correlation',
     name: '关联审批',
-    icon: 'correlation',
+    icon: 'input-correlation',
     options: {
       name: '',
       label: '',
@@ -516,7 +516,7 @@ export const complexFields = [
   {
     type: 'amount',
     name: '金额',
-    icon: 'amount',
+    icon: 'input-amount',
     options: {
       name: '',
       label: '',
@@ -535,7 +535,7 @@ export const complexFields = [
   {
     type: 'upperamount',
     name: '大写金额',
-    icon: 'upperamount',
+    icon: 'input-upperamount',
     options: {
       name: '',
       label: '',
