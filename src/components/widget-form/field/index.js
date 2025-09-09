@@ -1,39 +1,41 @@
-import MAmount from './m-amount.vue'
-import MCard from './m-card.vue'
-import MCascader from './m-cascader.vue'
-import MCheckbox from './m-checkbox.vue'
-import MCorrelation from './m-correlation.vue'
-import MDate from './m-date.vue'
-import MFileupload from './m-fileupload.vue'
-import MPicture from './m-picture.vue'
-import MInput from './m-input.vue'
-import MNumber from './m-number.vue'
-import MRadio from './m-radio.vue'
-import MSelect from './m-select.vue'
-import MDivider from './m-divider.vue'
-import MTextarea from './m-textarea.vue'
-import MTime from './m-time.vue'
-import MSignature from './m-signature.vue'
-import MComputedays from './m-computedays.vue'
-import MUpperamount from './m-upperamount.vue'
+import mAmount from './m-amount.vue'
+import mCard from './m-card.vue'
+import mCascader from './m-cascader.vue'
+import mCheckbox from './m-checkbox.vue'
+import mCorrelation from './m-correlation.vue'
+import mDate from './m-date.vue'
+import mFileupload from './m-fileupload.vue'
+import mPicture from './m-picture.vue'
+import mInput from './m-input.vue'
+import mNumber from './m-number.vue'
+import mRadio from './m-radio.vue'
+import mSelect from './m-select.vue'
+import mDivider from './m-divider.vue'
+import mTextarea from './m-textarea.vue'
+import mTime from './m-time.vue'
+import mSignature from './m-signature.vue'
+import mComputedays from './m-computedays.vue'
+import mUpperamount from './m-upperamount.vue'
+import mPhone from './m-phone.vue'
 
 export default {
-  MAmount,
-  MCard,
-  MCascader,
-  MCheckbox,
-  MCorrelation,
-  MDate,
-  MFileupload,
-  MPicture,
-  MInput,
-  MNumber,
-  MRadio,
-  MSelect,
-  MDivider,
-  MTextarea,
-  MTime,
-  MSignature,
-  MComputedays,
-  MUpperamount
+  mAmount,
+  mCard,
+  mCascader,
+  mCheckbox,
+  mCorrelation,
+  mDate,
+  mFileupload,
+  mPicture,
+  mInput,
+  mNumber,
+  mRadio,
+  mSelect,
+  mDivider,
+  mTextarea,
+  mTime,
+  mSignature,
+  mComputedays,
+  mUpperamount,
+  mPhone
 }

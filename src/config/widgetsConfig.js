@@ -520,7 +520,6 @@ export const complexFields = [
     options: {
       name: '',
       label: '',
-      type: 'number',
       min: 0,
       max: 999999999999999,
       decimalPlaces: 2, // 精度
@@ -528,7 +527,7 @@ export const complexFields = [
       placeholder: '请输入金额',
       readonly: false,
       workflow: true,
-      required: true,
+      required: false,
       requiredMessage: '不能为空！'
     }
   },
@@ -544,6 +543,21 @@ export const complexFields = [
       selectSumName: '', // 关联金额
       placeholder: '请输入大写金额',
       readonly: false,
+      required: false,
+      requiredMessage: '不能为空！'
+    }
+  },
+  {
+    type: 'phone',
+    name: '手机',
+    icon: 'input-phone',
+    options: {
+      name: '',
+      label: '',
+      placeholder: '请输入手机号',
+      pattern: '请输入有效的手机号码',
+      readonly: false,
+      workflow: true,
       required: false,
       requiredMessage: '不能为空！'
     }
