@@ -88,17 +88,18 @@ const savePicture = (picurl) => {
     duration: 0,
     loadingType: 'spinner'
   })
-
-  const dtask = plus.downloader.createDownload(picurl, {}, (d, status) => {
+  // eslint-disable-next-line no-undef
+  const dtask = plus.downloader.createDownload(picurl, {}, function (d, status) {
     console.log('下载结果', d, status)
     // 下载完成
     if (status === 200) {
+      // eslint-disable-next-line no-undef
       plus.gallery.save(
         picurl,
-        () => {
+        function () {
           showToast('保存成功')
         },
-        (e) => {
+        function (e) {
           console.log('保存失败，请重试！', e)
           showToast('保存失败，请重试！')
         }

@@ -45,7 +45,7 @@ export default {
       const oop = ace.require('ace/lib/oop')
       const TextHighlightRules = ace.require('ace/mode/text_highlight_rules').TextHighlightRules
 
-      const CustomHighlightRules = () => {
+      const CustomHighlightRules = function () {
         // 定义所有函数名（关键字）
         this.functionKeywords = [
           // 逻辑函数
@@ -163,7 +163,7 @@ export default {
       const oop = ace.require('ace/lib/oop')
       const TextMode = ace.require('ace/mode/text').Mode
 
-      const Mode = () => {
+      const Mode = function () {
         this.HighlightRules = CustomHighlightRules
       }
 

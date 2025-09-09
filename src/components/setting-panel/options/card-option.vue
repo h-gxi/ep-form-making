@@ -1,10 +1,10 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="">
-      <el-card style="width: 300px" shadow="never">
+      <el-card style="width: 300px; font-size: 12px" shadow="never">
         <template #header>
           <div style="display: flex; justify-content: space-between">
-            <span style="font-size: 14px">公共变量</span>
+            <span>公共变量</span>
             <el-button style="margin-left: 24px" type="primary" link @click="addVars"> 添加 </el-button>
           </div>
         </template>
