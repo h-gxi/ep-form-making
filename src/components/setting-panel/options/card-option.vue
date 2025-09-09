@@ -1,7 +1,7 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
-    <template #default="">
-      <el-card style="width: 300px; font-size: 12px" shadow="never">
+    <template #advanced>
+      <el-card style="font-size: 12px" shadow="never">
         <template #header>
           <div style="display: flex; justify-content: space-between">
             <span>公共变量</span>

@@ -1,5 +1,5 @@
 <template>
-  <ep-form-making v-model="formMaking" :used-condition-ids="usedConditionIds" />
+  <ep-form-making v-model="formMaking" :used-condition-ids="usedConditionIds" :options="{ permissionShow: true }" />
 </template>
 
 <script setup>

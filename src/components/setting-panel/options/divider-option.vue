@@ -24,6 +24,7 @@
         </el-select>
       </el-form-item>
     </template>
+    <template #base-advanced><div></div></template>
   </base-option>
 </template>
 

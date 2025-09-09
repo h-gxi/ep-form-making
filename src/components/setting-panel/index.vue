@@ -3,72 +3,36 @@
     <el-card shadow="never">
       <el-scrollbar :style="{ height: panelHeight }">
         <el-tabs v-model="rightTabs" stretch>
-          <el-tab-pane name="field" label="属性">
-            <el-form
-              v-if="selected.id"
-              :model="fieldConfig"
-              label-width="90px"
-              label-position="left"
-              size="small"
-              @change="handleChange"
-            >
-              <component
-                :is="`${selected.type}-option`"
-                :selected="selected"
-                :widget-list="widgetList"
-                :field-config="fieldConfig"
-                :form-config="formConfig"
-              />
-            </el-form>
-          </el-tab-pane>
-          <el-tab-pane name="advanced" label="高级">
-            <el-form
-              v-if="selected.id"
-              :model="fieldConfig"
-              style="padding: 10px"
-              label-width="90px"
-              label-position="left"
-              size="small"
-            >
-              <el-form-item v-if="selected.type !== 'card'" label="H5标签位置">
-                <el-select v-model="fieldConfig.labelPosition" placeholder="继承">
-                  <el-option label="继承" value />
-                  <el-option label="左侧对齐" value="left" />
-                  <el-option label="右侧对齐" value="right" />
-                  <el-option label="顶部对齐" value="top" />
-                </el-select>
-              </el-form-item>
-              <el-form-item v-if="selected.type !== 'card'" label="H5输入框位置">
-                <el-select v-model="fieldConfig.inputAlign" placeholder="继承">
-                  <el-option label="继承" value />
-                  <el-option label="左侧对齐" value="left" />
-                  <el-option label="右侧对齐" value="right" />
-                </el-select>
-              </el-form-item>
-            </el-form>
-          </el-tab-pane>
-
+          <component
+            :is="`${selected.type}-option`"
+            :selected="selected"
+            :widget-list="widgetList"
+            :field-config="fieldConfig"
+            :form-config="formConfig"
+          />
           <el-tab-pane v-if="globalConfig.formConfigShow" name="form" label="全局">
-            <el-form :model="settingConfig" style="padding: 10px" label-width="80px" label-position="left" size="small">
+            <el-form :model="formConfig" style="padding: 10px" label-width="80px" label-position="left" size="small">
               <el-form-item label="组件尺寸">
-                <el-radio-group v-model="settingConfig.size">
+                <el-radio-group v-model="formConfig.size">
                   <el-radio-button label="large" value="large">large</el-radio-button>
                   <el-radio-button label="default" value="default">default</el-radio-button>
                   <el-radio-button label="small" value="small">small</el-radio-button>
                 </el-radio-group>
               </el-form-item>
               <el-form-item label="标签宽度">
-                <el-input-number v-model="settingConfig.labelWidth" :min="60" :max="300" />
+                <el-input-number v-model="formConfig.labelWidth" :min="60" :max="300" />
               </el-form-item>
               <el-form-item label="标签位置">
-                <el-radio-group v-model="settingConfig.labelPosition">
+                <el-radio-group v-model="formConfig.labelPosition">
                   <el-radio-button label="left" value="left">left</el-radio-button>
                   <el-radio-button label="right" value="right">right</el-radio-button>
                   <el-radio-button label="top" value="top">top</el-radio-button>
                 </el-radio-group>
               </el-form-item>
             </el-form>
-            <el-table :data="tableData" class="custom-border">
+          </el-tab-pane>
+          <el-tab-pane v-if="globalConfig.permissionShow" name="test" label="权限">
+            <el-table :data="tableData" class="custom-border" size="small">
               <el-table-column prop="name" label="字段" />
               <el-table-column label="显示" width="60" :align="'center'">
                 <template #default="scope">
@@ -100,7 +64,7 @@
 </template>
 
 <script>
-import { ref, computed, watch, getCurrentInstance, inject } from 'vue'
+import { ref, computed, watch, inject } from 'vue'
 import options from './options/index'
 
 export default {
@@ -134,34 +98,16 @@ export default {
   },
   emits: ['onPermission'],
   setup(props, { emit }) {
-    const { proxy } = getCurrentInstance()
-
     const globalConfig = inject('globalConfig', {})
 
     const panelHeight = computed(() => {
       return props.height + 'px'
     })
 
-    const rightTabs = ref('form')
+    const rightTabs = ref('field')
 
     const fieldConfig = computed(() => props.selected.options || {})
-    const settingConfig = computed(() => props.formConfig)
-
-    const handleChange = () => {
-      if (!fieldConfig.value.name) {
-        fieldConfig.value.name = props.selected.id
-        proxy.$message.error('组件名称不能为空')
-      }
-    }
-
-    /** 自动切换属性面板 */
-    watch(fieldConfig, (e) => {
-      if (e.name) {
-        rightTabs.value = 'field'
-      } else {
-        rightTabs.value = 'form'
-      }
-    })
+    const widgetList = computed(() => props.widgetList || [])
 
     const tableData = computed(() => {
       const list = props.widgetList.filter((m) => m.options && m.type !== 'card')
@@ -189,14 +135,22 @@ export default {
       emit('onPermission', value)
     }
 
+    /** 自动切换属性面板 */
+    watch(fieldConfig, (e) => {
+      if (e.name) {
+        rightTabs.value = 'field'
+      } else {
+        rightTabs.value = 'form'
+      }
+    })
+
     return {
       globalConfig,
       panelHeight,
       rightTabs,
       fieldConfig,
-      settingConfig,
+      widgetList,
       tableData,
-      handleChange,
       changePermission
     }
   }

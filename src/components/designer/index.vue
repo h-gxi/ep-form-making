@@ -186,7 +186,8 @@ export default {
     const globalConfig = {
       clearButtonShow: true, // 显示清空按钮
       previewButtonShow: true, // 显示预览按钮
-      formConfigShow: true // 显示表单设置项
+      formConfigShow: true, // 显示表单设置项
+      permissionShow: false // 显示组件权限项 本地测试用
     }
     _.merge(globalConfig, props.options)
     console.log('globalConfig :>> ', globalConfig)
