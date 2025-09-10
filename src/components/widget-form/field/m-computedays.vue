@@ -3,7 +3,7 @@
     v-if="h5"
     v-show="designer || (item.options && !item.options.hidden)"
     v-model="fieldModel"
-    type="number"
+    type="text"
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :readonly="true"
