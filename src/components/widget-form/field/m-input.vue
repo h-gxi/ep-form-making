@@ -13,7 +13,7 @@
     :maxlength="(item.options && item.options.maxlength) || undefined"
     :show-word-limit="item.options && !isDetail && item.options.showWordLimit"
     :required="item.options && !isDetail && item.options.required"
-    :rules="rules"
+    :rules="isDetail ? [] : rules"
     :border="false"
     :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
     :label-align="(item.options && item.options.labelPosition) || undefined"

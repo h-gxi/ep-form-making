@@ -5,7 +5,7 @@
     :name="item.options && item.options.name"
     :label="item.options && item.options.label"
     :required="item.options && !isDetail && item.options.required"
-    :rules="vantRules"
+    :rules="isDetail ? [] : vantRules"
     :border="false"
     :label-width="item.options?.labelPosition === 'top' ? '100%' : undefined"
     :label-align="(item.options && item.options.labelPosition) || undefined"

@@ -10,7 +10,7 @@
     :placeholder="item.options && item.options.placeholder"
     :clearable="item.options && item.options.clearable"
     :required="item.options && !isDetail && item.options.required"
-    :rules="rules"
+    :rules="isDetail ? [] : rules"
     :border="false"
     :label-align="(item.options && item.options.labelPosition) || undefined"
     :input-align="(item.options && item.options.inputAlign) || undefined"
