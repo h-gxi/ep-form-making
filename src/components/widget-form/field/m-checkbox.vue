@@ -23,7 +23,7 @@
           :key="i"
           :name="r.value"
           :disabled="r.disabled"
-          :style="{ marginBottom: item.options && item.options.inline ? '0' : '8px' }"
+          style="margin: 6px 12px"
         >
           {{ r.label }}
         </van-checkbox>

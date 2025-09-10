@@ -103,6 +103,7 @@ const popoverClose = () => {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  margin-bottom: 18px;
 
   .ep-options__item {
     width: 100%;
