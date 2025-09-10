@@ -4,9 +4,17 @@
       <van-form
         ref="widgetFormRef"
         :class="[{ detail }]"
-        :label-align="labelPosition"
-        :input-align="inputPosition"
-        :label-width="labelWidth"
+        :label-align="(jsonObject.formConfig && jsonObject.formConfig.h5?.labelPosition) || 'left'"
+        :input-align="
+          jsonObject.formConfig && jsonObject.formConfig.h5?.labelPosition === 'top'
+            ? 'left'
+            : jsonObject.formConfig.h5?.inputAlign || 'right'
+        "
+        :label-width="
+          jsonObject.formConfig && jsonObject.formConfig.h5?.labelPosition === 'top'
+            ? '100%'
+            : (jsonObject.formConfig && jsonObject.formConfig.h5?.labelWidth) || '80px'
+        "
         validate-first
         scroll-to-error
         show-error
@@ -56,9 +64,13 @@
       :model="formModel"
       :validate-on-rule-change="false"
       :hide-required-asterisk="false"
-      :label-position="labelPosition"
-      :label-width="labelWidth"
-      :size="size"
+      :label-position="(jsonObject.formConfig && jsonObject.formConfig.pc?.labelPosition) || 'left'"
+      :label-width="
+        jsonObject.formConfig && jsonObject.formConfig.pc?.labelPosition === 'top'
+          ? '100%'
+          : (jsonObject.formConfig && jsonObject.formConfig.pc?.labelWidth) || '100px'
+      "
+      :size="(jsonObject.formConfig && jsonObject.formConfig.pc?.size) || 'default'"
     >
       <div v-for="(widget, index) in widgetList" :key="index" style="width: 100%">
         <div v-if="widget.type === 'correlation' && widget.permission < 2">
@@ -134,31 +146,6 @@ export default {
   },
   emits: ['change'],
   setup(props, { emit }) {
-    /** H5 标签对齐方式，只允许上和左对齐方式 */
-    const labelPosition = computed(() => {
-      const position = (props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition) || 'left'
-      if (props.h5 && position === 'right') {
-        return 'left'
-      }
-      return position
-    })
-
-    const labelWidth = computed(() => {
-      if (props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition === 'top') {
-        return '100%'
-      }
-      return props.jsonObject.formConfig && props.jsonObject.formConfig.labelWidth
-    })
-    const size = computed(() => (props.jsonObject.formConfig && props.jsonObject.formConfig.size) || 'default')
-
-    /** H5 输入框对齐方式，label对齐方式为top时左对齐 */
-    const inputPosition = computed(() => {
-      if (props.jsonObject.formConfig && props.jsonObject.formConfig.labelPosition === 'top') {
-        return 'left'
-      }
-      return 'right'
-    })
-
     const _filterWidget = (list, permissions) => {
       const widgetList = []
       if (list && Array.isArray(list)) {
@@ -256,10 +243,6 @@ export default {
     }
 
     return {
-      labelPosition,
-      labelWidth,
-      size,
-      inputPosition,
       widgetFormRef,
       formModel,
       widgetList,

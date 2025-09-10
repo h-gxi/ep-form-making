@@ -204,7 +204,17 @@ export default {
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     /** 表单配置项初始化不再更新 */
-    const formConfig = _.defaultsDeep(props.modelValue.formConfig || { labelPosition: 'top' }, defaultFormConfig)
+    const formConfig = _.defaultsDeep(
+      props.modelValue.formConfig || {
+        h5: {
+          size: 'default', // 组件大小
+          labelWidth: 80, // 标签宽度
+          labelPosition: 'top', // 标签位置 left right top
+          inputAlign: 'left' // 输入框位置 left right
+        }
+      },
+      defaultFormConfig
+    )
 
     /** 初始化绑定格式异常处理 */
     if (!Array.isArray(props.modelValue.widgetList)) {

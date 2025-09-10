@@ -11,24 +11,58 @@
             :form-config="formConfig"
           />
           <el-tab-pane v-if="globalConfig.formConfigShow" name="form" label="全局">
-            <el-form :model="formConfig" style="padding: 10px" label-width="80px" label-position="left" size="small">
-              <el-form-item label="组件尺寸">
-                <el-radio-group v-model="formConfig.size">
-                  <el-radio-button label="large" value="large">large</el-radio-button>
-                  <el-radio-button label="default" value="default">default</el-radio-button>
-                  <el-radio-button label="small" value="small">small</el-radio-button>
-                </el-radio-group>
-              </el-form-item>
-              <el-form-item label="标签宽度">
-                <el-input-number v-model="formConfig.labelWidth" :min="60" :max="300" />
-              </el-form-item>
-              <el-form-item label="标签位置">
-                <el-radio-group v-model="formConfig.labelPosition">
-                  <el-radio-button label="left" value="left">left</el-radio-button>
-                  <el-radio-button label="right" value="right">right</el-radio-button>
-                  <el-radio-button label="top" value="top">top</el-radio-button>
-                </el-radio-group>
-              </el-form-item>
+            <el-form :model="formConfig" label-width="90px" label-position="left" size="small">
+              <el-card style="font-size: 12px" shadow="never">
+                <template #header>
+                  <div style="display: flex; justify-content: space-between">
+                    <span>PC端表单设置</span>
+                  </div>
+                </template>
+                <el-form-item label="组件尺寸">
+                  <el-radio-group v-model="formConfig.pc.size">
+                    <el-radio-button label="large" value="large">large</el-radio-button>
+                    <el-radio-button label="default" value="default">default</el-radio-button>
+                    <el-radio-button label="small" value="small">small</el-radio-button>
+                  </el-radio-group>
+                </el-form-item>
+                <el-form-item label="标签宽度">
+                  <el-input-number v-model="formConfig.pc.labelWidth" :min="60" :max="300" />
+                </el-form-item>
+                <el-form-item label="标签位置">
+                  <el-radio-group v-model="formConfig.pc.labelPosition">
+                    <el-radio-button label="left" value="left">left</el-radio-button>
+                    <el-radio-button label="right" value="right">right</el-radio-button>
+                    <el-radio-button label="top" value="top">top</el-radio-button>
+                  </el-radio-group>
+                </el-form-item>
+              </el-card>
+
+              <el-divider />
+
+              <el-card style="font-size: 12px" shadow="never">
+                <template #header>
+                  <div style="display: flex; justify-content: space-between">
+                    <span>H5端表单设置</span>
+                  </div>
+                </template>
+                <el-form-item label="组件尺寸">
+                  <el-radio-group v-model="formConfig.h5.size">
+                    <el-radio-button label="large" value="large">large</el-radio-button>
+                    <el-radio-button label="default" value="default">default</el-radio-button>
+                    <el-radio-button label="small" value="small">small</el-radio-button>
+                  </el-radio-group>
+                </el-form-item>
+                <el-form-item label="标签宽度">
+                  <el-input-number v-model="formConfig.h5.labelWidth" :min="60" :max="300" />
+                </el-form-item>
+                <el-form-item label="标签位置">
+                  <el-radio-group v-model="formConfig.h5.labelPosition">
+                    <el-radio-button label="left" value="left">left</el-radio-button>
+                    <el-radio-button label="right" value="right">right</el-radio-button>
+                    <el-radio-button label="top" value="top">top</el-radio-button>
+                  </el-radio-group>
+                </el-form-item>
+              </el-card>
             </el-form>
           </el-tab-pane>
           <el-tab-pane v-if="globalConfig.permissionShow" name="test" label="权限">
@@ -104,7 +138,7 @@ export default {
       return props.height + 'px'
     })
 
-    const rightTabs = ref('field')
+    const rightTabs = ref('form')
 
     const fieldConfig = computed(() => props.selected.options || {})
     const widgetList = computed(() => props.widgetList || [])
