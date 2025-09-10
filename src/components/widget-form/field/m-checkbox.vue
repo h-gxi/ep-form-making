@@ -95,7 +95,11 @@ export default {
     })
 
     const fieldModelText = computed(() => {
-      if (Array.isArray(props.item.options.optionItems)) {
+      if (
+        Array.isArray(props.item.options.optionItems) &&
+        Array.isArray(fieldModel.value) &&
+        fieldModel.value.length > 0
+      ) {
         const options = props.item.options.optionItems
           .filter((x) => fieldModel.value.includes(x.value))
           .map((x) => x.label)

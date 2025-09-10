@@ -1,7 +1,7 @@
 <template>
   <van-field
     v-if="h5"
-    v-model="fieldModelText"
+    :model-value="fieldModelText"
     :is-link="!isDetail"
     readonly
     :name="item.options && item.options.name"
@@ -16,7 +16,13 @@
     :label-align="(item.options && item.options.labelPosition) || undefined"
     :input-align="(item.options && item.options.inputAlign) || undefined"
     @click="onShowPicker"
-  />
+  >
+    <template #input v-if="fieldModelText">
+      <div>
+        {{ fieldModelText }}
+      </div>
+    </template>
+  </van-field>
   <widget-form-item
     v-else
     :designer="designer"
@@ -52,25 +58,58 @@
     </el-select>
     <div v-else>{{ fieldModelText }}</div>
   </widget-form-item>
+
   <van-popup v-model:show="showPicker" round position="bottom">
-    <van-picker
-      :columns="item.options.optionItems"
-      :columns-field-names="customFieldName"
-      :title="item.options.label"
-      @confirm="onConfirm"
-      @cancel="showPicker = false"
-    />
+    <div class="van-action-sheet__description">{{ item.options.label }}</div>
+    <div class="van-action-sheet__content">
+      <div class="popup-content">
+        <van-checkbox-group v-model="fieldModel" direction="horizontal">
+          <van-checkbox
+            v-for="r in item.options.optionItems"
+            :key="r.value"
+            :name="r.value"
+            :class="fieldModel.includes(r.value) ? 'checkbox-active' : ''"
+          >
+            {{ r.label }}
+          </van-checkbox>
+        </van-checkbox-group>
+      </div>
+    </div>
+    <div class="van-action-sheet__gap"></div>
+    <div class="van-hairline--top van-dialog__footer">
+      <button type="button" class="van-action-sheet__cancel van-dialog__cancel" @click="showPicker = false">
+        <div class="van-button__content">
+          <span class="van-button__text">取消</span>
+        </div>
+      </button>
+      <button type="button" class="van-action-sheet__cancel van-dialog__confirm van-hairline--left" @click="onConfirm">
+        <div class="van-button__content">
+          <span class="van-button__text">确认</span>
+        </div>
+      </button>
+    </div>
   </van-popup>
 </template>
 
 <script>
+import _ from 'lodash'
 import { ref, computed } from 'vue'
 import props from './props'
 import field from './field'
 
+const checkboxlistProps = _.defaultsDeep(
+  {
+    modelValue: {
+      type: Array,
+      default: []
+    }
+  },
+  props
+)
+
 export default {
   name: 'MCheckboxList',
-  props,
+  props: checkboxlistProps,
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const showPicker = ref(false)
@@ -82,8 +121,17 @@ export default {
 
     const options = computed(() => props.item.options)
 
+    /** 组件权限 */
+    const isDetail = computed(() => {
+      if (props.detail) {
+        return true
+      }
+      return props.item.permission > 0
+    })
+
     const fieldModel = computed({
       get() {
+        console.log('props.modelValue :>> ', props.modelValue)
         return props.modelValue
       },
       set(val) {
@@ -92,24 +140,24 @@ export default {
     })
 
     const fieldModelText = computed(() => {
-      if (Array.isArray(props.item.options.optionItems)) {
+      if (
+        Array.isArray(props.item.options.optionItems) &&
+        Array.isArray(fieldModel.value) &&
+        fieldModel.value.length > 0
+      ) {
         const options = props.item.options.optionItems
           .filter((x) => fieldModel.value.includes(x.value))
           .map((x) => x.label)
         return options.join(', ')
       }
-      return '--'
+      return isDetail.value ? '--' : ''
     })
 
-    const onConfirm = ({ selectedOptions }) => {
-      if (selectedOptions) {
-        emit('update:modelValue', selectedOptions[0].value)
-      }
+    const onConfirm = () => {
       showPicker.value = false
     }
 
     const onShowPicker = () => {
-      const { isDetail } = field(props, emit)
       if (!options.value.readonly && !options.value.disabled && !isDetail.value) {
         showPicker.value = true
       }
@@ -125,14 +173,14 @@ export default {
     }
 
     return {
+      ...field(props, emit),
       showPicker,
       customFieldName,
       fieldModelText,
       onConfirm,
       onShowPicker,
       onChange,
-      onRemoveTag,
-      ...field(props, emit)
+      onRemoveTag
     }
   }
 }
@@ -144,5 +192,11 @@ export default {
   &.is-selected:after {
     width: 0 !important;
   }
+}
+.van-action-sheet__content {
+  position: relative;
+  padding: 16px;
+  min-height: 150px;
+  max-height: 480px;
 }
 </style>
