@@ -4,6 +4,7 @@ import textareaOption from './textarea-option.vue'
 import numberOption from './number-option.vue'
 import radioOption from './radio-option.vue'
 import checkboxOption from './checkbox-option.vue'
+import checkboxlistOption from './checkboxlist-option.vue'
 import selectOption from './select-option.vue'
 import timeOption from './time-option.vue'
 import dateOption from './date-option.vue'
@@ -25,6 +26,7 @@ export default {
   numberOption,
   radioOption,
   checkboxOption,
+  checkboxlistOption,
   selectOption,
   timeOption,
   dateOption,

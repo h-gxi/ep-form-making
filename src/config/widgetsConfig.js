@@ -125,6 +125,27 @@ export const basicFields = [
     }
   },
   {
+    type: 'checkboxlist',
+    name: '下拉复选框',
+    icon: 'input-checkboxlist',
+    options: {
+      name: '',
+      label: '',
+      defaultValue: [],
+      optionItems: [
+        { label: '选项一', value: '1' },
+        { label: '选项二', value: '2' },
+        { label: '选项三', value: '3' }
+      ],
+      placeholder: '请选择',
+      disabled: false,
+      clearable: false,
+      workflow: true,
+      required: false,
+      requiredMessage: '不能为空！'
+    }
+  },
+  {
     type: 'time',
     name: '时间选择',
     icon: 'input-time',
@@ -251,6 +272,21 @@ export const basicFields = [
       signText: '点击去签名',
       reSignText: '重新签名',
       disabled: false,
+      required: false,
+      requiredMessage: '不能为空！'
+    }
+  },
+  {
+    type: 'phone',
+    name: '手机',
+    icon: 'input-phone',
+    options: {
+      name: '',
+      label: '',
+      placeholder: '请输入手机号',
+      pattern: '请输入有效的手机号码',
+      readonly: false,
+      workflow: true,
       required: false,
       requiredMessage: '不能为空！'
     }
@@ -543,21 +579,6 @@ export const complexFields = [
       selectSumName: '', // 关联金额
       placeholder: '请输入大写金额',
       readonly: false,
-      required: false,
-      requiredMessage: '不能为空！'
-    }
-  },
-  {
-    type: 'phone',
-    name: '手机',
-    icon: 'input-phone',
-    options: {
-      name: '',
-      label: '',
-      placeholder: '请输入手机号',
-      pattern: '请输入有效的手机号码',
-      readonly: false,
-      workflow: true,
       required: false,
       requiredMessage: '不能为空！'
     }

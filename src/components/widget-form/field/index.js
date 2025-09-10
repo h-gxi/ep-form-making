@@ -2,6 +2,7 @@ import mAmount from './m-amount.vue'
 import mCard from './m-card.vue'
 import mCascader from './m-cascader.vue'
 import mCheckbox from './m-checkbox.vue'
+import mCheckboxlist from './m-checkboxlist.vue'
 import mCorrelation from './m-correlation.vue'
 import mDate from './m-date.vue'
 import mFileupload from './m-fileupload.vue'
@@ -23,6 +24,7 @@ export default {
   mCard,
   mCascader,
   mCheckbox,
+  mCheckboxlist,
   mCorrelation,
   mDate,
   mFileupload,
