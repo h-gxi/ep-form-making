@@ -138,6 +138,9 @@ export const basicFields = [
         { label: '选项三', value: '3' }
       ],
       placeholder: '请选择',
+      collapseTags: true, // 多选时折叠标签
+      maxCollapseTags: 3, // 最多显示多少个标签
+      ellipsis: false, // 显示省略号
       disabled: false,
       clearable: false,
       workflow: true,

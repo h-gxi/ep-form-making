@@ -18,7 +18,8 @@
     @click="onShowPicker"
   >
     <template #input v-if="fieldModelText">
-      <div>
+      <van-text-ellipsis v-if="item.options.ellipsis" :content="fieldModelText" style="width: 100%" />
+      <div v-else>
         {{ fieldModelText }}
       </div>
     </template>
@@ -38,6 +39,9 @@
       value-key="value"
       style="flex: 1"
       multiple
+      :collapse-tags="item.options && item.options.collapseTags"
+      :collapse-tags-tooltip="item.options && item.options.collapseTags"
+      :max-collapse-tags="item.options && item.options.maxCollapseTags"
       :disabled="item.options && item.options.disabled"
       :placeholder="item.options && item.options.placeholder"
       :clearable="item.options && item.options.clearable"
@@ -56,7 +60,9 @@
         </el-option>
       </el-checkbox-group>
     </el-select>
-    <div v-else>{{ fieldModelText }}</div>
+    <div v-else style="overflow: hidden; flex: 1">
+      <el-text :truncated="item.options.ellipsis">{{ fieldModelText }}</el-text>
+    </div>
   </widget-form-item>
 
   <van-popup v-model:show="showPicker" round position="bottom">
