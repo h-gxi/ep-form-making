@@ -52,7 +52,7 @@ const init = (props, emit) => {
     {
       required: !props.item.options.hidden && !props.item.options.readonly && props.item.options.required,
       message: props.h5 ? '' : props.item.options.requiredMessage,
-      trigger: 'change'
+      trigger: 'blur'
     }
   ])
 
