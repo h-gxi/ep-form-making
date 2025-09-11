@@ -19,6 +19,7 @@
         :label="item.options.label"
         :rules="rules"
         :prop="item.options.name"
+        :label-position="(item.options && item.options.labelPosition) || undefined"
         :show-message="showMessage"
         :class="{ selected: designerSelected, 'deep-select': designer }"
       >

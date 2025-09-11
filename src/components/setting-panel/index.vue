@@ -221,8 +221,6 @@ export default {
     .el-form-item__label {
       // 标题超出一行时高度问题
       height: auto !important;
-      // 禁用点击label触发
-      pointer-events: none;
     }
   }
   .ep-setting-panel-container__radio-group {

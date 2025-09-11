@@ -8,13 +8,21 @@
         :form-config="formConfig"
         multiple
       />
-      <el-form-item v-if="fieldConfig.ellipsis !== undefined && hideOptions('ellipsis')" label="显示省略号">
+      <el-form-item
+        v-if="fieldConfig.ellipsis !== undefined && hideOptions('ellipsis')"
+        label="显示省略号"
+        for="select"
+      >
         <el-switch v-model="fieldConfig.ellipsis" size="default" />
       </el-form-item>
-      <el-form-item v-if="fieldConfig.collapseTags !== undefined && hideOptions('collapseTags')" label="折叠标签">
+      <el-form-item
+        v-if="fieldConfig.collapseTags !== undefined && hideOptions('collapseTags')"
+        label="折叠标签"
+        for="select"
+      >
         <el-switch v-model="fieldConfig.collapseTags" size="default" />
       </el-form-item>
-      <el-form-item v-if="hideOptions('maxCollapseTags')" label="显示标签数量">
+      <el-form-item v-if="hideOptions('maxCollapseTags')" label="显示标签数量" for="select">
         <el-input-number
           v-model="fieldConfig.maxCollapseTags"
           :disabled="!fieldConfig.collapseTags"

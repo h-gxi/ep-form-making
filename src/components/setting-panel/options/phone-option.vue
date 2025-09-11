@@ -1,7 +1,7 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item v-if="fieldConfig.pattern !== undefined && hideOptions('pattern')" label="手机号校验">
+      <el-form-item v-if="fieldConfig.pattern !== undefined && hideOptions('pattern')" label="手机号校验" for="select">
         <el-input v-model="fieldConfig.pattern" maxlength="20" placeholder="请输入校验提示" />
       </el-form-item>
     </template>

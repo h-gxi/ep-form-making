@@ -1,13 +1,17 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item v-if="fieldConfig.defaultValue !== undefined && hideOptions('defaultValue')" label="默认值">
+      <el-form-item
+        v-if="fieldConfig.defaultValue !== undefined && hideOptions('defaultValue')"
+        label="默认值"
+        for="select"
+      >
         <el-select v-model="fieldConfig.defaultValueType" placeholder="">
           <el-option label="自定义" :value="0" />
           <el-option label="公式编辑" :value="1" />
         </el-select>
       </el-form-item>
-      <el-form-item v-if="fieldConfig.defaultValueType === 0">
+      <el-form-item v-if="fieldConfig.defaultValueType === 0" for="select">
         <el-input
           v-model="fieldConfig.defaultValue"
           type="textarea"
@@ -17,15 +21,19 @@
           show-word-limit
         />
       </el-form-item>
-      <el-form-item v-if="fieldConfig.defaultValueType === 1">
+      <el-form-item v-if="fieldConfig.defaultValueType === 1" for="select">
         <el-button style="flex: 1" plain @click="dialogCode = true">编辑公式</el-button>
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.append !== undefined && hideOptions('append')" label="后置内容">
+      <el-form-item v-if="fieldConfig.append !== undefined && hideOptions('append')" label="后置内容" for="select">
         <el-input v-model="fieldConfig.append" maxlength="3" placeholder="请输入后置显示文字" />
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.maxlength !== undefined && hideOptions('maxlength')" label="长度限制">
+      <el-form-item
+        v-if="fieldConfig.maxlength !== undefined && hideOptions('maxlength')"
+        label="长度限制"
+        for="select"
+      >
         <el-input
           v-model="fieldConfig.maxlength"
           type="number"
@@ -36,7 +44,11 @@
         />
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.showWordLimit !== undefined && hideOptions('showWordLimit')" label="显示计数器">
+      <el-form-item
+        v-if="fieldConfig.showWordLimit !== undefined && hideOptions('showWordLimit')"
+        label="显示计数器"
+        for="select"
+      >
         <el-switch v-model="fieldConfig.showWordLimit" size="default" />
       </el-form-item>
     </template>

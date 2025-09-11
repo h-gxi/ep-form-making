@@ -1,7 +1,7 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item v-if="fieldConfig.append !== undefined && hideOptions('append')" label="计算单位">
+      <el-form-item v-if="fieldConfig.append !== undefined && hideOptions('append')" label="计算单位" for="select">
         <template #label>
           <div>
             计算单位
@@ -18,7 +18,11 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item v-show="fieldConfig.selectStart !== undefined && hideOptions('selectStart')" label="开始日期">
+      <el-form-item
+        v-show="fieldConfig.selectStart !== undefined && hideOptions('selectStart')"
+        label="开始日期"
+        for="select"
+      >
         <template #label>
           <div>
             开始日期
@@ -44,7 +48,11 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item v-show="fieldConfig.selectEnd !== undefined && hideOptions('selectEnd')" label="结束日期">
+      <el-form-item
+        v-show="fieldConfig.selectEnd !== undefined && hideOptions('selectEnd')"
+        label="结束日期"
+        for="select"
+      >
         <template #label>
           <div>
             结束日期
@@ -71,7 +79,11 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item v-if="fieldConfig.workdayMode !== undefined && hideOptions('workdayMode')" label="核算方式">
+      <el-form-item
+        v-if="fieldConfig.workdayMode !== undefined && hideOptions('workdayMode')"
+        label="核算方式"
+        for="select"
+      >
         <template #label>
           <div>
             核算方式
@@ -94,7 +106,7 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item label="每日工作时间段" style="display: flex; align-items: flex-start">
+      <el-form-item label="每日工作时间段" style="display: flex; align-items: flex-start" for="select">
         <el-col :span="11">
           <el-time-select
             v-model="fieldConfig.workTime[0].start"
@@ -153,7 +165,7 @@
         </el-col>
       </el-form-item>
 
-      <el-form-item label="法定节假日">
+      <el-form-item label="法定节假日" for="select">
         <el-button type="info" link @click="dialogHolidays = true">
           <el-icon><Edit /></el-icon>
           <span>编辑</span>
@@ -174,7 +186,7 @@
           </span>
         </template>
       </el-dialog>
-      <el-form-item label="调休工作日">
+      <el-form-item label="调休工作日" for="select">
         <el-button type="info" link @click="dialogWorkdays = true">
           <el-icon><Edit /></el-icon>
           <span>编辑</span>
