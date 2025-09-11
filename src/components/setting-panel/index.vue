@@ -19,17 +19,17 @@
                   </div>
                 </template>
                 <el-form-item label="组件尺寸">
-                  <el-radio-group v-model="formConfig.pc.size">
+                  <el-radio-group v-model="formConfig.pc.size" class="ep-setting-panel-container__radio-group">
                     <el-radio-button label="large" value="large">large</el-radio-button>
                     <el-radio-button label="default" value="default">default</el-radio-button>
                     <el-radio-button label="small" value="small">small</el-radio-button>
                   </el-radio-group>
                 </el-form-item>
                 <el-form-item label="标签宽度">
-                  <el-input-number v-model="formConfig.pc.labelWidth" :min="60" :max="300" />
+                  <el-input-number v-model="formConfig.pc.labelWidth" :min="60" :max="300" controls-position="right" />
                 </el-form-item>
                 <el-form-item label="标签位置">
-                  <el-radio-group v-model="formConfig.pc.labelPosition">
+                  <el-radio-group v-model="formConfig.pc.labelPosition" class="ep-setting-panel-container__radio-group">
                     <el-radio-button label="left" value="left">left</el-radio-button>
                     <el-radio-button label="right" value="right">right</el-radio-button>
                     <el-radio-button label="top" value="top">top</el-radio-button>
@@ -46,10 +46,10 @@
                   </div>
                 </template>
                 <el-form-item label="标签宽度">
-                  <el-input-number v-model="formConfig.h5.labelWidth" :min="60" :max="300" />
+                  <el-input-number v-model="formConfig.h5.labelWidth" :min="60" :max="300" controls-position="right" />
                 </el-form-item>
                 <el-form-item label="标签位置">
-                  <el-radio-group v-model="formConfig.h5.labelPosition">
+                  <el-radio-group v-model="formConfig.h5.labelPosition" class="ep-setting-panel-container__radio-group">
                     <el-radio-button label="left" value="left">left</el-radio-button>
                     <el-radio-button label="right" value="right">right</el-radio-button>
                     <el-radio-button label="top" value="top">top</el-radio-button>
