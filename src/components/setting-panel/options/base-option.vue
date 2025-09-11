@@ -68,7 +68,23 @@
     <el-tab-pane name="advanced" label="高级">
       <el-form v-if="selected.id" :model="fieldConfig" label-width="90px" label-position="left" size="small">
         <slot name="advanced">
-          <el-form-item label="H5标签位置" for="select">
+          <el-form-item label="标签位置" for="select">
+            <template #label>
+              <div>
+                标签位置
+                <el-popover
+                  placement="top-start"
+                  title=""
+                  :width="200"
+                  trigger="hover"
+                  content="默认继承全局表单设置。"
+                >
+                  <template #reference>
+                    <el-icon><QuestionFilled /></el-icon>
+                  </template>
+                </el-popover>
+              </div>
+            </template>
             <el-select v-model="fieldConfig.labelPosition" placeholder="继承">
               <el-option label="继承" value />
               <el-option label="左侧对齐" value="left" />
@@ -76,10 +92,27 @@
               <el-option label="顶部对齐" value="top" />
             </el-select>
           </el-form-item>
-          <el-form-item label="H5输入框位置" for="select">
+          <el-form-item label="输入框位置" for="select">
+            <template #label>
+              <div>
+                输入框位置
+                <el-popover
+                  placement="top-start"
+                  title=""
+                  :width="200"
+                  trigger="hover"
+                  content="输入框对齐方式，仅移动端有效。"
+                >
+                  <template #reference>
+                    <el-icon><QuestionFilled /></el-icon>
+                  </template>
+                </el-popover>
+              </div>
+            </template>
             <el-select v-model="fieldConfig.inputAlign" placeholder="继承">
               <el-option label="继承" value />
               <el-option label="左侧对齐" value="left" />
+              <el-option label="居中对齐" value="center" />
               <el-option label="右侧对齐" value="right" />
             </el-select>
           </el-form-item>
