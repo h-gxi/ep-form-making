@@ -585,5 +585,69 @@ export const complexFields = [
       required: false,
       requiredMessage: '不能为空！'
     }
+  },
+  {
+    type: 'subform',
+    name: '子表单',
+    icon: 'input-subform',
+    options: {
+      name: '',
+      label: '',
+      defaultValue: [],
+      draggable: false,
+      addable: false,
+      removable: false,
+      disabled: false,
+      readonly: false,
+      required: false,
+      requiredMessage: '不能为空！',
+      // 子表单项
+      formItems: [
+        {
+          type: 'input',
+          name: '文本输入',
+          icon: 'input-text',
+          options: {
+            name: 'input80680',
+            label: '',
+            defaultValueType: 0,
+            defaultValue: '',
+            defaultValueFunc: '',
+            maxlength: '20',
+            showWordLimit: false,
+            placeholder: '可以填写任意文本',
+            append: '',
+            disabled: false,
+            readonly: false,
+            clearable: false,
+            workflow: false,
+            required: false,
+            requiredMessage: '不能为空！'
+          }
+        },
+        {
+          type: 'input',
+          name: '文本输入',
+          icon: 'input-text',
+          options: {
+            name: 'input80680',
+            label: '',
+            defaultValueType: 0,
+            defaultValue: '',
+            defaultValueFunc: '',
+            maxlength: '20',
+            showWordLimit: false,
+            placeholder: '可以填写任意文本',
+            append: '',
+            disabled: false,
+            readonly: false,
+            clearable: false,
+            workflow: false,
+            required: false,
+            requiredMessage: '不能为空！'
+          }
+        }
+      ]
+    }
   }
 ]

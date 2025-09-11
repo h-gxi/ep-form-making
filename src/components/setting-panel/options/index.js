@@ -18,6 +18,7 @@ import signatureOption from './signature-option.vue'
 import computedaysOption from './computedays-option.vue'
 import upperamountOption from './upperamount-option.vue'
 import phoneOption from './phone-option.vue'
+import subformOption from './subform-option.vue'
 
 export default {
   amountOption,
@@ -39,5 +40,6 @@ export default {
   signatureOption,
   computedaysOption,
   upperamountOption,
-  phoneOption
+  phoneOption,
+  subformOption
 }
