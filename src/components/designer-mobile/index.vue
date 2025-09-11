@@ -207,10 +207,9 @@ export default {
     const formConfig = _.defaultsDeep(
       props.modelValue.formConfig || {
         h5: {
-          size: 'default', // 组件大小
           labelWidth: 80, // 标签宽度
           labelPosition: 'top', // 标签位置 left right top
-          inputAlign: 'left' // 输入框位置 left right
+          inputAlign: 'right' // 输入框对齐方式 left center right
         }
       },
       defaultFormConfig
