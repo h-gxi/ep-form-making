@@ -10,6 +10,7 @@ import DetailForm from './detail-form/index.vue'
 import RenderForm from './render-form/index.vue'
 import ImageViewer from './image-viewer/index.vue'
 import SvgIcon from './svg-icon/index.vue'
+import fields from './widget-form/field/index'
 
 const components = [
   { name: 'CodeEditor', component: CodeEditor },
@@ -29,6 +30,10 @@ const components = [
 export default (App) => {
   components.forEach((m) => {
     App.component(m.name, m.component)
+  })
+
+  Object.keys(fields).forEach((name) => {
+    App.component(name, fields[name])
   })
 }
 

@@ -3,15 +3,22 @@
   <widget-form-item v-else :designer="designer" :widget-list="widgetList" :item="item" :index="index">
     <el-scrollbar>
       <div class="ep-subform-table">
-        <div v-for="(item, i) in item.options.formItems" :key="i" class="ep-subform-table-box" style="width: 180px">
+        <div v-for="(cell, i) in item.options.formItems" :key="i" class="ep-subform-table-box" style="width: 180px">
           <div class="ep-subform-table-cell header">
-            <div class="cell">Data</div>
+            <div class="cell">{{ cell.options.label }}</div>
           </div>
-          <div class="ep-subform-table-cell">
-            <div class="cell">内容1</div>
-          </div>
-          <div class="ep-subform-table-cell">
-            <div class="cell">内容2</div>
+          <div v-for="(value, k) in fieldModel" :key="k" class="ep-subform-table-cell">
+            <div class="cell">
+              <component
+                :is="`m-${cell.type}`"
+                v-model="value[cell.options.name]"
+                :form-data="value"
+                :widget-list="item.options.formItems"
+                :item="getCell(cell)"
+                :index="k"
+                :detail="false"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -20,10 +27,9 @@
 </template>
 
 <script>
-import { reactive, toRefs } from 'vue'
+import { reactive, toRefs, computed } from 'vue'
 import draggable from '@marshallswain/vuedraggable'
 import props from './props'
-import field from './field'
 
 export default {
   name: 'MSubform',
@@ -47,11 +53,29 @@ export default {
     })
     const { dragging, componentData, dragOptions } = toRefs(drag)
 
+    const fieldModel = computed({
+      get() {
+        return props.modelValue || [{}]
+      },
+      set(val) {
+        if (!props.designer) {
+          emit('update:modelValue', val)
+        }
+      }
+    })
+
+    const getCell = (item) => {
+      const copyItem = JSON.parse(JSON.stringify(item))
+      copyItem.options.label = ''
+      return copyItem
+    }
+
     return {
-      ...field(props, emit),
+      fieldModel,
       dragging,
       componentData,
-      dragOptions
+      dragOptions,
+      getCell
     }
   }
 }

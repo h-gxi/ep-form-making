@@ -109,11 +109,9 @@
 <script>
 import _ from 'lodash'
 import { ref, computed, watch } from 'vue'
-import fields from '../widget-form/field/index'
 
 export default {
   name: 'RenderForm',
-  components: { ...fields },
   props: {
     /** 是否渲染H5 UI组件 */
     h5: {

@@ -609,7 +609,7 @@ export const complexFields = [
           icon: 'input-text',
           options: {
             name: 'input80680',
-            label: '',
+            label: '标题1',
             defaultValueType: 0,
             defaultValue: '',
             defaultValueFunc: '',
@@ -630,8 +630,8 @@ export const complexFields = [
           name: '文本输入',
           icon: 'input-text',
           options: {
-            name: 'input80680',
-            label: '',
+            name: 'input80681',
+            label: '标题2',
             defaultValueType: 0,
             defaultValue: '',
             defaultValueFunc: '',
