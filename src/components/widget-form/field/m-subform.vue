@@ -1,5 +1,5 @@
 <template>
-  <div v-if="h5"></div>
+  <div v-if="h5">1</div>
   <widget-form-item v-else :designer="designer" :widget-list="widgetList" :item="item" :index="index">
     <el-scrollbar>
       <div class="ep-subform-table">
