@@ -18,23 +18,23 @@
                     <span>PC端表单设置</span>
                   </div>
                 </template>
-                <el-form-item label="组件尺寸" for="select">
-                  <el-radio-group v-model="formConfig.pc.size" class="ep-setting-panel-container__radio-group">
+                <el-radio-group v-model="formConfig.pc.size" class="ep-setting-panel-container__radio-group">
+                  <el-form-item label="组件尺寸">
                     <el-radio-button label="large" value="large">大号</el-radio-button>
                     <el-radio-button label="default" value="default">默认</el-radio-button>
                     <el-radio-button label="small" value="small">小号</el-radio-button>
-                  </el-radio-group>
-                </el-form-item>
-                <el-form-item label="标签宽度" for="select">
+                  </el-form-item>
+                </el-radio-group>
+                <el-form-item label="标签宽度">
                   <el-input-number v-model="formConfig.pc.labelWidth" :min="60" :max="300" controls-position="right" />
                 </el-form-item>
-                <el-form-item label="标签位置" for="select">
-                  <el-radio-group v-model="formConfig.pc.labelPosition" class="ep-setting-panel-container__radio-group">
+                <el-radio-group v-model="formConfig.pc.labelPosition" class="ep-setting-panel-container__radio-group">
+                  <el-form-item label="标签位置">
                     <el-radio-button label="left" value="left">左侧</el-radio-button>
                     <el-radio-button label="right" value="right">右侧</el-radio-button>
                     <el-radio-button label="top" value="top">顶部</el-radio-button>
-                  </el-radio-group>
-                </el-form-item>
+                  </el-form-item>
+                </el-radio-group>
               </el-card>
 
               <el-divider />
@@ -45,23 +45,23 @@
                     <span>H5端表单设置</span>
                   </div>
                 </template>
-                <el-form-item label="标签宽度" for="select">
+                <el-form-item label="标签宽度">
                   <el-input-number v-model="formConfig.h5.labelWidth" :min="60" :max="300" controls-position="right" />
                 </el-form-item>
-                <el-form-item label="标签位置" for="select">
-                  <el-radio-group v-model="formConfig.h5.labelPosition" class="ep-setting-panel-container__radio-group">
+                <el-radio-group v-model="formConfig.h5.labelPosition" class="ep-setting-panel-container__radio-group">
+                  <el-form-item label="标签位置">
                     <el-radio-button label="left" value="left">左侧</el-radio-button>
                     <el-radio-button label="right" value="right">右侧</el-radio-button>
                     <el-radio-button label="top" value="top">顶部</el-radio-button>
-                  </el-radio-group>
-                </el-form-item>
-                <el-form-item label="输入框位置" for="select">
-                  <el-radio-group v-model="formConfig.h5.inputAlign" class="ep-setting-panel-container__radio-group">
+                  </el-form-item>
+                </el-radio-group>
+                <el-radio-group v-model="formConfig.h5.inputAlign" class="ep-setting-panel-container__radio-group">
+                  <el-form-item label="输入框位置">
                     <el-radio-button label="left" value="left">左侧</el-radio-button>
                     <el-radio-button label="center" value="top">居中</el-radio-button>
                     <el-radio-button label="right" value="right">右侧</el-radio-button>
-                  </el-radio-group>
-                </el-form-item>
+                  </el-form-item>
+                </el-radio-group>
               </el-card>
             </el-form>
           </el-tab-pane>

@@ -1,21 +1,13 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item
-        v-if="fieldConfig.defaultValue !== undefined && hideOptions('defaultValue')"
-        label="默认值"
-        for="select"
-      >
+      <el-form-item v-if="fieldConfig.defaultValue !== undefined && hideOptions('defaultValue')" label="默认值">
         <el-input v-model="fieldConfig.defaultValue" />
       </el-form-item>
       <el-form-item label="数据源">
         <el-button style="flex: 1" plain @click="openDialog">编辑代码</el-button>
       </el-form-item>
-      <el-form-item
-        v-if="fieldConfig.expandTrigger !== undefined && hideOptions('expandTrigger')"
-        label="展开方式"
-        for="select"
-      >
+      <el-form-item v-if="fieldConfig.expandTrigger !== undefined && hideOptions('expandTrigger')" label="展开方式">
         <el-radio-group v-model="fieldConfig.expandTrigger">
           <el-radio-button label="click" value="click">click</el-radio-button>
           <el-radio-button label="hover" value="hover">hover</el-radio-button>

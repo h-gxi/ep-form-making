@@ -1,25 +1,17 @@
 <template>
   <base-option :selected="selected" :field-config="fieldConfig" :form-config="formConfig">
     <template #default="{ hideOptions }">
-      <el-form-item
-        v-if="fieldConfig.defaultValue !== undefined && hideOptions('defaultValue')"
-        label="默认值"
-        for="select"
-      >
+      <el-form-item v-if="fieldConfig.defaultValue !== undefined && hideOptions('defaultValue')" label="默认值">
         <el-input v-model="fieldConfig.defaultValue" type="text" :maxlength="fieldConfig.maxlength" />
       </el-form-item>
 
-      <el-form-item
-        v-if="fieldConfig.maxlength !== undefined && hideOptions('maxlength')"
-        label="长度限制"
-        for="select"
-      >
+      <el-form-item v-if="fieldConfig.maxlength !== undefined && hideOptions('maxlength')" label="长度限制">
         <el-input v-model="fieldConfig.maxlength" placeholder="最大字符长度">
           <template #append>个字符</template>
         </el-input>
       </el-form-item>
 
-      <el-form-item v-show="fieldConfig.selectSumName !== undefined" label="金额组件" for="select">
+      <el-form-item v-show="fieldConfig.selectSumName !== undefined" label="金额组件">
         <template #label>
           <div>
             金额组件
