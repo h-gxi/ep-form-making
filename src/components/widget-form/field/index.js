@@ -18,6 +18,7 @@ import mSignature from './m-signature.vue'
 import mComputedays from './m-computedays.vue'
 import mUpperamount from './m-upperamount.vue'
 import mPhone from './m-phone.vue'
+import mSubform from './m-subform.vue'
 
 export default {
   mAmount,
@@ -39,5 +40,6 @@ export default {
   mSignature,
   mComputedays,
   mUpperamount,
-  mPhone
+  mPhone,
+  mSubform
 }

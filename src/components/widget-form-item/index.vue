@@ -21,7 +21,7 @@
         :prop="item.options.name"
         :label-position="(item.options && item.options.labelPosition) || undefined"
         :show-message="showMessage"
-        :class="{ selected: designerSelected, 'deep-select': designer }"
+        :class="{ selected: designerSelected, 'deep-select': designer && item.type !== 'subform' }"
       >
         <slot />
       </el-form-item>
