@@ -2,15 +2,20 @@
 
 ### 介绍
 
-基于element-plus、vant3封装的可拖拽表单设计器，低代码框架，组件同时支持PC端和移动端适配展示。
+基于 element-plus、vant3 封装的可拖拽表单设计器，低代码框架，组件同时支持 PC 端和移动端适配展示。
+
+[在线预览](https://h-gxi.github.io/ep-form-making/)
 
 ## 使用说明
 
 1. 安装依赖
+
 ```bash
 npm install ep-form-making --save
 ```
+
 2. 引用组件方式
+
 ```bash
 // Export EpFormMaking and RenderFrom components by default
 import epFormMaking from 'ep-form-making'
@@ -21,15 +26,19 @@ import 'element-plus/dist/index.css'
 
 const app = createApp(App)
 // ...
-app.use(epFormMaking, request) 
+app.use(epFormMaking, request)
 // app.use(renderFrom)
 app.mount('#app')
 ```
+
 3. 表单设计器组件
+
 ```html
 <ep-form-making />
 ```
+
 -- 选项参数
+
 ```
 options: {
   clearButtonShow: true, // 显示清空按钮
@@ -37,17 +46,21 @@ options: {
   formConfigShow: true // 显示表单设置项
 }
 ```
+
 -- 自定义显示组件，默认全部显示
+
 ```
 fields: ['input', 'textarea']
 ```
 
 -- 配置双向绑定
+
 ```
 modelValue: {}
 ```
 
 -- 是否显示容器
+
 ```
 show: {
   type: Boolean,
@@ -55,8 +68,9 @@ show: {
 }
 ```
 
--- 已使用流程条件项ids
-  配合流程设计器使用，已作为流程判断条件不能删除
+-- 已使用流程条件项 ids
+配合流程设计器使用，已作为流程判断条件不能删除
+
 ```
 usedConditionIds: {
   type: Array,
@@ -65,7 +79,8 @@ usedConditionIds: {
 ```
 
 -- 必选项字段
-  可作为流程设计器条件使用
+可作为流程设计器条件使用
+
 ```
 conditions: {
   type: Array,
@@ -74,6 +89,7 @@ conditions: {
 ```
 
 -- 关联审批应用列表 { label, options: [{label, value}]}
+
 ```
 correlationOptions: {
   type: Array,
@@ -81,15 +97,10 @@ correlationOptions: {
 }
 ```
 
-#### render-form组件
+#### render-form 组件
+
 ```html
-<render-form
-  ref="previewRef"
-  :json-object="formMaking"
-  :form-data="initFormData"
-  :h5="isH5"
-  @change="renderChange"
-/>
+<render-form ref="previewRef" :json-object="formMaking" :form-data="initFormData" :h5="isH5" @change="renderChange" />
 <render-form ref="previewRef" :json-object="state" :h5="isH5" :form-data="initFormData" @change="renderChange">
   <!-- 已选关联审批列表 -->
   <template #correlation="{ item, remove }">
@@ -123,111 +134,26 @@ correlationOptions: {
   </template>
 </render-form>
 
-props: {
-    /** 是否渲染H5 UI组件 */
-    h5: {
-      type: Boolean,
-      default: false
-    },
-    /** Json表单配置 */
-    jsonObject: {
-      type: Object,
-      required: true
-    },
-    /** 表单数据 */
-    formData: {
-      type: Object,
-      default: null
-    }
-  }
-
-/** Json表单配置 */
-jsonObject: {
-  widgetList: [],
-  formConfig: {}
-}
-
-const previewRef = ref(null)
-
-/**
- * 表单中流程条件字段值变更时触发
- */
-const renderChange = (val) => {
-  console.log('renderChange :>> ', val)
-}
-
-/** 表单提交 */
-const onSubmit = () => {
-  previewRef.value.getFormModel().then(formData => {
-    const formDataJson = JSON.stringify(formData)
-    console.log('formDataJson :>> ', formDataJson)
-  }).catch(error => {
-    console.log('error :>> ', error)
-  })
-}
-
-/** 表单重置 */
-const onReset = () => {
-  previewRef.value.clearFormModel()
-}
+props: { /** 是否渲染H5 UI组件 */ h5: { type: Boolean, default: false }, /** Json表单配置 */ jsonObject: { type: Object,
+required: true }, /** 表单数据 */ formData: { type: Object, default: null } } /** Json表单配置 */ jsonObject: {
+widgetList: [], formConfig: {} } const previewRef = ref(null) /** * 表单中流程条件字段值变更时触发 */ const renderChange
+= (val) => { console.log('renderChange :>> ', val) } /** 表单提交 */ const onSubmit = () => {
+previewRef.value.getFormModel().then(formData => { const formDataJson = JSON.stringify(formData)
+console.log('formDataJson :>> ', formDataJson) }).catch(error => { console.log('error :>> ', error) }) } /** 表单重置 */
+const onReset = () => { previewRef.value.clearFormModel() }
 ```
 
-#### detail-form组件:
+#### detail-form 组件:
 
 ```html
 <detail-form :widget-list="widgetList" :form-data="detailFormData" :h5="isH5" label-width="80px">
   <!-- 已选关联审批列表 -->
-  <template #correlation="{ item }">
-    {{ item }}
-  </template>
+  <template #correlation="{ item }"> {{ item }} </template>
 </detail-form>
 
-props: {
-    /** 是否渲染H5 UI组件 */
-    h5: {
-      type: Boolean,
-      default: false
-    },
-    /** 表单组件列表 */
-    widgetList: {
-      type: Object,
-      required: true
-    },
-    /** 表单展示数据 */
-    formData: {
-      type: Object,
-      required: true
-    },
-    /** 字体颜色 */
-    color: {
-      type: String,
-      default: null
-    },
-    /** 字体大小 */
-    fontSize: {
-      type: [String, Number],
-      default: null
-    },
-    /** 标题颜色 */
-    labelColor: {
-      type: String,
-      default: null
-    },
-    /** 标题大小 */
-    labelFontSize: {
-      type: [String, Number],
-      default: null
-    },
-    /** 标题宽度 */
-    labelWidth: {
-      type: [String, Number],
-      default: null
-    },
-    /** 附加样式 */
-    cellClass: {
-      type: String,
-      default: ''
-    }
-  }
+props: { /** 是否渲染H5 UI组件 */ h5: { type: Boolean, default: false }, /** 表单组件列表 */ widgetList: { type: Object,
+required: true }, /** 表单展示数据 */ formData: { type: Object, required: true }, /** 字体颜色 */ color: { type: String,
+default: null }, /** 字体大小 */ fontSize: { type: [String, Number], default: null }, /** 标题颜色 */ labelColor: {
+type: String, default: null }, /** 标题大小 */ labelFontSize: { type: [String, Number], default: null }, /** 标题宽度 */
+labelWidth: { type: [String, Number], default: null }, /** 附加样式 */ cellClass: { type: String, default: '' } }
 ```
-
