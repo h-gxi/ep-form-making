@@ -1,0 +1,1 @@
+import{d as t,a as l,b as m,c as r}from"./index-ceb822cd.js";const p={__name:"index",setup(s){const e=t({widgetList2:[]});return(u,o)=>{const a=l("van-form-making");return m(),r(a,{modelValue:e.value,"onUpdate:modelValue":o[0]||(o[0]=n=>e.value=n)},null,8,["modelValue"])}}};export{p as default};
